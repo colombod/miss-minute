@@ -115,6 +115,10 @@ def main():
                 break
         else:
             sys.exit('No Miss Minute ready response from the badge.')
+        uart.write(b'PVOL\n')
+        volume=uart.read_until(b'\n',160).strip()
+        if re.fullmatch(rb'MMA1 VOLUME [0-9]{1,3}',volume):
+            print(volume.decode(),flush=True)
         if args.pair:
             uart.write(b'PAIR '+credential().encode()+b'\n')
             answer=uart.read_until(b'\n',160).strip()

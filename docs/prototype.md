@@ -1,8 +1,8 @@
-# Miss Minute Agent 0.1.1
+# Miss Minute Agent 0.1.2
 
 ## Use the badge
 
-Swipe about a finger width immediately from the idle display to open Settings. Use **Test speaker** to hear two short tones without Wi-Fi or a microphone. Use **Phone setup** to start a temporary hotspot. Tap **Back** to return to the meter.
+Swipe about a finger width immediately from the idle display to open Settings. Tap the left or right side of the **Volume** row to adjust the codec in steps of five from 5 to 100. The default is 80. The setting is stored separately from Wi-Fi and the token. Use **Test speaker** to hear two short tones without Wi-Fi or a microphone. Use **Phone setup** to start a temporary hotspot. Tap **Back** to return to the meter.
 
 1. Join **Miss-Minute** on a phone using the random password shown on the badge. Stay connected through the phone’s offline warning.
 2. Open `http://192.168.4.1` on the phone. The setup page runs over HTTP inside the temporary WPA2 network. Keep the display password private. The network allows one client and closes on save, tap-to-close or after three minutes.
@@ -12,6 +12,10 @@ Swipe about a finger width immediately from the idle display to open Settings. U
 Hold the center still until **Listening**, speak, then release. Recording stops at 12 seconds. The badge shows a meter while recording and while playing the AI-generated voice. Tap while speaking to mute the remaining playback. This stops local audio after the next block. The server may already have saved the full response. There is no always-on listening or remote task cancellation.
 
 Try “Remember the codeword blueberry.” After the reply ask “What was my codeword?” Check audible clarity and response timing. Repeat after a reboot to check persistence. The badge sends mono PCM16 at 24 kHz to the backend over HTTPS when Wi-Fi is configured. Until then the USB relay can send completed turns through the Mac. The board does not silently send a failed network turn twice.
+
+## Send a message
+
+See [Wrath voice handoff](constellation.md) for the readback, confirmation and status commands. Tap to stop local playback. Cancelling a queued message requires a separate voice turn.
 
 ## Pairing and local tools
 
@@ -49,6 +53,7 @@ Run `./scripts/build.sh` with Docker. It uses ESP-IDF 5.5.4 and resolves two loc
 (cd backend && node_modules/.bin/tsc --noEmit && npm test)
 .private/tools/bin/python scripts/test_prototype.py
 .private/tools/bin/python scripts/test_install.py
+.private/tools/bin/python scripts/test_wrath.py
 ./preview/build.sh
 ```
 

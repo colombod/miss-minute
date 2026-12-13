@@ -8,6 +8,7 @@
 #include "esp_timer.h"
 #include "face.hpp"
 #include "network.hpp"
+#include "nvs.h"
 #include <cmath>
 #include <algorithm>
 #include <atomic>
@@ -25,11 +26,32 @@ std::atomic<const char*> caption{"Starting"};
 TaskHandle_t worker;
 lv_obj_t *canvas,*label,*title,*hint,*panel;
 enum class Page { Voice, Settings, Phone };
-enum class Action { None, Talk, Phone, Close, Test };
+enum class Action { None, Talk, Phone, Close, Test, Quieter, Louder };
 std::atomic<Page> page{Page::Voice};
 std::atomic<Action> action{Action::None};
 std::atomic<bool> interrupt{false};
 char instructions[180];
+std::atomic<int> volume{80};
+void load_volume(){
+    nvs_handle_t config;
+    if(nvs_open("minute",NVS_READONLY,&config)!=ESP_OK)return;
+    uint8_t value=0;
+    if(nvs_get_u8(config,"volume",&value)==ESP_OK && value>=5 && value<=100)volume=value;
+    nvs_close(config);
+}
+bool adjust_volume(int delta){
+    const int old=volume.load(), next=std::clamp(old+delta,5,100);
+    if(old==next)return true;
+    if(bsp_extra_codec_volume_set(next,nullptr)!=ESP_OK)return false;
+    nvs_handle_t config;
+    if(nvs_open("minute",NVS_READWRITE,&config)==ESP_OK){
+        bool saved=nvs_set_u8(config,"volume",next)==ESP_OK && nvs_commit(config)==ESP_OK;
+        nvs_close(config);
+        if(saved){volume=next;return true;}
+    }
+    bsp_extra_codec_volume_set(old,nullptr);
+    return false;
+}
 unsigned setupStart;
 void trigger(Action next){
     if(busy.exchange(true))return;
@@ -50,7 +72,9 @@ void redraw(lv_timer_t*){
         lv_obj_add_flag(title,LV_OBJ_FLAG_HIDDEN);
         lv_obj_add_flag(hint,LV_OBJ_FLAG_HIDDEN);
         lv_obj_remove_flag(panel,LV_OBJ_FLAG_HIDDEN);
-        const char *text=mode==Page::Phone?instructions:"SETTINGS\n\nPhone setup\n\nTest speaker\n\nBack";
+        char menu[96];
+        snprintf(menu,sizeof(menu),"SETTINGS\n\n-    Volume %d    +\n\nTest speaker\n\nPhone setup\n\nBack",volume.load());
+        const char *text=mode==Page::Phone?instructions:menu;
         if(strcmp(text,lv_label_get_text(panel)))lv_label_set_text(panel,text);
         std::fill(pixels,pixels+360*360,uint16_t(0x1881));
         lv_obj_invalidate(canvas);
@@ -83,9 +107,10 @@ void touch(lv_event_t *e){
         if(busy)return;
         if(page==Page::Phone){trigger(Action::Close);return;}
         if(page==Page::Settings){
-            if(pt.y<117)return;
-            if(pt.y<184)trigger(Action::Phone);
-            else if(pt.y<242)trigger(Action::Test);
+            if(pt.y<90)return;
+            if(pt.y<150)trigger(pt.x<180?Action::Quieter:Action::Louder);
+            else if(pt.y<210)trigger(Action::Test);
+            else if(pt.y<270)trigger(Action::Phone);
             else page=Page::Voice;
             return;
         }
@@ -227,6 +252,7 @@ void voice(void*){
                     memset(cmd,0,sizeof(cmd));
                 }
                 if(strcmp(cmd,"ING")==0)message("MMA1 READY %08x 1\n",boot);
+                if(strcmp(cmd,"VOL")==0)message("MMA1 VOLUME %u\n",unsigned(volume.load()));
                 if(strcmp(cmd,"TEST")==0 && !busy.exchange(true)){
                     // A host playback check never opens either microphone.
                     unsigned samples=exchange(0);
@@ -249,6 +275,12 @@ void voice(void*){
         }
         if(cmd==Action::Close){
             page=Page::Voice;net::stop_setup();continue;
+        }
+        if(cmd==Action::Quieter || cmd==Action::Louder){
+            if(!adjust_volume(cmd==Action::Louder?5:-5)){
+                page=Page::Voice;show(Mood::Error,"Volume error");vTaskDelay(pdMS_TO_TICKS(1600));
+            }
+            continue;
         }
         if(cmd==Action::Test){
             page=Page::Voice;
@@ -314,6 +346,7 @@ extern "C" void app_main(){
     lv_obj_set_style_text_line_space(panel,6,0);
     lv_obj_add_flag(panel,LV_OBJ_FLAG_HIDDEN);
     net::init();
+    load_volume();
     redraw(nullptr);
     lv_timer_create(redraw,50,nullptr);
     bsp_display_unlock();
@@ -323,7 +356,7 @@ extern "C" void app_main(){
     usb.rx_buffer_size=8192;usb.tx_buffer_size=8192;
     ESP_ERROR_CHECK(usb_serial_jtag_driver_install(&usb));
     if(bsp_audio_init_voice_24k()!=ESP_OK || bsp_extra_codec_init()!=ESP_OK ||
-       bsp_extra_codec_volume_set(64,nullptr)!=ESP_OK ||
+       bsp_extra_codec_volume_set(volume.load(),nullptr)!=ESP_OK ||
        bsp_extra_audio_session_acquire(BSP_EXTRA_AUDIO_OWNER_RECORDER)!=ESP_OK){
         show(Mood::Error,"Audio error");return;
     }
