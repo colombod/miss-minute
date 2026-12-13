@@ -29,7 +29,8 @@ enum class Page { Voice, Settings, Phone };
 enum class Action { None, Talk, Phone, Close, Test, Quieter, Louder };
 std::atomic<Page> page{Page::Voice};
 std::atomic<Action> action{Action::None};
-std::atomic<bool> interrupt{false};
+std::atomic<bool> interrupt{false},inLive{false},endLive{false};
+bool liveArmed=false;
 char instructions[180];
 std::atomic<int> volume{80};
 void load_volume(){
@@ -103,7 +104,13 @@ void touch(lv_event_t *e){
         return;
     }
     if(code==LV_EVENT_PRESSED){
-        if(mood.load()==Mood::Speak){interrupt=true;return;}
+        if(inLive){
+            tracking=false;
+            if(mood.load()==Mood::Speak)interrupt=true;
+            else endLive=true;
+            return;
+        }
+        if(mood.load()==Mood::Speak){interrupt=true;tracking=true;first=pt;when=now();return;}
         if(busy)return;
         if(page==Page::Phone){trigger(Action::Close);return;}
         if(page==Page::Settings){
@@ -166,7 +173,7 @@ bool line(char *buf,unsigned capacity,unsigned timeout){
 unsigned crc(unsigned bytes){
     return esp_rom_crc32_le(0,reinterpret_cast<uint8_t*>(pcm),bytes);
 }
-unsigned exchange(unsigned samples){
+int exchange(unsigned samples){
     unsigned id=esp_random(), echoed=0, bytes=2*samples, expected=0;
     char cmd[96];
     if(samples){
@@ -174,8 +181,9 @@ unsigned exchange(unsigned samples){
         if(!line(cmd,sizeof(cmd),3000) || sscanf(cmd,"GET %x",&echoed)!=1 || echoed!=id)return 0;
         if(!sendBytes(pcm,bytes))return 0;
     }else if(!message("MMA1 TEST %08x\n",id))return 0;
-    if(!line(cmd,sizeof(cmd),48000) ||
-       sscanf(cmd,"PLAY %x %u %x",&echoed,&bytes,&expected)!=3 ||
+    if(!line(cmd,sizeof(cmd),48000))return 0;
+    if(!strncmp(cmd,"FAIL ",5))return -2;
+    if(sscanf(cmd,"PLAY %x %u %x",&echoed,&bytes,&expected)!=3 ||
        echoed!=id || bytes==0 || bytes>max_reply*2 || bytes%2)return 0;
     for(unsigned offset=0;offset<bytes;offset+=4096){
         unsigned n=std::min(4096u,bytes-offset);
@@ -235,9 +243,10 @@ bool play(unsigned n){
     bsp_audio_voice_mute(true);
     return bsp_audio_voice_close()==ESP_OK && good;
 }
+#include "live.inc"
 void voice(void*){
     for(;;){
-        show(Mood::Idle,"Hold to talk");
+        show(Mood::Idle,liveArmed?"Hold for live":"Hold to talk");
         busy=false;
         while(!ulTaskNotifyTake(pdTRUE,pdMS_TO_TICKS(80))){
             if(page==Page::Phone && (net::has_update()||now()-setupStart>180000)){
@@ -253,13 +262,23 @@ void voice(void*){
                 }
                 if(strcmp(cmd,"ING")==0)message("MMA1 READY %08x 1\n",boot);
                 if(strcmp(cmd,"VOL")==0)message("MMA1 VOLUME %u\n",unsigned(volume.load()));
+                if(strcmp(cmd,"LIVE")==0 || strcmp(cmd,"BATCH")==0){
+                    liveArmed=strcmp(cmd,"LIVE")==0;
+                    show(Mood::Idle,liveArmed?"Hold for live":"Hold to talk");
+                    message("MMA1 LIVE %u\n",unsigned(liveArmed));
+                }
+                if(strcmp(cmd,"LOOP")==0 && !busy.exchange(true)){
+                    streamConversation(true);
+                    show(Mood::Idle,liveArmed?"Hold for live":"Hold to talk");
+                    busy=false;
+                }
                 if(strcmp(cmd,"TEST")==0 && !busy.exchange(true)){
                     // A host playback check never opens either microphone.
-                    unsigned samples=exchange(0);
-                    if(samples && play(samples))message("MMA1 DONE %08x %u\n",boot,samples);
+                    int samples=exchange(0);
+                    if(samples>0 && play(samples))message("MMA1 DONE %08x %u\n",boot,samples);
                     else message("MMA1 TEST_FAILED %08x\n",boot);
                     memset(pcm,0,max_reply*2);
-                    show(Mood::Idle,"Hold to talk");
+                    show(Mood::Idle,liveArmed?"Hold for live":"Hold to talk");
                     busy=false;
                 }
             }
@@ -292,6 +311,13 @@ void voice(void*){
             continue;
         }
         if(cmd!=Action::Talk)continue;
+        if(liveArmed){
+            show(Mood::Think,"Connecting");
+            if(!streamConversation(false)){
+                show(Mood::Error,"Live link lost");vTaskDelay(pdMS_TO_TICKS(1600));
+            }
+            continue;
+        }
         const unsigned n=record();
         const char *err=nullptr;
         if(!n)err="Hold longer";
@@ -300,7 +326,7 @@ void voice(void*){
             show(Mood::Think,"Thinking");
             bool direct=net::configured();
             int samples=direct?net::turn(pcm,n,max_reply):int(exchange(n));
-            if(samples<=0)err=!direct?"Check relay":samples==-401?"Check token":samples==-1?"Check Wi-Fi":"Server error";
+            if(samples<=0)err=!direct&&samples==0?"Check relay":samples==-401?"Check token":samples==-1?"Check Wi-Fi":"Server error";
             else if(!play(samples))err="Audio error";
             else message("MMA1 DONE %08x %u\n",boot,samples);
         }

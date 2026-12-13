@@ -1,10 +1,17 @@
 #!/bin/sh
-# Start the private loopback backend and USB relay, or just relay to Vercel.
+# Start live USB by default. Keep the earlier turn-based paths available.
 set -eu
 cd "$(dirname "$0")/.."
 py=.private/tools/bin/python
-if [ "${1:-}" != "--local" ]; then
+if [ "${1:-}" = "" ]; then
+  exec "$py" scripts/live.py
+fi
+if [ "$1" = "--batch" ]; then
   exec "$py" scripts/relay.py --origin https://miss-minute-agent.vercel.app
+fi
+if [ "$1" != "--local" ]; then
+  echo 'Usage: scripts/start.sh [--batch|--local]' >&2
+  exit 2
 fi
 : "${OPENAI_API_KEY:?Set OPENAI_API_KEY in this shell for local mode}"
 node backend/local.mjs &

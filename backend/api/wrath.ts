@@ -6,7 +6,7 @@ export function mailbox(id:string):Mailbox{
   const path='minute/wrath/'+id+'.json'
   return {
     async load(){
-      const r=await get(path,{access:'private',useCache:false})
+      const r=await get(path,{access:'private',useCache:false,headers:{'Accept-Encoding':'identity'}})
       if(!r)return {}
       if(r.statusCode!==200)throw Error('mailbox unavailable')
       return {job:await new Response(r.stream).json(),version:r.blob.etag}

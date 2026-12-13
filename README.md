@@ -1,10 +1,10 @@
 # Miss Minute Agent
 
-[Touch-to-talk prototype](docs/prototype.md) · [Wrath voice handoff](docs/constellation.md)
+[Streaming voice](docs/live.md) · [Setup and recovery](docs/prototype.md) · [Wrath voice handoff](docs/constellation.md)
 
-Hold the center to speak. Release to send a turn. Tap during playback to stop speech. Swipe from the idle display for volume, phone setup or a speaker test. The voice meter is temporary while the artwork is being decided.
+When the screen says **Hold for live**, hold once, release, and speak naturally. Interrupt by talking over a reply or tapping while the badge is speaking. Tap while listening to close the microphone. The standalone **Hold to talk** mode still sends one turn on release. Swipe from the idle display for volume, phone setup or a speaker test. The voice meter is temporary while the artwork is being decided.
 
-**Try a handoff.** Hold to say “Ask my agent to reply with clock ready.” Release and check the readback. Hold again and say “Confirm send.” Ask “Agent status” for the answer. Only Wrath is connected. Say “Who can I hand off to?” to hear the commands. The [home worker](docs/constellation.md) must be running for delivery.
+**Try a handoff.** Say “Ask my agent to reply with clock ready.” Check the readback, then say “Confirm send.” Ask “Agent status” for the answer. Only Wrath is connected. Say “Who can I hand off to?” to hear the commands. The [home worker](docs/constellation.md) must be running for delivery.
 
 This project uses the **Waveshare ESP32-S3-Touch-LCD-1.85B** round badge. The ESP32-S3R8 has two CPU cores, 8 MiB of PSRAM and 16 MiB of external flash. The round 360 × 360 LCD has its own backlight. Touch, motion, dual microphones, a speaker connection, a clock, a battery gauge and microSD give us ways to interact with it without adding a dial.
 

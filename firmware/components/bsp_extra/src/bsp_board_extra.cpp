@@ -182,6 +182,20 @@ esp_err_t bsp_audio_voice_write(void *pcm, size_t bytes, size_t *written, uint32
     return bsp_audio_i2s_write(pcm, bytes, written, timeout_ms);
 }
 
+// Only the explicitly started live session may open the PA during capture.
+esp_err_t bsp_audio_duplex_enable(void)
+{
+    if (!control_mutex) return ESP_ERR_INVALID_STATE;
+    xSemaphoreTake(control_mutex, portMAX_DELAY);
+    esp_err_t result=ESP_ERR_INVALID_STATE;
+    if(opened && capturing && owner.load()==BSP_EXTRA_AUDIO_OWNER_RECORDER) {
+        result=codec_result(esp_codec_dev_set_out_mute(speaker,false));
+        if(result==ESP_OK) result=gpio_set_level(BSP_AUDIO_PA,1);
+    }
+    xSemaphoreGive(control_mutex);
+    return result;
+}
+
 esp_err_t bsp_audio_voice_mute(bool mute)
 {
     if (!control_mutex) return ESP_ERR_INVALID_STATE;

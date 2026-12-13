@@ -30,6 +30,7 @@ esp_err_t bsp_extra_audio_session_release(bsp_extra_audio_owner_t owner);
 esp_err_t bsp_audio_voice_open(uint32_t rate, bool capture);
 esp_err_t bsp_audio_voice_read(void *pcm, size_t bytes, size_t *read, uint32_t timeout_ms);
 esp_err_t bsp_audio_voice_write(void *pcm, size_t bytes, size_t *written, uint32_t timeout_ms);
+esp_err_t bsp_audio_duplex_enable(void);
 esp_err_t bsp_audio_voice_mute(bool mute);
 esp_err_t bsp_audio_voice_close(void);
 

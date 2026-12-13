@@ -10,7 +10,7 @@ Wrath is the only connected recipient for the paired badge. Its local worker run
 | “Cancel.” | Discard a draft or a queued message before pickup. |
 | “Agent status.” | Hear the current state or Wrath’s reply. Repeat to check again. |
 
-Hold the screen, speak, then release for each step. If the readback is wrong, cancel and dictate again. A tap stops the local audio only. There is no push notification or remote cancellation after pickup. Ordinary questions stay with OpenAI Realtime. Routing uses the current speech transcript and an explicit command parser. The model cannot select an instance, execute a command or confirm on the user’s behalf.
+In a [live conversation](live.md), pause between instructions. In batch mode hold, speak and release for each step. If the readback is wrong, cancel and dictate again. Tapping during speech cuts the reply. In live mode it also requests model interruption and discards buffered audio. There is no push notification or remote cancellation after pickup. Ordinary questions stay with OpenAI Realtime. Routing uses the current speech transcript and an explicit command parser. The model cannot select an instance, execute a command or confirm on the user’s behalf.
 
 ## Running the bridge
 
