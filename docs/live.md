@@ -1,10 +1,18 @@
-# Live USB conversations on firmware 0.2.0
+# Live conversations on firmware 0.4.1
 
 Hold until **Live** appears, then release and speak. The badge continues listening between replies and during playback. Say a correction over the current answer. You can also tap during playback to cut the answer, then speak. Tap while listening to close the microphone. The relay ends an idle session after 30 seconds. The firmware limits a session to three minutes.
 
 When idle, swipe to adjust volume. The speaker and microphones are close together. If the speaker masks your interruption, tap once while it speaks. If you see **Hold to talk** instead of **Hold for live**, the device is in the earlier one-turn mode.
 
-## Run on a paired Mac
+## Standalone Wi-Fi
+
+After [phone setup](prototype.md), the badge opens a TLS-verified WebSocket to the configured Vercel host at `/api/voice`. It never needs a local gateway address. The server verifies the signed workspace before upgrading. Each 20 ms binary message contains one control byte and 480 little-endian 16-bit mono samples at 24 kHz. Ten frames can be in flight, giving the link 200 ms of headroom. Latency beyond that can stall playback. The Vercel function runs the LiveKit WebRTC audio processor and the same OpenAI Agents SDK conversation code as USB. The badge discards pending playback on a tap. It keeps temporary audio in RAM, with no persistent local transcript.
+
+The active model conversation lives in OpenAI Realtime. On reconnect, private Vercel Blob supplies the last eight completed exchanges for the token's workspace, unless idle for 24 hours. An interruption before the playout queue drains drops that reply from the checkpoint. The server estimates playout from frame credits. The badge cannot attest that sound came out. Voice history, the single Wrath mailbox and the persistent Wrath ACP session are independent. Changing Wi-Fi leaves all three intact.
+
+USB diagnostics `PSTATUS` show pairing, association and QR step without credentials. `PNET` reports configuration, clock readiness and live selection. `PCHECK` sends 100 silent frames on the authenticated socket with no microphone, agent or conversation writes.
+
+## Optional USB mode on a paired Mac
 
 Use the [paired environment](prototype.md#pairing-and-local-tools), Python 3.11 or newer with compatible LiveKit wheels, Node 24 or newer and the same verified badge. Install the updated dependencies.
 
@@ -15,9 +23,9 @@ Use the [paired environment](prototype.md#pairing-and-local-tools), Python 3.11 
 ./scripts/start.sh
 ```
 
-The optional link check opens the speaker with silent output and the microphone disabled. It should exchange 250 frames in about five seconds. Stop any previous relay before opening USB. The relay arms live mode on connection. A physical hold starts each session. If the badge resets, restart the relay. The Mac must be awake and connected. Without the live relay, standalone Wi-Fi uses [one turn per hold](prototype.md). Run the [Wrath worker](constellation.md) separately for agent delivery.
+The optional link check opens the speaker with silent output and the microphone disabled. It should exchange 250 frames in about five seconds. Stop any previous relay before opening USB. The relay arms live mode on connection. A physical hold starts each session. If the badge resets, restart the relay. The Mac must be awake and connected. Standalone Wi-Fi has its own live path. The [Wrath worker](constellation.md) runs separately on the agent server.
 
-## What runs where
+## USB processing
 
 * The badge clocks 20 ms frames, each with 480 mono samples, over USB. Sequence and CRC checks stop a damaged stream. A lost link stops the audio session. Audio capture starts after the physical press. No wake word is active.
 * The Mac runs LiveKit’s WebRTC echo canceller, high-pass filter and noise suppression at 10 ms intervals. It uses the speaker signal as its echo reference. During playback the host passes the echo-filtered microphone frames straight to the live session. It keeps the filter open briefly between syllables. When a voice-like frame survives echo cancellation, playback ramps to 12 percent of the original amplitude over 10 ms. The volume recovers gradually after a pause. This leaves the saved volume unchanged. The Realtime service detects an interruption. Tapping during playback still cuts the reply immediately. A limited in-memory buffer preserves speech while connecting.

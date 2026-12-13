@@ -8,6 +8,7 @@
 #include "esp_timer.h"
 #include "face.hpp"
 #include "network.hpp"
+#include "gateway.hpp"
 #include "nvs.h"
 #include <cmath>
 #include <algorithm>
@@ -24,13 +25,19 @@ std::atomic<int> level{0}, progress{0};
 std::atomic<bool> held{false}, busy{false};
 std::atomic<const char*> caption{"Starting"};
 TaskHandle_t worker;
-lv_obj_t *canvas,*label,*title,*hint,*panel;
+lv_obj_t *canvas,*label,*title,*hint,*panel,*detail,*qr,*stepTitle,*stepHelp;
+std::atomic<int> setupStep{0};
 enum class Page { Voice, Settings, Phone };
 enum class Action { None, Talk, Phone, Close, Test, Quieter, Louder };
 std::atomic<Page> page{Page::Voice};
 std::atomic<Action> action{Action::None};
 std::atomic<bool> interrupt{false},inLive{false},endLive{false};
-bool liveArmed=false;
+std::atomic<const char*> gatewayState{"Voice idle"};
+std::atomic<bool> liveArmed{false},wifiLive{true};
+bool useGateway(){return wifiLive && net::configured() && net::token() && !liveArmed;}
+const char *idleCaption(){
+    return liveArmed?"Hold for USB":useGateway()?"Hold for live":!net::configured()?"Swipe for settings":"Hold to talk";
+}
 char instructions[180];
 std::atomic<int> volume{80};
 void load_volume(){
@@ -66,28 +73,62 @@ unsigned now(){return unsigned(esp_timer_get_time()/1000);}
 void show(Mood m,const char *s){mood=m;caption=s;level=0;progress=0;}
 void redraw(lv_timer_t*){
     Page mode=page.load();
-    if(mode!=Page::Voice){
-        if(!lv_obj_has_flag(panel,LV_OBJ_FLAG_HIDDEN) && mode==Page::Phone &&
-           !strcmp(lv_label_get_text(panel),instructions))return;
-        lv_obj_add_flag(label,LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(title,LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(hint,LV_OBJ_FLAG_HIDDEN);
+    const char *status=net::state();
+    if(strcmp(lv_label_get_text(hint),status)){
+        lv_label_set_text(hint,status);
+        lv_obj_set_style_text_color(hint,lv_color_hex(net::joined()?0x72e2bf:0xffaf47),0);
+    }
+    static int displayed=0;
+    if(mode==Page::Phone){
+        int next=setupStep.load();
+        if(next==displayed)return;
+        displayed=next;
+        for(auto *w:{label,title,hint,detail,panel})lv_obj_add_flag(w,LV_OBJ_FLAG_HIDDEN);
+        for(auto *w:{qr,stepTitle,stepHelp})lv_obj_remove_flag(w,LV_OBJ_FLAG_HIDDEN);
+        std::fill(pixels,pixels+360*360,uint16_t(0x1881));
+        lv_obj_invalidate(canvas);
+        char data[100],help[100];
+        bool join=next==1;
+        if(join){
+            snprintf(data,sizeof(data),"WIFI:T:WPA;S:Miss-Minute;P:%.12s;;",instructions);
+            snprintf(help,sizeof(help),"%.12s\nTap for step 2",instructions);
+        }else{
+            strcpy(data,"http://192.168.4.1/");
+            strcpy(help,"192.168.4.1\nTap to close");
+        }
+        lv_label_set_text(stepTitle,join?"1  Join Miss-Minute":"2  Open setup");
+        lv_label_set_text(stepHelp,help);
+        lv_qrcode_update(qr,data,strlen(data));
+        return;
+    }
+    displayed=0;
+    for(auto *w:{qr,stepTitle,stepHelp})lv_obj_add_flag(w,LV_OBJ_FLAG_HIDDEN);
+    if(mode==Page::Settings){
+        for(auto *w:{label,title,detail})lv_obj_add_flag(w,LV_OBJ_FLAG_HIDDEN);
+        lv_obj_remove_flag(hint,LV_OBJ_FLAG_HIDDEN);
+        lv_obj_align(hint,LV_ALIGN_CENTER,0,-90);
         lv_obj_remove_flag(panel,LV_OBJ_FLAG_HIDDEN);
-        char menu[96];
-        snprintf(menu,sizeof(menu),"SETTINGS\n\n-    Volume %d    +\n\nTest speaker\n\nPhone setup\n\nBack",volume.load());
-        const char *text=mode==Page::Phone?instructions:menu;
+        char menu[128];
+        const char *modeLabel=liveArmed?"USB LIVE":!net::configured()?"SETTINGS":wifiLive?"WI-FI LIVE":"PUSH TO TALK";
+        snprintf(menu,sizeof(menu),"%s\n \n-    Volume %d    +\n\nTest speaker\n\nPhone setup\n\nBack",modeLabel,volume.load());
+        const char *text=menu;
         if(strcmp(text,lv_label_get_text(panel)))lv_label_set_text(panel,text);
         std::fill(pixels,pixels+360*360,uint16_t(0x1881));
         lv_obj_invalidate(canvas);
         return;
     }
     lv_obj_add_flag(panel,LV_OBJ_FLAG_HIDDEN);
-    for(auto *w:{label,title,hint})lv_obj_remove_flag(w,LV_OBJ_FLAG_HIDDEN);
-    const char *status=net::state();
-    if(strcmp(lv_label_get_text(hint),status))lv_label_set_text(hint,status);
+    for(auto *w:{label,title,hint,detail})lv_obj_remove_flag(w,LV_OBJ_FLAG_HIDDEN);
+    lv_obj_align(hint,LV_ALIGN_CENTER,0,-84);
+    const char *extra=liveArmed?"USB voice":!net::configured()?"Phone setup":!net::joined()?"Check settings":
+        !net::ready()?"Syncing clock":useGateway()?gatewayState.load():"Push to talk";
+    char ssid[40]={};
+    if(net::joined() && !busy && !liveArmed && useGateway() &&
+       !strcmp(extra,"Voice idle") && net::network_name(ssid,sizeof(ssid)))extra=ssid;
+    if(strcmp(lv_label_get_text(detail),extra))lv_label_set_text(detail,extra);
     minute::draw(pixels,{mood.load(),now(),level.load(),progress.load()});
     lv_obj_invalidate(canvas);
-    const char *s=caption.load();
+    const char *s=!busy && mood==Mood::Idle?idleCaption():caption.load();
     if(strcmp(lv_label_get_text(label),s)!=0)lv_label_set_text(label,s);
 }
 void touch(lv_event_t *e){
@@ -112,9 +153,14 @@ void touch(lv_event_t *e){
         }
         if(mood.load()==Mood::Speak){interrupt=true;tracking=true;first=pt;when=now();return;}
         if(busy)return;
-        if(page==Page::Phone){trigger(Action::Close);return;}
+        if(page==Page::Phone){if(setupStep==1)setupStep=2;else trigger(Action::Close);return;}
         if(page==Page::Settings){
-            if(pt.y<90)return;
+            if(pt.y<90){
+                if(!liveArmed&&net::configured()&&net::token()){
+                    wifiLive=!wifiLive.load();caption=idleCaption();
+                }
+                return;
+            }
             if(pt.y<150)trigger(pt.x<180?Action::Quieter:Action::Louder);
             else if(pt.y<210)trigger(Action::Test);
             else if(pt.y<270)trigger(Action::Phone);
@@ -145,7 +191,7 @@ bool sendBytes(const void *src,size_t bytes){
     }
     return true;
 }
-bool message(const char *fmt,unsigned a,unsigned b=0,unsigned c=0){
+bool message(const char *fmt,unsigned a=0,unsigned b=0,unsigned c=0){
     char line[96];
     const int len=snprintf(line,sizeof(line),fmt,a,b,c);
     return len>0 && len<int(sizeof(line)) && sendBytes(line,len);
@@ -246,30 +292,68 @@ bool play(unsigned n){
 #include "live.inc"
 void voice(void*){
     for(;;){
-        show(Mood::Idle,liveArmed?"Hold for live":"Hold to talk");
+        show(Mood::Idle,idleCaption());
         busy=false;
         while(!ulTaskNotifyTake(pdTRUE,pdMS_TO_TICKS(80))){
-            if(page==Page::Phone && (net::has_update()||now()-setupStart>180000)){
+            net::poll();
+            if(page==Page::Phone && (net::has_update()||now()-setupStart>300000)){
                 if(!busy.exchange(true)){action=Action::Close;break;}
             }
             char first;
             if(usb_serial_jtag_read_bytes(&first,1,0)==1 && first=='P'){
                 char cmd[170];
                 if(!line(cmd,sizeof(cmd),500))continue;
+                if(!strncmp(cmd,"JOIN ",5) && page==Page::Voice && !busy.exchange(true)){
+                    uint8_t proof[44];
+                    if(net::challenge(cmd+5,proof)){
+                        message("MMA1 PROOF\n");
+                        sendBytes(proof,sizeof(proof));
+                    }else message("MMA1 UNAVAILABLE\n");
+                    busy=false;
+                    continue;
+                }
+                if(!strcmp(cmd,"WIFI") && page==Page::Voice && !busy.exchange(true)){
+                    uint8_t sealed[80];
+                    bool ok=readExact(sealed,sizeof(sealed),900)&&net::provision(sealed);
+                    message("MMA1 WIFI %u\n",unsigned(ok));
+                    if(ok)wifiLive=true;
+                    busy=false;
+                    continue;
+                }
+                if(!strcmp(cmd,"SAVED"))message("MMA1 SAVED %u\n",unsigned(net::saved_state()));
                 if(!strncmp(cmd,"AIR ",4)){
                     message("MMA1 PAIRED %u\n",unsigned(net::pair(cmd+4)));
                     memset(cmd,0,sizeof(cmd));
                 }
                 if(strcmp(cmd,"ING")==0)message("MMA1 READY %08x 1\n",boot);
+                if(strcmp(cmd,"STATUS")==0)message("MMA1 STATUS %u %u %u\n",unsigned(net::token()!=nullptr),unsigned(net::joined()),page==Page::Phone?unsigned(setupStep.load()):0);
+                if(strcmp(cmd,"NET")==0)message("MMA1 NET %u %u %u\n",unsigned(net::configured()),unsigned(net::ready()),unsigned(useGateway()));
+                if(strcmp(cmd,"CHECK")==0 && page==Page::Voice && !busy.exchange(true)){
+                    // Verify the exact TLS and duplex path using silence only.
+                    Gateway test;
+                    auto problem=test.open(true);
+                    unsigned count=0;uint8_t out[961];int16_t zeros[480]={};
+                    if(!problem){
+                        unsigned start=now();
+                        for(;count<100;++count){
+                            if(!test.frame(false,zeros,out)||out[0]!=0)break;
+                            unsigned due=(count+1)*20,elapsed=now()-start;
+                            if(due>elapsed)vTaskDelay(pdMS_TO_TICKS(due-elapsed));
+                        }
+                    }
+                    message("MMA1 CHECK %u %u\n",count,unsigned(net::ready()));
+                    busy=false;
+                }
                 if(strcmp(cmd,"VOL")==0)message("MMA1 VOLUME %u\n",unsigned(volume.load()));
                 if(strcmp(cmd,"LIVE")==0 || strcmp(cmd,"BATCH")==0){
                     liveArmed=strcmp(cmd,"LIVE")==0;
-                    show(Mood::Idle,liveArmed?"Hold for live":"Hold to talk");
+                    wifiLive=net::configured();
+                    show(Mood::Idle,idleCaption());
                     message("MMA1 LIVE %u\n",unsigned(liveArmed));
                 }
                 if(strcmp(cmd,"LOOP")==0 && !busy.exchange(true)){
                     streamConversation(true);
-                    show(Mood::Idle,liveArmed?"Hold for live":"Hold to talk");
+                    show(Mood::Idle,idleCaption());
                     busy=false;
                 }
                 if(strcmp(cmd,"TEST")==0 && !busy.exchange(true)){
@@ -278,22 +362,24 @@ void voice(void*){
                     if(samples>0 && play(samples))message("MMA1 DONE %08x %u\n",boot,samples);
                     else message("MMA1 TEST_FAILED %08x\n",boot);
                     memset(pcm,0,max_reply*2);
-                    show(Mood::Idle,liveArmed?"Hold for live":"Hold to talk");
+                    show(Mood::Idle,idleCaption());
                     busy=false;
                 }
             }
         }
         const auto cmd=action.exchange(Action::None);
         if(cmd==Action::Phone){
+            show(Mood::Think,"Finding Wi-Fi");page=Page::Voice;
             if(net::start_setup(instructions,sizeof(instructions))){
-                setupStart=now();page=Page::Phone;
+                gatewayState="Voice idle";
+                setupStart=now();setupStep=1;page=Page::Phone;
             }else{
                 net::stop_setup();page=Page::Voice;show(Mood::Error,"Setup failed");vTaskDelay(pdMS_TO_TICKS(1800));
             }
             continue;
         }
         if(cmd==Action::Close){
-            page=Page::Voice;net::stop_setup();continue;
+            page=Page::Voice;net::stop_setup();wifiLive=true;continue;
         }
         if(cmd==Action::Quieter || cmd==Action::Louder){
             if(!adjust_volume(cmd==Action::Louder?5:-5)){
@@ -311,6 +397,20 @@ void voice(void*){
             continue;
         }
         if(cmd!=Action::Talk)continue;
+        if(!net::configured() && !liveArmed && wifiLive){
+            show(Mood::Error,"Set up Wi-Fi");vTaskDelay(pdMS_TO_TICKS(1600));continue;
+        }
+        if(useGateway()){
+            show(Mood::Think,"Connecting");
+            Gateway gateway;
+            gatewayState="Contacting server";
+            const char *problem=gateway.open();
+            if(!problem)gatewayState="Voice connected";
+            if(!problem && !streamConversation(false,&gateway))problem="Live link lost";
+            gatewayState=problem?problem:"Voice idle";
+            if(problem){show(Mood::Error,problem);vTaskDelay(pdMS_TO_TICKS(1900));}
+            continue;
+        }
         if(liveArmed){
             show(Mood::Think,"Connecting");
             if(!streamConversation(false)){
@@ -366,11 +466,21 @@ extern "C" void app_main(){
         lv_obj_align(w,LV_ALIGN_CENTER,0,y);
         return w;
     };
-    title=text("MISS MINUTE\nSwipe for settings",-85,&lv_font_montserrat_16);
-    hint=text("USB",106,&lv_font_montserrat_14);
+    title=text("MISS MINUTE",-115,&lv_font_montserrat_16);
+    hint=text("",-84,&lv_font_montserrat_20);
+    detail=text("",107,&lv_font_montserrat_16);
     panel=text("",0,&lv_font_montserrat_20);
     lv_obj_set_style_text_line_space(panel,6,0);
     lv_obj_add_flag(panel,LV_OBJ_FLAG_HIDDEN);
+    stepTitle=text("",-122,&lv_font_montserrat_18);
+    stepHelp=text("",124,&lv_font_montserrat_16);
+    qr=lv_qrcode_create(screen);
+    lv_qrcode_set_size(qr,200);
+    lv_qrcode_set_quiet_zone(qr,true);
+    lv_qrcode_set_dark_color(qr,lv_color_black());
+    lv_qrcode_set_light_color(qr,lv_color_white());
+    lv_obj_align(qr,LV_ALIGN_CENTER,0,0);
+    lv_obj_remove_flag(qr,LV_OBJ_FLAG_CLICKABLE);
     net::init();
     load_volume();
     redraw(nullptr);
@@ -387,5 +497,5 @@ extern "C" void app_main(){
         show(Mood::Error,"Audio error");return;
     }
     esp_log_level_set("*",ESP_LOG_NONE);
-    ESP_ERROR_CHECK(xTaskCreate(voice,"minute_voice",16384,nullptr,5,&worker)==pdPASS?ESP_OK:ESP_ERR_NO_MEM);
+    ESP_ERROR_CHECK(xTaskCreate(voice,"minute_voice",24576,nullptr,5,&worker)==pdPASS?ESP_OK:ESP_ERR_NO_MEM);
 }

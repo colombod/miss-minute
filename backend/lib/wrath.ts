@@ -1,9 +1,10 @@
-import {randomUUID, verify} from 'node:crypto'
+import {createHash, randomUUID, verify} from 'node:crypto'
 
 export type Job = {id:string, phase:'draft'|'queued'|'claimed'|'done'|'unknown'|'cancelled',
   message:string, at:number, reply?:string}
 export type Snapshot = {job?:Job, version?:string}
 export interface Mailbox {
+  privateRoute:boolean
   load():Promise<Snapshot>
   save(state:Snapshot):Promise<void>
 }
@@ -47,6 +48,7 @@ export async function route(transcript:string, box:Mailbox):Promise<string|undef
   if(confirm){
     if(active||job?.phase==='claimed')return 'Already submitted. Say Agent status.'
     if(job?.phase!=='draft'||!fresh(job,draftTime))return 'No current draft. Say Ask Wrath followed by your message.'
+    if(!box.privateRoute)return 'The private link to Wrath is offline. Nothing was sent.'
     await update({...job,phase:'queued',at:Date.now()})
     return 'Queued for Wrath. Say Agent status in a few seconds.'
   }
@@ -72,8 +74,10 @@ export async function workerAction(input:unknown,box:Mailbox){
   const {job,version}=await box.load()
   if(input.op==='claim'){
     if(job?.phase!=='queued'||!fresh(job,queueTime))return null
+    if(!box.privateRoute||!('id' in input)||input.id!==job.id||
+       !('digest' in input)||input.digest!==createHash('sha256').update(job.message).digest('hex'))return null
     await box.save({job:{...job,phase:'claimed',at:Date.now()},version})
-    return {id:job.id,message:job.message}
+    return {id:job.id}
   }
   if(input.op!=='finish'||!job||job.phase!=='claimed'||!('id' in input)||job.id!==input.id)
     throw Error('unmatched job')

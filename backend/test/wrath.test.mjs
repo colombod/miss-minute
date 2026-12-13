@@ -1,12 +1,12 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {generateKeyPairSync,sign} from 'node:crypto'
+import {createHash,generateKeyPairSync,sign} from 'node:crypto'
 import {workspace} from '../lib/access.ts'
 import {workerWorkspace,workerAction,route} from '../lib/wrath.ts'
 
 function box(){
   let data={}
-  return {load:async()=>data,save:async s=>{
+  return {privateRoute:true,load:async()=>data,save:async s=>{
     if(data.version!==s.version)throw Error('conflict')
     data={job:s.job,version:String(Number(s.version||0)+1)}
   }}
@@ -37,8 +37,12 @@ test('voice discovery, no implicit handoff, only Wrath and separate confirmation
   await route('yes',b)
   assert.equal((await b.load()).job.phase,'draft')
   await route('Confirm send.',b)
-  const job=await workerAction({op:'claim'},b)
-  assert.equal(job.message,'clock ready?')
+  const id=(await b.load()).job.id
+  const proof={op:'claim',id,digest:createHash('sha256').update('clock ready?').digest('hex')}
+  for(const fake of [{op:'claim'},{...proof,id:'wrong'},{...proof,digest:'wrong'}])
+    assert.equal(await workerAction(fake,b),null)
+  const job=await workerAction(proof,b)
+  assert.deepEqual(job,{id})
   assert.equal(await workerAction({op:'claim'},b),null)
   await assert.rejects(workerAction({op:'finish',id:'other',reply:'fake'},b))
   await workerAction({op:'finish',id:job.id,reply:'Ready.'},b)
@@ -60,7 +64,17 @@ test('expire, cancel or claim once under contention',async()=>{
   assert.equal(await workerAction({op:'claim'},b),null)
   await route('Ask Wrath to reply',b)
   await route('Confirm send',b)
-  const claims=await Promise.allSettled([workerAction({op:'claim'},b),workerAction({op:'claim'},b)])
+  const {job}=await b.load()
+  const proof={op:'claim',id:job.id,digest:createHash('sha256').update(job.message).digest('hex')}
+  const claims=await Promise.allSettled([workerAction(proof,b),workerAction(proof,b)])
   assert.equal(claims.filter(c=>c.status==='fulfilled'&&c.value).length,1)
   assert.match(await route('Cancel',b),/cannot stop/)
+})
+
+test('refuse confirmation while the tailnet is unconfigured',async()=>{
+  const b=box()
+  b.privateRoute=false
+  await route('Ask Wrath to reply',b)
+  assert.match(await route('Confirm send',b),/offline/)
+  assert.equal((await b.load()).job.phase,'draft')
 })

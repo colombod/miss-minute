@@ -1,7 +1,10 @@
-"""Outbound badge worker. SSH selects one installed instance. Never run message text as a command."""
+"""Tailnet-only Wrath worker. Verify peer, job and message before opening the bound session."""
 import argparse
 import base64
+import hashlib
 import http.client
+import ipaddress
+import socketserver
 import json
 import os
 from pathlib import Path
@@ -12,10 +15,6 @@ import time
 ROOT=Path(__file__).resolve().parents[1]/'.private'
 TOKEN=ROOT/'wrath.token'
 HOME='/home/colombod/.local/share/agent-instance/wrath'
-SSH=['ssh','-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=8',
-     '-o','ServerAliveInterval=10','-o','ServerAliveCountMax=2','amplifier-srv-01',
-     'cd '+HOME+' && exec timeout 85 bin/agent-instance acp --home "$PWD"']
-
 def issue():
     from cryptography.hazmat.primitives import serialization
     key=serialization.load_pem_private_key((ROOT/'relay.pem').read_bytes(),password=None)
@@ -88,41 +87,66 @@ def run_agent(proc,message,binding):
 def dispatch(message):
     workspace=TOKEN.read_text().split('.')[2]
     if not re.fullmatch('[a-f0-9]{32}',workspace):raise ValueError('invalid workspace')
-    with subprocess.Popen(SSH,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,stderr=subprocess.DEVNULL) as p:
+    command=['timeout','85',HOME+'/bin/agent-instance','acp','--home',HOME]
+    with subprocess.Popen(command,cwd=HOME,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,stderr=subprocess.DEVNULL) as p:
         try:return run_agent(p,message,ROOT/('wrath-'+workspace+'.session'))
         finally:
             p.stdin.close()
             try:p.wait(timeout=3)
             except subprocess.TimeoutExpired:p.terminate()
 
-def tick():
-    job=api({'op':'claim'})
-    if not job:return False
-    print('Claimed one Wrath message.',flush=True)
-    reply=''
-    try:
-        if not 0<len(job['message'])<=220:raise ValueError('invalid message')
-        reply=dispatch(job['message'])
-    except Exception as exc:
-        print('Delivery uncertain.',str(exc) if isinstance(exc,RuntimeError) else type(exc).__name__,flush=True)
-    result=api(dict(op='finish',id=job['id'],reply=reply))
-    if not result or not result.get('ok') or not reply:raise RuntimeError('No confirmed reply')
-    print('Wrath answered and the mailbox acknowledged the result.',flush=True)
-    return True
+def receive(data):
+    job=json.loads(data)
+    message=job['message']
+    if (not isinstance(message,str) or not 0<len(message)<=220 or
+        not re.fullmatch('[a-f0-9-]{36}',job['id']) or abs(time.time()-job['at'])>90):
+        raise ValueError('Invalid dispatch')
+    digest=hashlib.sha256(message.encode()).hexdigest()
+    proof=api(dict(op='claim',id=job['id'],digest=digest))
+    if not proof or proof.get('id')!=job['id']:raise ValueError('No matching queued job')
+    return job
+
+def trusted(ip,port):
+    peer=json.loads(subprocess.check_output(['tailscale','whois','--json',f'{ip}:{port}'],timeout=4))
+    return 'tag:miss-minute' in (peer.get('Node',{}).get('Tags') or [])
+
+class Bridge(socketserver.StreamRequestHandler):
+    def handle(self):
+        try:
+            self.connection.settimeout(4)
+            if not trusted(*self.client_address):return
+            body=self.rfile.readline(2049)
+            if not body.endswith(b'\n') or len(body)>2049:return
+            job=receive(body)
+        except Exception as exc:
+            print('Dropped request',type(exc).__name__,flush=True)
+            return
+        try:self.wfile.write(b'OK')
+        except OSError:pass # claim is authoritative even when the acknowledgment was lost
+        answer=''
+        try:
+            answer=dispatch(job['message'])
+        except Exception as exc:
+            print('Unverified delivery',type(exc).__name__,flush=True)
+        try:
+            done=api(dict(op='finish',id=job['id'],reply=answer))
+            print('Wrath delivery verified',bool(done and done.get('ok') and answer),flush=True)
+        except Exception as exc:
+            print('Unknown outcome',type(exc).__name__,flush=True)
+
+def serve():
+    ip=subprocess.check_output(['tailscale','ip','-4'],text=True,timeout=5).strip()
+    if ipaddress.ip_address(ip) not in ipaddress.ip_network('100.64.0.0/10'):
+        raise ValueError('No Tailscale IP')
+    with socketserver.TCPServer((ip,18443),Bridge) as listener:
+        print('Listening on the private tailnet only.',flush=True)
+        listener.serve_forever()
 
 if __name__=='__main__':
     os.umask(0o077)
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--issue',action='store_true',help='Create a separate worker credential for this badge')
-    parser.add_argument('--once',action='store_true')
-    args=parser.parse_args()
-    if args.issue:issue()
-    elif args.once:print('Complete' if tick() else 'No queued message')
-    else:
-        print('Waiting for confirmed handoffs to Wrath.',flush=True)
-        while True:
-            try:tick()
-            except Exception as exc:
-                print(str(exc) if isinstance(exc,RuntimeError) else type(exc).__name__,flush=True)
-                time.sleep(20)
-            time.sleep(10)
+    modes=parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument('--issue',action='store_true',help='Create a separate worker credential for this badge')
+    modes.add_argument('--tailnet',action='store_true')
+    if parser.parse_args().issue:issue()
+    else:serve()

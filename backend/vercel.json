@@ -1,1 +1,1 @@
-{"functions":{"api/turn.ts":{"maxDuration":60}}}
+{"functions":{"api/turn.ts":{"maxDuration":60},"api/tunnel.go":{"maxDuration":50},"api/voice.ts":{"maxDuration":200}}}

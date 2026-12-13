@@ -16,7 +16,9 @@ test('tap flushes output, ignores stale deltas and commits only the next played 
   mkdirSync(join(dir,'live'))
   mkdirSync(join(dir,'.private'))
   writeFileSync(join(dir,'.private/badge.token'),'fixture')
-  copyFileSync(new URL('speech.mjs',import.meta.url),join(dir,'live/speech.mjs'))
+  mkdirSync(join(dir,'backend/lib'),{recursive:true})
+  for(const file of ['speech.mjs','conversation.mjs'])
+    copyFileSync(new URL('../backend/lib/'+file,import.meta.url),join(dir,'backend/lib',file))
   copyFileSync(new URL('session.mjs',import.meta.url),join(dir,'live/session.mjs'))
   writeFileSync(join(sdk,'package.json'),JSON.stringify({type:'module',main:'index.js'}))
   writeFileSync(join(sdk,'index.js'),`

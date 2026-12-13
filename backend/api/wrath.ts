@@ -1,3 +1,5 @@
+import {waitUntil} from '@vercel/functions'
+import {dispatch} from '../lib/dispatch.ts'
 import {get,put} from '@vercel/blob'
 import {publicKey} from '../lib/paired.ts'
 import {workerWorkspace,workerAction,type Mailbox} from '../lib/wrath.ts'
@@ -5,6 +7,7 @@ import {workerWorkspace,workerAction,type Mailbox} from '../lib/wrath.ts'
 export function mailbox(id:string):Mailbox{
   const path='minute/wrath/'+id+'.json'
   return {
+    privateRoute:!!process.env.TS_AUTHKEY,
     async load(){
       const r=await get(path,{access:'private',useCache:false,headers:{'Accept-Encoding':'identity'}})
       if(!r)return {}
@@ -12,8 +15,17 @@ export function mailbox(id:string):Mailbox{
       return {job:await new Response(r.stream).json(),version:r.blob.etag}
     },
     async save({job,version}){
-      await put(path,JSON.stringify(job),{access:'private',addRandomSuffix:false,
+      const saved=await put(path,JSON.stringify(job),{access:'private',addRandomSuffix:false,
         contentType:'application/json',...(version?{ifMatch:version}:{allowOverwrite:false})})
+      if(job?.phase==='queued'){
+        waitUntil(dispatch(job).catch(async()=>{
+          // A claim or cancellation wins the race against a late failure.
+          try{
+            await put(path,JSON.stringify({...job,phase:'unknown',message:'',at:Date.now()}),
+              {access:'private',addRandomSuffix:false,contentType:'application/json',ifMatch:saved.etag})
+          }catch{console.warn('Handoff state changed or unavailable')}
+        }))
+      }
     }
   }
 }
