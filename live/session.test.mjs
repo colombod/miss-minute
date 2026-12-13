@@ -16,7 +16,7 @@ test('tap flushes output, ignores stale deltas and commits only the next played 
   mkdirSync(join(dir,'live'))
   mkdirSync(join(dir,'.private'))
   writeFileSync(join(dir,'.private/badge.token'),'fixture')
-  writeFileSync(join(dir,'live/speech.mjs'),'export async function speechGate(){return async samples=>[samples]}')
+  copyFileSync(new URL('speech.mjs',import.meta.url),join(dir,'live/speech.mjs'))
   copyFileSync(new URL('session.mjs',import.meta.url),join(dir,'live/session.mjs'))
   writeFileSync(join(sdk,'package.json'),JSON.stringify({type:'module',main:'index.js'}))
   writeFileSync(join(sdk,'index.js'),`
@@ -73,7 +73,7 @@ test('tap flushes output, ignores stale deltas and commits only the next played 
   const done=once(child,'exit')
   child.stdin.end()
   assert.equal((await done)[0],0)
-  assert.deepEqual(result,[0,1,0,0,4,4,4,4,0])
+  assert.deepEqual(result,[1,1,0,4,4,4,4,0,0])
   assert.match(log,/checkpoint answer-4/)
   assert.doesNotMatch(log,/checkpoint answer-1/)
 })

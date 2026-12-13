@@ -1,47 +1,36 @@
-import ort from 'onnxruntime-node'
-import {createRequire} from 'node:module'
-const resolve=createRequire(import.meta.url).resolve
+// The echo canceller already rejected the speaker reference. Do not require
+// another speech classifier before forwarding the remaining microphone audio.
+export class Playback {
+  gain=1
+  remaining=0
+  active=0
 
-// Only screen possible interruptions while the loudspeaker is active. The
-// recognizer sees 60 ms windows. Keep up to 240 ms so speech retains its onset.
-export async function speechGate(){
-  const model=await ort.InferenceSession.create(resolve('@ricky0123/vad-node/dist/silero_vad.onnx'),
-    {intraOpNumThreads:1,interOpNumThreads:1,logSeverityLevel:3})
-  const zero=()=>new ort.Tensor('float32',new Float32Array(128),[2,1,64])
-  const sr=new ort.Tensor('int64',[16000n])
-  let h=zero(),c=zero(),held=[],hits=0,passed=false,active=false
-  return async function filter(samples,speaking){
+  observe(input,speaking){
     if(!speaking){
-      if(active){held=[];hits=0;passed=false;active=false;h=zero();c=zero()}
-      return [samples]
+      this.active=this.remaining=0
+      this.gain=1
+      return
     }
-    active=true
-    if(passed)return [samples]
-    held.push(samples)
-    if(held.length%3!==0)return []
-    const input=new Float32Array(960)
-    let k=0
-    for(const frame of held.slice(-3)){
-      const src=new Int16Array(frame)
-      for(let i=0;i<480;i+=3){
-        input[k++]=(2*src[i]+src[i+1])/98304
-        input[k++]=(src[i+1]+2*src[i+2])/98304
-      }
+    let power=0,peak=0
+    for(const sample of input){
+      power+=sample*sample
+      peak=Math.max(peak,Math.abs(sample))
     }
-    const result=await model.run({input:new ort.Tensor('float32',input,[1,960]),sr,h,c})
-    h=result.hn
-    c=result.cn
-    hits=result.output.data[0]>.52?hits+1:0
-    if(hits>=2){
-      passed=true
-      const frames=held
-      held=[]
-      return frames
+    const rms=Math.sqrt(power/input.length)
+    this.active=rms>=90 && peak<12*rms?this.active+1:0
+    if(this.active>=1)this.remaining=22
+    else if(this.remaining)this.remaining--
+  }
+
+  apply(audio){
+    const target=this.remaining ? .12 : 1
+    if(this.gain===target)return
+    // Ramp rather than stepping the DAC level. The host passes the actual
+    // attenuated output to the echo canceller on the following USB frame.
+    const delta=target<this.gain?-.88/240:.88/3840
+    for(let i=0;i<audio.length;i+=2){
+      this.gain=delta<0?Math.max(target,this.gain+delta):Math.min(target,this.gain+delta)
+      audio.writeInt16LE(Math.round(audio.readInt16LE(i)*this.gain),i)
     }
-    if(held.length>=12){
-      held.splice(0,3)
-      return [new ArrayBuffer(2880)]
-    }
-    return []
   }
 }

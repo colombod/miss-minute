@@ -11,7 +11,7 @@ class Echo:
         self.apm=rtc.AudioProcessingModule(echo_cancellation=True,noise_suppression=True,high_pass_filter=True)
         self.apm.set_stream_delay_ms(60)
         self.tail=0
-        self.loud=0
+        self.hold=self.rise=0
         self.frames=self.active=self.rejected=0
         self.guard=0
     def frame(self,raw,reference):
@@ -33,13 +33,22 @@ class Echo:
             # Reopen as soon as sustained near-end speech survives cancellation.
             before=energy(np.frombuffer(raw,dtype='<i2'))
             after=energy(np.frombuffer(clean,dtype='<i2'))
-            self.loud=self.loud+1 if after>max(50,before*.11) else 0
-            if self.guard>0 or self.loud<2:
-                self.guard=max(0,self.guard-1)
-                self.rejected+=1
+            # A brief release time keeps quiet consonants between syllables.
+            self.rise=self.rise+1 if after>max(40,before*.10) else 0
+            if self.rise>=2:self.hold=8
+            elif self.hold:self.hold-=1
+            if self.guard>0:
+                self.guard-=1
                 return bytes(len(raw))
-        else:self.loud=0
+            if not self.hold:
+                self.rejected+=1
+                # Preserve weak onsets at low gain while the filter decides.
+                # This gives the local speaker control a head start.
+                if after>10:
+                    return (np.frombuffer(clean,dtype='<i2')//3).tobytes()
+                return bytes(len(raw))
+        else:self.hold=self.rise=0
         return bytes(clean)
     def close(self):
         self.apm=None
-        if self.active:print('Echo filter gated',self.rejected,'of',self.active,'playback frames.',flush=True)
+        if self.active:print('Echo filter reduced',self.rejected,'of',self.active,'playback frames.',flush=True)

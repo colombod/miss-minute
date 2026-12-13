@@ -1,31 +1,32 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {speechGate} from './speech.mjs'
-import {readFileSync,existsSync} from 'node:fs'
+import {Playback} from './speech.mjs'
 
-test('rejects short taps and noise during playback, passes ordinary conversation',async()=>{
-  const process=await speechGate()
-  let seed=1
-  for(let i=0;i<120;i++){
-    const block=new Int16Array(480)
-    for(let j=0;j<480;j++){
-      seed=(Math.imul(seed,1664525)+1013904223)>>>0
-      block[j]=(seed/4294967296-.5)*1400
-    }
-    if(i%21===0)block[120]=26000
-    const frames=await process(block.buffer,true)
-    assert.ok(frames.every(frame=>!new Uint8Array(frame).some(Boolean)))
+test('quiet frames duck the speaker, keep the microphone intact and recover smoothly',()=>{
+  const playback=new Playback()
+  const mic=Int16Array.from({length:480},(_,i)=>Math.round(250*Math.sin(i/6)))
+  const original=mic.slice()
+  const clip=()=>Buffer.from(new Int16Array(480).fill(10000).buffer)
+  playback.observe(mic,true)
+  assert.ok(playback.remaining>0)
+  playback.observe(mic,true)
+  assert.deepEqual(mic,original)
+  const frame=clip()
+  playback.apply(frame)
+  assert.ok(frame.readInt16LE(0)>9900)
+  assert.equal(frame.readInt16LE(958),1200)
+  for(let n=0;n<32;n++){
+    playback.observe(new Int16Array(480),true)
+    playback.apply(clip())
   }
-  const sample=new Int16Array(480).fill(400)
-  assert.deepEqual(await process(sample.buffer,false),[sample.buffer])
+  assert.equal(playback.gain,1)
 })
-const clip=new URL('../.private/live-steer.pcm',import.meta.url)
-test('detects an actual synthesized correction during speech',{skip:!existsSync(clip)},async()=>{
-  const process=await speechGate()
-  const pcm=readFileSync(clip)
-  for(let i=0;i<48000;i+=960){
-    const frames=await process(Uint8Array.from(pcm.subarray(i,i+960)).buffer,true)
-    if(frames.some(frame=>new Uint8Array(frame).some(Boolean)))return
+test('isolated clicks do not duck the speaker',()=>{
+  const playback=new Playback()
+  for(let n=0;n<12;n++){
+    const mic=new Int16Array(480)
+    mic[170]=30000
+    playback.observe(mic,true)
+    assert.equal(playback.remaining,0)
   }
-  assert.fail('No speech detected in first second')
 })

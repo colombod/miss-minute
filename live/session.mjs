@@ -1,4 +1,4 @@
-import {speechGate} from './speech.mjs'
+import {Playback} from './speech.mjs'
 import {RealtimeAgent,RealtimeSession} from '@openai/agents-realtime'
 import {readFileSync} from 'node:fs'
 
@@ -17,18 +17,11 @@ const agent=new RealtimeAgent({name:'Miss Minute',voice:'marin',instructions:
   'You are Miss Minute, a quick, warm voice assistant. Reply to the latest utterance in the speaker’s language. Be brief, usually one sentence. If interrupted, follow the correction immediately. Wrath is the only handoff agent. Mention handoffs only when explicitly asked. Never volunteer commands or greeting. The server handles actual handoffs separately. Never claim to have sent a message or performed an action.'})
 const session=new RealtimeSession(agent,{transport:'websocket',model:'gpt-realtime-2.1-mini',tracingDisabled:true,
   config:{audio:{input:{transcription:{model:'gpt-realtime-whisper'},noiseReduction:{type:'near_field'},
-    turnDetection:{type:'server_vad',threshold:0.55,prefixPaddingMs:300,silenceDurationMs:420,
+    turnDetection:{type:'server_vad',threshold:0.36,prefixPaddingMs:500,silenceDurationMs:420,
       createResponse:false,interruptResponse:true}},output:{voice:'marin'}}}})
 let ready=false,ended=false,last=Date.now(),latest,turn,playing=false,queued=0,frames=[],buffer=Buffer.alloc(0)
 let pending=Promise.resolve()
-let inputChain=Promise.resolve()
-let filter
-function sendMic(samples,speaking){
-  inputChain=inputChain.then(async()=>{
-    const frames=await filter(samples,speaking)
-    if(!ended)for(const frame of frames)session.sendAudio(frame)
-  }).catch(()=>fail('input processing'))
-}
+const playback=new Playback()
 const silence=Buffer.alloc(960)
 const blocked=new Set()
 const initial=[]
@@ -114,8 +107,7 @@ session.on('transport_event',async e=>{
   }
 })
 async function open(){
-  const [{value,history},gate]=await Promise.all([send({op:'open'}),speechGate()])
-  filter=gate
+  const {value,history}=await send({op:'open'})
   await session.connect({apiKey:value})
   if(ended){session.close();return}
   for(const pair of history)for(const role of ['user','assistant']){
@@ -140,14 +132,15 @@ function step(input){
     cut()
   }
   const mic=new Int16Array(480)
-  for(let i=0;i<480;i++)mic[i]=Math.max(-32768,Math.min(32767,input.readInt16LE(1+2*i)*5))
+  for(let i=0;i<480;i++)mic[i]=Math.max(-32768,Math.min(32767,input.readInt16LE(1+2*i)*11))
   if(!ready){
     // After the press only. Keep the start of the question during the handshake.
     if(initial.length>=400)return [4,silence]
     initial.push(mic.buffer)
     return [0,silence]
   }
-  sendMic(mic.buffer,playing||queued>0)
+  playback.observe(mic,playing||queued>0)
+  session.sendAudio(mic.buffer)
   if(!queued){playing=false;finish();return [2,silence]}
   if(!playing&&queued<2880&&!turn?.completed)return [2,silence]
   playing=true
@@ -161,6 +154,7 @@ function step(input){
     if(n===frames[0].length)frames.shift()
     else frames[0]=frames[0].subarray(n)
   }
+  playback.apply(audio)
   return [3,audio]
 }
 process.stdin.on('data',data=>{
