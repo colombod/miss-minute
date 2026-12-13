@@ -14,6 +14,8 @@ Swipe about a finger width immediately from the idle display to open Settings. T
 
 On a paired Mac, the optional command `.private/tools/bin/python scripts/mac_wifi.py 'NETWORK NAME'` checks the USB binding, scans for that exact network and authenticates a fresh challenge before asking Keychain for only that Wi-Fi password. Approve once on the Mac. It transfers the password to the badge over USB using AES-GCM with the network name as authenticated data. The Mac stays on its current Wi-Fi. A silent gateway check follows the join.
 
+To provision without Keychain, put a single `WIFI_PASSWORD="your password"` line in the project root's owner-only, Git-ignored `.env` file. Run `.private/tools/bin/python scripts/mac_wifi.py --from-env 'NETWORK NAME'`. The tool reads the literal value between the quotes after verifying the badge. It does not evaluate shell expressions, export the file, or send the password to Vercel. Once the badge reconnects independently you can remove just the Wi-Fi line.
+
 ## Batch mode
 
 Hold the center still until **Listening**, speak, then release. Recording stops at 12 seconds. The badge shows a meter while recording and while playing the AI-generated voice. Tap while speaking to mute the remaining playback. This stops local audio after the next block. The server may already have saved the full response. There is no always-on listening or remote task cancellation.
