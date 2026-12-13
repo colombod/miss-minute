@@ -2,9 +2,13 @@
 
 [Streaming voice](docs/live.md) · [Setup and recovery](docs/prototype.md) · [Wrath voice handoff](docs/constellation.md)
 
-Swipe to **Phone setup**, scan the Wi-Fi QR, tap once and scan the setup page QR. Pick a 2.4 GHz network and keep the existing assistant pairing. Look for **Wi-Fi connected**. The Mac can be off.
+Swipe the face and tap **Phone setup**. Scan the Wi-Fi QR, tap once and scan the setup page QR. Pick a 2.4 GHz network and keep the existing assistant pairing. The badge remembers up to six networks. Use **Save for later** for a hotspot you plan to turn on after setup. Tap a saved network to connect, change its password or forget it.
 
-When the screen says **Hold for live**, hold once, release, and speak naturally. Interrupt by talking over a reply or tapping while the badge is speaking. Tap while listening to close the microphone. The standalone **Hold to talk** mode still sends one turn on release. Swipe from the idle display for volume, phone setup or a speaker test. The voice meter is temporary while the artwork is being decided.
+The small dark Wi-Fi icon at the top means the badge has an IP address. A slash means it is offline. Swipe and open **Debug** for the current network and **Test Vercel** for a silent connection check. The Mac can be off.
+
+Hold the face until the cream bars appear below the mouth, then release and speak. Interrupt by talking over a reply or tapping while the badge is speaking. Tap while listening to close the microphone. Tap the top row of Settings to switch between live and one-turn modes.
+
+![Clock face states](preview/expressions.png)
 
 **Try a handoff.** Say “Ask my agent to reply with clock ready.” Check the readback, then say “Confirm send.” Ask “Agent status” for the answer. Only Wrath is connected. Say “Who can I hand off to?” to hear the commands. The [home worker](docs/constellation.md) must be running for delivery.
 

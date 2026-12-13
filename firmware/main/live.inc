@@ -27,7 +27,7 @@ bool streamConversation(bool loopback,Gateway *gateway=nullptr){
         if(good && bsp_audio_duplex_enable()!=ESP_OK)good=false;
     }
     interrupt=false;endLive=false;inLive=true;
-    show(Mood::Listen,loopback?"USB test":"Live / connecting");
+    show(Mood::Listen);
     unsigned seq=0;
     while(good && !endLive && now()-start<180000){
         size_t n=0;
@@ -53,11 +53,11 @@ bool streamConversation(bool loopback,Gateway *gateway=nullptr){
         if(endLive || (packet.flags&4))break;
         bool speaking=(packet.flags&1)&&!interrupt;
         if(speaking){
-            show(Mood::Speak,loopback?"USB test":"Live / tap to cut");
+            show(Mood::Speak);
             memcpy(mono,packet.samples,sizeof(mono));
             level=envelope(mono,block);
         }else{
-            show(Mood::Listen,loopback?"USB test":(packet.flags&2)?"Live / tap to end":"Live / connecting");
+            show(Mood::Listen);
             level=envelope(mono,block);
             memset(mono,0,sizeof(mono));
         }

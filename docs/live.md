@@ -1,8 +1,8 @@
-# Live conversations on firmware 0.4.1
+# Live conversations on firmware 0.5.1
 
-Hold until **Live** appears, then release and speak. The badge continues listening between replies and during playback. Say a correction over the current answer. You can also tap during playback to cut the answer, then speak. Tap while listening to close the microphone. The relay ends an idle session after 30 seconds. The firmware limits a session to three minutes.
+Hold until cream bars appear below the mouth, then release and speak. The badge continues listening between replies and during playback. Say a correction over the current answer. You can also tap during playback to cut the answer, then speak. Tap while listening to close the microphone. The relay ends an idle session after 30 seconds. The firmware limits a session to three minutes.
 
-When idle, swipe to adjust volume. The speaker and microphones are close together. If the speaker masks your interruption, tap once while it speaks. If you see **Hold to talk** instead of **Hold for live**, the device is in the earlier one-turn mode.
+When idle, swipe to adjust volume. The speaker and microphones are close together. If the speaker masks your interruption, tap once while it speaks. The top settings row switches between **WI-FI LIVE** and **PUSH TO TALK**. Use **Debug** to inspect Wi-Fi, clock synchronization, firmware, pairing and the latest link status.
 
 ## Standalone Wi-Fi
 

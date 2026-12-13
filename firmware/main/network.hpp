@@ -2,7 +2,9 @@
 #include <cstdint>
 namespace net {
 bool init();
-bool challenge(const char *ssid,uint8_t *proof);
+bool challenge(const char *ssid,uint8_t *proof,bool keep);
+bool known(const char *ssid);
+unsigned count();
 bool provision(const uint8_t *sealed);
 bool pair(const char *token);
 bool configured();

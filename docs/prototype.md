@@ -1,24 +1,34 @@
-# Miss Minute Agent 0.4.1
+# Miss Minute Agent 0.5.1
 
 [Live conversations](live.md) use the public Vercel gateway over Wi-Fi. USB is optional after pairing.
 
 ## Use the badge
 
-Swipe about a finger width immediately from the idle display to open Settings. Tap the left or right side of the **Volume** row to adjust the codec in steps of five from 5 to 100. The default is 80. The setting is stored separately from Wi-Fi and the token. Use **Test speaker** to hear two short tones without Wi-Fi or a microphone. Use **Phone setup** to start a temporary hotspot. Tap **Back** to return to the meter.
+Swipe about a finger width immediately from the idle display to open Settings. Tap the left or right side of the **Volume** row to adjust the codec in steps of five from 5 to 100. The default is 80. The setting is stored separately from Wi-Fi and the token. Use **Test speaker** to hear two short tones without Wi-Fi or a microphone. Use **Phone setup** to start a temporary hotspot. Tap **Back** to return to the face.
 
 1. Swipe, tap **Phone setup** and wait for the scan. Use the phone camera on the first QR to join **Miss-Minute**. Stay connected through the offline warning. The random password is also on the display.
 2. Tap the badge once. Scan the second QR or open [the setup page](http://192.168.4.1/) on the phone. The temporary WPA2 network allows one client. The page uses local HTTP and the hotspot closes after saving, a second tap or five minutes.
-3. Pick a nearby 2.4 GHz WPA2 network or enter its name manually. Use a phone hotspot if the venue requires a browser login. A phone hosting the hotspot may need a second phone for setup. Leave the password blank only for a saved network. **Assistant** contains the HTTPS Vercel origin and workspace token. Leave these alone when changing Wi-Fi. Changing origin requires a replacement badge token. Never enter an OpenAI or Vercel account key.
-4. Choose **Connect badge**. Check **Wi-Fi connected** and the network name. **Syncing clock** means TLS time is still pending. The badge saves a profile after getting an IP address, remembers three networks, and rolls back a failed new connection after 18 seconds. The original board has unencrypted flash. Keep it and any backups private.
-5. Hold until **Live**, release and speak. Tap during playback to interrupt or tap while listening to close. To switch to batch mode tap the top settings row, then **Back**.
+3. Pick a nearby 2.4 GHz WPA2 network or enter its exact name manually. Use **Connect badge** to test a connection and save it on success. If a new connection fails, the previous profile is restored after 18 seconds. For a hotspot that is off, use **Save for later**. You can now turn on the hotspot on the same phone. The original board has unencrypted flash. Keep it and any backups private.
+4. A dark Wi-Fi icon indicates association and an IP address. A slash means offline. Swipe and open **Debug** for the network name, stored network count, pairing, clock and voice status. **Test Vercel** exchanges silent frames without opening the microphone.
+5. Hold until the cream bars appear under the mouth, release and speak. Tap during playback to interrupt or tap while listening to close. To switch to batch mode tap the top settings row, then **Back**.
+
+## Saved networks
+
+Open **Phone setup** and expand any entry under **Saved networks**. **Connect now** tries that network and makes it the first choice on success. **Change password** replaces only that network's password, even if it is out of range. **Forget network** requires a checkbox and confirmation. Each change closes the setup hotspot. If the badge forgets its current network it tries another one. Forgetting the last network leaves the assistant pairing intact.
+
+The badge keeps six networks. It tries the preferred network at startup and cycles through the list after repeated connection failures or timeouts. It stays on a working network. Saving a seventh network requires freeing a slot first. **Assistant** contains the HTTPS Vercel origin and workspace token. Changing origin requires a replacement badge token. Never enter an OpenAI or Vercel account key.
+
+Version 0.5.1 reads the 0.4.1 saved network records. The next profile change writes one combined record, which older builds cannot read. Preserve a private copy of settings before downgrading.
 
 On a paired Mac, the optional command `.private/tools/bin/python scripts/mac_wifi.py 'NETWORK NAME'` checks the USB binding, scans for that exact network and authenticates a fresh challenge before asking Keychain for only that Wi-Fi password. Approve once on the Mac. It transfers the password to the badge over USB using AES-GCM with the network name as authenticated data. The Mac stays on its current Wi-Fi. A silent gateway check follows the join.
 
 To provision without Keychain, put a single `WIFI_PASSWORD="your password"` line in the project root's owner-only, Git-ignored `.env` file. Run `.private/tools/bin/python scripts/mac_wifi.py --from-env 'NETWORK NAME'`. The tool reads the literal value between the quotes after verifying the badge. It does not evaluate shell expressions, export the file, or send the password to Vercel. Once the badge reconnects independently you can remove just the Wi-Fi line.
 
+To save another network without connecting, add its password as a separate variable such as `HOTSPOT_PASSWORD` in the same private file. Run `.private/tools/bin/python scripts/mac_wifi.py --env-key HOTSPOT_PASSWORD --save-only 'Hotspot name'`. This only adds a new network. Use the phone controls to replace a password.
+
 ## Batch mode
 
-Hold the center still until **Listening**, speak, then release. Recording stops at 12 seconds. The badge shows a meter while recording and while playing the AI-generated voice. Tap while speaking to mute the remaining playback. This stops local audio after the next block. The server may already have saved the full response. There is no always-on listening or remote task cancellation.
+Hold the center still until the cream bars appear, speak, then release. Recording stops at 12 seconds. The bars show the sound level while recording and playing the AI-generated voice. Tap while speaking to mute the remaining playback. This stops local audio after the next block. The server may already have saved the full response. There is no always-on listening or remote task cancellation.
 
 Try “Remember the codeword blueberry.” After the reply ask “What was my codeword?” Check audible clarity and response timing. Repeat after a reboot to check persistence. The badge sends mono PCM16 at 24 kHz to the backend over HTTPS when Wi-Fi is configured. Until then the USB relay can send completed turns through the Mac. The board does not silently send a failed network turn twice.
 
@@ -64,10 +74,13 @@ Run `./scripts/build.sh` with Docker. It uses ESP-IDF 5.5.4 and resolves two loc
 .private/tools/bin/python scripts/test_prototype.py
 .private/tools/bin/python scripts/test_install.py
 .private/tools/bin/python scripts/test_wrath.py
+c++ -std=c++17 -Wall -Wextra -Werror scripts/test_profiles.cpp -o .private/test_profiles
+.private/test_profiles
+.private/tools/bin/python scripts/test_wifi.py
 ./preview/build.sh
 ```
 
-The meter preview omits the text overlay rendered by LVGL. The live cloud test needs disposable credentials named test-a and test-b plus two synthetic PCM files in the private folder. It deliberately resets those test sessions and uses billable API calls.
+The preview runs the same clock face drawing code as the badge. Settings and Debug are separate LVGL views. The live cloud test needs disposable credentials named test-a and test-b plus two synthetic PCM files in the private folder. It deliberately resets those test sessions and uses billable API calls.
 
 ## Backup and recovery
 
