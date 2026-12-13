@@ -1,0 +1,17 @@
+.private/
+**/.env*
+**/node_modules/
+**/.vercel/
+firmware/build/
+firmware/managed_components/
+firmware/sdkconfig*
+!firmware/sdkconfig.defaults
+**/__pycache__/
+.DS_Store
+firmware/dependencies.lock
+*.pem
+*.token
+*.bin
+*.pcm
+*.aiff
+*.log
