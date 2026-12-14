@@ -1,4 +1,4 @@
-# Miss Minute Agent 0.5.1
+# Miss Minute Agent 0.5.2
 
 [Live conversations](live.md) use the public Vercel gateway over Wi-Fi. USB is optional after pairing.
 
@@ -76,6 +76,8 @@ Run `./scripts/build.sh` with Docker. It uses ESP-IDF 5.5.4 and resolves two loc
 .private/tools/bin/python scripts/test_wrath.py
 c++ -std=c++17 -Wall -Wextra -Werror scripts/test_profiles.cpp -o .private/test_profiles
 .private/test_profiles
+c++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined scripts/test_face.cpp firmware/main/face.cpp -o .private/test_face
+.private/test_face
 .private/tools/bin/python scripts/test_wifi.py
 ./preview/build.sh
 ```

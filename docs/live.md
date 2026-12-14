@@ -1,4 +1,4 @@
-# Live conversations on firmware 0.5.1
+# Live conversations on firmware 0.5.2
 
 Hold until cream bars appear below the mouth, then release and speak. The badge continues listening between replies and during playback. Say a correction over the current answer. You can also tap during playback to cut the answer, then speak. Tap while listening to close the microphone. The relay ends an idle session after 30 seconds. The firmware limits a session to three minutes.
 

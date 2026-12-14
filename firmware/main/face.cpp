@@ -24,23 +24,58 @@ struct Dial {
         for(int u=-half;u<=half;++u)
             dot(x+u,y+rise*u*u/(half*half)+slope*u/half,width,color);
     }
-    void eye(int x,int y,int look,int lift,int h,int side,Mood mood){
-        int brow=mood==Mood::Listen?-5:mood==Mood::Think?side*9:side*2;
-        for(int i=-27;i<=28;++i){
-            int r=5-3*(i+27)/55;
-            dot(x+side*i,y-66+brow+9*i*i/729+i*(mood==Mood::Error?-8:3)/27,r,ink);
+    // Draw the pupil through the lid opening. Blinking moves the lids
+    // over a fixed pupil, so its shape and gaze survive a half blink.
+    void eye(int x,int y,int side,int gaze,int blink,Mood mood){
+        bool hear=mood==Mood::Listen,think=mood==Mood::Think,error=mood==Mood::Error;
+        int brow=think?side*10:hear?-6:error?-4:side*3;
+        for(int i=-24;i<=26;++i){
+            int tilt=error?8:3;
+            dot(x+side*i,y-59+brow+7*i*i/625+tilt*i/25,3-(i+24)/23,ink);
         }
-        if(h<=8){arc(x,y,34,-6,4,ink);return;}
-        oval(x,y+2,41,h+4,ink);
-        oval(x,y+3,37,h-1,rgb(0xffcf84));
-        oval(x,y,37,h-3,ivory);
-        if(h<18)return;
-        int px=x+look,py=y+lift*h/48;
-        oval(px,py,22,h*7/10,ink);
-        oval(px,py+h/5,17,h*4/10,rgb(0x9d4514));
-        oval(px,py-2,16,h/2,ink);
-        oval(px-7,py-h/3,6,std::min(h/5,8),ivory);
-        dot(px+8,py+4,3,ivory);
+        int cx=gaze-side*4,cy=think?-10:hear?-3:0;
+        int height=hear?45:think?35-side*6:39;
+        // Stop short of the ellipse tips so the pen rounds off each end.
+        for(int i=-37;i<=37;++i){
+            int u=side*i;
+            float arch=sqrtf(float(38*38-i*i))/38;
+            int base=y-7*u/38;
+            int low=base+int((hear?31:23)*arch);
+            int high=base-int(height*arch);
+            int closed=base+int(9*arch);
+            high+=(closed-high)*blink/100;
+            low+=(closed-low)*blink/100;
+            int dx=i-cx;
+            for(int j=high;j<=low;++j){
+                int dy=j-y-cy;
+                auto color=ivory;
+                if(dx*dx*4+dy*dy<36*36){
+                    color=ink;
+                    if(std::abs(dx+5)+std::abs(dy+12)<6)color=ivory;
+                }
+                if(std::abs(i)>=36)color=ink;
+                p[360*j+x+i]=color;
+            }
+            dot(x+i,high,3+(u>4),ink);
+            dot(x+i,low,2,ink);
+        }
+        // Taper the outer corners into an upswept brush stroke.
+        for(int i=0;i<15;++i)
+            dot(x+side*(36+i),y-10-i*2/3+blink/20,4-i/4,ink);
+    }
+    void smile(int x,int y,int width,int curve,int tilt,int opening){
+        for(int i=-width;i<=width;++i){
+            int d=width*width-i*i;
+            int top=y+(curve*d-tilt*i*width)/(width*width);
+            int low=top+opening*d/(width*width);
+            for(int j=top;j<low;++j){
+                bool tongue=opening>=15 && j>y+curve+opening/2+(i+4)*(i+4)/34;
+                p[j*360+x+i]=tongue?rose:ink;
+            }
+            int r=std::abs(i)>width-6?2:3;
+            dot(x+i,top,r,ink);
+            dot(x+i,low,r,ink);
+        }
     }
     void paint(Frame f){
         const float t=f.ms*.001f;
@@ -69,40 +104,25 @@ struct Dial {
         auto wifi=f.joined?ink:brass;
         arc(180,57,10,4,1,wifi);arc(180,63,6,2,1,wifi);dot(180,69,2,wifi);
         if(!f.joined)for(int j=-9;j<=9;++j)dot(180+j,63-j,2,ink);
-        int y=158+int(2*sinf(t*2))+(hear?-4:talk?2:0);
-        unsigned blink=f.ms%4570;
-        int h=hear?50:46;
-        if(blink>3850&&blink<4070)h=h*std::abs(int(blink)-3960)/110;
-        int look=think?8:hear?0:int(5*sinf(t*1.14f));
+        int y=163+int(2*sinf(t*2))+(hear?-3:talk?2:0);
+        int phase=int(f.ms%4570);
+        int blink=std::max(0,100-std::abs(phase-3950));
+        int gaze=think?10:hear?0:int(6*sinf(t*1.14f));
         for(int side:{-1,1}){
-            int x=180+side*53;
-            eye(x,y-2,look-side*5,think?-8:1,h,side,f.mood);
-            int cheek=180+side*96;
-            oval(cheek,y+50,21,12,rgb(0xff6419));
-            dot(cheek-9,y+49,2,brass);dot(cheek,y+54,2,brass);dot(cheek+9,y+47,2,brass);
+            eye(180+side*57,y,side,gaze,blink,f.mood);
+            int cheek=180+side*93;
+            oval(cheek,y+43,21,11,rgb(0xff6419));
+            dot(cheek-9,y+42,2,brass);dot(cheek,y+47,2,brass);dot(cheek+9,y+40,2,brass);
         }
-        oval(180,y+32,11,8,ink);oval(180,y+30,8,5,shade);oval(177,y+29,4,2,ivory);
-        if(think){oval(193,y+76,11,13,ink);}
-        else if(f.mood==Mood::Error)arc(180,y+75,28,8,4,ink);
-        else if(hear)arc(180,y+82,34,-10,4,ink);
-        else{
-            const int mouth=y+64;
-            int opening=talk?std::clamp(f.level*23/100,0,23):5;
-            int width=talk?49-opening/3:58;
-            for(int u=-width;u<=width;++u){
-                int d=width*width-u*u;
-                int top=mouth+10*d/(width*width)-u*4/width;
-                int bottom=mouth+(32+opening)*d/(width*width)-u*4/width;
-                for(int v=top;v<=bottom;++v){
-                    auto color=v<top+12&&std::abs(u)<width-8?ivory:
-                        (v>mouth+20+opening/2+(u+6)*(u+6)/50?rose:ink);
-                    p[v*360+180+u]=color;
-                }
-            }
-            arc(180,mouth+10,width,-10,3,ink,-4);
-            arc(180,mouth+32+opening,width,-32-opening,3,ink,-4);
-            for(int side:{-1,1})arc(180+side*width,mouth-1-side*4,7,3,2,ink,side*3);
-        }
+        for(int i=-7;i<=7;++i)dot(180+i,y+22-std::abs(i)/2,4,ink);
+        if(think)smile(194,y+63,19,3,-4,0);
+        else if(f.mood==Mood::Error)smile(180,y+74,27,-8,3,0);
+        else if(hear)smile(180,y+56,31,9,0,0);
+        else if(talk){
+            int volume=std::clamp(f.level,0,100);
+            int rounded=int((1+sinf(t*17))*volume/10);
+            smile(180,y+49,42-rounded,12-rounded/2,2,volume*43/100);
+        }else smile(184,y+52,43,14,6,0);
         if(hear||talk){
             for(int i=-2;i<=2;++i){
                 int amp=3+std::clamp(f.level,0,100)*(4-std::abs(i))/45;
