@@ -6,7 +6,9 @@ import {liveConversation} from './lib/live.mjs'
 import {recognizer,starts} from './recognition.mjs'
 
 export function conversation(source,result,restored=0,speech=null){
-const combo=result.run.startsWith('combo-')
+const recover=result.run.startsWith('recover-')
+let finish44=-1,inject=-1,continuous=false
+const combo=recover||result.run.startsWith('combo-')
 const passages=new Map(combo?[[7,345],[13,694]]:[])
 const scoped=combo||result.run.startsWith('pace-')||result.run.startsWith('scoped-')||result.run.startsWith('flow-')
 const count=new CountProgress()
@@ -46,7 +48,9 @@ function create(){
 }
 const agent=liveConversation({count,scoped,adaptive:true,duplex:true,lab:true,create,
   send:async()=>({}),route:async()=>undefined,box:{},id:'local-only',
-  log:s=>{if(s.startsWith('cut estimate'))note('estimate',s)}})
+  log:s=>{
+    if(s.startsWith('quiet resume '))note('resumeAudio',Number(s.split(' ').at(-1)))
+    if(s.startsWith('cut estimate'))note('estimate',s)}})
 function request(i){
   assert(i>=1&&i<=7)
   const prompt=manifest['ask'+i].text
@@ -80,6 +84,12 @@ function startWord(key){
   assert(audio)
   current.emitDelta('output_transcript.delta',manifest[key].text+' ')
   note('word',key)
+  if(recover&&key==='44'){
+    continuous=true
+    // Last voiced offer of 44. Arm only after its physical DAC receipt.
+    for(let i=0;i<audio.length;i+=2)if(Math.abs(audio.readInt16LE(i))>65)
+      finish44=tick+3+Math.floor(i/960)
+  }
   play={audio,offset:0}
 }
 function advance(){
@@ -99,7 +109,9 @@ function advance(){
       play={audio:speech.subarray(first*960,(first+150)*960),offset:0}
       assert.equal(play.audio.length,150*960)
       note('passage',first)
-      track.at+=150
+      // Allow the provider to finish the confirmation interval before
+      // generating another count word, even at maximum fixture lag.
+      track.at+=150+Math.ceil(policy.quietMs/20)
     }else{
       startWord(String(track.next++))
       track.at+=50
@@ -110,6 +122,9 @@ function advance(){
     current.emitDelta('output_audio.delta',play.audio.subarray(play.offset,play.offset+960).toString('base64'))
     play.offset+=960
     if(play.offset===play.audio.length)play=null
+  }else if(continuous){
+    // Like Live, the provider continues streaming through pauses.
+    current.emitDelta('output_audio.delta',Buffer.alloc(960).toString('base64'))
   }
 }
 
@@ -123,6 +138,15 @@ return {
     }
     advance()
     if(scoped&&args[3]===1)note('request',args[2]>>>1)
+    if(inject===tick&&args[3]!==1&&!(args[2]&1)){
+      const age=tick-finish44
+      assert(age>0&&age<=254)
+      note('fault',finish44)
+      args[2]=age*2
+      args[3]=1
+    }else if(finish44>=0&&inject<0&&args[3]!==1&&(args[2]>>>1)&&tick-(args[2]>>>1)===finish44){
+      inject=tick+1
+    }
     const out=agent.step(...args)
     if(scoped&&(out[0]&64))note('start',current.id)
     if(out[0]&8)note('cut',current.id)

@@ -49,6 +49,8 @@ test('two spoken cuts retain correction, reject stale input, then continue liste
       assert.equal(tick(),99)
       assert.equal(tick(1,12,45),35)
       assert.ok(tick(1,1,87)&8)
+      assert.equal(sockets.length,i+1)
+      assert.equal(tick(),2)
       assert.equal(sockets.length,i+2)
       s.voice()
       sockets[i+1].emitDelta('started')
@@ -82,5 +84,61 @@ test('a pause preserves the last real offer for exactly one cut',()=>{
     assert.equal(scope.take(now,gap+1),undefined)
     assert.equal(scope.offer(now,2),96)
     assert.equal(scope.take(now+1,gap+2),undefined)
+  }
+})
+
+import {decide,holdTicks} from '../lib/provisional.mjs'
+test('stale owner and tap cancel, speech beats quiet expiry',()=>{
+  assert.equal(holdTicks,40)
+  for(const left of [1,2,40]){
+    assert.equal(decide(2,3,left,false,false,false),'cancel')
+    assert.equal(decide(2,2,left,true,true,false),'cancel')
+    assert.equal(decide(2,2,left,false,true,false),'replace')
+    assert.equal(decide(2,2,left,false,false,true),'replace')
+    assert.equal(decide(2,2,left,false,false,false),left===1?'resume':'hold')
+  }
+})
+
+test('quiet vote replays just the uncredited suffix, ignoring stale age and preserving provider order',async()=>{
+  for(const stop of [false,true]){
+    const sessions=[]
+    const create=()=>{
+      const s=Object.assign(new EventEmitter(),{socket:new EventEmitter(),close(){},send(){}})
+      sessions.push(s)
+      return s
+    }
+    const live=liveConversation({adaptive:true,duplex:true,scoped:true,lab:true,create,
+      gate:{reset(){},push:()=>({onset:false})},box:{},id:'test',send:async()=>({}),log:()=>{}})
+    const emit=(kind,delta)=>sessions[0].emit('event',{type:'session.'+kind,delta})
+    const tick=(control=0,evidence=8)=>live.step(Buffer.alloc(961,control),undefined,control,evidence)
+    const voice=i=>{
+      const b=Buffer.alloc(960)
+      for(let j=0;j<960;j+=2)b.writeInt16LE(i,j)
+      emit('output_audio.delta',b.toString('base64'))
+    }
+    try{
+      emit('started')
+      emit('input_transcript.delta','Tell me a story')
+      for(let i=100;i<110;i++)voice(i)
+      assert.equal(tick()[1].readInt16LE(),100)
+      assert.equal(tick(2)[1].readInt16LE(),101)
+      assert.equal(tick(2)[1].readInt16LE(),102)
+      assert.equal(tick(2,1)[0],10)
+      voice(110)
+      if(stop){
+        assert.equal(tick(1)[0],0)
+        emit('output_audio.delta',Buffer.alloc(960,10).toString('base64'))
+        for(let i=0;i<50;i++)assert.equal(tick()[0]&9,0)
+        assert.equal(sessions.length,2)
+      }else{
+        for(let i=1;i<holdTicks;i++)assert.equal(tick(4,1)[0],2)
+        for(let i=102;i<=110;i++){
+          const [flags,frame]=tick()
+          assert.equal(flags,i===102?99:35)
+          assert.equal(frame.readInt16LE(),i)
+        }
+        assert.equal(sessions.length,1)
+      }
+    }finally{await live.close()}
   }
 })

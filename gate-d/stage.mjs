@@ -11,7 +11,7 @@ for(const name of ['access','store','outbox']){
  let code=read('backend/lib/'+name+'.ts','utf8').replace(/import type .*\nexport const session=.*$/ms,'').replace("'./store.ts'","'./store.mjs'")
  add('lib/'+name+'.mjs',stripTypeScriptTypes(code))
 }
-for(const name of ['reply-scope','duplex-check','live','live-turn','count-progress','speech','voice-policy','vad','guard','review','ima','wire']){
+for(const name of ['provisional','reply-scope','duplex-check','live','live-turn','count-progress','speech','voice-policy','vad','guard','review','ima','wire']){
  let code=read('backend/lib/'+name+'.mjs','utf8')
  if(name==='live')code=code.replace(/    consult:async[\s\S]*?    report:/,'    consult:async()=>undefined,\n    report:').replace(/^import .* from '(?:openai[^']*|\.\/eve.mjs)'$/gm,'').replace('()=>new LiveWS(new OpenAI())','()=>{throw Error("No provider")}').replace('return consult(id,text,signal)','throw Error("No lookup")')
  add('lib/'+name+'.mjs',code)

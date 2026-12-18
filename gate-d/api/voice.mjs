@@ -30,11 +30,11 @@ server.on('upgrade',async(req,socket,head)=>{
   const h=req.headers
   let run=h['x-minute-run']
   if(run==='battery')run='battery-'+randomBytes(4).toString('hex')
-  if(!/^(combo|pace|flow|scoped|ping|battery|a65|a72|a80|speech|noise|session|slow50|slow100|slow200|jitter|stall|tap|drop|repeat|outage|resume)-[a-f0-9]{8}$/.test(run)||
+  if(!/^(recover|combo|pace|flow|scoped|ping|battery|a65|a72|a80|speech|noise|session|slow50|slow100|slow200|jitter|stall|tap|drop|repeat|outage|resume)-[a-f0-9]{8}$/.test(run)||
     h['x-minute-codec']!=='ima3'||h['x-minute-audio']!=='fd1'||h['x-minute-sparse']!=='1'||
     h['x-minute-buffer']!=='adaptive'||!/^[012]$/.test(h['x-minute-epoch']??'0'))return refuse(socket,'400 Invalid')
   const mode=run.split('-')[0],epoch=Number(h['x-minute-epoch']||0)
-  const paced=mode==='combo'||mode==='pace'
+  const paced=mode==='recover'||mode==='combo'||mode==='pace'
   const scoped=paced||mode==='scoped'||mode==='flow'
   if(scoped&&h['x-minute-scope']!=='1')return refuse(socket,'400 Missing scope')
   const scripted=scoped||mode==='session'||mode==='resume'
@@ -42,7 +42,7 @@ server.on('upgrade',async(req,socket,head)=>{
     const warm=new SpeechGate()
     for(let i=0;i<5;i++)warm.push(Buffer.alloc(960),false,false)
     const source=await load(scripted?'lines':mode.startsWith('a')?mode:'speech')
-    const speech=(mode==='combo'||mode==='flow')?await load('speech'):null
+    const speech=(mode==='recover'||mode==='combo'||mode==='flow')?await load('speech'):null
     if(speech&&createHash('sha256').update(speech).digest('hex')!=='fa9ce3b42a00ec759faf772770d8d4dadfe7630c8d98ee7e927de3118f29ad47')throw Error('Incorrect speech fixture')
     await warm.chain
     if(warm.failed)throw Error('VAD failed')

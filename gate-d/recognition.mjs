@@ -18,7 +18,7 @@ export function recognizer(lines,result,preRollFrames=0){
     }
     return a
   }
-  const spectral=result.run?.startsWith('combo-')?spectralBank(
+  const spectral=/^(combo|recover)-/.test(result.run)?spectralBank(
     starts.map((_,i)=>samples(Buffer.from(lines['ask'+(i+1)].pcm,'base64')))):null
   const bank=spectral?[]:starts.map((_,i)=>{
     const x=samples(Buffer.from(lines['ask'+(i+1)].pcm,'base64'))

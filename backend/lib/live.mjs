@@ -1,3 +1,4 @@
+import {decide,holdTicks,PlayoutHistory} from './provisional.mjs'
 import {ReplyScope} from './reply-scope.mjs'
 import {CountProgress} from './count-progress.mjs'
 import {policy,RenderReceipts} from './voice-policy.mjs'
@@ -14,6 +15,11 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
   const render=new RenderReceipts()
   const scope=scoped&&adaptive&&duplex?new ReplyScope(policy.duplexPreRoll):null
   const generations=new WeakMap()
+  const history=new PlayoutHistory()
+  let pending=null,replay=[],resent,extra=0
+  function abandon(){
+    pending=null;replay=[];history.items=[];extra=0
+  }
   let sending=0
   let active,ready=false,ended=false,closing=false,attempt=0
   let buffering=true,waiting=0,queue=[],initial=[],nextInput=0,queued=0,playing=false,quiet=20,last=Date.now(),opened=last
@@ -40,6 +46,7 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
   // A new upstream has no output identity in common with its predecessor.
   // Never reuse a timer or transcript as a fence for fd1.
   function replaceSpeech(now,head,retained=undefined){
+    abandon()
     const old=active
     active=undefined
     const text=turns.turn?.text?.trim()
@@ -109,6 +116,7 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
     })
     function lost(){
       if(active!==ws||closing||ended)return
+      abandon()
       if(!ready&&attempt++===0){log('startup retry');connect()}
       else if(ready&&recoveries++<2){
         log('upstream recovery')
@@ -163,7 +171,10 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
           trace?.('mic',event.delta)
           const before=turns.turn
           turns.input(event.delta)
-          if(before!==turns.turn){render.reset();scope?.begin()}
+          if(before!==turns.turn){
+            if(pending||replay.length){flushOutput();gate?.reset()}
+            abandon();render.reset();scope?.begin()
+          }
           break
         case 'session.output_transcript.delta':
           if(!inputSeen||paused||count.stopped)break
@@ -193,7 +204,7 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
           }
           queue.push(pcm);queued+=pcm.length
           // The Live stream includes silence. Bound delay under network jitter.
-          while(queued>48000*2&&queue.length>1){
+          while(queued>48000*2+extra*960&&queue.length>1){
             render.gap=true
             queued-=queue.shift().length
           }
@@ -210,6 +221,7 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
     if(input[0]&1){
       // Live primary output has no response ID. Replace the socket so a late
       // chunk cannot play over a new turn after a physical stop.
+      abandon()
       cutQueued=false;resetOverlap();gate?.reset()
       unfinished.length=0
       handoff=false
@@ -229,11 +241,40 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
     if(scope){
       // Keep the AFE correction independent of the legacy matched-echo
       // branch below, which can zero this buffer in place.
+      if(pending){
+        const p=pending
+        p.frames.push(mic)
+        // The vote itself may be echo. Only fresh microphone frames
+        // after the local mute can confirm it. Preserve all pre-roll.
+        const heard=gate.push(mic)
+        const action=decide(p.owner,scope.current,p.left,false,heard.onset,gate.failed)
+        if(action==='hold'){p.left--;return [2,silence]}
+        pending=null
+        if(action==='cancel'){abandon();return [2,silence]}
+        if(action==='replace'){
+          const next=count.interrupt()
+          if(lab)log('cut estimate '+(next??'unavailable'))
+          replaceSpeech(now,mic,p.frames)
+          cutQueued=false // already flushed the badge at the vote
+          return [2,silence]
+        }
+        gate.reset()
+        replay=p.backlog
+        if(count.running)count.offeredEnd+=render.seq-p.start+replay.length
+        log('quiet resume '+replay.length)
+      }
       scope.capture(Buffer.from(mic))
+      const owner=scope.current
       const retained=scope.take(render.seq,requestAge)
       if(retained&&ready){
-        replaceSpeech(now,mic,retained)
-        return [2,silence]
+        const backlog=history.detach(owner,render.seq).concat(replay)
+        replay=[]
+        pending={owner:scope.current,left:holdTicks,start:render.seq,frames:retained,backlog}
+        extra=Math.min(policy.referenceLimit+holdTicks,extra+backlog.length+holdTicks)
+        for(const pcm of queue)if(generations.get(pcm)===owner)generations.set(pcm,scope.current)
+        gate.reset();resetOverlap();gating=false
+        last=now
+        return [10,silence]
       }
     }
     // Ordinary listening must never depend on the interruption classifier.
@@ -307,6 +348,13 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
       if(lab)log('handoff drained')
     }
     if(paused){paused++;flushOutput();return [2,silence]}
+    if(replay.length){
+      resent=replay.shift()
+      if(!resent)return [2,silence]
+      sending=scope.current
+      last=now
+      return [3,resent.pcm]
+    }
     if(adaptive&&count.boundary(render.seq)){
       if(lab&&queue.length)log('count endpoint '+count.target)
       flushOutput()
@@ -349,6 +397,7 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
     if(requestAge){control=0;evidence=0;input[0]=0}
     const credited=render.pending.has(render.seq-(control>>>1))
     if(adaptive){
+      if(scope&&credited&&(control>>>1))history.heard(render.seq-(control>>>1))
       count.observe(render.seq,control)
       if(input[0]&1){
         count.interrupt()
@@ -357,23 +406,28 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
       }
       render.observe(control)
     }
+    resent=undefined
     const packet=step(input,candidate,control,evidence,credited,requestAge)
     if(cutQueued){packet[0]|=8;cutQueued=false}
     if(adaptive){
-      if(packet[0]&8){
+      if((packet[0]&8)&&!pending){
         firstEligible=render.seq+1
         const next=count.interrupt()
         if(lab)log('cut estimate '+(next??'unavailable'))
       }
       if(scope){
-        if((packet[0]&8)||(input[0]&1))scope.begin()
+        if(((packet[0]&8)&&!pending)||(input[0]&1))scope.begin()
         packet[0]|=scope.offer(render.seq,packet[0]&1?sending:0)
       }
-      count.offer(render.seq,packet[0],packet[1])
+      if(resent){
+        if(resent.receipt)count.rendered.set(render.seq,resent.receipt)
+      }else count.offer(render.seq,packet[0],packet[1])
+      if(scope)history.offered(render.seq,sending,packet,count.rendered.get(render.seq))
       render.offer(packet[0])
     }
     return packet
   },async close(){
+    abandon()
     closing=ended=true
     turns.close()
     shut(active)
