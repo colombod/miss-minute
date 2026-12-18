@@ -55,3 +55,17 @@ The badge played “Four” after 6 and “Seven days” after 12. It resumed at
 The simulator compares seven known prompts by matching centered, normalized spectral energy patterns. It accepts a score of at least 0.4 with a lead of at least 0.1 over the next candidate. Script position is unavailable to the matcher. The test uses recorded Mac speaker prompts at 88% and badge playback at 80. It does not qualify unrestricted speech recognition, GPT Live or the normal release firmware.
 
 For offline reproduction run qualification/combo/recognition-test.mjs from private staging as above. Its two local mic fixtures are the archived 8 kHz mic channels expanded by repeating each sample three times. The exact processed audio of the aborted trial was unavailable. The codec case applies IMA round-trip and 11x gain to those samples. Supply deployment.txt in private staging to label the scoring output with the deployment actually exercised.
+
+## Controlled GPT Live call following the simulator pass
+
+**Failed.** [Measurements](contracts/evidence/live-qualified.json) cover one badge Wi-Fi session with the production Vercel relay dpl_CW73DqAjcx3Xfzu58rF4Ry9ZL9rE and gpt-live-1.1. The relay matched the deployment digest above. The simulator recognizer was excluded. The badge used the firmware sources at 786cccc with qualification/meter.patch to capture the codec reference and block badge reconnects. The Mac played the five recorded prompts at 88%, badge volume 80 in RAM. Lab mode bypassed memory writes and tool delegation. The two intentional cuts and one unexpected cut each replaced the upstream model session within that same badge call.
+
+Offline Whisper small transcription of the electrical speaker reference yielded 1–5, Four, 6–11, Seven, and 12–44. Isolated answer windows 15.8–22.86 and 33.3–40.9 seconds confirmed both answers. The first interruption includes a clipped fragment in the overlapping audio. Relay logs independently show the two resume checkpoints and generated starts of 6 and 12. The last number transcribed was 44. Completion of that word is uncertain. The relay estimated 44 as the next number after the unexpected cut.
+
+- At 15,220 ms the first question overlapped playback. TX muted 230 ms later, but the speaker reference was already below the qualification threshold. No verified stop time.
+- At 33,010.5 ms the second question overlapped playback. TX muted after 119.5 ms. The electrical stop upper bound was 129.5 ms.
+- The final prompt started acoustically at 41,094 ms. No further prompt played. On the 20 ms sample index the badge blocked response 5 at 91,280 ms, muted at 91,300 ms and observed cancellation at 91,420 ms. There were no gaps or lost frames. The local decision preceded relay cancellation. Raw mic audio was not retained, so echo and independent room noise cannot be distinguished. The badge did not reach 50.
+
+Run qualification/score_live.py with the private capture directory to regenerate the electrical checks. The detector was unchanged. Do not equate the preceding simulator pass with live acceptance.
+
+The normal build b95be51134ab was installed after measurement. App readback matched, protected regions stayed unchanged and the badge responded with its saved volume 100. The previous release f998395cee9a remains available locally for rollback. The Mac returned to 50% muted. The installed build is experimental.
