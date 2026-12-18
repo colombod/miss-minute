@@ -25,3 +25,15 @@ The diagnostic delta from the release is in qualification/meter.patch. The origi
 ## Repeatable local checks
 
 With Lean 4.36, Node 24 or 26 and a C++17 compiler installed, run `npm ci --prefix backend` then `sh qualification/check.sh` from the repository root. Set LEAN to an absolute executable path if needed. This runs the eight proofs, host C++ checks, diagnostic patch check, TypeScript checks and 45 local relay tests. It requires no badge or API key. It does not replay the private recordings, build the ESP32 image or initiate a call.
+
+## Paced candidate on the checkpoint branch
+
+The current branch tip includes an experimental post-classifier veto and simulator changes beyond the installed December 18 release. For the pre-candidate release snapshot use 21a9fac. The production relay and the installed firmware were restored or left unchanged during this evaluation.
+
+[Reproduction](contracts/evidence/pace-reproduction.json) · [Candidate](contracts/evidence/pace-candidate.json) · [Physical result](contracts/evidence/pace-wifi.json) · [Recognition replay](contracts/evidence/pace-recognition.json)
+
+**The physical paced simulation failed qualification.** In a single 108-second exchange the badge played every number once through 50, with all voiced frames credited. It resumed at 7 after 6 and 13 after 12. Exactly two mutes occurred, both after the corresponding prompts. No audio frames were lost. Neither electrical stop can be credited. The words ended naturally before the mute commands at 288.125 and 250.875 ms. The second vote arrived during a pause. The synthesized number clips never exercised the new veto. The separate synchronized replay of the actual Live voice did.
+
+The recognition window began 60 ms before nominal launch. The true acoustic onsets were 468.125 and 560.875 ms before nominal launch. The simulated provider picked prompt IDs 7 and 3 instead of 2 and 5. On the same stored raw microphone samples the original recognizer reproduced those wrong IDs. Adding the existing 60-frame pre-roll for pace only yielded all five correct IDs. This offline replay used the 8 kHz mic trace expanded by repetition, not the exact processed uplink. No second hardware run, paid model call or production rollout followed.
+
+For the next qualification, require independent sustained speaker drive across each intended stop opportunity. A naturally finished word is insufficient. Verify counts separately against the DAC receipts and signal. The prior 24 failure cannot be declared resolved on live hardware from synthetic number playback alone.

@@ -1,3 +1,4 @@
+import {policy} from './lib/voice-policy.mjs'
 import {EventEmitter} from 'node:events'
 import assert from 'node:assert/strict'
 import {CountProgress} from './lib/count-progress.mjs'
@@ -9,7 +10,7 @@ const scoped=result.run.startsWith('pace-')||result.run.startsWith('scoped-')||r
 const count=new CountProgress()
 count.last=restored
 const manifest=JSON.parse(source)
-const recognition=recognizer(manifest,result)
+const recognition=recognizer(manifest,result,result.run.startsWith('pace-')?policy.duplexPreRoll:0)
 const clips=new Map()
 for(const [key,value] of Object.entries(manifest)){
   if(key.startsWith('ask'))continue

@@ -3,8 +3,8 @@ import {createHash} from 'node:crypto'
 
 // The scoring times open windows only. No expected answer is passed to rank().
 export const starts=[2400,12360,18000,23880,33840,40500,96000]
-export function recognizer(lines,result){
-  const n=65536, fft=new FFT(n),mic=new Float64Array(28800),seen=new Set()
+export function recognizer(lines,result,preRollFrames=0){
+  const n=65536, fft=new FFT(n),mic=new Float64Array(28800+160*preRollFrames),seen=new Set()
   const transform=x=>{
     const a=new Float64Array(n),out=new Float64Array(2*n)
     a.set(x);fft.realTransform(out,a);return out
@@ -19,6 +19,7 @@ export function recognizer(lines,result){
   }
   const bank=starts.map((_,i)=>{
     const x=samples(Buffer.from(lines['ask'+(i+1)].pcm,'base64'))
+    if(mic.length+x.length-1>n)throw Error('Insufficient correlation padding')
     return {f:transform(x),length:x.length}
   })
   let size=0
