@@ -1,3 +1,4 @@
+import {update} from '../lib/outbox.ts'
 import {waitUntil} from '@vercel/functions'
 import {dispatch} from '../lib/dispatch.ts'
 import {get,put} from '@vercel/blob'
@@ -17,6 +18,7 @@ export function mailbox(id:string):Mailbox{
     async save({job,version}){
       const saved=await put(path,JSON.stringify(job),{access:'private',addRandomSuffix:false,
         contentType:'application/json',...(version?{ifMatch:version}:{allowOverwrite:false})})
+      if(job?.phase==='done'&&job.reply)await update(id,job.id,'finish','Wrath replied. '+job.reply)
       if(job?.phase==='queued'){
         waitUntil(dispatch(job).catch(async()=>{
           // A claim or cancellation wins the race against a late failure.

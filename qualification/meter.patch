@@ -1,0 +1,126 @@
+--- a/firmware/main/main.cpp
++++ b/firmware/main/main.cpp
+@@ -373,6 +373,17 @@
+             if(usb_serial_jtag_read_bytes(&first,1,0)==1 && first=='P'){
+                 char cmd[170];
+                 if(!line(cmd,sizeof(cmd),500))continue;
++                static bool spent=false;
++                unsigned id=0;
++                if(sscanf(cmd,"ONCE %x",&id)==1&&id==boot&&!spent&&net::ready()&&useGateway()&&page==Page::Voice&&!busy.exchange(true)){
++                    spent=true;
++                    Gateway g;g.duplex=true;
++                    metering=true;
++                    bool ok=!g.open(false,true)&&duplexCall(&g);
++                    metering=false;
++                    message("MMA1 METEREND %u %08x\n",ok,boot);
++                    show(Mood::Idle);busy=false;continue;
++                }
+ #ifdef MINUTE_DSP_AB
+                 if(!strcmp(cmd,"FDSCOPE")||!strcmp(cmd,"FDTAIL")||!strcmp(cmd,"FDCAPTURE")||!strcmp(cmd,"FDNORMAL")||!strcmp(cmd,"FDAGGR")){
+                     if(page==Page::Voice&&!busy.exchange(true))compareDSP(cmd);
+@@ -648,7 +659,7 @@
+     net::init();
+ #endif
+     load_volume();
+-#if defined(MINUTE_FROZEN_DUPLEX) || defined(MINUTE_SHADOW)
++#if 1
+     volume.store(80); // Match acquisition gain in RAM without writing NVS.
+ #endif
+     redraw(nullptr);
+--- a/firmware/main/duplex.inc
++++ b/firmware/main/duplex.inc
+@@ -9,6 +9,7 @@
+ #ifdef MINUTE_RESPONSE_SCOPE
+ #include "scoped_worker.inc"
+ #endif
++static bool metering=false;
+ struct Duplex {
+ #ifdef MINUTE_RESPONSE_SCOPE
+     ScopedWorker scope;
+@@ -234,6 +235,8 @@
+ #ifdef MINUTE_GATE_D
+                         if(stop&&out.response)scope.noteMute();
+ #endif
++                        if(metering && stop && out.response && scope.meterCount<4)
++                            scope.meterStops[scope.meterCount++]=scope.clock10.load()*10;
+                         muted=stop;
+                     }
+                 }
+@@ -282,6 +285,7 @@
+         uint16_t bands[2][64];
+     } sensor{};
+ #endif
++    struct {int16_t mic[160],speaker[240];uint16_t ref[2],low,cuts;uint32_t ms,flags,selected,receipt;} readingFrame{};
+     bool next(int16_t *mono){
+         frameStart=esp_timer_get_time();
+         waited=0;
+@@ -327,6 +331,15 @@
+             }
+             sensor.reference[i]=sum/fd::frame;
+ #endif
++            if(metering){
++                unsigned energy=0;
++                for(int j=0;j<fd::frame;j++){
++                    auto q=in.tdm+4*j;
++                    energy+=std::abs(int(q[0]));if(j%2==0)readingFrame.speaker[120*i+j/2]=q[0];
++                    if(j%3==0)readingFrame.mic[80*i+j/3]=(int(q[1])+q[3])/2;
++                }
++                readingFrame.ref[i]=energy/fd::frame;
++            }
+             front->spectrum.add(in.tdm,i);
+             if(wireless)front->near.add(in,i);
+             startup.add(in,i);
+@@ -589,7 +602,7 @@
+             uint8_t packet[961]{};
+             if(g->repairError||!g->frame(stop,mono,packet)){
+                 d.cut();
+-                unsigned wait=policy.backoff(!fixture&&!timing.frames,g->transient,endLive,now()-start);
++                unsigned wait=policy.backoff(!metering&&!fixture&&!timing.frames,g->transient,endLive,now()-start);
+                 if(!wait||!g->repair(wait)){good=false;break;}
+                 recovering=true;gatewayState="Reconnecting";
+             }else{
+@@ -615,6 +628,16 @@
+             }
+         }
+         d.submit(out,seq++,mono);
++        if(metering){
++            auto &s=d.readingFrame;
++            s.ms=now()-start;s.low=d.muted.load();s.cuts=g->playout.cuts;
++            s.flags=d.scope.blocked.load();s.selected=out.seq;s.receipt=out.response;
++            // Speaker samples are the codec reference on the capture clock.
++            if(!message("MMA1 SAMPLE %u\n",seq)||!sendBytes(&s,sizeof(s))){good=false;break;}
++            char stop;
++            if(usb_serial_jtag_read_bytes(&stop,1,0)==1&&stop=='!')break;
++            if(seq>=7500)break;
++        }
+ #ifdef MINUTE_GATE_D
+         if(trial){
+             if(d.firstDuck==seq){
+@@ -643,6 +666,7 @@
+     inLive=false;
+     if(g)g->abandon=true;
+     if(!d.finish())good=false;
++    if(metering)message("MMA1 LIVELOW %u %u %u\n",d.scope.meterCount,d.scope.meterStops[0],d.scope.meterStops[1]);
+     if(fixture&&seq!=fixture)good=false;
+     if(g){
+         g->joinRepair();
+--- a/firmware/main/scoped_worker.inc
++++ b/firmware/main/scoped_worker.inc
+@@ -30,6 +30,8 @@
+         return unsigned(status.ulRunTimeCounter);
+     }
+ #endif
++    std::atomic<unsigned> clock10{0};
++    unsigned meterStops[4]{}, meterCount=0;
+     Frame partial{};
+     bool half=false;
+     bool start(){
+@@ -89,7 +91,7 @@
+         partial.at=++samples10*10;
+         partial.seq=sequence.load();
+ #endif
+-        auto id=playing.load();
++        ++clock10;auto id=playing.load();
+         if(!half)partial.id=id;
+         else if(partial.id!=id)partial.id=0;
+         for(int i=0;i<fd::frame;i++){

@@ -1,3 +1,8 @@
+import {unpack,BatchOrder,downlink} from '../lib/wire.mjs'
+import {convert} from '../lib/ima.mjs'
+import {Playout} from '../lib/playout.mjs'
+import {update} from '../lib/outbox.ts'
+import {route} from '../lib/wrath.ts'
 import {createServer} from 'node:http'
 import {WebSocketServer} from 'ws'
 import * as sdk from '@openai/agents-realtime'
@@ -5,18 +10,33 @@ import {workspace} from '../lib/access.ts'
 import {publicKey} from '../lib/paired.ts'
 import {POST} from './turn.ts'
 import {conversation} from '../lib/conversation.mjs'
+import {duplexCheck} from '../lib/duplex-check.mjs'
+import {liveConversation} from '../lib/live.mjs'
+import {mailbox} from './wrath.ts'
 import {Echo} from '../lib/echo.mjs'
 
-const lead=10, silence=Buffer.alloc(960), empty=Buffer.alloc(961)
+const silence=Buffer.alloc(960), empty=Buffer.alloc(961)
 const sockets=new WebSocketServer({noServer:true,perMessageDeflate:false,maxPayload:961})
 const server=createServer((_,res)=>res.writeHead(426,{'Cache-Control':'no-store'}).end())
 server.on('upgrade',(req,socket,head)=>{
   const authorization=req.headers.authorization||''
-  if(!workspace(authorization,publicKey)){
+  const id=workspace(authorization,publicKey)
+  if(!id){
     socket.end('HTTP/1.1 401 Unauthorized\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n')
     return
   }
+  const lead=req.headers['x-minute-buffer']==='16'?16:10
+  const useLive=req.headers['x-minute-live']!=='legacy'
+  const adaptive=useLive&&req.headers['x-minute-buffer']==='adaptive'
+  const lab=useLive&&req.headers['x-minute-lab']==='1'
   const check=req.headers['x-minute-check']==='1'
+  const batched=adaptive&&req.headers['x-minute-codec']==='ima3'
+  const sparse=batched&&req.headers['x-minute-sparse']==='1'
+  const duplex=sparse&&req.headers['x-minute-audio']==='fd1'
+  const scoped=duplex&&!check&&req.headers['x-minute-scope']==='1'
+  const replay=check&&lab&&duplex
+  const ping=check&&!replay
+  const compact=batched||adaptive&&!check&&req.headers['x-minute-codec']==='ima1'
   sockets.handleUpgrade(req,socket,head,ws=>{
     const send=async (data:unknown)=>{
       const response=await POST(new Request('https://voice.invalid/api/turn?mode=live',{
@@ -26,37 +46,63 @@ server.on('upgrade',(req,socket,head)=>{
       return response.json()
     }
     const start=Date.now()
-    let last=start,count=0,echo:Echo|undefined,agent:ReturnType<typeof conversation>|undefined
-    const refs:Buffer[]=Array(lead+1).fill(silence)
+    let last=start,count=0,echo:Echo|undefined,agent:ReturnType<typeof conversation>|ReturnType<typeof liveConversation>|undefined
+    let processed=0,cuts=0,longest=0,slowest=0,previous=start
+    const order=new BatchOrder()
+    const refs=new Playout(adaptive?0:lead,silence)
     const timer=setInterval(()=>{
       if(Date.now()-last>6500||Date.now()-start>185000)ws.terminate()
     },1000)
     ws.on('error',()=>ws.terminate())
-    ws.once('close',()=>{
+    ws.once('close',code=>{
+      if(!check)console.info('voice ended',code,count)
+      if(replay)console.info('fd replay closed',code,count,processed,cuts,longest,slowest)
       clearInterval(timer)
       echo?.close()
       agent?.close().catch(()=>console.warn('Close failed'))
     })
     ws.on('message',(packet,binary)=>{
       last=Date.now()
-      if(!binary||!Buffer.isBuffer(packet)||packet.length!==961||packet[0]>1||++count>60+(last-start)/17||
-         ws.bufferedAmount>32000||check&&(count>150||!packet.equals(empty))){
+      if(replay){longest=Math.max(longest,last-previous);previous=last}
+      if(!binary||!Buffer.isBuffer(packet)||packet.length!==(ping?961:batched?732:compact?244:961)||(!adaptive&&packet[0]>1)||(count+=batched?3:1)>60+(last-start)/17||
+         ws.bufferedAmount>(batched?65536:32000)||ping&&(count>150||!packet.equals(empty))||replay&&count>600){
         ws.close(1008)
         return
       }
-      if(check){ws.send(empty);return}
-      try{
+      if(ping){ws.send(empty);return}
+      const processBatch=async()=>{
+        if(ws.readyState!==1)return
+        const began=Date.now()
+        if(!agent&&check)agent=duplexCheck()
         if(!agent){
-          echo=new Echo()
-          agent=conversation(sdk,send,(event:string)=>console.info(event),false,lead)
+          if(!duplex)echo=new Echo(adaptive,adaptive)
+          const log=(event:string)=>console.info(event)
+          agent=useLive?liveConversation({adaptive,duplex,scoped,lab,route:lab?async()=>undefined:route,id,authorization:lab?'':authorization,settle:(key:string)=>{update(id,key,'supersede').catch(()=>log('receipt unavailable'))},box:mailbox(id),send:lab?async()=>({}):send,log}):conversation(sdk,send,log,false,lead)
         }
-        if(packet[0])refs.fill(silence)
-        const clean=echo!.frame(packet.subarray(1),refs.shift()!)
-        const [flags,frame]=agent.step(Buffer.concat([packet.subarray(0,1),clean]))
-        refs.push(frame as Buffer)
-        ws.send(Buffer.concat([Buffer.from([Number(flags)]),frame as Buffer]))
-        if(Number(flags)&4)ws.close(1000)
-      }catch{ws.close(1011)}
+        const responses:Buffer[]=[]
+        let terminal=false
+        for(const {control,pcm,evidence} of unpack(packet,batched,compact,duplex)){
+          if(terminal){responses.push(convert(empty,true));continue}
+          if(control&1)echo?.cut()
+          const clean=echo?.frame(pcm,refs.reference(control))??pcm
+          const [flags,frame]=agent.step(Buffer.concat([Buffer.of(control&255),clean]),echo?.candidate??undefined,control,evidence)
+          if(replay&&Number(flags)&8)cuts++
+          const output=Buffer.concat([Buffer.of(Number(flags)),frame as Buffer])
+          const wire=compact?convert(output,true):output
+          refs.push(compact?convert(wire,false).subarray(1):frame as Buffer)
+          responses.push(wire)
+          terminal=!!(Number(flags)&4)
+        }
+        ws.send(downlink(responses,sparse))
+        if(terminal)ws.close(1000)
+        else if(adaptive&&'classified' in agent)await agent.classified()
+        if(replay){
+          processed+=3
+          slowest=Math.max(slowest,Date.now()-began)
+          if(processed===3||processed%150===0)console.info('fd replay processed',processed,slowest)
+        }
+      }
+      if(!order.submit(batched?3:1,processBatch,()=>ws.close(1011)))ws.close(1013)
     })
   })
 })

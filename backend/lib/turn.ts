@@ -1,6 +1,6 @@
 import {workspace} from './access.ts'
 import {reply, type Turn} from './realtime.ts'
-export type State={turns:Turn[], updated:number, version?:string}
+export type State={turns:Turn[], updated:number, journal?:Record<string,unknown>, version?:string}
 export interface Store {
   load():Promise<State>
   save(state:State):Promise<void>
@@ -36,7 +36,7 @@ export function handler(store:Store, publicKey:string, key:string, voice=reply){
       const result=await voice(pcm,turns,key)
       const next=[...turns,result.turn].slice(-8)
       stage="save"
-      await store.save({turns:next,updated:Date.now(),version:state.version})
+      await store.save({...state,turns:next,updated:Date.now(),version:state.version})
       return new Response(new Uint8Array(result.pcm),{headers:{...headers,
         'Content-Type':'application/octet-stream','Content-Length':String(result.pcm.length),
         'X-Minute-Turns':String(next.length)}})

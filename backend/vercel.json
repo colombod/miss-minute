@@ -1,1 +1,22 @@
-{"functions":{"api/turn.ts":{"maxDuration":60},"api/tunnel.go":{"maxDuration":50},"api/voice.ts":{"maxDuration":200}}}
+{
+  "functions": {
+    "api/turn.ts": {
+      "maxDuration": 60
+    },
+    "api/tunnel.go": {
+      "maxDuration": 50
+    },
+    "api/voice.ts": {
+      "maxDuration": 200,
+      "includeFiles": "node_modules/{@ricky0123/vad-node/dist/silero_vad.onnx,onnxruntime-node/bin/napi-v6/linux/x64/**}",
+      "excludeFiles": "node_modules/onnxruntime-node/bin/napi-v6/{darwin,win32,linux/arm64}/**"
+    },
+    "api/inbox.ts": {
+      "maxDuration": 60
+    },
+    "api/dream.ts": {
+      "maxDuration": 60
+    }
+  },
+  "installCommand": "ONNXRUNTIME_NODE_INSTALL=skip npm install --no-audit --no-fund"
+}

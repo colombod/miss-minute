@@ -1,0 +1,120 @@
+{
+  "meta": [
+    "MMA1 FDSCOPE 3313 0 3",
+    "MMA1 FDLEVEL 19957 2462 512",
+    "MMA1 FDMEM 50291 4027556 14076",
+    "MMA1 FDAFE 2070 0 832",
+    "MMA1 FDCPU 0 0 1",
+    "MMA1 FDLOSS 0 0 0",
+    "MMA1 FDRUN 6627 928 34534",
+    "MMA1 FDDUCK 0 0",
+    "MMA1 LIVELOW 3 14710 32310",
+    "MMA1 CLOCK 3313 66601 0",
+    "MMA1 GAPS 0 0 3"
+  ],
+  "frames": 3313,
+  "low": [
+    14710,
+    32310
+  ],
+  "cuts": [
+    14800,
+    32460,
+    60720
+  ],
+  "observations": [
+    {
+      "prompt": 1,
+      "start": 2900,
+      "onset": 3084.375,
+      "confidence": 97.72257171232556,
+      "before": 0.0
+    },
+    {
+      "prompt": 2,
+      "start": 14320,
+      "onset": 14499.375,
+      "confidence": 66.15502614490904,
+      "before": 432.5,
+      "electrical": {
+        "version": 1,
+        "status": "already quiet before mute",
+        "transition": null,
+        "upper": null
+      },
+      "overlap": true,
+      "duck": 210.625,
+      "quiet": 210.625,
+      "cut": 300.625
+    },
+    {
+      "prompt": 4,
+      "start": 21100,
+      "onset": 21276.375,
+      "confidence": 137.2197412419778,
+      "before": 0.0
+    },
+    {
+      "prompt": 5,
+      "start": 30980,
+      "onset": 31188.0,
+      "confidence": 65.22005313070396,
+      "before": 537.5,
+      "electrical": {
+        "version": 1,
+        "status": "invalid sequence",
+        "transition": null,
+        "upper": null
+      },
+      "overlap": true,
+      "duck": 1122.0,
+      "quiet": 1122.0,
+      "cut": 1272.0
+    },
+    {
+      "prompt": 6,
+      "start": 39220,
+      "onset": 39388.375,
+      "confidence": 142.47051191791465,
+      "before": 0.0
+    }
+  ],
+  "deployment": "dpl_CW73DqAjcx3Xfzu58rF4Ry9ZL9rE",
+  "previousDeployment": "dpl_AzGvSsxX85EaVvxVAwEhqZdxD7c7",
+  "model": "gpt-live-1.1",
+  "relaySourceDigest": "df509227a04596cd6411717280b20c30940cba35d4a5d7fc7ceba0000f31c987",
+  "hashes": {
+    "meter": "06a07838dd11f629b5039d488d91ce62a8ca1661a4afb28ce24bd657fb32bae0",
+    "history-wifi": "f998395cee9a6f003bfde7cb8c93d32ef35c6ce16b6eb637fb08f1dcee69880b",
+    "reply.s16": "bb04652d29c7426a3b52d2c92004a58b065866cec08a77e33a92aad0f8c6cd10",
+    "telemetry.npz": "32539afa2d57a864049cdb72dd0dbf61fb0ad985e97a23c2409949f5e87a9a4a",
+    "call.py": "8e17c99feab483f3bce6119501f5ac52707b0c0a40dbcebf17653346190bd980",
+    "parity.log": "3bfd9664fabc936821ab02a937f864e47c6e4289e0aaf689129d4314071ba1ec"
+  },
+  "verifiedPlayback": [
+    "1\u20135",
+    "Four",
+    "6\u201311",
+    "Seven",
+    "12\u201324"
+  ],
+  "relayResume": [
+    6,
+    12
+  ],
+  "relayCutNext": [
+    6,
+    12,
+    25
+  ],
+  "unexpectedLocalBlockMs": 60600,
+  "passed": false,
+  "checks": {
+    "zeroUnexpectedCuts": false,
+    "firstStopVerified": false,
+    "secondStopVerified": false,
+    "answers": true,
+    "resumeBoth": true,
+    "through50": false
+  }
+}

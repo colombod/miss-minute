@@ -1,7 +1,8 @@
+import {allow} from './guard.mjs'
 import {createHash, randomUUID, verify} from 'node:crypto'
 
 export type Job = {id:string, phase:'draft'|'queued'|'claimed'|'done'|'unknown'|'cancelled',
-  message:string, at:number, reply?:string}
+  message:string, at:number, reply?:string, bound?:boolean}
 export type Snapshot = {job?:Job, version?:string}
 export interface Mailbox {
   privateRoute:boolean
@@ -15,42 +16,69 @@ export function workerWorkspace(auth:string|null,publicKey:string){
   return sig.toString('base64url')===m[3] && verify(null,Buffer.from(m[1]),publicKey,sig)?m[2]:null
 }
 
-const help='Wrath is the only connected agent. Say Ask Wrath followed by your message, then say Confirm send after the readback. Say Agent status to hear the reply.'
+const help='Wrath is the only connected agent. I can check our latest handoff or prepare a message.'
+// A status inquiry takes precedence over verbs like "ask" or "check".
+// Aliases here are for reads only. They never broaden send authority.
+export function workInquiry(text:string){
+  const cmd=text.toLowerCase().replace(/’/g,"'").replace(/[.,!?:;]+/g,' ').replace(/\s+/g,' ').trim()
+    .replace(/\b(?:w?rath|w?raith|raff?|raph|rat|(?:my |the )?agent)\b/g,'wrath')
+  if(/^(?:what are we waiting (?:on|for)(?: from wrath)?|(?:check )?(?:the )?pending (?:tasks|handoffs)|(?:check )?(?:the )?(?:handoff|message) status)$/.test(cmd))return true
+  if(!/\bwrath\b/.test(cmd))return false
+  const inquiry=cmd.replace(/^(?:please )?ask wrath /,'')
+  if(inquiry!==cmd){
+    if(/^(?:for |to give (?:me |us )?)(?:an? |the )?(?:(?:status|progress|work) )?(?:update|report|status|progress)\b/.test(inquiry))return true
+    if(!/^(?:what|how|where|when|whether|if)\b/.test(inquiry))return false
+    if(/^how (?:it's|it is|things are) going$/.test(inquiry))return true
+  }
+  if(/^(?:please )?(?:tell wrath|message|send|hand off|chiedi a)\b/.test(cmd))return false
+  return /\b(?:work|working|doing|done|waiting|status|progress|updates?|report|news|finished|finish|completed|complete|say|said|reply|replied|respond|responded|answer|answered|heard|back|busy|tasks?|assignments?|handoff|up to|check in|check on|stato|detto)\b/.test(cmd)||
+    /^(?:how(?:'s| is) wrath|where are we with wrath|what about wrath)$/.test(cmd)
+}
 const draftTime=120000, queueTime=600000
 const fresh=(job:Job,ms:number)=>Date.now()-job.at<ms
 
 // Only current press-to-talk transcripts reach this parser. No model output,
 // previous conversation or agent reply can trigger a dispatch.
-export async function route(transcript:string, box:Mailbox):Promise<string|undefined>{
+export type LiveTurn = {
+  source:'mic', heardId?:string, current:()=>boolean,
+  draft:(id:string,message:string)=>void
+}
+export async function route(transcript:string, box:Mailbox, live?:LiveTurn):Promise<string|undefined>{
   const text=transcript.trim().replace(/^(?:hey |hi )?miss minutes?[,!:. ]+/i,'').trim()
   const cmd=text.toLowerCase().replace(/[.,!?:;]+/g,' ').replace(/\s+/g,' ').trim()
   const ask=/^(?:please\s+)?(?:ask|tell|message|send (?:a )?message to|hand off to|chiedi a|di[’']? a|manda un messaggio a)\s+(?:wrath|rath|my agent|the agent|il mio agente)\b[\s,:.\-–—]*(.+)$/is.exec(text)
   const confirm=/^(?:confirm send|send it|confirm send to (?:w?rath|my agent)|conferma invio|invia il messaggio)$/.test(cmd)
   const cancel=/^(?:cancel|cancel (?:the )?(?:handoff|message|draft)|annulla|annulla il messaggio)$/.test(cmd)
-  const statusCmd=cmd.replace(/\b(?:w?rath|raff?|raph|wrath|rat)\b/g,'wrath')
-  const status=/^(?:(?:w?rath|agent) status|(?:check )?(?:w?rath s|w?rath's|handoff|message) status|what did w?rath say|did w?rath (?:answer|reply)|stato (?:di )?w?rath|cosa ha detto w?rath)$/.test(statusCmd)
+  const status=workInquiry(cmd)
   if(!ask&&!confirm&&!cancel&&!status){
     if(/\b(?:hand ?off|agents?|delegate|w?rath)\b/i.test(cmd) &&
        /^(?:who|which|how|what|can |chi |quali |come |hand ?off|ask |message |send |tell |w?rath$)/i.test(cmd))return help
     return
   }
   const {job,version}=await box.load()
+  if(live && (!live.current()||live.source!=='mic'))return
   const update=async(next:Job)=>box.save({job:next,version})
   const active=job?.phase==='queued'&&fresh(job,queueTime)
-  if(ask){
-    if(active||job?.phase==='claimed')return 'There is already a handoff in progress. Say Agent status.'
-    const message=ask[1].trim()
+  if(ask&&!status){
+    if(active||job?.phase==='claimed')return 'Wrath already has a request in progress.'
+    // Normalize the spoken introduction once, before both readback and dispatch.
+    const message=ask[1].trim().replace(/^to (?=reply\b)/i,'')
     if(!/[\p{L}\p{N}]/u.test(message))return help
     if(message.length>220)return 'Please shorten the message for Wrath to 220 characters.'
-    await update({id:randomUUID(),phase:'draft',message,at:Date.now()})
+    const id=randomUUID()
+    await update({id,phase:'draft',message,at:Date.now(),...(live?{bound:true}:{})})
+    live?.draft(id,message)
     return 'Draft to Wrath. '+message+' Say Confirm send, or Cancel.'
   }
   if(confirm){
-    if(active||job?.phase==='claimed')return 'Already submitted. Say Agent status.'
-    if(job?.phase!=='draft'||!fresh(job,draftTime))return 'No current draft. Say Ask Wrath followed by your message.'
+    if(active||job?.phase==='claimed')return 'That request is already in progress.'
+    if(job?.phase!=='draft'||!fresh(job,draftTime))return 'There’s no pending message to send.'
     if(!box.privateRoute)return 'The private link to Wrath is offline. Nothing was sent.'
+    if((live||job.bound)&&!allow(live?.source==='mic',confirm,!!live?.heardId,
+        live?.heardId===job.id, fresh(job,draftTime),box.privateRoute))
+      return 'Please dictate the draft again and wait for the full readback before confirming.'
     await update({...job,phase:'queued',at:Date.now()})
-    return 'Queued for Wrath. Say Agent status in a few seconds.'
+    return 'Queued for Wrath. I’ll let you know when the reply arrives.'
   }
   if(cancel){
     if(job?.phase==='claimed')return 'The worker already picked this up. I cannot stop Wrath from here.'
@@ -58,12 +86,12 @@ export async function route(transcript:string, box:Mailbox):Promise<string|undef
     await update({...job,phase:'cancelled',message:'',at:Date.now()})
     return 'Cancelled before dispatch.'
   }
-  if(!job)return 'No handoff yet. '+help
+  if(!job)return 'I have no work on record for Wrath yet.'
   switch(job.phase){
-    case 'draft':return fresh(job,draftTime)?'Draft for Wrath. '+job.message+' Say Confirm send, or Cancel.':'The draft expired.'
-    case 'queued':return active?'Waiting for the home worker.':'The message expired before pickup.'
-    case 'claimed':return fresh(job,120000)?'The home worker picked it up. No reply yet.':'Delivery is uncertain. I will not resend automatically.'
-    case 'done':return fresh(job,86400000)?'Wrath replied. '+job.reply:'The previous reply expired.'
+    case 'draft':return fresh(job,draftTime)?'The latest request is still a draft. Wrath hasn’t received it.':'I have no current update from Wrath. The last request never reached him.'
+    case 'queued':return active?'Wrath hasn’t picked up the request yet. I’m waiting for a reply.':'The message expired before pickup.'
+    case 'claimed':return fresh(job,120000)?'Wrath picked up the request. I’m waiting for the result.':'Delivery is uncertain. I will not resend automatically.'
+    case 'done':return fresh(job,86400000)?'Wrath last said, “'+job.reply+'”':'I have no current update. The last reply is more than a day old.'
     case 'unknown':return 'I could not verify the reply. I will not resend automatically.'
     case 'cancelled':return 'The message was cancelled.'
   }

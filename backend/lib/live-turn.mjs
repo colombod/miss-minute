@@ -1,0 +1,111 @@
+import {policy} from './voice-policy.mjs'
+import {command} from './review.mjs'
+import {audible} from './guard.mjs'
+
+const normalize=s=>s.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]/gu,'')
+const personal=/\b(remember|recall|forget|profile|preference|favorite|favourite|preferred|saved|my goals?|my name|ricorda\w*|dimentica\w*|preferit\w*|profilo)\b/i
+// Only input transcript events append to a request. Neither agent output,
+// saved conversation nor a delegation's metadata may issue an action.
+export class LiveTurns {
+  generation=0
+  open=true
+  constructor({route,box,consult,review,settle,report,remember,log}) {
+    Object.assign(this,{route,box,consult,review,settle,report,remember,log})
+  }
+  cut(disconnected=false){
+    this.reviewed=undefined
+    if(!disconnected&&this.turn?.key)this.settle?.(this.turn.key)
+    this.generation++
+    this.abort?.abort()
+    this.draft=this.turn=this.delegation=undefined
+  }
+  close(){this.open=false;this.cut(true)}
+  input(delta,at=Date.now()){
+    if(!this.open)return
+    if(!this.turn && !delta.trim())return
+    if(this.turn?.sealed){
+      if(!/[\p{L}\p{N}]/u.test(delta))return
+      if(this.turn.key)this.settle?.(this.turn.key)
+      this.generation++
+      this.abort?.abort()
+      if(this.draft&&!this.draft.heard)this.draft=undefined
+      this.turn=undefined
+    }
+    const turn=this.turn??={text:'',spoken:'',at,delegation:this.delegation}
+    this.delegation=undefined
+    turn.text+=delta
+    turn.at=at
+    if(turn.text.length>4000)this.cut()
+  }
+  delegate(id){
+    if(this.turn&&!this.turn.sealed)this.turn.delegation=id
+    else if(!this.turn)this.delegation=id
+  }
+  output(delta,at=Date.now()){
+    const t=this.turn
+    if(!t)return
+    t.spoken=(t.spoken+delta).slice(-6000)
+    t.lastOutput=at
+    if(this.draft&&!this.draft.heard)this.draft.words+=delta
+  }
+  tick(at,drained){
+    const t=this.turn
+    if(!t)return
+    if(!t.sealed&&at-t.at>=policy.sealMs){
+      t.sealed=true
+      t.pending=true
+      this.fulfill(t).catch(()=>this.log('turn failed')).finally(()=>{t.pending=false})
+    }
+    if(t.sealed&&!t.pending&&drained&&t.lastOutput&&at-t.lastOutput>policy.quietMs){
+      if(this.draft&&!this.draft.heard){
+        const words=normalize(this.draft.words)
+        this.draft.heard=words.includes(normalize(this.draft.message)) &&
+          /confirmsend|confermainvio/.test(words)
+      }
+      if(!t.saved&&t.spoken.trim()){
+        t.saved=true
+        if(t.review&&normalize(t.spoken).includes(normalize(t.phrase)))this.reviewed=t.review
+        if(t.key){this.settle?.(t.key);t.key=undefined}
+        this.remember(t.text.trim(),t.spoken.trim()).catch(()=>this.log('history unavailable'))
+      }
+    }
+  }
+  async fulfill(t){
+    const generation=this.generation
+    const current=()=>audible(this.open,generation,this.generation)
+    const text=t.text.trim()
+    if(!text)return
+    const mic={source:'mic',current,heardId:this.draft?.heard?this.draft.id:undefined,
+      draft:(id,message)=>{if(current())this.draft={id,message,words:'',heard:false}}}
+    let line
+    try{
+      const follow=Date.now()-this.lastWork<60000&&/^(?:anything back yet|any word back|any updates|did (?:he|they) (?:reply|get back to us|finish)|what did (?:he|they) say)[.?!]*$/i.test(text)
+      line=await this.route(follow?'Agent status':text,this.box,mic)
+      if(!current())return
+      if(line){
+        this.lastWork=Date.now()
+        this.log('handoff result')
+      }else if(this.review&&command(text)){
+        const result=await this.review(text,this.reviewed)
+        if(!current())return
+        this.reviewed=undefined
+        t.review=result.review
+        t.phrase=result.phrase
+        line=result.line
+      }else if(t.delegation||personal.test(text)){
+        this.abort=new AbortController()
+        const signal=AbortSignal.any([this.abort.signal,AbortSignal.timeout(24000)])
+        t.key=crypto.randomUUID()
+        line=await this.consult(text,signal,t.key)
+        this.log('eve result')
+      }
+    }catch{
+      line='I could not verify the result. Please check the status before trying again.'
+      this.log('lookup unavailable')
+    }
+    if(!line||!current())return
+    t.spoken=''
+    t.lastOutput=undefined
+    this.report(t.delegation??null,line)
+  }
+}

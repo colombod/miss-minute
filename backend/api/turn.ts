@@ -1,42 +1,12 @@
 import {mailbox} from './wrath.ts'
 import {route} from '../lib/wrath.ts'
 import {reply} from '../lib/realtime.ts'
-import {del,get,put,head,BlobPreconditionFailedError} from '@vercel/blob'
+import {session} from '../lib/store.ts'
+import {collect,respond,command,style} from '../lib/review.mjs'
 import {publicKey} from '../lib/paired.ts'
 import {workspace} from '../lib/access.ts'
 import {handler,type Store} from '../lib/turn.ts'
 
-function session(path:string):Store{
-  let snapshot=""
-  return {
-    async load(){
-      const result=await get(path,{access:'private',useCache:false,headers:{'Accept-Encoding':'identity'}})
-      if(!result)return {turns:[],updated:0}
-      if(result.statusCode!==200)throw Error('session unavailable')
-      snapshot=await new Response(result.stream).text()
-      return {...JSON.parse(snapshot),version:result.blob.etag}
-    },
-    async save({turns,updated,version}){
-      const body=JSON.stringify({turns,updated})
-      try{
-        await put(path,body,{
-        access:'private',addRandomSuffix:false,contentType:'application/json',
-        ...(version?{ifMatch:version}:{allowOverwrite:false})
-        })
-      }catch(err){
-        if(!version||!(err instanceof BlobPreconditionFailedError))throw err
-        // A CDN representation can have a different validator. Fetch the
-        // authoritative ETag FIRST, then compare the fresh snapshot before CAS.
-        const meta=await head(path)
-        const current=await get(path,{access:'private',useCache:false,headers:{'Accept-Encoding':'identity'}})
-        if(!meta.etag||current?.statusCode!==200)throw err
-        if(await new Response(current.stream).text()!==snapshot)throw err
-        await put(path,body,{access:'private',addRandomSuffix:false,contentType:'application/json',ifMatch:meta.etag})
-      }
-    },
-    async reset(){await del(path)}
-  }
-}
 async function run(request:Request){
   const id=workspace(request.headers.get('authorization'),publicKey)
   if(!id)return new Response(null,{status:401,headers:{'Cache-Control':'no-store'}})
@@ -45,6 +15,7 @@ async function run(request:Request){
     if(new URL(request.url).searchParams.get('handoff')==='status'){
       const {job}=await mailbox(id).load()
       return Response.json({agent:'Wrath',phase:job?.phase||'none',
+        draft:job?.phase==='draft'&&Date.now()-job.at<120000?job.message:undefined,
         reply:job?.phase==='done'&&Date.now()-job.at<86400000?job.reply:undefined},
         {headers:{'Cache-Control':'private, no-store'}})
     }
@@ -58,6 +29,10 @@ async function run(request:Request){
       return json({},400)
     try{
       const data=await request.json()
+      if(data.op==='history'){
+        const state=await store.load()
+        return json({style:style(state.journal),history:Date.now()-state.updated<86400000?state.turns:[]})
+      }
       if(data.op==='open'){
         const state=await store.load()
         const upstream=await fetch('https://api.openai.com/v1/realtime/client_secrets',{
@@ -71,11 +46,19 @@ async function run(request:Request){
         return json({value,history:Date.now()-state.updated<86400000?state.turns:[]})
       }
       if(typeof data.user!=='string'||!data.user.trim()||data.user.length>4000)return json({},400)
+      if(data.op==='review'&&command(data.user)){
+        const state=await store.load()
+        const journal=state.journal??={}
+        const result=respond(journal,data.user,data.heard)
+        await store.save(state)
+        return json(result)
+      }
       if(data.op==='route')return json({line:await route(data.user,mailbox(id))})
       if(data.op==='remember'&&typeof data.assistant==='string'&&data.assistant.length<=6000){
         const state=await store.load()
         const history=Date.now()-state.updated<86400000?state.turns:[]
-        await store.save({turns:[...history,{user:data.user,assistant:data.assistant}].slice(-8),
+        collect(state.journal??={},data.user)
+        await store.save({...state,turns:[...history,{user:data.user,assistant:data.assistant}].slice(-8),
           updated:Date.now(),version:state.version})
         return json({ok:true})
       }

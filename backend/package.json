@@ -1,1 +1,33 @@
-{"name":"miss-minute-agent","private":true,"type":"module","engines":{"node":"24.x"},"scripts":{"test":"node --test test/*.test.mjs","start":"node local.mjs"},"dependencies":{"@livekit/rtc-ffi-bindings":"0.15.0","@openai/agents-realtime":"0.23.1","@vercel/blob":"^2.9.0","@vercel/functions":"^3.12.2-snapshot-e19b51547eec","ws":"^8.23.1"},"devDependencies":{"@types/node":"^26.6.11","@types/ws":"^8.18.2","typescript":"^7.0.2"},"overrides":{"zod":"^4.6.6"}}
+{
+  "name": "miss-minute-agent",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x || 26.x"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "node local.mjs",
+    "postinstall": "node lib/build-client.mjs"
+  },
+  "dependencies": {
+    "@livekit/rtc-ffi-bindings": "0.15.0",
+    "@openai/agents-realtime": "0.23.1",
+    "@ricky0123/vad-node": "0.0.3",
+    "@vercel/blob": "^2.9.0",
+    "@vercel/functions": "^3.12.2-snapshot-e19b51547eec",
+    "eve": "1.9.0",
+    "onnxruntime-node": "1.31.1",
+    "openai": "7.71.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "esbuild": "0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
+  }
+}
