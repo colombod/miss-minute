@@ -1,0 +1,148 @@
+[
+  {
+    "name": "aborted opener",
+    "codec": false,
+    "matches": [
+      1
+    ],
+    "confidence": [
+      0.905
+    ]
+  },
+  {
+    "name": "prior badge",
+    "codec": false,
+    "matches": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "confidence": [
+      0.895,
+      0.818,
+      0.908,
+      0.599,
+      0.889
+    ]
+  },
+  {
+    "name": "aborted opener",
+    "codec": true,
+    "matches": [
+      1
+    ],
+    "confidence": [
+      0.904
+    ]
+  },
+  {
+    "name": "prior badge",
+    "codec": true,
+    "matches": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "confidence": [
+      0.895,
+      0.809,
+      0.907,
+      0.664,
+      0.887
+    ]
+  },
+  {
+    "name": "same slot",
+    "codec": true,
+    "matches": [
+      6
+    ],
+    "confidence": [
+      0.99
+    ]
+  },
+  {
+    "name": "same slot",
+    "codec": true,
+    "matches": [
+      4
+    ],
+    "confidence": [
+      0.992
+    ]
+  },
+  {
+    "name": "same slot",
+    "codec": true,
+    "matches": [
+      7
+    ],
+    "confidence": [
+      0.985
+    ]
+  },
+  {
+    "name": "same slot",
+    "codec": true,
+    "matches": [
+      5
+    ],
+    "confidence": [
+      0.991
+    ]
+  },
+  {
+    "name": "same slot",
+    "codec": true,
+    "matches": [
+      3
+    ],
+    "confidence": [
+      0.987
+    ]
+  },
+  {
+    "name": "same slot",
+    "codec": true,
+    "matches": [
+      1
+    ],
+    "confidence": [
+      0.987
+    ]
+  },
+  {
+    "name": "same slot",
+    "codec": true,
+    "matches": [
+      2
+    ],
+    "confidence": [
+      0.987
+    ]
+  },
+  {
+    "name": "silence",
+    "codec": false,
+    "matches": [
+      0
+    ],
+    "confidence": [
+      0
+    ]
+  },
+  {
+    "name": "other speech",
+    "codec": false,
+    "matches": [
+      0
+    ],
+    "confidence": [
+      0.414
+    ]
+  }
+]

@@ -65,6 +65,6 @@ resumes=len(boundaries)==2 and all(i+1==j for i,j in boundaries) and values('che
 answers=[x['key'] for x in audible if not x['key'].isdigit()]==['reply2','reply5'],
 complete=len(audible)==52 and all(x['ratio']>=.9 and x['reference']>=.65 and x['credited']>=7 for x in audible))
 print(checks,boundaries,values('checkpoint'))
-d.update(recognized=server['recognized'],serverTicks=server['tick'],deployment='dpl_Cj11vXYFyEuxVzUiiYPoTFQSfVta',image=hashlib.sha256(Path('.private/pace/sim/build-gate-d/miss-minute-agent.bin').read_bytes()).hexdigest(),prompts=prompts,votes=votes,words=words,events=events,checks=checks,boundaries=boundaries,passed=all(checks.values()),vetoes=sum((r[10]&7)==5 for r in trace))
+d.update(recognized=server['recognized'],serverTicks=server['tick'],deployment=(B/'deployment.txt').read_text().strip(),image=hashlib.sha256(Path('.private/pace/sim/build-gate-d/miss-minute-agent.bin').read_bytes()).hexdigest(),prompts=prompts,votes=votes,words=words,events=events,checks=checks,boundaries=boundaries,passed=all(checks.values()),vetoes=sum((r[10]&7)==5 for r in trace))
 for key in ('DSTART','DEND'):m[key]=m[key][:1]
 (B/'combo-wifi.json').write_text(json.dumps(d,indent=2,allow_nan=False)+'\n')

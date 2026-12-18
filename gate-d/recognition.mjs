@@ -1,3 +1,4 @@
+import {spectralBank} from './spectral.mjs'
 import FFT from 'fft.js'
 import {createHash} from 'node:crypto'
 
@@ -17,7 +18,9 @@ export function recognizer(lines,result,preRollFrames=0){
     }
     return a
   }
-  const bank=starts.map((_,i)=>{
+  const spectral=result.run?.startsWith('combo-')?spectralBank(
+    starts.map((_,i)=>samples(Buffer.from(lines['ask'+(i+1)].pcm,'base64')))):null
+  const bank=spectral?[]:starts.map((_,i)=>{
     const x=samples(Buffer.from(lines['ask'+(i+1)].pcm,'base64'))
     if(mic.length+x.length-1>n)throw Error('Insufficient correlation padding')
     return {f:transform(x),length:x.length}
@@ -36,6 +39,12 @@ export function recognizer(lines,result,preRollFrames=0){
       mic.set(samples(b),size);size+=160
     },
     rank(at,epoch){
+      if(spectral){
+        const decision=spectral(mic.subarray(0,size))
+        result.recognized.push({at,epoch,method:'spectral',...decision,bufferMs:size/8,
+          rms:Math.sqrt(mic.reduce((sum,v)=>sum+v*v,0)/Math.max(size,1))})
+        return decision.match
+      }
       const a=transform(mic)
       const scores=bank.map(({f,length})=>{
         if(size<length)return 0
@@ -54,13 +63,7 @@ export function recognizer(lines,result,preRollFrames=0){
         return corr.at(-1)/Math.max(1e-8,corr[corr.length>>1])
       })
       const confidence=Math.max(...scores),match=scores.indexOf(confidence)+1
-      const entry={at,epoch,match,confidence}
-      if(result.run?.startsWith('combo-')){
-        entry.scores=scores
-        entry.bufferMs=size/8
-        entry.rms=Math.sqrt(mic.reduce((sum,v)=>sum+v*v,0)/Math.max(size,1))
-      }
-      result.recognized.push(entry)
+      result.recognized.push({at,epoch,match,confidence})
       return confidence>=10?match:0
     },
     clear(){mic.fill(0);seen.clear()}
