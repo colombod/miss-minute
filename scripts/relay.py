@@ -78,7 +78,7 @@ def handle(uart,line,respond):
     return playback(uart,tag,reply)
 
 
-def playback(uart,tag,reply):
+def playback(uart,tag,reply,bytes_per_second=48000):
     if not 0<len(reply)<=MAX_REPLY or len(reply)%2:raise ValueError('Bad reply')
     uart.write(b'PLAY %s %d %08x\n'%(tag,len(reply),zlib.crc32(reply)))
     for offset in range(0,len(reply),4096):
@@ -86,7 +86,7 @@ def playback(uart,tag,reply):
             print('Playback transfer interrupted',flush=True)
             return False
         uart.write(reply[offset:offset+4096])
-    print('Reply transferred, %.2f seconds.'%(len(reply)/48000),flush=True)
+    print('Reply transferred, %.2f seconds.'%(len(reply)/bytes_per_second),flush=True)
     return True
 
 

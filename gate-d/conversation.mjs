@@ -1,0 +1,120 @@
+import {EventEmitter} from 'node:events'
+import assert from 'node:assert/strict'
+import {CountProgress} from './lib/count-progress.mjs'
+import {liveConversation} from './lib/live.mjs'
+import {recognizer,starts} from './recognition.mjs'
+
+export function conversation(source,result,restored=0,speech=null){
+const scoped=result.run.startsWith('scoped-')||result.run.startsWith('flow-')
+const count=new CountProgress()
+count.last=restored
+const manifest=JSON.parse(source)
+const recognition=recognizer(manifest,result)
+const clips=new Map()
+for(const [key,value] of Object.entries(manifest)){
+  if(key.startsWith('ask'))continue
+  const raw=Buffer.from(value.pcm,'base64'),padded=Buffer.alloc(Math.ceil(raw.length/960)*960)
+  raw.copy(padded);clips.set(key,padded)
+}
+const sessions=[]
+let tick=0,current,track=null,resume=0,play=null
+const poison=Buffer.alloc(960,77).toString('base64')
+const note=(type,value)=>result.events.push([tick,type,value])
+function create(){
+  track=play=null
+  const ws=Object.assign(new EventEmitter(),{socket:new EventEmitter(),close(){}})
+  ws.id=sessions.length
+  sessions.push(ws)
+  current=ws
+  ws.emitDelta=(kind,delta)=>ws.emit('event',{type:'session.'+kind,delta})
+  ws.send=message=>{
+    if(message.type==='session.input_audio.append'){
+      assert.equal(ws,current)
+      recognition.append(Buffer.from(message.audio,'base64'))
+    }
+    if(message.type==='session.instructions.append'){
+      const m=/\. Say (\d+) first,/.exec(message.content)
+      if(m){resume=Number(m[1]);note('checkpoint',resume)}
+    }
+  }
+  note('epoch',ws.id)
+  queueMicrotask(()=>ws.emitDelta('started'))
+  return ws
+}
+const agent=liveConversation({count,scoped,adaptive:true,duplex:true,lab:true,create,
+  send:async()=>({}),route:async()=>undefined,box:{},id:'local-only',
+  log:s=>{if(s.startsWith('cut estimate'))note('estimate',s)}})
+function request(i){
+  assert(i>=1&&i<=7)
+  const prompt=manifest['ask'+i].text
+  resume=0
+  current.emitDelta('input_transcript.delta',prompt)
+  note('input',i)
+  if(speech&&(i===1||i===4)){
+    // Fixed 9 s uninterrupted passages. Only the simulated provider changes.
+    const first=i===1?65:414
+    track=null
+    play={audio:speech.subarray(first*960,(first+450)*960),offset:0}
+    assert.equal(play.audio.length,450*960)
+    note('passage',first)
+  }else if([1,4,6].includes(i)){
+    const start=i===1?1:resume
+    assert(start>=1&&start<=50,'Missing live playback checkpoint')
+    track={next:start,at:tick}
+  }else{
+    track=null
+    startWord('reply'+i)
+  }
+}
+function startWord(key){
+  const audio=clips.get(key)
+  assert(audio)
+  current.emitDelta('output_transcript.delta',manifest[key].text+' ')
+  note('word',key)
+  play={audio,offset:0}
+}
+function advance(){
+  // Retired providers keep emitting deliberately invalid audio and text.
+  for(const old of sessions.slice(0,-1)){
+    old.emitDelta('input_transcript.delta','late')
+    old.emitDelta('output_audio.delta',poison)
+    result.late++
+  }
+  if(track&&tick===track.at){
+    startWord(String(track.next++))
+    track.at+=50
+    if(track.next>50)track=null
+  }
+  if(play){
+    current.emitDelta('output_audio.delta',play.audio.subarray(play.offset,play.offset+960).toString('base64'))
+    play.offset+=960
+    if(play.offset===play.audio.length)play=null
+  }
+}
+
+return {
+  step(...args){
+    const at=tick*20-3540
+    const windows=scoped?[2400,12360,23880,33840,40500]:restored?[2400,60000]:result.run.startsWith('resume-')?starts.slice(0,5):starts
+    if(windows.includes(at)){
+      const answer=recognition.rank(at,current.id)
+      if(answer)request(answer)
+    }
+    advance()
+    if(scoped&&args[3]===1)note('request',args[2]>>>1)
+    const out=agent.step(...args)
+    if(scoped&&(out[0]&64))note('start',current.id)
+    if(out[0]&8)note('cut',current.id)
+    if(out[0]&1){
+      let sum=0
+      for(let i=0;i<960;i+=2)sum+=out[1].readInt16LE(i)
+      assert(Math.abs(sum)<480*1300,'Stale provider output')
+    }
+    tick++
+    return out
+  },
+  checkpoint:()=>count.last,
+  classified:agent.classified,
+  async close(){recognition.clear();await agent.close()}
+}
+}

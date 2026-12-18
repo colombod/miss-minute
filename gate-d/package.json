@@ -1,0 +1,1 @@
+{"name":"miss-minute-gate-d","private":true,"type":"module","engines":{"node":"24.x"},"dependencies":{"@vercel/blob":"2.9.0","ws":"8.23.1","@ricky0123/vad-node":"0.0.3","onnxruntime-node":"1.31.1","fft.js":"4.0.4"}}
