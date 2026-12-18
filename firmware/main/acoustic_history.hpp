@@ -1,6 +1,7 @@
 #pragma once
 #include "turn-guard/temporal.hpp"
 #include <array>
+#include "pace_commit.hpp"
 #include <cstring>
 
 // Single owner: the inference worker. No allocation, waiting or network I/O.
@@ -8,23 +9,26 @@
 namespace acoustic {
 struct History {
     static constexpr int block=480, size=3*block;
+    PaceCommit provisional;
     float residual[size]{}, centered[size]{};
     int16_t reference[size]{};
     float energy[3]{}, mic[3]{};
     std::array<uint32_t,18> ratios{};
     uint64_t owner=0;
     unsigned depth=0, frames=0;
-    uint8_t last=0; // 1 allowed, 2 tracking, 3 harmonic, 4 transient. +8 novel, +16 searched.
+    uint8_t last=0; // 1 allowed, 2 tracking, 3 harmonic, 4 transient, 5 speaker distortion. +8 novel, +16 searched.
 
     void reset(){owner=depth=frames=last=0;}
     void beginFrame(){
         last=0;
+        provisional.advance();
         if(frames<3)++frames;
         std::memmove(residual,residual+block,2*block*sizeof(float));
         std::memmove(reference,reference+block,2*block*sizeof(int16_t));
         for(auto p:{energy,mic}){p[0]=p[1];p[1]=p[2];p[2]=0;}
     }
     void tap(int i,float delayed,float error,int16_t ref){
+        provisional.predicted[2*block+i]=delayed-error;
         residual[2*block+i]=error;
         reference[2*block+i]=ref;
         energy[2]+=error*error;
@@ -85,6 +89,7 @@ struct History {
             moderate+=2*energy[i]<mic[i];
             sum+=energy[i];peak=std::max(peak,energy[i]);
         }
+        if(fresh && strong==3 && provisional.follows(residual))return 5;
         if(strong>=2)return fresh?1:2;
         const bool impulse=sum>0 && 10*peak>=9*sum;
         if(!impulse && (moderate<2 || fresh))return 1;

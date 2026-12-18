@@ -42,3 +42,27 @@ int main(){
     h.step(guard,0,0,{},decision);
     assert(h.depth==0 && !h.novel());
 }
+
+// A nonlinear speaker residual must not latch a mute. A subsequent
+// independent proposal on the same reply remains eligible.
+struct PaceRegression {
+    PaceRegression(){
+        acoustic::History h;
+        unsigned seed=1;
+        for(int frame=0;frame<3;++frame){
+            h.beginFrame();
+            for(int i=0;i<480;++i){
+                seed=1664525u*seed+1013904223u;
+                float p=float(int(seed>>24)-128);
+                float e=.1f*p+.001f*p*p;
+                h.tap(i,p+e,e,0);
+            }
+        }
+        assert(h.screen(true)==5);
+        for(int frame=0;frame<3;++frame){
+            h.beginFrame();
+            for(int i=0;i<480;++i)h.tap(i,500,500,0);
+        }
+        assert(h.screen(true)==1);
+    }
+} paceRegression;

@@ -1,0 +1,27 @@
+{
+  "summary": {
+    "tracks": 90,
+    "frames": 37003,
+    "controls": 44,
+    "false": 0,
+    "timely": 73,
+    "events": 78
+  },
+  "lost": [],
+  "changed": [],
+  "pairedCuts": [
+    [
+      2,
+      25920
+    ]
+  ],
+  "pairedVeto": [
+    16220
+  ],
+  "passed": true,
+  "source": {
+    "acoustic_history.hpp": "4cd08171d6ea0aa56a5576d98cd4b0f1ea622129a309a0cbd8029bdce9450cdc",
+    "pace_commit.hpp": "19fe0d53380090857cb4789be9c2daad361c4aefd0d5068327f8b3f64346ed52",
+    "paired-intent/weights.hpp": "7cadfb4b9f83eccc147a9aeac4a28c07c01e1924a45bb0f2df2b2f24c68a7dc1"
+  }
+}
