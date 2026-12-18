@@ -54,7 +54,13 @@ export function recognizer(lines,result,preRollFrames=0){
         return corr.at(-1)/Math.max(1e-8,corr[corr.length>>1])
       })
       const confidence=Math.max(...scores),match=scores.indexOf(confidence)+1
-      result.recognized.push({at,epoch,match,confidence})
+      const entry={at,epoch,match,confidence}
+      if(result.run?.startsWith('combo-')){
+        entry.scores=scores
+        entry.bufferMs=size/8
+        entry.rms=Math.sqrt(mic.reduce((sum,v)=>sum+v*v,0)/Math.max(size,1))
+      }
+      result.recognized.push(entry)
       return confidence>=10?match:0
     },
     clear(){mic.fill(0);seen.clear()}

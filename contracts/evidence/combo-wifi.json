@@ -1,0 +1,192 @@
+{
+  "run": "combo-c9cf287d",
+  "triggers": {},
+  "metrics": {
+    "DSTART": [
+      5400
+    ],
+    "HISTCPU": [
+      4123991,
+      140183,
+      81390
+    ],
+    "HISTTIME": [
+      5535067,
+      65667,
+      17
+    ],
+    "HISTMEM": [
+      16779,
+      3227148,
+      0
+    ],
+    "STACKS": [
+      3292,
+      3312,
+      3188
+    ],
+    "REQUESTS": [
+      0,
+      0,
+      0
+    ],
+    "STRACE": [
+      511,
+      3837337858
+    ],
+    "MUTES": [
+      0,
+      0,
+      0
+    ],
+    "FDSCOPE": [
+      511,
+      0,
+      0
+    ],
+    "FDLEVEL": [
+      3198,
+      14,
+      512
+    ],
+    "FDMEM": [
+      52659,
+      4022612,
+      14332
+    ],
+    "FDAFE": [
+      319,
+      0,
+      832
+    ],
+    "FDCPU": [
+      0,
+      0,
+      1
+    ],
+    "FDLOSS": [
+      0,
+      0,
+      0
+    ],
+    "FDRUN": [
+      1023,
+      0,
+      31814
+    ],
+    "FDDUCK": [
+      0,
+      0
+    ],
+    "ROOMTIME": [
+      10301,
+      0,
+      0
+    ],
+    "ROOMCLIP": [
+      0,
+      0,
+      0
+    ],
+    "ROOMELF": "66b96380",
+    "FDRADIO": [
+      56,
+      6,
+      1
+    ],
+    "ROOMCAUSE": [
+      0,
+      0,
+      0
+    ],
+    "DLINK": [
+      292,
+      234,
+      67
+    ],
+    "DQOS": [
+      1
+    ],
+    "DCOUNTS": [
+      510,
+      0,
+      1
+    ],
+    "CLOCK": [
+      510,
+      10301,
+      0
+    ],
+    "GAPS": [
+      0,
+      0,
+      0
+    ],
+    "ROOMVOL": [
+      80,
+      80
+    ],
+    "DEND": [
+      0
+    ],
+    "ROOM": [
+      5400
+    ],
+    "ROOMEND": [
+      510,
+      0,
+      0
+    ]
+  },
+  "recognized": [
+    {
+      "at": 2400,
+      "epoch": 0,
+      "match": 6,
+      "confidence": 13.540662235444612
+    }
+  ],
+  "serverTicks": 297,
+  "deployment": "dpl_Cj11vXYFyEuxVzUiiYPoTFQSfVta",
+  "image": "8d6a375d0c768e4d2161ad61df87eb763fd186708a589adbc2e8da9e683a50dd",
+  "prompts": [
+    {
+      "at": 2400,
+      "launch": 2400,
+      "onset": 2807.375,
+      "confidence": 89.94426551018894
+    }
+  ],
+  "votes": [],
+  "words": [],
+  "events": [
+    [
+      0,
+      "epoch",
+      0
+    ],
+    [
+      297,
+      "input",
+      6
+    ]
+  ],
+  "checks": {
+    "noRejectedResume": true,
+    "sustained": false,
+    "expected": false,
+    "health": false,
+    "trace": false,
+    "prompts": false,
+    "stops": false,
+    "ownership": false,
+    "cuts": false,
+    "count": false,
+    "resumes": false,
+    "answers": false,
+    "complete": false
+  },
+  "boundaries": [],
+  "passed": false,
+  "vetoes": 0
+}

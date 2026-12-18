@@ -62,6 +62,12 @@ function request(i){
     note('passage',first)
   }else if([1,4,6].includes(i)){
     const start=i===1?1:resume
+    if(combo&&!(start>=1&&start<=50)){
+      // Invalid recognition must fail scoring without killing the transport.
+      // Never substitute the expected prompt or manufacture a checkpoint.
+      note('rejected-resume',i)
+      return
+    }
     assert(start>=1&&start<=50,'Missing live playback checkpoint')
     track={next:start,at:tick}
   }else{

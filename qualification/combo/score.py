@@ -25,6 +25,7 @@ with tempfile.TemporaryDirectory() as tmp:
     trig=d['triggers'].get(str(at))
     if scheduled and not trig:continue
     launch=trig['launchMs'] if trig else at
+    if launch>=20*m['DCOUNTS'][0]:continue
     onset,confidence=w.correlate(rows['mic'].ravel().astype(float)[launch*8:launch*8+len(clip)//3+8000],clip[::3].astype(float))
     onset+=launch
     p=dict(at=at,launch=launch,onset=onset,confidence=confidence)
@@ -51,7 +52,7 @@ for t,kind,value in events:
     left=[int(x['key']) for x in audible if x['key'].isdigit() and x['start']<t]
     right=[int(x['key']) for x in audible if x['key'].isdigit() and x['start']>t]
     if left and right:boundaries.append([left[-1],right[0]])
-checks=dict(sustained=assess(dict(prompts=prompts),rows,trace,events,B),
+checks=dict(noRejectedResume=not values('rejected-resume'),sustained=assess(dict(prompts=prompts),rows,trace,events,B),
 expected=boundaries==[[6,7],[12,13]] and values('passage')==[345,694],
 health=m['DEND'][0]==1 and m['FDLOSS']==[0,0,0] and m['FDSCOPE'][1]==0 and m['FDAFE'][1]==0 and m['ROOMCLIP']==[0,0,0] and m['ROOMVOL']==[80,80] and min(m['STACKS'])>=1024,
 trace=len(trace)==5400 and all(r[0]==20*(i+1) and r[1]>=r[0] for i,r in enumerate(trace)),
@@ -62,8 +63,8 @@ cuts=server['cut']==len(values('cut'))==m['FDSCOPE'][2]==sum(bool(x) for x in m[
 count=[int(x['key']) for x in audible if x['key'].isdigit()]==list(range(1,51)),
 resumes=len(boundaries)==2 and all(i+1==j for i,j in boundaries) and values('checkpoint')==[j for i,j in boundaries],
 answers=[x['key'] for x in audible if not x['key'].isdigit()]==['reply2','reply5'],
-complete=all(x['ratio']>=.9 and x['reference']>=.65 and x['credited']>=7 for x in audible))
+complete=len(audible)==52 and all(x['ratio']>=.9 and x['reference']>=.65 and x['credited']>=7 for x in audible))
 print(checks,boundaries,values('checkpoint'))
-d.update(deployment='dpl_Cj11vXYFyEuxVzUiiYPoTFQSfVta',image=hashlib.sha256(Path('.private/pace/sim/build-gate-d/miss-minute-agent.bin').read_bytes()).hexdigest(),prompts=prompts,votes=votes,words=words,events=events,checks=checks,boundaries=boundaries,passed=all(checks.values()),vetoes=sum((r[10]&7)==5 for r in trace))
+d.update(recognized=server['recognized'],serverTicks=server['tick'],deployment='dpl_Cj11vXYFyEuxVzUiiYPoTFQSfVta',image=hashlib.sha256(Path('.private/pace/sim/build-gate-d/miss-minute-agent.bin').read_bytes()).hexdigest(),prompts=prompts,votes=votes,words=words,events=events,checks=checks,boundaries=boundaries,passed=all(checks.values()),vetoes=sum((r[10]&7)==5 for r in trace))
 for key in ('DSTART','DEND'):m[key]=m[key][:1]
 (B/'combo-wifi.json').write_text(json.dumps(d,indent=2,allow_nan=False)+'\n')
