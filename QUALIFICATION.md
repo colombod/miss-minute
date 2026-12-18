@@ -21,3 +21,7 @@ The fixed-clock Wi-Fi test passed with two continuous passages. The detector mat
 The December 18 deployment answered both questions and resumed at 6 and 12. It cut off at 24 without a prompt. The second local mute took 1,122 ms. The production firmware SHA-256 is f998395cee9a6f003bfde7cb8c93d32ef35c6ce16b6eb637fb08f1dcee69880b. This version is **not qualified** for the hands-free interruption requirement.
 
 The diagnostic delta from the release is in qualification/meter.patch. The original host script is preserved as qualification/live_call.py. The script depends on a privately provisioned badge and audio fixtures. The --once argument makes a paid call. Diagnostic capture preserved the speaker reference, but discarded raw mic audio, so the final interruption cannot be attributed conclusively.
+
+## Repeatable local checks
+
+With Lean 4.36, Node 24 or 26 and a C++17 compiler installed, run `npm ci --prefix backend` then `sh qualification/check.sh` from the repository root. Set LEAN to an absolute executable path if needed. This runs the eight proofs, host C++ checks, diagnostic patch check, TypeScript checks and 45 local relay tests. It requires no badge or API key. It does not replay the private recordings, build the ESP32 image or initiate a call.
