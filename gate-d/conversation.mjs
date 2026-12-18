@@ -5,7 +5,7 @@ import {liveConversation} from './lib/live.mjs'
 import {recognizer,starts} from './recognition.mjs'
 
 export function conversation(source,result,restored=0,speech=null){
-const scoped=result.run.startsWith('scoped-')||result.run.startsWith('flow-')
+const scoped=result.run.startsWith('pace-')||result.run.startsWith('scoped-')||result.run.startsWith('flow-')
 const count=new CountProgress()
 count.last=restored
 const manifest=JSON.parse(source)

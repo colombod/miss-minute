@@ -30,11 +30,11 @@ server.on('upgrade',async(req,socket,head)=>{
   const h=req.headers
   let run=h['x-minute-run']
   if(run==='battery')run='battery-'+randomBytes(4).toString('hex')
-  if(!/^(flow|scoped|ping|battery|a65|a72|a80|speech|noise|session|slow50|slow100|slow200|jitter|stall|tap|drop|repeat|outage|resume)-[a-f0-9]{8}$/.test(run)||
+  if(!/^(pace|flow|scoped|ping|battery|a65|a72|a80|speech|noise|session|slow50|slow100|slow200|jitter|stall|tap|drop|repeat|outage|resume)-[a-f0-9]{8}$/.test(run)||
     h['x-minute-codec']!=='ima3'||h['x-minute-audio']!=='fd1'||h['x-minute-sparse']!=='1'||
     h['x-minute-buffer']!=='adaptive'||!/^[012]$/.test(h['x-minute-epoch']??'0'))return refuse(socket,'400 Invalid')
   const mode=run.split('-')[0],epoch=Number(h['x-minute-epoch']||0)
-  const scoped=mode==='scoped'||mode==='flow'
+  const scoped=mode==='pace'||mode==='scoped'||mode==='flow'
   if(scoped&&h['x-minute-scope']!=='1')return refuse(socket,'400 Missing scope')
   const scripted=scoped||mode==='session'||mode==='resume'
   try{
@@ -116,7 +116,7 @@ server.on('upgrade',async(req,socket,head)=>{
             pending.add(t)
           }else send()
           await agent.classified()
-          if(scoped&&tick===2370)await save()
+          if(scoped&&tick===(mode==='pace'?5370:2370))await save()
           if(scripted&&tick===5880)void save()
         }
         if(!order.submit(3,batch,()=>ws.close(1011)))ws.close(1013)

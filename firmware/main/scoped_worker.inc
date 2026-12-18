@@ -13,7 +13,7 @@ struct ScopedWorker {
     unsigned processed=0,lost=0,requests=0;
 #if defined(MINUTE_GATE_D) || defined(MINUTE_SHADOW)
     std::atomic<unsigned> samples10{0};
-    static constexpr unsigned capacity=2400;
+    static constexpr unsigned capacity=5400;
     ScopeTrace *trace=nullptr;
     unsigned rxStack=0,txStack=0,workerStack=0,sentAt[3]{};
     std::atomic<unsigned> sequence{0};

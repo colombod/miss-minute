@@ -38,7 +38,7 @@ def ready(w):
 def read_trace(w,values):
     import zlib,struct
     size=int(values[0])
-    require(0<size<=2400*32 and size%32==0,'Trace length')
+    require(0<size<=5400*32 and size%32==0,'Trace length')
     raw=w.read(size)
     require(len(raw)==size and zlib.crc32(raw)==int(values[1],16),'Trace CRC')
     return list(struct.iter_unpack('<6If4B',raw))
@@ -53,13 +53,14 @@ def collect(w,boot,run,ticks,gain,plan,trace=None,active_triggers=None,*,timed=F
         pending={c.STARTS[1]:597+10,c.STARTS[4]:1671+10}
         if run.startswith('session-'):pending[c.KNOCK]=2952+6
     if active_triggers is not None:
-        require(run.startswith(('flow-','scoped-')) and not active_triggers,'Invalid active trial')
+        require(run.startswith(('flow-','scoped-','pace-')) and not active_triggers,'Invalid active trial')
         # Count cadence is 50 frames. Anchor the first prompt on the
         # preceding word to allow for Mac playback startup (~200 ms).
         pending={c.STARTS[1]:551,c.STARTS[4]:1676}
     if run.startswith('flow-'):
         require(active_triggers is not None,'Missing flow triggers')
         pending={c.STARTS[1]:617,c.STARTS[4]:1691}
+    if run.startswith('pace-'):pending={12360:551,33840:1625}
     if timed:
         require(run.startswith('flow-') and ticks==2400,'Unexpected timed test')
         pending={12360:300,33840:1374}
@@ -91,7 +92,7 @@ def collect(w,boot,run,ticks,gain,plan,trace=None,active_triggers=None,*,timed=F
                     due[at]=seq
                 if at not in due:
                     played=rows['played'][seq-3:seq]
-                    if run.startswith('flow-') and target not in played:
+                    if run.startswith(('flow-','pace-')) and target not in played:
                         # If a cut skipped this marker, never transfer a prompt
                         # to a later passage. Continue draining USB to restore safely.
                         if max(played)>target:
@@ -103,7 +104,7 @@ def collect(w,boot,run,ticks,gain,plan,trace=None,active_triggers=None,*,timed=F
                     anchor=seq-2+int(hits[0])
                     due[at]=anchor
                     if active_triggers is not None:
-                        due[at]+=47 if at==c.STARTS[1] and not run.startswith('flow-') else 0
+                        due[at]+=47 if at==c.STARTS[1] and not run.startswith(('flow-','pace-')) else 0
                         active_triggers[at]=dict(anchorMs=anchor*20,sequence=int(rows['played'][anchor-1]))
                 if seq>=due[at]:
                     if active_triggers is not None:active_triggers[at]['launchMs']=seq*20
@@ -118,7 +119,7 @@ def collect(w,boot,run,ticks,gain,plan,trace=None,active_triggers=None,*,timed=F
                 pending[c.KNOCK]=1097+6
                 for at,target in [(c.STARTS[5],2400),(c.STARTS[6],60000)]:
                     plan[seq*20+target]=plan[at]
-            held=[c.STARTS[1],c.STARTS[4],c.KNOCK] if run.startswith(('session-','scoped-','flow-')) else []
+            held=[c.STARTS[1],c.STARTS[4],c.KNOCK] if run.startswith(('session-','scoped-','flow-','pace-')) else []
             if run.startswith('resume-'):held=[c.STARTS[1],c.STARTS[4],c.STARTS[5],c.STARTS[6],c.KNOCK]
             if seq*20 in plan and seq*20 not in held:
                 players.append(subprocess.Popen(['afplay',str(plan[seq*20][1])]))
