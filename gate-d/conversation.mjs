@@ -6,11 +6,13 @@ import {liveConversation} from './lib/live.mjs'
 import {recognizer,starts} from './recognition.mjs'
 
 export function conversation(source,result,restored=0,speech=null){
-const scoped=result.run.startsWith('pace-')||result.run.startsWith('scoped-')||result.run.startsWith('flow-')
+const combo=result.run.startsWith('combo-')
+const passages=new Map(combo?[[7,345],[13,694]]:[])
+const scoped=combo||result.run.startsWith('pace-')||result.run.startsWith('scoped-')||result.run.startsWith('flow-')
 const count=new CountProgress()
 count.last=restored
 const manifest=JSON.parse(source)
-const recognition=recognizer(manifest,result,result.run.startsWith('pace-')?policy.duplexPreRoll:0)
+const recognition=recognizer(manifest,result,(combo||result.run.startsWith('pace-'))?policy.duplexPreRoll:0)
 const clips=new Map()
 for(const [key,value] of Object.entries(manifest)){
   if(key.startsWith('ask'))continue
@@ -51,7 +53,7 @@ function request(i){
   resume=0
   current.emitDelta('input_transcript.delta',prompt)
   note('input',i)
-  if(speech&&(i===1||i===4)){
+  if(!combo&&speech&&(i===1||i===4)){
     // Fixed 9 s uninterrupted passages. Only the simulated provider changes.
     const first=i===1?65:414
     track=null
@@ -82,9 +84,21 @@ function advance(){
     result.late++
   }
   if(track&&tick===track.at){
-    startWord(String(track.next++))
-    track.at+=50
-    if(track.next>50)track=null
+    // Keep the response open with sustained audio after the completed
+    // word. Emit no additional number or checkpoint during the passage.
+    if(passages.has(track.next)){
+      const first=passages.get(track.next)
+      passages.delete(track.next)
+      assert(!play)
+      play={audio:speech.subarray(first*960,(first+150)*960),offset:0}
+      assert.equal(play.audio.length,150*960)
+      note('passage',first)
+      track.at+=150
+    }else{
+      startWord(String(track.next++))
+      track.at+=50
+      if(track.next>50)track=null
+    }
   }
   if(play){
     current.emitDelta('output_audio.delta',play.audio.subarray(play.offset,play.offset+960).toString('base64'))
@@ -96,7 +110,7 @@ function advance(){
 return {
   step(...args){
     const at=tick*20-3540
-    const windows=scoped?[2400,12360,23880,33840,40500]:restored?[2400,60000]:result.run.startsWith('resume-')?starts.slice(0,5):starts
+    const windows=combo?[2400,13800,23880,35280,42000]:scoped?[2400,12360,23880,33840,40500]:restored?[2400,60000]:result.run.startsWith('resume-')?starts.slice(0,5):starts
     if(windows.includes(at)){
       const answer=recognition.rank(at,current.id)
       if(answer)request(answer)
