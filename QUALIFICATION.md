@@ -69,3 +69,17 @@ Offline Whisper small transcription of the electrical speaker reference yielded 
 Run qualification/score_live.py with the private capture directory to regenerate the electrical checks. The detector was unchanged. Do not equate the preceding simulator pass with live acceptance.
 
 The normal build b95be51134ab was installed after measurement. App readback matched, protected regions stayed unchanged and the badge responded with its saved volume 100. The previous release f998395cee9a remains available locally for rollback. The Mac returned to 50% muted. The installed build is experimental.
+
+## Automatic recovery of a quiet interruption
+
+**Recovery passed. The combined latency qualification remains open.** [Physical Wi-Fi report](contracts/evidence/recover-wifi.json) · [Receipt audit](contracts/evidence/recover-receipts.json) · [Decision model](contracts/Provisional.lean)
+
+Revision 718431f was staged on the isolated simulator dpl_7xdc7dNMrjhE2MvFEGZpWgir66gc with all paid providers removed. The production relay was unchanged. No detector, weights, thresholds or firmware sources changed. A scoped vote still immediately flushes badge playback. The relay holds the current reply for at most 40 incoming 20 ms frames, retaining pre-roll and uncredited audio. Existing Silero onset confirmation switches to the new turn. Silence restarts buffered playback with a new response ID on the same upstream connection. This can cause a pause. A short utterance that ends before the post-mute detector confirms it can be missed. Independent room speech may still confirm an interruption.
+
+The Lean model checks expiry, speech priority, explicit cancellation, stale ownership and a decreasing quiet wait. It does not prove speech classification, network timing or the implementation. All ten Lean files, the C++ checks and 47 backend tests passed. The offline checks used 30 and 76 frames of lag. Each held the same provider for the injected fault and verified the received PCM for 45 through 50 against the source clips.
+
+In the 108-second physical run, the simulator injected one scoped interruption request on the next tick after receipt of 44. This tests recovery from the decision, without attempting to recreate the unknown sound that caused the previous false trigger. The badge received the flush over Wi-Fi. The relay resumed after 800 ms and replayed the pending interval of 39 frames. There were 2,060 ms between the last voiced receipt for 44 and the first for 45. Each voiced frame of 44 through 50 had one receipt. No new prompt or provider session occurred after the fault. The badge played 1 through 50 in order, answered Four and Seven days, and resumed correctly at 7 and 13. Zero gaps or lost frames. Two real badge votes and one injected flush.
+
+The first stop upper bound was 123.75 ms. The second mute command occurred after 95.25 ms but the electrical reference was below the pre-mute threshold. The strict stop check failed. The original qualification result is retained. No retest or tuning followed.
+
+For offline reproduction, use qualification/recover in ignored private staging with the same dependencies as qualification/combo. Run check.mjs, then preflight.py with a mocked serial port. After a controlled capture, score.py uses deployment.txt and the private measurement files. audit.py independently checks the order and uniqueness of voiced receipts. Keep the fixture recordings, credential material and flash backups private.

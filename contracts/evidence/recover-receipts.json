@@ -1,0 +1,51 @@
+{
+  "run": "recover-266c2e6b",
+  "receiptTickMs": 20,
+  "fault": 3892,
+  "resume": 3932,
+  "receiptIntervalMs": 2060,
+  "words": [
+    {
+      "number": 44,
+      "voicedFrames": 23,
+      "firstReceipt": 3869,
+      "lastReceipt": 3891
+    },
+    {
+      "number": 45,
+      "voicedFrames": 23,
+      "firstReceipt": 3994,
+      "lastReceipt": 4016
+    },
+    {
+      "number": 46,
+      "voicedFrames": 23,
+      "firstReceipt": 4056,
+      "lastReceipt": 4078
+    },
+    {
+      "number": 47,
+      "voicedFrames": 23,
+      "firstReceipt": 4093,
+      "lastReceipt": 4115
+    },
+    {
+      "number": 48,
+      "voicedFrames": 22,
+      "firstReceipt": 4148,
+      "lastReceipt": 4170
+    },
+    {
+      "number": 49,
+      "voicedFrames": 23,
+      "firstReceipt": 4192,
+      "lastReceipt": 4214
+    },
+    {
+      "number": 50,
+      "voicedFrames": 22,
+      "firstReceipt": 4246,
+      "lastReceipt": 4268
+    }
+  ]
+}
