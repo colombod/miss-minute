@@ -4,7 +4,7 @@ sys.path.insert(1,'scripts')
 import gate_d as g
 import scoped_wifi_trial as w
 import numpy as np
-B=Path('.private/pace-wifi')
+B=Path(__file__).parent
 load=lambda f:json.loads((B/f).read_text())
 d=load('metrics.json')
 m=d['metrics']
@@ -16,7 +16,7 @@ events=server['events']
 with tempfile.TemporaryDirectory() as tmp:
  s=g.c.Session(Path('.private/gate-c-voice'),Path(tmp),physical=False)
  plan={t:s.plan[t] for t in (2400,12360,23880,33840)}
- plan[40500]=s.plan[38240]
+ plan[40500]=s.plan[g.c.STARTS[5]]
  # Locate each question using actual launch clock. No onset credited for a skipped launch.
  prompts=[]
  for at,(clip,_) in plan.items():
@@ -63,4 +63,4 @@ complete=all(x['ratio']>=.9 and x['reference']>=.65 and x['credited']>=7 for x i
 print(checks,boundaries,values('checkpoint'))
 d.update(deployment='dpl_6dJBTb4Q1o8DNALHmuzXiReKFk9S',image=hashlib.sha256(Path('.private/pace/sim/build-gate-d/miss-minute-agent.bin').read_bytes()).hexdigest(),prompts=prompts,votes=votes,words=words,events=events,checks=checks,boundaries=boundaries,passed=all(checks.values()),vetoes=sum((r[10]&7)==5 for r in trace))
 for key in ('DSTART','DEND'):m[key]=m[key][:1]
-Path('.private/checkpoints/contracts/evidence/pace-wifi.json').write_text(json.dumps(d,indent=2,allow_nan=False)+'\n')
+(B/'pace-wifi.json').write_text(json.dumps(d,indent=2,allow_nan=False)+'\n')

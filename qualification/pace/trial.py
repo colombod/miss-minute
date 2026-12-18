@@ -11,7 +11,7 @@ trace=[];triggers={}
 with tempfile.TemporaryDirectory() as tmp,g.open_badge() as port:
  s=g.c.Session(Path('.private/gate-c-voice'),Path(tmp),physical=False)
  plan={t:s.plan[t] for t in (2400,12360,23880,33840)}
- plan[40500]=s.plan[38240]
+ plan[40500]=s.plan[g.c.STARTS[5]]
  boot=g.ready(port)
  with (B/'series.started').open('x') as out:out.write(run)
  print('WiFi ready',run,flush=True)
