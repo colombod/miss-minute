@@ -59,11 +59,14 @@ esp_err_t open_codecs(uint32_t rate, bool capture)
         result = codec_result(esp_codec_dev_open(active_microphone, &fs));
     }
     if (result == ESP_OK) result = codec_result(esp_codec_dev_set_out_vol(speaker, volume.load()));
-    if (result == ESP_OK && capture) result = codec_result(esp_codec_dev_set_in_gain(active_microphone,
-        owner.load()==BSP_EXTRA_AUDIO_OWNER_RECORDER ? 24.0f : 30.0f));
+    // On the 1.85B at speaker volume 80, 30 dB clipped both microphones.
+    // 24 dB on MIC1/2 and the MIC3 DAC reference passed the gain comparison.
+    // Recorder gain stays unchanged. See contracts/evidence.md.
+    if (result == ESP_OK && capture)
+        result = codec_result(esp_codec_dev_set_in_gain(active_microphone, 24.0f));
     if (result == ESP_OK && aec) {
         result = codec_result(esp_codec_dev_set_in_channel_gain(
-            active_microphone, ESP_CODEC_DEV_MAKE_CHANNEL_MASK(2), 0.0f));
+            active_microphone, ESP_CODEC_DEV_MAKE_CHANNEL_MASK(2), 24.0f));
     }
     const bool raw_capture=capture && owner.load()==BSP_EXTRA_AUDIO_OWNER_RECORDER;
     if (result == ESP_OK) result = codec_result(esp_codec_dev_set_out_mute(speaker, raw_capture));

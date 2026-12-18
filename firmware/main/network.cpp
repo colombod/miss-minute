@@ -72,6 +72,15 @@ void event(void*,esp_event_base_t base,int32_t id,void *data){
             int reason=static_cast<wifi_event_sta_disconnected_t*>(data)->reason;
             badPassword=reason==WIFI_REASON_AUTH_FAIL||reason==WIFI_REASON_4WAY_HANDSHAKE_TIMEOUT||
                         reason==WIFI_REASON_HANDSHAKE_TIMEOUT;
+            // The directed choice is valid for one association only.
+            // Never strand a roaming badge on a departed radio.
+            wifi_config_t retry{};
+            if(esp_wifi_get_config(WIFI_IF_STA,&retry)==ESP_OK&&retry.sta.bssid_set){
+                retry.sta.bssid_set=false;
+                memset(retry.sta.bssid,0,sizeof(retry.sta.bssid));
+                retry.sta.channel=0;
+                esp_wifi_set_config(WIFI_IF_STA,&retry);
+            }
             ++retries;
             esp_wifi_connect();
         }
@@ -82,9 +91,47 @@ bool connect(){
     wifi_config_t c={};
     memcpy(c.sta.ssid,current.ssid,strlen(current.ssid));
     memcpy(c.sta.password,current.pass,strlen(current.pass));
+    // A saved SSID may be advertised by several radios. Do not stop at
+    // the first matching channel when a stronger access point is available.
+    c.sta.scan_method=WIFI_ALL_CHANNEL_SCAN;
+    c.sta.sort_method=WIFI_CONNECT_AP_BY_SIGNAL;
     c.sta.threshold.authmode=WIFI_AUTH_WPA2_PSK;
     if(esp_wifi_set_mode(WIFI_MODE_STA)!=ESP_OK ||
        esp_wifi_set_config(WIFI_IF_STA,&c)!=ESP_OK ||esp_wifi_start()!=ESP_OK)return false;
+    // Keep the 2.4 GHz station on one 20 MHz channel. No changes to the
+    // access point, onboarding AP, or stored credentials.
+    esp_wifi_set_bandwidth(WIFI_IF_STA,WIFI_BW_HT20);
+    // Driver sorting alone selected a -86 dBm AP on cold boot. Scan the
+    // requested SSID explicitly, with a second look for weak results.
+    // The RAM-only hint never changes a saved profile or its security floor.
+    wifi_scan_config_t scan{};
+    scan.ssid=c.sta.ssid;
+    scan.show_hidden=true;
+    for(int pass=0;pass<2;pass++){
+        wifi_ap_record_t records[6]{};
+        uint16_t count=6;
+        if(esp_wifi_scan_start(&scan,true)!=ESP_OK)break;
+        if(esp_wifi_scan_get_ap_records(&count,records)!=ESP_OK){
+            esp_wifi_clear_ap_list();
+            break;
+        }
+        if(!count)break;
+        const wifi_ap_record_t *best=nullptr;
+        for(unsigned i=0;i<count;i++){
+            const auto &ap=records[i];
+            if(strcmp(reinterpret_cast<const char*>(ap.ssid),current.ssid)||
+               (ap.authmode!=WIFI_AUTH_WPA2_PSK&&ap.authmode!=WIFI_AUTH_WPA_WPA2_PSK&&
+                ap.authmode!=WIFI_AUTH_WPA3_PSK&&ap.authmode!=WIFI_AUTH_WPA2_WPA3_PSK))continue;
+            if(ap.rssi>=-78&&(!best||ap.rssi>best->rssi))best=&ap;
+        }
+        if(best){
+            memcpy(c.sta.bssid,best->bssid,sizeof(c.sta.bssid));
+            c.sta.bssid_set=true;
+            c.sta.channel=best->primary;
+            if(esp_wifi_set_config(WIFI_IF_STA,&c)!=ESP_OK)return false;
+            break;
+        }
+    }
     started=esp_timer_get_time();retries=0;badPassword=false;station=true;
     if(esp_wifi_connect()==ESP_OK)return true;
     station=false;
@@ -154,10 +201,16 @@ esp_err_t save(httpd_req_t*r){
     return rc;
 }
 }
+#ifdef MINUTE_GATE_D
+#include "identity.h"
+const char *host(){return "miss-minute-gate-d.vercel.app";}
+const char *token(){return GATE_D_TOKEN;}
+#else
 const char *host(){return current.origin+8;}
 const char *token(){
     return valid_origin(current.origin) && valid_token(current.token)?current.token:nullptr;
 }
+#endif
 unsigned count(){return savedCount.load();}
 bool known(const char *ssid){return !server && saved.find(ssid)>=0;}
 bool configured(){return current.ssid[0]&&current.token[0];}
@@ -365,6 +418,9 @@ void poll(){
     }else if(!station)connect();
 }
 int turn(int16_t *audio,unsigned samples,unsigned capacity){
+#ifdef MINUTE_GATE_D
+    return -1;
+#endif
     if(!ready())return -1;
     char url[150],auth[180];
     snprintf(url,sizeof(url),"%s%s",current.origin,path);

@@ -1,0 +1,119 @@
+{
+  "replays": [
+    {
+      "stage": "history-sim",
+      "ledger": "b66312f2597654bf234519dbc66bd07a4e44651ad54e04ebc25b81ba1a3d62fe",
+      "recordings": 90,
+      "counts": {
+        "searched": 1,
+        "frames": 37003,
+        "controls": 44,
+        "accepted": 91,
+        "tracking": 60
+      },
+      "events": {
+        "pass": 73,
+        "miss": 1,
+        "late": 2,
+        "afterMute": 2
+      },
+      "hostBytes": 14520,
+      "image": "d9988a5c9c544c4810c03814dcca6ea85377e3cc0964089946d2602e6a00eee1",
+      "appBytes": 2210672,
+      "weights": "7cadfb4b9f83eccc147a9aeac4a28c07c01e1924a45bb0f2df2b2f24c68a7dc1"
+    },
+    {
+      "stage": "history-wifi",
+      "ledger": "b66312f2597654bf234519dbc66bd07a4e44651ad54e04ebc25b81ba1a3d62fe",
+      "recordings": 90,
+      "counts": {
+        "searched": 1,
+        "frames": 37003,
+        "controls": 44,
+        "accepted": 91,
+        "tracking": 60
+      },
+      "events": {
+        "pass": 73,
+        "miss": 1,
+        "late": 2,
+        "afterMute": 2
+      },
+      "hostBytes": 14520,
+      "image": "f998395cee9a6f003bfde7cb8c93d32ef35c6ce16b6eb637fb08f1dcee69880b",
+      "appBytes": 2202432,
+      "weights": "7cadfb4b9f83eccc147a9aeac4a28c07c01e1924a45bb0f2df2b2f24c68a7dc1"
+    }
+  ],
+  "lean": [
+    "ResponseScope",
+    "TemporalEcho",
+    "WifiScope",
+    "PauseScope",
+    "HarmonicTime",
+    "HarmonicCollision",
+    "AcousticHistory",
+    "HistoryStream"
+  ],
+  "backendTests": 45,
+  "simulatorInputs": [
+    1,
+    2,
+    4,
+    5,
+    3
+  ],
+  "simulatorCuts": 2,
+  "flowControlsVetoed": 45,
+  "controlCuts": 0,
+  "parity": true,
+  "originalPerfectRecallGate": false,
+  "sourceHashes": {
+    "scripts/build_scoped.py": "230072c1e817fd3cd4e4d33630471678e0aa8585cf0f210a2d28993736aea8c9",
+    "scripts/gate_d.py": "96325e307b006c7469c730d6afb7c3a7bb17968fe07be5a037c3dedb680557cc",
+    "scripts/scoped_wifi_trial.py": "f16e309e088b387473ea3cf223b231d5dbb9b87ff4e76721b856db088b508f5c",
+    "scripts/scoped_sim_check.mjs": "cc4e13fd0f1e06173c97b231eedea89c37f7d00f1b6bcc1427d8f3f401b2c8e7",
+    "scripts/stop_evidence.py": "45ce02a3656e7a95fee6df89277038f0d5b008aa20c5f2408e3a6766120fb0e1",
+    "scripts/gate_c.py": "192ec56ff43dd46788fd6b10fa7f1de7d52642abb6a9cb9a7935087d40da5a7d",
+    "gate-d/api/voice.mjs": "22bb41c8631aa893593c5c12c01f3be73a7842c23847a0c786b0372bc5d31198",
+    "gate-d/conversation.mjs": "5da37a5d464fb71ded6ce2b6d79e27734acba1436fa7f16d8c64ac2aaac0d9f4",
+    "gate-d/stage.mjs": "b991c1cb388ab0bcd938b521196f3351202159223fd0e06d6b5f7002e4a002c0",
+    "backend/lib/live.mjs": "a6143f9045d29a1a7129fd9f6322e737beeef1f24388d748f10f1e74967a41ba",
+    "backend/lib/reply-scope.mjs": "3ff44aabc8842be04e3bee24c91bec39dbe17d2e7934b9ca3882c8fdcb793f9e",
+    "firmware/main/scoped_worker.inc": "13e5a14a1d78bba19e08001ddb0b6c3d508144a5fdf10f67733261a8b00f8777",
+    "firmware/main/duplex.inc": "05d4eb57754623abf035500976d6a86b249e1986b9b2b2bc52ce03eea4991018",
+    "firmware/main/duplex.hpp": "833b8968a2f4ce2741b8f2cd9be2e56a82bb37f9d1a11ed2b2abd12476ab0cf5",
+    "firmware/main/gateway.hpp": "10ef77efab6463c64efb2c47bd175d6dcce448e113c958d67072beff2e6e571e",
+    "firmware/main/reply_scope.hpp": "b6f8f31305d0eb0325e14c3fde60293f2dcc1c0a4879dbef12f2acf3afb198e6",
+    "firmware/main/CMakeLists.txt": "b436c64289a3c47d5147cf12b6b56ac08f95e368ff3f328ffcb70a3a598fefe2",
+    "firmware/main/gate_d.inc": "cee975b8e20ca4d421d2eaded628f36e2074b25f9c14acb5c5cf06096389383c",
+    "firmware/main/main.cpp": "b02717a1d7896162f89b4af6e5c9bc25657776caa8701f728e8340498bff0c53",
+    "firmware/main/acoustic.inc": "a2301fb3b2cb7357636bd6a3ebe6d15e2c453a2b9ca1e02ce2f004635c31c5da",
+    "firmware/main/dsp_ab.inc": "a270e89de229463bc4ddf2ec966388bde032920ea76ad09fe35eef2bd2d05645",
+    "firmware/main/scope_trace.hpp": "9aa8cb27e59a2a361a5a4267ce86c67bdb40f3a9de19f6b768a633828f26d346",
+    "scripts/check_wifi_scope.sh": "3686cec90b6e583710d24acda1e58a17d975282924811e375bdc72748034d1fd",
+    "scripts/check_scoped.py": "4cf6ec97cdec0048ad5680f93838d305166413b17fcba38ee579c1b99b3e0aa7",
+    "scripts/test_pause.cpp": "32ace51517ac1c261ec72a81e368a82fd569ffc9ce85140e95e686152005a74e",
+    "scripts/test_scope_trace.py": "4e70f5ab2325e209d364f8e4249842bffea97d1ab5db55ae0f30f299cd306699",
+    "scripts/install.py": "27cbd2cf8879498327c0a6ae15ba220c2034730ce8f8a867d25b758a196ca554",
+    "scripts/backup.py": "dc08ffedc86b30b22ba221993c01e97f4f88def38ff24b75521a00b4cab95258",
+    "contracts/PauseScope.lean": "98510259a083aa98a8803860fd3c4c1dad9ea9302f606d8d716bb5f8aca631ea",
+    "backend/test/reply-scope.test.mjs": "b789cd6a66d2bf99b277ce8069807cbe436f2951a58af29ce0c050d97ed62fc5",
+    "scripts/check_flow.mjs": "42840531db92a72241eb23cd779cf402f1c7f72d7d2dfe9e4d5a8a5ac6c66f17",
+    "scripts/flow_measure.py": "1304983f63e05cd40a10748cbacc864d18b364944c8d2450c48101fba6f124ba",
+    "scripts/check_history.py": "5eff058fba95504e32cb54c36c87598636f9e426119b3993841d39cf58816b13",
+    "scripts/check_history.sh": "1933d0f61bbb3da26f7572b6985e67ad3722bb2c3ca9ccd3593cc09b04bba326",
+    "scripts/check_flow_stops.py": "30f4f3f1be596c2378a258a115d17670888569618aaba93e1e495088ed3edecf",
+    "scripts/test_history.cpp": "a16103704cba50118926cd27cdbd1d17458563b092d082a35cde1307336bacbc",
+    "scripts/test_flow_schedule.py": "60ffbe5bf2aa8cf974687061395cc348fa49d22462817da4678a7338f5f47721",
+    "contracts/evidence/acoustic-history.json": "b66312f2597654bf234519dbc66bd07a4e44651ad54e04ebc25b81ba1a3d62fe",
+    "firmware/main/acoustic_history.hpp": "7a86c9b549293736fd657c71738dbcce069f9231f47ad8d110bb74fc15b971f3",
+    "contracts/ResponseScope.lean": "57a35648fbc5a5f197fb0184226c59708f91ccbd6a3781e1b394cf5b53f5ed3f",
+    "contracts/TemporalEcho.lean": "3de11bda51302d64a272c62d097b0243ffd6ab6f6e0cfe0af6b3e2ef4abd9ae4",
+    "contracts/WifiScope.lean": "9b3777f5cb9482e9ca3c48ecb19414135f7852cd3eb1aa9a0fba30a239e9510c",
+    "contracts/HarmonicTime.lean": "09db3a22e7ec5412fbb7852387f141016d279bc4642b4a8fdf57551646aa7531",
+    "contracts/HarmonicCollision.lean": "423d28457907a2ef9850c774c42cbb7a32f81350c68809426aaa862b4d318348",
+    "contracts/AcousticHistory.lean": "8a58102438e84ad297be31aecdf41d5303c015ef68368c8e36970d2807387063",
+    "contracts/HistoryStream.lean": "5b14df98251e5306b1ae1abbc5651bed1a7be9f2d564899b1f86645c24cf6722"
+  }
+}

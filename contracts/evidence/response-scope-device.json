@@ -1,0 +1,481 @@
+{
+  "seal": {
+    ".private/temporal-echo/physical.py": "5881be743b47dcd226c001578e41c1b13e7d284e479e0451accb2764d067ceb1",
+    ".private/temporal-echo/target/build-dsp-ab/miss-minute-agent.bin": "f8adbb1644678ac810e953abbac694cd780ffd131b1bab1959de505e3223ccb7",
+    ".private/temporal-echo/plan.json": "5cc5daa1c60f2a27bb121c639d7b134ef4ab87721ee399544419b7287b4fe2d8",
+    "experiments/temporal-echo/build.py": "fc2eaa95298030abb8ee13f51bee3aa427278ae67faaa8a0502792e0d517e6ab",
+    "experiments/temporal-echo/run.py": "78c95e4fe50d33a4f01ffdd31dcc3e56321d55802b9d5cc94729c290186011ca",
+    "experiments/temporal-echo/capture_device.py": "005b2e7a8d3b34dd00cd8bf9ee040608d00d37d78b3a7f3739c31ffecda976ad",
+    "experiments/temporal-echo/score_device.py": "20230ee1d5967a8d7778d58131305110ffa745e9dbe840be468f88225395d870",
+    "experiments/temporal-echo/verify.py": "049f0b59cea38f4240719577b4eda325f1e3a6cce081339af7f84a5b5acc5b40",
+    "experiments/temporal-echo/prepare.py": "11cfd700ba703543f6dadab2d84081b26357486fa866c9f8c7da0c04ac7d3dd0",
+    "experiments/temporal-echo/device.cpp": "06da7b45ef993a9a5d8dbd92e75ad35ace3592863adf5bc80b3fa5558478a8e3",
+    "experiments/temporal-echo/temporal.hpp": "54ec053d6561d8b9b55902c437ff52b02fa9559669d8f4dc2dcc67132d29f94a",
+    "contracts/evidence/temporal-echo.json": "8c7e31ca26afe8ae7893a237237e66f78e09052175ae543bec49c657a2420cab",
+    "experiments/duplex-frozen/score.py": "73b59bf20dee203e2936f065bc45733511ec51562f1b26d04f5f5f0bdc6783c8",
+    "experiments/duplex-frozen/transport.py": "f6080a4514e90f0efade96ce705bd8ba380231e04f699c11447fd7fd1f06671c",
+    "experiments/badge-fit/acquire.py": "0e28e6868c87418cd7ff605193ff925a31d9181d3d9e4313e5ce1ff8c7b02abc",
+    "scripts/stop_evidence.py": "45ce02a3656e7a95fee6df89277038f0d5b008aa20c5f2408e3a6766120fb0e1",
+    "scripts/dsp_ab.py": "8834a05fe7b9f0e6bf54a16b84b4722a91f31af05a74f593454709073891817f",
+    "experiments/residual/residual.npz": "ef5d1f913535c1f882f1737633da23cf6a5bbd41de21b0596965b360254c439c",
+    ".private/temporal-echo/target/main/residual/front.cpp": "7f399ae904a9d096b0891e901bf60243eebaee2b4cc33624ba8562a0d08b6866",
+    ".private/temporal-echo/target/main/paired-intent/weights.hpp": "7cadfb4b9f83eccc147a9aeac4a28c07c01e1924a45bb0f2df2b2f24c68a7dc1",
+    ".private/temporal-echo/target/main/frozen_duplex.inc": "e30431aadda17b61fa77c698fb71231749514daa45156c5951b011e2af8cbbc9",
+    ".private/temporal-quiet/plan.json": "5cc5daa1c60f2a27bb121c639d7b134ef4ab87721ee399544419b7287b4fe2d8",
+    ".private/temporal-quiet/20/near.wav": "9362972d009f43c9c84d1fc100bee61a1c0d66a015c2892922878de0474b42e6",
+    ".private/temporal-quiet/20/ref.pcm": "d9a00d625f5c7aa9eaf8856939e8f0e1a77bca19af1dfb448fa71d3c518e9169",
+    ".private/temporal-quiet/21/near.wav": "c08097ecd61441a933972e16877198b0633b2c5210b1c9364470818730087be6",
+    ".private/temporal-quiet/21/ref.pcm": "5a27a9e9192f951031eb3564efd17cc00f413d6fa4090c23deafd48ca1b2c370",
+    ".private/temporal-quiet/capture_device.py": "b0668d99048a0967e79ceda0c55b731c5753272533e7eadaef03028062498505",
+    ".private/temporal-quiet/score_device.py": "664065dc5466e7adb20257d308a0afbb37d7a8cc89707e3ab507c2cb4f0584ec",
+    ".private/temporal-quiet/physical.py": "b97716ac2541d761031d5874d2e6d1503c2f62bcccb5789824b1051ecb60c801",
+    ".private/response-scope/target/build-dsp-ab/miss-minute-agent.bin": "b602fab178f4ba32764b9e3672a1d9e9a9ec4c7a34cf2627ae8b057152563b67",
+    ".private/response-scope/plan.json": "5cc5daa1c60f2a27bb121c639d7b134ef4ab87721ee399544419b7287b4fe2d8",
+    "contracts/evidence/response-scope.json": "76eb83df8358c631d1a87b6df61b16a5e899b3bd8a090024aa3c91fc04293f2f",
+    "experiments/response-scope/build.py": "6f3daed9b9a818aced1dc83a2909b8e0d60a97ef79729b9628c0083033176c47",
+    ".private/response-scope/20/near.wav": "9362972d009f43c9c84d1fc100bee61a1c0d66a015c2892922878de0474b42e6",
+    ".private/response-scope/20/ref.pcm": "d9a00d625f5c7aa9eaf8856939e8f0e1a77bca19af1dfb448fa71d3c518e9169",
+    ".private/response-scope/21/near.wav": "c08097ecd61441a933972e16877198b0633b2c5210b1c9364470818730087be6",
+    ".private/response-scope/21/ref.pcm": "5a27a9e9192f951031eb3564efd17cc00f413d6fa4090c23deafd48ca1b2c370",
+    ".private/response-scope/capture_device.py": "5aaf746068b103ee74fbd9bf3bf1d9bd6dd611fe9242b5e841a33941badfa368",
+    ".private/response-scope/score_device.py": "5279e95cb9f97db47936c407eaa14ae6487b91db88e8ad33072874f07aa8a0a9",
+    ".private/response-scope/physical.py": "1b841b312d29d7e352e91d2d14d41e575a6ac2df7520deebfc9e0e7e874c4637",
+    ".private/response-scope/target/main/residual/front.cpp": "7f399ae904a9d096b0891e901bf60243eebaee2b4cc33624ba8562a0d08b6866",
+    ".private/response-scope/target/main/paired-intent/weights.hpp": "7cadfb4b9f83eccc147a9aeac4a28c07c01e1924a45bb0f2df2b2f24c68a7dc1",
+    ".private/response-scope/target/main/paired-intent/detector.hpp": "f6e59c02dfb78bdbba69b8ac6284968c04d5a3d8d3d5ed0221a5a705716925ef",
+    ".private/response-scope/target/main/paired-intent/features.hpp": "45954563736e737e1a80a29dc059827ba78108d1103ed6c4150d9a4b2259782a",
+    ".private/response-scope/target/main/turn-guard/temporal.hpp": "54ec053d6561d8b9b55902c437ff52b02fa9559669d8f4dc2dcc67132d29f94a",
+    ".private/response-scope/target/main/turn-guard/guard.hpp": "7a50efb3b47d25be6c0376c99d7f999c3dfdb695c229614d64cd911da25a58ec",
+    ".private/response-scope/target/main/frozen_duplex.inc": "e30431aadda17b61fa77c698fb71231749514daa45156c5951b011e2af8cbbc9",
+    ".private/response-scope/target/main/duplex.inc": "d063e26dee06f6d79460a632334c0804f62f4f5b3c2cbe3fcc628f376d411866"
+  },
+  "rows": [
+    {
+      "id": 20,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4413720
+            ],
+            "FDCOST": [
+              200429,
+              14,
+              6
+            ],
+            "FDCUTS": [
+              0,
+              0,
+              0
+            ],
+            "FDMUTES": [
+              0,
+              0,
+              0
+            ],
+            "FDLEVEL": [
+              12449,
+              1058,
+              512
+            ],
+            "FDMEM": [
+              140399,
+              4931184,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              399,
+              32378
+            ],
+            "FDHEAP": [
+              118195,
+              4391776,
+              27053
+            ],
+            "FDTX": [
+              399,
+              633
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "7391c4fdbbd2ca98c4e6e509d69ede70d6a385709802ef687acd18fe3af3f975"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4155629
+            ],
+            "FDCOST": [
+              65984,
+              13,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              168,
+              522
+            ],
+            "FDMUTES": [
+              2,
+              172,
+              524
+            ],
+            "FDLEVEL": [
+              12434,
+              859,
+              512
+            ],
+            "FDMEM": [
+              140399,
+              4931184,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              801,
+              183,
+              32919
+            ],
+            "FDHEAP": [
+              118199,
+              4391764,
+              27263
+            ],
+            "FDTX": [
+              399,
+              2088
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "1621102721567fc49e7a6b00bb60d1593740165840b41d3a60fdbdf1ee6af096"
+        }
+      },
+      "clean": true,
+      "count": true,
+      "skew": 0.041666666666666664,
+      "events": [
+        {
+          "sample": 36813,
+          "offset": 813,
+          "peak": 306.05875218847405,
+          "background": 2.976843676866037,
+          "ctrlLag": 1335,
+          "mixLag": 1334,
+          "ctrlPeak": 162.25677529024017,
+          "mixPeak": 155.41528220055196,
+          "onset": 1533.875,
+          "aligned": true,
+          "mute": 1720,
+          "decision": 1680,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 1720,
+            "upper": 196.125,
+            "drive": 0.08962860516441132,
+            "lowLimit": 12.980365470742214,
+            "preGain": 0.9971682661985672,
+            "controlRms": 116.78675010462446,
+            "postGain": 0.003132213208010749,
+            "remaining": 0.0031411079896790737,
+            "passed": false
+          },
+          "passed": false
+        },
+        {
+          "sample": 123214,
+          "offset": 814,
+          "peak": 204.98219611285353,
+          "background": 2.905054864519603,
+          "ctrlLag": 1335,
+          "mixLag": 1334,
+          "ctrlPeak": 150.31503754019337,
+          "mixPeak": 168.03768763399984,
+          "onset": 5133.916666666667,
+          "aligned": true,
+          "mute": 5240,
+          "decision": 5220,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 5250,
+            "upper": 126.08333333333303,
+            "drive": 0.059390654214133067,
+            "lowLimit": 13.134647304448931,
+            "preGain": 0.9972781607055027,
+            "controlRms": 133.2494308930936,
+            "postGain": 0.015451741293443701,
+            "remaining": 0.015493913235313109,
+            "passed": false
+          },
+          "passed": false
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": 21,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4425762
+            ],
+            "FDCOST": [
+              192955,
+              15,
+              6
+            ],
+            "FDCUTS": [
+              0,
+              0,
+              0
+            ],
+            "FDMUTES": [
+              0,
+              0,
+              0
+            ],
+            "FDLEVEL": [
+              3167,
+              556,
+              512
+            ],
+            "FDMEM": [
+              140399,
+              4931184,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              399,
+              31734
+            ],
+            "FDHEAP": [
+              118199,
+              4391760,
+              27418
+            ],
+            "FDTX": [
+              399,
+              634
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "08a7627d722481de3636052c1c9c5346b535c14a040db5f3ffdbbd2ddb8d94e7"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              5240545
+            ],
+            "FDCOST": [
+              191828,
+              30,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              122,
+              480
+            ],
+            "FDMUTES": [
+              2,
+              123,
+              485
+            ],
+            "FDLEVEL": [
+              2642,
+              424,
+              512
+            ],
+            "FDMEM": [
+              140399,
+              4930764,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              140,
+              32401
+            ],
+            "FDHEAP": [
+              118199,
+              4391764,
+              27159
+            ],
+            "FDTX": [
+              399,
+              2539
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "39804ddbd919ebc0a38ef7b8d7f7f0249ca96468af53cc8b6748a0df2ef630d1"
+        }
+      },
+      "clean": true,
+      "count": true,
+      "skew": 0.041666666666666664,
+      "events": [
+        {
+          "sample": 27256,
+          "offset": 376,
+          "peak": 276.68813830574373,
+          "background": 3.936252277706054,
+          "ctrlLag": 1330,
+          "mixLag": 1335,
+          "ctrlPeak": 56.19609391325295,
+          "mixPeak": 58.06349433529932,
+          "onset": 1135.6666666666667,
+          "aligned": true,
+          "mute": 1230,
+          "decision": 1220,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 1250,
+            "upper": 124.33333333333326,
+            "drive": 0.5353420145561222,
+            "lowLimit": 14.052862291498109,
+            "preGain": 0.9982542450390487,
+            "controlRms": 234.22008613694942,
+            "postGain": 0.03387116438388639,
+            "remaining": 0.03393039854547421,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "sample": 113657,
+          "offset": 377,
+          "peak": 128.47210281259368,
+          "background": 3.5836732803340063,
+          "ctrlLag": 1330,
+          "mixLag": 1335,
+          "ctrlPeak": 58.91234046482559,
+          "mixPeak": 59.36952230518824,
+          "onset": 4735.708333333333,
+          "aligned": true,
+          "mute": 4850,
+          "decision": 4800,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 4870,
+            "upper": 144.29166666666697,
+            "drive": 0.5086745589307152,
+            "lowLimit": 15.127236004656288,
+            "preGain": 0.999488318116834,
+            "controlRms": 231.97078479843103,
+            "postGain": 0.0008694121777197792,
+            "remaining": 0.0008698572679247165,
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": false
+}

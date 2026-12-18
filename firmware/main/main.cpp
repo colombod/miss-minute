@@ -2,6 +2,7 @@
 #include "bsp_board_extra.h"
 #include "driver/usb_serial_jtag.h"
 #include "esp_heap_caps.h"
+#include "freertos/idf_additions.h"
 #include "esp_app_desc.h"
 #include "esp_log.h"
 #include "esp_random.h"
@@ -10,6 +11,14 @@
 #include "face.hpp"
 #include "network.hpp"
 #include "gateway.hpp"
+#include "duplex.hpp"
+#include "esp_afe_sr_models.h"
+#include "esp_vadn_models.h"
+#include "model_path.h"
+extern const unsigned char minuteVad[] asm("_binary_minute_vad_bin_start");
+#include <new>
+#include <memory>
+#include "scope_trace.hpp"
 #include "nvs.h"
 #include <cmath>
 #include <algorithm>
@@ -17,6 +26,18 @@
 #include <cstdio>
 #include <cstring>
 
+#ifdef MINUTE_RESPONSE_SCOPE
+#include "reply_scope.hpp"
+extern "C" void begin_session();
+extern "C" uint8_t observe_frame(const int16_t*,uint64_t);
+#endif
+#ifdef MINUTE_FROZEN_DUPLEX
+#ifndef MINUTE_DSP_AB
+#error Frozen duplex currently requires the local DSP recorder
+#endif
+extern "C" void begin_session();
+extern "C" uint8_t observe_frame(const int16_t*,uint64_t);
+#endif
 namespace {
 using minute::Mood;
 constexpr unsigned rate=24000, max_record=12*rate, max_reply=24*rate;
@@ -29,7 +50,7 @@ TaskHandle_t worker;
 lv_obj_t *canvas,*panel,*qr,*stepTitle,*stepHelp,*rows[6];
 std::atomic<int> setupStep{0};
 enum class Page { Voice, Settings, Phone, Debug };
-enum class Action { None, Talk, Phone, Close, Test, Check, Quieter, Louder };
+enum class Action { None, Talk, Measure, Phone, Close, Test, Check, Quieter, Louder };
 std::atomic<Page> page{Page::Voice};
 std::atomic<Action> action{Action::None};
 std::atomic<bool> interrupt{false},inLive{false},endLive{false};
@@ -58,6 +79,8 @@ bool adjust_volume(int delta){
     bsp_extra_codec_volume_set(old,nullptr);
     return false;
 }
+std::atomic<const char*> lastEnd{"No call yet"};
+std::atomic<bool> timingHold{false};
 unsigned setupStart;
 void trigger(Action next){
     if(busy.exchange(true))return;
@@ -123,7 +146,7 @@ void redraw(lv_timer_t*){
             const char *clock=net::ready()?"Clock synced":net::joined()?"Syncing clock":"Clock pending";
             snprintf(info,sizeof(info),"%s\n%s\n%u saved   /   %s\n%s\n%s",net::state(),
                 *name?name:"-",net::count(),net::token()?"Paired":"Unpaired",clock,
-                liveArmed?"USB live":gatewayState.load());
+                liveArmed?"USB live":busy?gatewayState.load():lastEnd.load());
             set(panel,info);
             set(rows[4],busy?"Testing...":"Test Vercel");
         }
@@ -180,8 +203,8 @@ void touch(lv_event_t *e){
     if(std::abs(pt.x-first.x)>48 || std::abs(pt.y-first.y)>48){
         tracking=false;page=Page::Settings;return;
     }
-    if(now()-when>=320){
-        tracking=false;held=true;trigger(Action::Talk);
+    if(now()-when>=(timingHold?1200u:320u)){
+        tracking=false;held=true;trigger(timingHold?Action::Measure:Action::Talk);
     }
 }
 int envelope(int16_t *buf,int n){
@@ -276,6 +299,9 @@ unsigned record(){
     message("MMA1 CAPTURE %u %u\n",frames,now()-start);
     return frames;
 }
+#ifdef MINUTE_GATE_D
+bool gatePause=false;
+#endif
 bool play(unsigned n){
     if(bsp_audio_voice_open(rate,false)!=ESP_OK)return false;
     if(bsp_audio_voice_mute(false)!=ESP_OK){bsp_audio_voice_close();return false;}
@@ -287,6 +313,9 @@ bool play(unsigned n){
     bool good=true;
     for(unsigned i=0;i<n&&!interrupt;i+=block){
         unsigned count=std::min(unsigned(block),n-i);
+#ifdef MINUTE_GATE_D
+        if(gatePause&&i>=unsigned(block)*4){gatePause=false;interrupt=true;break;}
+#endif
         for(unsigned k=0;k<count;k++)stereo[k*2]=stereo[k*2+1]=pcm[i+k];
         level=envelope(pcm+i,count);
         size_t wrote=0;
@@ -296,7 +325,20 @@ bool play(unsigned n){
     bsp_audio_voice_mute(true);
     return bsp_audio_voice_close()==ESP_OK && good;
 }
+#include "timing.inc"
 #include "live.inc"
+#include "duplex.inc"
+#ifdef MINUTE_DSP_AB
+#include "nvs_flash.h"
+#include "dsp_ab.inc"
+#endif
+#ifdef MINUTE_ACOUSTIC_LAB
+#include "acoustic.inc"
+#endif
+#include "inbox.inc"
+#ifdef MINUTE_GATE_D
+#include "gate_d.inc"
+#endif
 unsigned checkGateway(){
     gatewayState="Checking Vercel";
     // Verify the exact TLS and duplex path using silence only.
@@ -320,6 +362,10 @@ void voice(void*){
         busy=false;
         while(!ulTaskNotifyTake(pdTRUE,pdMS_TO_TICKS(80))){
             net::poll();
+            if(!timing.armed())timingHold=false;
+#ifndef MINUTE_DSP_AB
+            inbox.poll();
+#endif
             if(page==Page::Phone && (net::has_update()||now()-setupStart>300000)){
                 if(!busy.exchange(true)){action=Action::Close;break;}
             }
@@ -327,6 +373,44 @@ void voice(void*){
             if(usb_serial_jtag_read_bytes(&first,1,0)==1 && first=='P'){
                 char cmd[170];
                 if(!line(cmd,sizeof(cmd),500))continue;
+#ifdef MINUTE_DSP_AB
+                if(!strcmp(cmd,"FDSCOPE")||!strcmp(cmd,"FDTAIL")||!strcmp(cmd,"FDCAPTURE")||!strcmp(cmd,"FDNORMAL")||!strcmp(cmd,"FDAGGR")){
+                    if(page==Page::Voice&&!busy.exchange(true))compareDSP(cmd);
+                    continue;
+                }
+#endif
+#ifdef MINUTE_GATE_D
+                if(!strncmp(cmd,"D ",2)){gateD(cmd);continue;}
+                if(!strcmp(cmd,"DTLS")){
+                    Gateway test;
+                    test.duplex=true;
+                    strcpy(test.run,"ping-badbad00");
+                    auto e=test.open();
+                    message("MMA1 DTLS %u\n",e&&!strcmp(e,"Vercel offline"));
+                    continue;
+                }
+                if(!strcmp(cmd,"DNET")){
+                    char ssid[33]{};
+                    net::network_name(ssid,sizeof(ssid));
+                    message("MMA1 DNET %u %u %u\n",net::ready(),!strcmp(ssid,"Greed"),net::known("Greed"));
+                    continue;
+                }
+                if(!strcmp(cmd,"DPAUSE")){gatePause=true;message("MMA1 DPAUSE 1\n");continue;}
+                if(!strcmp(cmd,"DPOLL")){inbox.next=0;message("MMA1 DPOLL 1\n");continue;}
+#endif
+#ifdef MINUTE_ACOUSTIC_LAB
+                unsigned ticks=0,nonce=0,profile=3,overlay=0,trialVolume=0;
+                if(sscanf(cmd,"ROOM %x %u %u %u %u",&nonce,&ticks,&profile,&overlay,&trialVolume)>=2 && overlay<=1 && nonce==boot && profile<4 &&
+                   (!trialVolume||(trialVolume>=50&&trialVolume<=80)) && ticks>=150 && ticks<=15150 && ticks%3==0 && page==Page::Voice &&
+                   !timing.armed()&&!busy.exchange(true)){
+                    if(!overlay||exchange(0)==96000)roomTest(ticks,profile,overlay,trialVolume);
+                    else message("MMA1 ROOMREJECT\n");
+                    if(overlay)memset(pcm,0,max_reply*2);
+                    show(Mood::Idle);
+                    busy=false;
+                    continue;
+                }
+#endif
                 if(!strncmp(cmd,"KNOWN ",6) && page==Page::Voice)
                     message("MMA1 KNOWN %u %u\n",unsigned(net::known(cmd+6)),net::count());
                 if((!strncmp(cmd,"JOIN ",5)||!strncmp(cmd,"KEEP ",5)) && page==Page::Voice && !busy.exchange(true)){
@@ -359,6 +443,12 @@ void voice(void*){
                     message("MMA1 CHECK %u %u\n",count,unsigned(net::ready()));
                     busy=false;
                 }
+                if(strcmp(cmd,"INBOX")==0)message("MMA1 INBOX %u %u %d\n",inbox.polls,unsigned(inbox.phase.load()),inbox.phase==Inbox::Idle?inbox.result:0);
+                if((!strcmp(cmd,"TIMING")||!strcmp(cmd,"TIMINGCALL"))&&page==Page::Voice&&useGateway()&&net::ready()){
+                    timing.longCall=!strcmp(cmd,"TIMINGCALL");
+                    timing.armedAt=now();timingHold=true;message("MMA1 ARMED %08x\n",boot);
+                }
+                if(!strcmp(cmd,"DISARM")){timing.armedAt=0;timingHold=false;}
                 if(strcmp(cmd,"VOL")==0)message("MMA1 VOLUME %u\n",unsigned(volume.load()));
                 if(strcmp(cmd,"LIVE")==0 || strcmp(cmd,"BATCH")==0){
                     liveArmed=strcmp(cmd,"LIVE")==0;
@@ -366,8 +456,58 @@ void voice(void*){
                     show(Mood::Idle);
                     message("MMA1 LIVE %u\n",unsigned(liveArmed));
                 }
+                if(!strcmp(cmd,"FDWIRE")&&page==Page::Voice&&!timing.armed()&&!busy.exchange(true)){
+                    duplexWireCheck();
+                    busy=false;
+                    continue;
+                }
+                if((!strcmp(cmd,"FDLAB")||!strcmp(cmd,"FDLINK"))&&page==Page::Voice&&!timing.armed()&&!busy.exchange(true)){
+                    const int n=exchange(0);
+                    const bool link=!strcmp(cmd,"FDLINK");
+                    Gateway probe;
+                    probe.duplex=probe.probe=true;
+                    if(n>0&&n%(block*2)==0&&(!link||!probe.open(false,true))&&
+                       duplexCall(link?&probe:nullptr,n/(block*2))){
+                        if(message("MMA1 FDRESULT %u %08x\n",n,crc(n)))sendBytes(pcm,n);
+                    }else message("MMA1 FDFAILED\n");
+                    show(Mood::Idle);
+                    memset(pcm,0,max_reply*2);
+                    busy=false;
+                    continue;
+                }
                 if(strcmp(cmd,"LOOP")==0 && !busy.exchange(true)){
                     streamConversation(true);
+                    show(Mood::Idle);
+                    busy=false;
+                }
+                bool extended=!strcmp(cmd,"EXTENDED");
+                bool muted=extended||!strcmp(cmd,"QUIET");
+                bool compactFixture=muted||!strcmp(cmd,"LONG");
+                if((compactFixture||!strcmp(cmd,"BENCH")||!strcmp(cmd,"FIXED"))&&page==Page::Voice&&!busy.exchange(true)){
+                    // Never route a USB fixture through the real profile or mailbox.
+                    int samples=exchange(0);
+                    bool ok=false;
+                    uint8_t *extra=nullptr;
+                    const int stride=compactFixture?ima::bytes/2:block;
+                    if(samples>0&&samples%stride==0&&net::ready()&&useGateway()){
+                        // Allocate the silent extension only in the isolated lab.
+                        // A zero-initialized IMA block decodes as PCM silence.
+                        if(extended){
+                            extra=static_cast<uint8_t*>(heap_caps_calloc(extendedFrames,ima::bytes,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT));
+                            if(extra)memcpy(extra,pcm,samples*2);
+                        }
+                        Gateway test;
+                        if((!extended||extra)&&!test.open(false,true,!strcmp(cmd,"FIXED")))
+                            ok=streamConversation(true,&test,extended?extendedFrames:samples/stride,compactFixture,muted,extra);
+                    }
+                    if(ok&&!endLive){
+                        const unsigned bytes=extended?extendedFrames*ima::bytes:unsigned(samples)*2;
+                        auto trace=extended?extra:reinterpret_cast<uint8_t*>(pcm);
+                        message("MMA1 BENCH %u %08x\n",bytes,esp_rom_crc32_le(0,trace,bytes));
+                        sendBytes(trace,bytes);
+                    }else message("MMA1 BENCH_FAILED\n");
+                    heap_caps_free(extra);
+                    memset(pcm,0,max_reply*2);
                     show(Mood::Idle);
                     busy=false;
                 }
@@ -412,17 +552,27 @@ void voice(void*){
             if(!play(rate)){show(Mood::Error,"Audio error");vTaskDelay(pdMS_TO_TICKS(1600));}
             continue;
         }
-        if(cmd!=Action::Talk)continue;
+        bool measure=cmd==Action::Measure;
+        if(!measure&&cmd!=Action::Talk)continue;
+        if(measure){
+            timingHold=false;
+            if(!useGateway()||!net::ready()||!timing.begin())continue;
+            message("MMA1 MEASURING\n");
+        }
         if(!net::configured() && !liveArmed && wifiLive){
             show(Mood::Error,"Set up Wi-Fi");vTaskDelay(pdMS_TO_TICKS(1600));continue;
         }
         if(useGateway()){
             show(Mood::Think);
             Gateway gateway;
+            gateway.duplex=true;
             gatewayState="Contacting server";
-            const char *problem=gateway.open();
+            const char *problem=gateway.open(false,measure);
             if(!problem)gatewayState="Voice connected";
-            if(!problem && !streamConversation(false,&gateway))problem="Live link lost";
+            if(!problem && !duplexCall(&gateway))problem="Live link lost";
+            lastEnd=gateway.reason?gateway.reason:problem?problem:endLive?"Ended by tap":measure?"Test complete":"Time limit";
+            if(measure){show(Mood::Think);timing.finish();message("MMA1 TIMED %08x\n",boot);}
+            inbox.next=now()+2200;
             gatewayState=problem?problem:"Voice idle";
             if(problem){show(Mood::Error,problem);vTaskDelay(pdMS_TO_TICKS(1900));}
             continue;
@@ -492,8 +642,15 @@ extern "C" void app_main(){
     lv_qrcode_set_light_color(qr,lv_color_white());
     lv_obj_align(qr,LV_ALIGN_CENTER,0,0);
     lv_obj_remove_flag(qr,LV_OBJ_FLAG_CLICKABLE);
+#ifdef MINUTE_DSP_AB
+    ESP_ERROR_CHECK(nvs_flash_init());
+#else
     net::init();
+#endif
     load_volume();
+#if defined(MINUTE_FROZEN_DUPLEX) || defined(MINUTE_SHADOW)
+    volume.store(80); // Match acquisition gain in RAM without writing NVS.
+#endif
     redraw(nullptr);
     lv_timer_create(redraw,50,nullptr);
     bsp_display_unlock();
@@ -508,5 +665,5 @@ extern "C" void app_main(){
         show(Mood::Error,"Audio error");return;
     }
     esp_log_level_set("*",ESP_LOG_NONE);
-    ESP_ERROR_CHECK(xTaskCreate(voice,"minute_voice",24576,nullptr,5,&worker)==pdPASS?ESP_OK:ESP_ERR_NO_MEM);
+    ESP_ERROR_CHECK(xTaskCreatePinnedToCore(voice,"minute_voice",24576,nullptr,5,&worker,1)==pdPASS?ESP_OK:ESP_ERR_NO_MEM);
 }

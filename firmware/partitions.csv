@@ -1,0 +1,9 @@
+# Mirrors the verified 1.85B factory table for link-time checks only.
+# Install only the app via scripts/install.py. Never flash this table.
+# Name, Type, SubType, Offset, Size
+nvs,data,nvs,0x9000,0x4000
+otadata,data,ota,0xd000,0x2000
+phy_init,data,phy,0xf000,0x1000
+factory,app,factory,0x20000,0x692000
+ota_0,app,ota_0,0x6c0000,0x400000
+assets,data,spiffs,0xac0000,0x400000

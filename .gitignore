@@ -15,3 +15,16 @@ firmware/dependencies.lock
 *.pcm
 *.aiff
 *.log
+/backend/lib/eve-client.mjs
+
+firmware/build-acoustic/
+/firmware/build-gate-d/
+
+/firmware/build-offline/
+/firmware/build-dsp-ab/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/

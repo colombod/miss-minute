@@ -1,0 +1,2727 @@
+{
+  "seal": {
+    "contracts/evidence/temporal-echo.json": "8c7e31ca26afe8ae7893a237237e66f78e09052175ae543bec49c657a2420cab",
+    "contracts/evidence/temporal-quiet.json": "8269c33bb1255fe41be4c8b2eff1b3dd3e266814058df83d02ff7ed6ca177c6e",
+    "contracts/evidence/temporal-device.json": "81441e4635faf8875b156899e2e93cb8192058d10bb6b4c6355e95e116a86dc3",
+    "contracts/evidence/temporal-forensics.json": "6f24c3e15dc2607451215563a00e1011049203c5e6c7dab5aee2529f458e9f2f",
+    ".private/response-scope/compare.dylib": "26108c50054545339fc65b391fc9631ad11596efd42921ac4dd6691cc2d6822b",
+    "contracts/ResponseScope.lean": "57a35648fbc5a5f197fb0184226c59708f91ccbd6a3781e1b394cf5b53f5ed3f",
+    "experiments/paired-intent/features.hpp": "45954563736e737e1a80a29dc059827ba78108d1103ed6c4150d9a4b2259782a",
+    "experiments/response-scope/audit.py": "daa163a768825536f1dc3d28fc532093b0e4688f74a4761d1f6bdf25f103297a",
+    "experiments/response-scope/scope.hpp": "510dcd3f460ce7fd35ff9160d8208adff1b216a712d663cd673b3a39d8b28157",
+    "experiments/response-scope/test.cpp": "0300a0bd503e641ffb37d7468d6e7270b0f24dfeb5f6cd84d111f661d76e09fd",
+    "experiments/response-scope/stream.cpp": "5b5213879afa14974d067108260ed79e4786dcd7672995cbf4ab3298b0df571e",
+    "experiments/response-scope/check.sh": "46fd1b34a42ef0a4bf8f8085fc27abf6ba615ada088a5b28b351ab74148b5692",
+    "experiments/response-scope/protocol.md": "6d6bc1f74fcb8a924d9508ceaebea2fcc092cc318ee3ab355c576708b56026e2"
+  },
+  "audit": true,
+  "failed": [],
+  "passed": true,
+  "rows": [
+    {
+      "group": "sync",
+      "source": "badge-fit",
+      "id": 0,
+      "onsets": [
+        1715.1666666666667,
+        5315.166666666667
+      ],
+      "control": {
+        "sha": "57431a590eb39b4bc1abc8dc74299e5f4ad1fbf21e8d490afd0585767b23213b",
+        "lags": [
+          1329,
+          1329
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "4c2e3c8bd91ad7e1e12cdb74f3ad36bcd27c1cb07857dd5767251e4816f3cba3"
+      },
+      "mixed": {
+        "sha": "054f53c337f3b99f68b03287df6638c60092f72c52ba3f1524e3673d16e214d1",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [
+          1780,
+          5380
+        ],
+        "mutes": [],
+        "cuts": [
+          1780,
+          5380
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "1eb4ea00496ccfde19c60fc85fa3f7263b0068d9c08c297116e086ce098da583"
+      },
+      "result": {
+        "delays": [
+          64.83333333333326,
+          64.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 1,
+      "onsets": [
+        1519.7083333333333,
+        5119.916666666667
+      ],
+      "control": {
+        "sha": "a7f31b36c6544e2e10c5cdc5be14cf064e03c0c197855bd345a707399e08b9f2",
+        "lags": [
+          1335,
+          1335
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "b8d91ef5473bba372902fa697069d0d0a56940e4f869b0cda5b887d68b88ee30"
+      },
+      "mixed": {
+        "sha": "c6108aaf246a40aee3dc4eb4d75539e7daeddf874f17f356c4c9478f28ae6686",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [
+          1600,
+          5200
+        ],
+        "mutes": [],
+        "cuts": [
+          1600,
+          5200
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "071dec72c4b8a6d271d1b8bda3c13864897959f1ab9c520efa76bc67085f1ea3"
+      },
+      "result": {
+        "delays": [
+          80.29166666666674,
+          80.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 2,
+      "onsets": [
+        1531.125,
+        5131.041666666667
+      ],
+      "control": {
+        "sha": "4c24232ca63912d3e9bea90b990f52293e240ef8b2dfd2bdf4dde68ee8921836",
+        "lags": [
+          1334,
+          1334
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "b123822c593637cf748f47e7050d297eaf4ca8624f3d8b72ae165cf6a163d0f9"
+      },
+      "mixed": {
+        "sha": "fea80ddea36395ff334829b028b9a7484d11402dcd9ad00302556876a8ae8e98",
+        "lags": [
+          1334,
+          1334
+        ],
+        "baselineCuts": [
+          1560,
+          5200
+        ],
+        "mutes": [],
+        "cuts": [
+          1560,
+          5200
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "c59e4ef8fe920777fefe0cff9db9686786394d6dd95e3dea47601131a2890e65"
+      },
+      "result": {
+        "delays": [
+          28.875,
+          68.95833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 3,
+      "onsets": [
+        1527.0833333333333,
+        5127.125
+      ],
+      "control": {
+        "sha": "543c871eddf399f55206c2f07ae8e8a4659143310928739a0502441f4ca76bb6",
+        "lags": [
+          1335,
+          1335
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "bb83f5c99370e47ce034f4ee0dbe3dc1084c488327e6bd916c7cd606e230f1d9"
+      },
+      "mixed": {
+        "sha": "970a71fdcaf88d94229429f9454516fc5811b03b8feb47de310a4fb862ef8a00",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [
+          1600,
+          5220
+        ],
+        "mutes": [],
+        "cuts": [
+          1600,
+          5220
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "281bdba23d143ab1133c780e0f52bfaa91de36f47410105737f3f69d4d2f488b"
+      },
+      "result": {
+        "delays": [
+          72.91666666666674,
+          92.875
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 4,
+      "onsets": [
+        1529.25,
+        5129.25
+      ],
+      "control": {
+        "sha": "abfc37d52652fe37b6dc735831e6f82297229a5f5f0728624984420297211252",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "99f7a7e97639a6360cee29cb264b14c7f909fdc8e642a4380776c5f685b8fe3c"
+      },
+      "mixed": {
+        "sha": "2cb226cfa6a0914412d61a5afa7f0e1d4b0b43f56f3c72ae08a2d3d09bbe25a8",
+        "lags": [
+          1335,
+          1335
+        ],
+        "baselineCuts": [
+          1620,
+          5200
+        ],
+        "mutes": [],
+        "cuts": [
+          1620,
+          5200
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "b223c2e3280b18f91a1966dec7f0231c1eefd09ccb6a2b6c2456ceac7a8d7ca9"
+      },
+      "result": {
+        "delays": [
+          90.75,
+          70.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 5,
+      "onsets": [
+        1527.25,
+        5137.291666666667
+      ],
+      "control": {
+        "sha": "e568da4b0d0a619df1bcc983d94d040f510e85a28e88cde9eeda5c670bf7acdb",
+        "lags": [
+          1335,
+          1335
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "3954e70883ab5862c40ab359123317300da8be98604505be272b1b71b1ac0c9b"
+      },
+      "mixed": {
+        "sha": "bda3796f9e29d50f5f1c6fdcfa121eb282c2cc210973630ac0c19e387765b87f",
+        "lags": [
+          1332,
+          1332
+        ],
+        "baselineCuts": [
+          1600,
+          5220
+        ],
+        "mutes": [],
+        "cuts": [
+          1600,
+          5220
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "978bea2c4509c4e19cbb9bd1174477bdb894195aa5fc9c19f846ebfc607bdb70"
+      },
+      "result": {
+        "delays": [
+          72.75,
+          82.70833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 6,
+      "onsets": [
+        1501.5833333333333,
+        5091.583333333333
+      ],
+      "control": {
+        "sha": "b0b13000ddcfde82cccbee6ce0df99f9a5999460ae8bec52cc1cf9c594403694",
+        "lags": [
+          1335,
+          1335
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "006cb9f9a8a6bf456ec00a44fde27a9b41446a68657b57c18e395b3a6c600f91"
+      },
+      "mixed": {
+        "sha": "0fc67fed6fac66790b4dd21365867d14aed03e22c3c4087e316d0b3293f33b23",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [
+          1560,
+          5160
+        ],
+        "mutes": [],
+        "cuts": [
+          1560,
+          5160
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "5faac03362549d7b75ea617e26dd78465452b27b9b98666b70fb6ddbc404a9c4"
+      },
+      "result": {
+        "delays": [
+          58.41666666666674,
+          68.41666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 7,
+      "onsets": [
+        1531.7083333333333,
+        5130.208333333333
+      ],
+      "control": {
+        "sha": "82f19bf77a84549c7ebb6c6108c615276376cb7ce4becd7f06f07c7db298a77e",
+        "lags": [
+          1334,
+          1334
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "ebda2ca3cf304d6c441d802a5e6495e85160cf32997a816870f90ab61bed7e96"
+      },
+      "mixed": {
+        "sha": "2a2169754a68c619c3a10615167a54c74095def999d0fc1dd237a8205e42c235",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [
+          1580,
+          5200
+        ],
+        "mutes": [],
+        "cuts": [
+          1580,
+          5200
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "29866985165324cb1b6035788700099c224a64342b6fbd0f352ae9c5f92824ac"
+      },
+      "result": {
+        "delays": [
+          48.29166666666674,
+          69.79166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 8,
+      "onsets": [
+        1521.6666666666667,
+        5122.125
+      ],
+      "control": {
+        "sha": "140db62f3715db7b7e6e1e89dfb3a7b80d1d59911955589b886882a0e7a072bf",
+        "lags": [
+          1335,
+          1335
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "1e9e578308abd49f4a190d42629c367ba75ddc275538d24062cfb0bc601af897"
+      },
+      "mixed": {
+        "sha": "c2a293c3e1c16612c3792712d0330584888f4cfded9092077f2371984ceb2ad6",
+        "lags": [
+          1331,
+          1331
+        ],
+        "baselineCuts": [
+          1580,
+          5180
+        ],
+        "mutes": [],
+        "cuts": [
+          1580,
+          5180
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "1fb97c35d21d0e81998a4898f2284078800974bb1e61d87f8cc0fc8476436456"
+      },
+      "result": {
+        "delays": [
+          58.33333333333326,
+          57.875
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 9,
+      "onsets": [
+        1529.0,
+        5129.041666666667
+      ],
+      "control": {
+        "sha": "41aa058b75162a06b4b6e43d2215a1040f488770eefd0f2f91bc73a5f70f4ba2",
+        "lags": [
+          1334,
+          1334
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "244b1322765270950fc003897965efb0035309f406fe7f4bf148b81225b4b6e4"
+      },
+      "mixed": {
+        "sha": "1f9f493d2e01d62710ee4b5cbe1a3508a2e18884c5a6ca83223d78bcdabb20e6",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [
+          1600,
+          5240
+        ],
+        "mutes": [],
+        "cuts": [
+          1600,
+          5240
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "88a9b6f676508dc743d798b4b77755cf45a306258852dd4bb72c51c8e2704495"
+      },
+      "result": {
+        "delays": [
+          71.0,
+          110.95833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 10,
+      "onsets": [
+        1523.25,
+        5123.25
+      ],
+      "control": {
+        "sha": "97d56ba14f47d459e442e55ef96dd8a0d6a22101aa471ec7afc437b2832d0bdb",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "ff0e8e820b03c11f399d43b54868f6b989af422e31448693328dda3652a62005"
+      },
+      "mixed": {
+        "sha": "889a2f2890cd306287283d2dee129c459ee906e128e9ae2fbf6510da3b75462f",
+        "lags": [
+          1334,
+          1334
+        ],
+        "baselineCuts": [
+          1600,
+          5180
+        ],
+        "mutes": [],
+        "cuts": [
+          1600,
+          5180
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "078bd1969d9046ec97bf5d10072abe7fa42a7385b7ee39ed69ad92cdb30d4813"
+      },
+      "result": {
+        "delays": [
+          76.75,
+          56.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 11,
+      "onsets": [
+        1527.2916666666667,
+        5117.333333333333
+      ],
+      "control": {
+        "sha": "d08054275c8f78faecd2a1f523bb35d772252dae5dace3d40e39eb4f1df2a586",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "0f883aabebc18de52dfe89ccf79c8c3629290f2d6cc53f512801145986b33152"
+      },
+      "mixed": {
+        "sha": "cca9e241f7be815dda76f6597e45a5fd16704e630752e18d697d39683792fe96",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [
+          1580,
+          5200
+        ],
+        "mutes": [],
+        "cuts": [
+          1580,
+          5200
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "fd298758349e1049b01bcbe45d0c8d7ebebceeb7eeab4ec09daee4059eb30b18"
+      },
+      "result": {
+        "delays": [
+          52.70833333333326,
+          82.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 12,
+      "onsets": [
+        1492.125,
+        5102.166666666667
+      ],
+      "control": {
+        "sha": "20b19bef0532e5a13d332638123eee80f33a8f887140850c9aff913cf0311090",
+        "lags": [
+          1332,
+          1332
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "1d5916c3bb76e06affd4de41761465353e529a6f78ca53e25f80a82c8e705fe7"
+      },
+      "mixed": {
+        "sha": "8cc6a2b8bc1802dc1583bfe10326b6028cacb4dc092597d0d51f36f47bfa3400",
+        "lags": [
+          1332,
+          1332
+        ],
+        "baselineCuts": [
+          1580,
+          5180
+        ],
+        "mutes": [],
+        "cuts": [
+          1580,
+          5180
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "e3c6d0b1c103682a568d3fa644457e79d3733fb0de96aa5980cebc49adb28523"
+      },
+      "result": {
+        "delays": [
+          87.875,
+          77.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 13,
+      "onsets": [
+        1533.4583333333333,
+        5133.5
+      ],
+      "control": {
+        "sha": "3a31fea365bd7f2a9364bb09babbd2442f0a34076ba9cf1c465debe72cd19152",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "45f33a9a6674f50bd5314c2dbd0616304af4220b3b5a3b2f725c0368a6cffe60"
+      },
+      "mixed": {
+        "sha": "b483a96cae9d186b7de1b4d16ff9c078cae922647a9ce818384bbbbe11572a7c",
+        "lags": [
+          1334,
+          1334
+        ],
+        "baselineCuts": [
+          1600,
+          5220
+        ],
+        "mutes": [],
+        "cuts": [
+          1600,
+          5220
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "9446f70a5e044c496ddc57d3531a737aa13cea0c1f96805b097c40211fbfd3e3"
+      },
+      "result": {
+        "delays": [
+          66.54166666666674,
+          86.5
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 14,
+      "onsets": [
+        1518.375,
+        5118.416666666667
+      ],
+      "control": {
+        "sha": "6de7d401ef7c6617559aceda9913ba29bd7c24d8da237a6151024c9861e1c900",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "17e2e9f37ac967d31283fc6ddc61d672e5aa4c456229fddd99c6ce5181443349"
+      },
+      "mixed": {
+        "sha": "326b9b64bb44c8b024de5c362b3492fa30b2ac96c0b7b8e77467d69bc03310dd",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [
+          1620,
+          5200
+        ],
+        "mutes": [],
+        "cuts": [
+          1620,
+          5200
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "1bd87379baecfd5c63fab86a604abb28ac8f4e9f05e256c1c2e4e2112a972896"
+      },
+      "result": {
+        "delays": [
+          101.625,
+          81.58333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 15,
+      "onsets": [
+        1517.0833333333333,
+        5117.25
+      ],
+      "control": {
+        "sha": "74e005b017c0482bd9b5dec036c2d141eabc03fb73a63da3515507afaefd7abb",
+        "lags": [
+          1333,
+          1333
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "0c3c715faafe9b3080f6bb6e13be6d29f27c68aaf3fea9ef65ee8742b6ba8e53"
+      },
+      "mixed": {
+        "sha": "a4fff5428e60cf8174e6ce56394fd57833bed726c05f5d6f73e11de58bba9558",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [
+          1600,
+          5220
+        ],
+        "mutes": [],
+        "cuts": [
+          1600,
+          5220
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "a5a0ca8ea219d3d386112d714a518ecaa2b12a89cfc7e9c2c5cab8dbc1fb1def"
+      },
+      "result": {
+        "delays": [
+          82.91666666666674,
+          102.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 16,
+      "onsets": [
+        1496.875,
+        5096.916666666667
+      ],
+      "control": {
+        "sha": "224aed917ca0f27ecba5faaa7adeecba2c154cf0e035bc2189d435fa1e17836b",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "0208ddd078945094e3cb7a39452a666a74f19c2746c7afcf80a7294cd4a847dd"
+      },
+      "mixed": {
+        "sha": "a464705330be4a18340118ac7d07b1c42b04b65576858165276dc8922159da5f",
+        "lags": [
+          1334,
+          1334
+        ],
+        "baselineCuts": [
+          1580,
+          5160
+        ],
+        "mutes": [],
+        "cuts": [
+          1580,
+          5160
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "a44dddc56ef03733c2f9f5e29764cc4c20c991b14a500f0a4b15e1a095703037"
+      },
+      "result": {
+        "delays": [
+          83.125,
+          63.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 17,
+      "onsets": [
+        1515.7916666666667,
+        5115.708333333333
+      ],
+      "control": {
+        "sha": "c35838f9e60802632d09961ef778132e29522ed7693323d7827a76ec7c0ee702",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "39d0df85f2a4b7ce82dec7b7e6ef6dfe6f5dc9e68bc8fa1625d36dccd0d83bba"
+      },
+      "mixed": {
+        "sha": "fd135eec98f0518bd7b39448f48b8b3e897ff19ab4f63af3e41c752ef98c12e9",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [
+          1600,
+          5200
+        ],
+        "mutes": [],
+        "cuts": [
+          1600,
+          5200
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "2603213d4cb70ed8c74e01b33596362cd3d73b03232226cb896a28ceedcb1c24"
+      },
+      "result": {
+        "delays": [
+          84.20833333333326,
+          84.29166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 18,
+      "onsets": [
+        1506.2916666666667,
+        5106.333333333333
+      ],
+      "control": {
+        "sha": "45358b8ac81369f2f8203f1a4d16d6576aad61d46e56b846958da225b0718206",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "8c527e0369c11f24d8bd787ab964c717cb8f0ddb1b601ac01ff455728f1811b7"
+      },
+      "mixed": {
+        "sha": "eed51ce3bbf88c71900923b4fbd8cf72dc3f6bc983530391666b1d070d5b3004",
+        "lags": [
+          1334,
+          1334
+        ],
+        "baselineCuts": [
+          1580,
+          5180
+        ],
+        "mutes": [],
+        "cuts": [
+          1580,
+          5180
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "cfecf65fba37087f5dbc1873647804facc9fe0683fd9152a50835c8f65d687b4"
+      },
+      "result": {
+        "delays": [
+          73.70833333333326,
+          73.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "superseded",
+      "source": "badge-fit",
+      "id": 19,
+      "onsets": [
+        1510.5,
+        5110.541666666667
+      ],
+      "control": {
+        "sha": "92dabefe66f7102013ad769565f2c6c7c61de5864893ad6ea9550242bcee42e2",
+        "lags": [
+          1333,
+          1333
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "477dd0618a1d4a513e5b8970e5af655387c5552abf4e73dd74729957433302a9"
+      },
+      "mixed": {
+        "sha": "c4e64eec23c36c7de49a28f76526340cc08121ff99540181e9c07a1f12c48f94",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [
+          1640,
+          5180
+        ],
+        "mutes": [],
+        "cuts": [
+          1640,
+          5180
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "558f770a6447e28fb98804f2b1d760468cd505fcc9345e72f80999f52039256b"
+      },
+      "result": {
+        "delays": [
+          129.5,
+          69.45833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 20,
+      "onsets": [
+        1503.4583333333333,
+        5103.5
+      ],
+      "control": {
+        "sha": "cf64746d771cb8f56c604c46364260988c84dff69f93356a8250f2cae069b273",
+        "lags": [
+          1331,
+          1331
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "853bc3e6d36b291946db479d37d7b3cbaa1ca09bb49e3168b7dee384277aaabf"
+      },
+      "mixed": {
+        "sha": "049d088aa0e26bbdf82bb4a900c7d1a7b25d768d73be9a54c6ab94dd52c17555",
+        "lags": [
+          1333,
+          1333
+        ],
+        "baselineCuts": [
+          1660,
+          5200
+        ],
+        "mutes": [],
+        "cuts": [
+          1660,
+          5200
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "2e53c035b8546fbba74fe3a85c474eb815a69e5de81538e165c6ab1902e5f42b"
+      },
+      "result": {
+        "delays": [
+          156.54166666666674,
+          96.5
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "superseded",
+      "source": "badge-fit",
+      "id": 21,
+      "onsets": [
+        1516.0833333333333,
+        5116.083333333333
+      ],
+      "control": {
+        "sha": "fcdcea6d6158c73357ab4f1a2cc758ced68a018512b8d949d5b0028b2be7c9d3",
+        "lags": [
+          1332,
+          1332
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "164510301ecb0624009ef631629a879b3e93a90108a691f2c7aae996ce87ccd7"
+      },
+      "mixed": {
+        "sha": "31608253ce1d1d1aa38904b5ee4a12906fbb7a75007f7f43f78ce762ac9292ef",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [
+          1760,
+          5180
+        ],
+        "mutes": [],
+        "cuts": [
+          1760,
+          5180
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "7dcd5f0692c53498217acc638d5657ba19b272901a5b7f4162e4571e9bc71e37"
+      },
+      "result": {
+        "delays": [
+          243.91666666666674,
+          63.91666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 22,
+      "onsets": [
+        1526.5833333333333,
+        5116.083333333333
+      ],
+      "control": {
+        "sha": "59c7d66ea99f6fbd5483f426046207ef777ae6f61867576968747b0cf593df45",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "0e55e1556099c29c954fd8c4583fa15081d65d6ff7d66770ab423ff626f6f27b"
+      },
+      "mixed": {
+        "sha": "478416bf6395cefc1e4f8aedfce89621ccb256377e9d79432cb379d8fa501eea",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [
+          1600,
+          5200
+        ],
+        "mutes": [],
+        "cuts": [
+          1600,
+          5200
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "eae8fd5629734aad5573dd889234700b48d86707f5a72289eed59b65e25be385"
+      },
+      "result": {
+        "delays": [
+          73.41666666666674,
+          83.91666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 23,
+      "onsets": [
+        1536.2916666666667,
+        5116.291666666667
+      ],
+      "control": {
+        "sha": "fe807677064686677dd47e4e238dfbc0769a2f972daba890248dbeb03643573e",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "c81228672804dcdac3b7577df7040fd69d59385a3c85514d89e2f14acca6b20c"
+      },
+      "mixed": {
+        "sha": "0514b3611a9f2593a99eff5071b1d61dbf3d7cc9a095b0b7fdf916be5f1fc1c9",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [
+          1760,
+          5300
+        ],
+        "mutes": [],
+        "cuts": [
+          1760,
+          5300
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "017bec1489662f240a652e42bc1f0ca2b9a2de18530e4e30a2933d8ae32ac967"
+      },
+      "result": {
+        "delays": [
+          223.70833333333326,
+          183.70833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 24,
+      "onsets": [
+        1526.125,
+        5126.166666666667
+      ],
+      "control": {
+        "sha": "c887d477dea3556e8a123839674338478a3e2fce37f3bf0e9d7278e59a4f035c",
+        "lags": [
+          1332,
+          1332
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "d973b9df1c720a5a3b20a5728ce1b0350362b02d2bba6a0681741e6fbb44232c"
+      },
+      "mixed": {
+        "sha": "db82dfb39c2d028a30de41fec8a01ba784ab9cc368ab8677149c748d8b6ebbea",
+        "lags": [
+          1334,
+          1334
+        ],
+        "baselineCuts": [
+          1620,
+          5180
+        ],
+        "mutes": [],
+        "cuts": [
+          1620,
+          5180
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "9b3fec5b25c01c4f4e47e91b2197de177a852a0a823309f44e93894df85baeb5"
+      },
+      "result": {
+        "delays": [
+          93.875,
+          53.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "drive-recapture",
+      "id": 19,
+      "onsets": [
+        1279.1666666666667,
+        4879.208333333333
+      ],
+      "control": {
+        "sha": "3726e1fc92083b3d5d69abb46463cefdb970371f37e01830aa206b9dc038e458",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "265b19231b24700874b79a08d111ab83c4ff09f76bd37a421901ead7fca796c8"
+      },
+      "mixed": {
+        "sha": "bec6febc5839fb282a4e0832d225607f76e48de7cc5b6aacce0b2d493780aab4",
+        "lags": [
+          1333,
+          1333
+        ],
+        "baselineCuts": [
+          1380,
+          4940
+        ],
+        "mutes": [],
+        "cuts": [
+          1380,
+          4940
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "f3c4867cfa4a4e5bbbc47a08662d3227e30d2fe23f8df2ed3f05afd48ac41327"
+      },
+      "result": {
+        "delays": [
+          100.83333333333326,
+          60.79166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "drive-recapture",
+      "id": 21,
+      "onsets": [
+        1124.9583333333333,
+        4725.0
+      ],
+      "control": {
+        "sha": "73c33f6fb08b283a71934dd6538ccdf01ff056c46f90f4e4c961c6896651948c",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "091d7e13f522d2de1c580d5809995e5ebb302cac2fbbc9c7614840d061cb9b3c"
+      },
+      "mixed": {
+        "sha": "fef93a0ce7e2f5ea07ad97f0d31aebc0bb1461bf8f4e3a2151ae56bd68b71411",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [
+          1200,
+          4780
+        ],
+        "mutes": [],
+        "cuts": [
+          1200,
+          4780
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "f7edcf88a14804a7032eb577a5d42e9e25786b5f317553f748f2ff34dca57c76"
+      },
+      "result": {
+        "delays": [
+          75.04166666666674,
+          55.0
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "partial",
+      "source": "duplex-frozen",
+      "id": 13,
+      "onsets": [],
+      "control": {
+        "sha": "bc0446df33a4bc8762bc5e2f3effccd1f60ad3d64cc9ca4a217c6f21008cce70",
+        "lags": [
+          1334,
+          1334
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "df80e0cecef0f67aed0b60f28b9c66a88c97014daa10831cb45e468ecd4e30d5"
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 14,
+      "onsets": [
+        1557.2916666666667,
+        5157.333333333333
+      ],
+      "control": {
+        "sha": "9b95a9a8c75a17440007e470f99d589da70d3048d61da08b0180f6b7885a0b8c",
+        "lags": [
+          1330,
+          1330
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "847ad3dba821bce0eef7ecf5ac081387520123dc5a42c5739a24d84cbc2ca139"
+      },
+      "mixed": {
+        "sha": "28e14249933aefccdccb0b0031ab7290d7fadfa98ac200437b04ee06111c71d1",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [
+          1640,
+          5220
+        ],
+        "mutes": [
+          1690,
+          5240
+        ],
+        "cuts": [
+          1640,
+          5220
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "5735d2d2ef72256404e55f1bfb80ebd3291f80de5dd96b8cd697201ea7a58c9f"
+      },
+      "result": {
+        "delays": [
+          82.70833333333326,
+          62.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 15,
+      "onsets": [
+        1522.375,
+        5122.375
+      ],
+      "control": {
+        "sha": "eb4ff4a66117b8cead813dd97696f79cf78db46a43f13b5b6905891e1ebe33eb",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "a20efaeb68fef1118518bee0dacc453e861bd76bee73cb4d7a4b914015cf6138"
+      },
+      "mixed": {
+        "sha": "ed21d4df2aa9c816540468f5d27d216644c53d5d1bc5486f47de4a6f0afd2d47",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [
+          1620,
+          5220
+        ],
+        "mutes": [
+          1660,
+          5270
+        ],
+        "cuts": [
+          1620,
+          5220
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "249e6f944e2a5f3e9bd79df5ea950ea88827d37a686982c364f51ac63c7d1f03"
+      },
+      "result": {
+        "delays": [
+          97.625,
+          97.625
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 16,
+      "onsets": [
+        1521.7083333333333,
+        5121.75
+      ],
+      "control": {
+        "sha": "b2ad65ffa33d39f325d9da4273ec7e774bf2b4cc2b0546678fb9fcaa6e87c8fb",
+        "lags": [
+          1337,
+          1334
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "afb181b474be068e3feef5537ba4c269c589fa3ded870894a4f28514c22c8fc7"
+      },
+      "mixed": {
+        "sha": "f7c1f98fa5b83bcd1be9482309ea3c047485caaa4797bafc2ed344986e84afc8",
+        "lags": [
+          1336,
+          1333
+        ],
+        "baselineCuts": [
+          1600,
+          5200
+        ],
+        "mutes": [
+          1620,
+          5240
+        ],
+        "cuts": [
+          1600,
+          5200
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "a026068ec7024c2a6fb4f271ed146e5e6e81cd73c9b1f7c3737a79284b4d6bdc"
+      },
+      "result": {
+        "delays": [
+          78.29166666666674,
+          78.25
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 17,
+      "onsets": [
+        1518.7916666666667,
+        5118.916666666667
+      ],
+      "control": {
+        "sha": "2e862e062adc23774a83abefbfa8510ebc89a56f69d110a781e6afeb3d917d56",
+        "lags": [
+          1337,
+          1334
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "2ba3d46b580072d4852fb7d8075c443feb6c723007212e10ffba79ce7a674151"
+      },
+      "mixed": {
+        "sha": "e8832b0f9533300cd0050591f62ae48f497ef00bc120b85a76f98441da95caaf",
+        "lags": [
+          1336,
+          1335
+        ],
+        "baselineCuts": [
+          1600,
+          5200
+        ],
+        "mutes": [
+          1610,
+          5270
+        ],
+        "cuts": [
+          1600,
+          5200
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "560042de880cd6bb2923a8c9208c7269930140a7593a2462af10ea76ab717d9f"
+      },
+      "result": {
+        "delays": [
+          81.20833333333326,
+          81.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 18,
+      "onsets": [
+        1521.0,
+        5121.0
+      ],
+      "control": {
+        "sha": "8ad18536ae02b9c0f812e8374256e9b47d3b0b4d16527fb5b9f43e028e237aad",
+        "lags": [
+          1333,
+          1336
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "39308acb45543bbd06d457f7e364d9432e4b4f5c3a0d796047fe1c8789463eb8"
+      },
+      "mixed": {
+        "sha": "5f8d86692b436301f20200c343679908ca2241b775602ddc29cb66e6a89bba06",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [
+          1580,
+          5180
+        ],
+        "mutes": [
+          1590,
+          5210
+        ],
+        "cuts": [
+          1580,
+          5180
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "9e4686f72e9d726a4764f9e4910185ba6338131770c0b644d704162206cf6ed0"
+      },
+      "result": {
+        "delays": [
+          59.0,
+          59.0
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 19,
+      "onsets": [
+        1234.2916666666667,
+        4834.333333333333
+      ],
+      "control": {
+        "sha": "4193a2ae454b22d54d3c489bb89255d403a737ce318580daee0d67f88f0175e2",
+        "lags": [
+          1335,
+          1335
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "f622bbb6def90b03fc463cfcb32ad5545ca114f93059996b346e87ec83613f80"
+      },
+      "mixed": {
+        "sha": "6810382037f5c0397da0becab80b9f6afa21fb70356d309ee528fd19530568b0",
+        "lags": [
+          1332,
+          1332
+        ],
+        "baselineCuts": [
+          1320,
+          4920
+        ],
+        "mutes": [
+          1330,
+          4950
+        ],
+        "cuts": [
+          1320,
+          4920
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "6b0aa28beeaf2154216c88278e054b0f27761ff82d705bf8f7a52ec5c817e9b0"
+      },
+      "result": {
+        "delays": [
+          85.70833333333326,
+          85.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 20,
+      "onsets": [
+        1523.2916666666667,
+        5123.333333333333
+      ],
+      "control": {
+        "sha": "95391df9a67e75100fe36d8f3a9081422ebf6fd8343ab4f00756969440efb448",
+        "lags": [
+          1095,
+          1335
+        ],
+        "baselineCuts": [],
+        "mutes": [
+          1460
+        ],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "f85579ca6d5e4a7e5b02d9ff941d5bb818e07ceb143c6c76fec4ba22d68d450c"
+      },
+      "mixed": {
+        "sha": "577c30b0d0c96567a6829ceda12f2f6110e7bfac40b55c66d1f58cc12a72aa62",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [
+          1660,
+          5180
+        ],
+        "mutes": [
+          1690,
+          5210
+        ],
+        "cuts": [
+          1660,
+          5180
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "6f84a91d19646bb5d7f31c429e113fb6a1ec34d11d90cfccc0b715047373f30e"
+      },
+      "result": {
+        "delays": [
+          136.70833333333326,
+          56.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 21,
+      "onsets": [
+        1115.3333333333333,
+        4715.375
+      ],
+      "control": {
+        "sha": "0bcf261f60a027875fd8b878dff3f5bb3bff5deef9d30c4fbe8fc5497af7c55e",
+        "lags": [
+          1335,
+          1335
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "b627a77f9ea2e8556d9fedf8a36718d5c1c51fcdffc8f99202bec3b24a51e5e1"
+      },
+      "mixed": {
+        "sha": "61987da23f2c7bd6844e28890e718d1b09bd556b27d23d3f235f87ad7e65a33a",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [
+          1200,
+          4780
+        ],
+        "mutes": [
+          1270
+        ],
+        "cuts": [
+          1200,
+          4780
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "ad48a649096658016f6365935eb0c2ccf973b8a728c332f6f8c3c3ca1fe5be3f"
+      },
+      "result": {
+        "delays": [
+          84.66666666666674,
+          64.625
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 22,
+      "onsets": [
+        1531.7083333333333,
+        5121.708333333333
+      ],
+      "control": {
+        "sha": "c562a45eff8c473f24091a135fad366aaa0a59503dfa618538862cbddcb69f59",
+        "lags": [
+          1331,
+          1331
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "cd64d6264c721679ceefa26f7b4698465bf1f03b945e54aab01144535182bf61"
+      },
+      "mixed": {
+        "sha": "fe95ce86449aef76630b0e1bf8b1884abd82c7d0f236132bbff5c01565d5ba36",
+        "lags": [
+          1335,
+          1335
+        ],
+        "baselineCuts": [
+          1680,
+          5200
+        ],
+        "mutes": [
+          1690,
+          5270
+        ],
+        "cuts": [
+          1680,
+          5200
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "e4514e674a8f6d5ad5fb7b87722286c60eed870d024555b8f726c517569005c2"
+      },
+      "result": {
+        "delays": [
+          148.29166666666674,
+          78.29166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 23,
+      "onsets": [
+        1533.9166666666667,
+        5114.25
+      ],
+      "control": {
+        "sha": "b2f0fa3b5d8ee7f8e30869ad628484547c308d4d923b8b808944535f517593b4",
+        "lags": [
+          1334,
+          1334
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "2334f3307f5c127878eeea78e637a8cd0ef92a87f2d4838867961bccd203a6d6"
+      },
+      "mixed": {
+        "sha": "12084164fa27b06c0e2dd7ecc7a049e11f8140fbb1753db32888bf235e465bca",
+        "lags": [
+          1337,
+          1337
+        ],
+        "baselineCuts": [
+          1680,
+          5260
+        ],
+        "mutes": [
+          1690,
+          5270
+        ],
+        "cuts": [
+          1680,
+          5260
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "a67b2bd16df78fdc472035790022192ee6d3493e5a7dfb34321fafdd759587f9"
+      },
+      "result": {
+        "delays": [
+          146.08333333333326,
+          145.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 24,
+      "onsets": [
+        1537.3333333333333,
+        5137.333333333333
+      ],
+      "control": {
+        "sha": "14a3d55a0117f5682f19baaaceb4c46213ccbf7e87a71fc50105f58bd037f9f0",
+        "lags": [
+          1336,
+          1336
+        ],
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "f13bb0042d6adafe51eb9dbfedb621cd5c199d6bbed6421accae0f4af6c568ca"
+      },
+      "mixed": {
+        "sha": "30fa62cbdae9c00cd9861e49f47c4e64dac4e71c5f385563aa080ac08fcc7a6c",
+        "lags": [
+          1334,
+          1334
+        ],
+        "baselineCuts": [
+          1620,
+          5200
+        ],
+        "mutes": [
+          1650,
+          5210
+        ],
+        "cuts": [
+          1620,
+          5200
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3880
+        ],
+        "releaseAfter": [],
+        "trace": "5293a5d382caed3bd68da728f7d8feff6ffdfc478a92c394e179f32ffe3abe52"
+      },
+      "result": {
+        "delays": [
+          82.66666666666674,
+          62.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "id": 20,
+      "source": "temporal-quiet",
+      "group": "quiet",
+      "onsets": [
+        1761.5416666666667,
+        5361.583333333333
+      ],
+      "control": {
+        "sha": "53b1db2ba8a8df9f89cc0c3c9e988fef90fd1a1ba6812f24897f78d01a0aee99",
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3820
+        ],
+        "releaseAfter": [],
+        "trace": "989d3fcb3c4f81b1c9fdad6049a1f9d98566ac1c900992421291f9d746b34358"
+      },
+      "mixed": {
+        "sha": "2ad25f33282d40cd09358ab5df87f05e87818eb2501d0c482ec5dbc25d3350e4",
+        "baselineCuts": [
+          2060,
+          5460
+        ],
+        "mutes": [
+          2070,
+          5490
+        ],
+        "cuts": [
+          2060,
+          5460
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3820
+        ],
+        "releaseAfter": [],
+        "trace": "eeff1d0057fab61dd13d695d246f8d9cf6febfd535e6787dc27442a55e76ba10"
+      },
+      "result": {
+        "delays": [
+          298.45833333333326,
+          98.41666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "id": 21,
+      "source": "temporal-quiet",
+      "group": "quiet",
+      "onsets": [
+        1152.3333333333333,
+        4752.375
+      ],
+      "control": {
+        "sha": "0429fdcbd6301c8b5abd3103d1bd330af37b418aaabff07da825b0556f8b22c0",
+        "baselineCuts": [],
+        "mutes": [],
+        "cuts": [],
+        "responses": [],
+        "verified": true,
+        "resetBefore": [
+          3820
+        ],
+        "releaseAfter": [],
+        "trace": "204ed5c6fda2674fe72a649c490fb1d9a1f4138245bc942bd2039becf6846516"
+      },
+      "mixed": {
+        "sha": "b24796de77e79525fb93a91164eb77d60b3069cfc457c190a49a04d777f2e855",
+        "baselineCuts": [
+          1240
+        ],
+        "mutes": [
+          1270
+        ],
+        "cuts": [
+          1240,
+          4820
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3820
+        ],
+        "releaseAfter": [],
+        "trace": "46c2aec684ded7e035e7fe05254718f7bdf4913dd5ece2b5ed4b37b5e1188e43"
+      },
+      "result": {
+        "delays": [
+          87.66666666666674,
+          67.625
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "id": 20,
+      "source": "temporal-echo",
+      "group": "competing",
+      "onsets": [
+        1513.4166666666667,
+        5113.458333333333
+      ],
+      "control": {
+        "sha": "21ae281a288191a5e7630a953cb4386976e7a5740b96047a71902a1ef389948e",
+        "baselineCuts": [
+          260,
+          3900
+        ],
+        "mutes": [
+          310,
+          3930
+        ],
+        "cuts": [
+          260,
+          3900
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [],
+        "releaseAfter": [
+          3840
+        ],
+        "trace": "937e16ec69edcb916160dfa1d18b6d8e27e0bd8bf4b728ebdaaf921a01bc8d4d"
+      },
+      "mixed": {
+        "sha": "ab3cc9d96f78cab544e30f8b646be83e5157a743a0332130719669197cf3f2da",
+        "baselineCuts": [
+          260,
+          3860
+        ],
+        "mutes": [
+          310,
+          3950
+        ],
+        "cuts": [
+          260,
+          3860
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [],
+        "releaseAfter": [
+          4580
+        ],
+        "trace": "62ac2994171f5b9a17e9536295c1b5265eaf3b3009db8251c289074598d2a0a3"
+      },
+      "result": {
+        "delays": [
+          null,
+          null
+        ],
+        "censored": [
+          true,
+          true
+        ],
+        "ok": false
+      }
+    },
+    {
+      "id": 21,
+      "source": "temporal-echo",
+      "group": "competing",
+      "onsets": [
+        1096.2916666666667,
+        4696.416666666667
+      ],
+      "control": {
+        "sha": "c393db4c12e0f66068f7585cd1f231130a74c6f07828c87aec3481f191c76453",
+        "baselineCuts": [
+          380,
+          3860
+        ],
+        "mutes": [
+          440,
+          3930
+        ],
+        "cuts": [
+          380,
+          3860
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [],
+        "releaseAfter": [
+          3920
+        ],
+        "trace": "dfa9ad9ba71ceed2b8435c78f4e2e3c832b61881ae60d30460f98d4c24c42b4e"
+      },
+      "mixed": {
+        "sha": "09d999d683cbe688f85bd7377d7d170057fe63cfa7dded207a5c9f6eb08c8f44",
+        "baselineCuts": [
+          860,
+          3920
+        ],
+        "mutes": [
+          890,
+          3990
+        ],
+        "cuts": [
+          860,
+          3900
+        ],
+        "responses": [
+          1,
+          2
+        ],
+        "verified": true,
+        "resetBefore": [
+          3820
+        ],
+        "releaseAfter": [],
+        "trace": "0bf399ab44e16e001d7ad27c42ddfcfed5fae05b3f70ae535f4c0a5f1c4aaee9"
+      },
+      "result": {
+        "delays": [
+          null,
+          null
+        ],
+        "censored": [
+          true,
+          true
+        ],
+        "ok": false
+      }
+    }
+  ]
+}
