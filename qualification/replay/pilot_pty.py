@@ -63,6 +63,9 @@ with tempfile.TemporaryDirectory() as tmp:
         with patch.object(call,'b',root),patch.object(duplex_lab,'open_badge',lambda:port),patch.object(sys,'argv',['call.py','--once']):
             call.main()
     finally:closed.set()
+    timeline=json.loads((root/'playback.json').read_text())
+    need(timeline['frames']==call.N and timeline['firstCutMs']<timeline['firstSelectedMs']<
+         timeline['firstReferenceMs']==18880,'independent playback evidence')
     data=json.loads((root/'pilot.json').read_text())
     print('PTY archive with synthetic mic',data)
     need(data['frames']==2000 and data['estimatedSpeechEndToDriveMs'] is not None,'missing measurement')

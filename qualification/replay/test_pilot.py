@@ -5,6 +5,23 @@ from pilot_call import Pilot,record,N
 
 
 class PilotTest(unittest.TestCase):
+    def test_partial_playback(self):
+        meter=Pilot()
+        frame=np.zeros(1,record)
+        frame['mic']=1
+        for i in range(5):
+            frame['ms']=(i+1)*20
+            frame['cuts']=int(i>=1)
+            frame['receipt']=2 if i>=3 else 0
+            frame['flags']=2 if i==4 else 1
+            frame['selected']=246 if i==3 else 0
+            frame['ref']=[0,21]
+            meter.accept(i+1,frame.tobytes())
+            if i<4:self.assertIsNone(meter.playback_summary()['firstReferenceMs'])
+        self.assertEqual(meter.playback_summary(),dict(frames=5,muteEdgesMs=[],firstCutMs=20,
+            firstSelectedMs=60,firstSelectedSeq=246,selectedFrames=1,firstBlockedOwnerMs=80,
+            firstReferenceMs=90))
+
     def test_second_mute_at_1429(self):
         for extra_cut in (False,True):
             meter=Pilot()

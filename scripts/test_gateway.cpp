@@ -65,14 +65,55 @@ static int esp_transport_ws_get_read_payload_len(void*){return 732;}
 #include "../firmware/main/gateway.hpp"
 #include "../firmware/main/reply_scope.hpp"
 #include <cstdio>
-// Clocked by the JS relay. Simulate a single detector vote and successful
-// speaker writes, with actual gateway selection and reply ownership.
+#include "../firmware/main/duplex.hpp"
+#define MINUTE_RESPONSE_SCOPE
+// Run the actual TX loop on one queued block. Only the RTOS and physical
+// codec are simulated. No receipt is synthesized by the relay test.
+struct TestTx {
+    struct {unsigned lastSent=0,lastReply=0,playing=0,blocked=0;} scope;
+    std::atomic<bool> muted{false},duck{false};
+    std::atomic<unsigned> epoch{1};
+    bool useScope=true,fixture=false,done=false,failed=false,interrupt=false,endLive=false;
+    unsigned submitted=0,txLost=0,txCore=0,tx=1,receipts=2,writes=0;
+    bool queued=false,codecMuted=false,shortWrite=false;
+    fd::Output block{};
+    fd::Receipt receipt{};
+    int first=0;
+    int xPortGetCoreID(){return 1;}
+    int xQueueReceive(unsigned,fd::Output *out,unsigned){
+        if(!queued){done=true;return 0;}
+        queued=false;*out=block;return pdTRUE;
+    }
+    int xQueueSend(unsigned,fd::Receipt *ack,unsigned){
+        assert(writes==2&&!codecMuted);
+        receipt=*ack;return pdTRUE;
+    }
+    int bsp_audio_voice_mute(bool stop){codecMuted=stop;return ESP_OK;}
+    int bsp_audio_voice_write(int32_t *pcm,size_t n,size_t *bytes,unsigned){
+        if(codecMuted)for(unsigned i=0;i<n/sizeof(*pcm);i++)assert(!pcm[i]);
+        if(!writes)first=pcm[0]/65536;
+        ++writes;
+        *bytes=n-(shortWrite&&writes==2?1:0);
+        return ESP_OK;
+    }
+    static constexpr int pdTRUE=1;
+#include "playback.h"
+    unsigned submit(unsigned tick){
+        receipt={};done=false;queued=true;writes=0;first=0;
+        playback();
+        return fd::previous(receipt,epoch,tick);
+    }
+};
+#undef MINUTE_RESPONSE_SCOPE
+// Clocked by the JS relay. Inject only the classifier decision.
 static int handoff(){
     Gateway g;
     g.duplex=true;
     assert(!g.open());
     fd::ReplyScope replies;
-    unsigned blocked=0,ack=0;
+    TestTx driver;
+    auto &blocked=driver.scope.blocked;
+    unsigned ack=0;
     int16_t mic[480]{1};
     for(unsigned base=0;base<360;base+=3){
         for(unsigned j=0;j<3;j++){
@@ -88,11 +129,19 @@ static int handoff(){
             }
             p.previous=g.speechAge?0:ack;
             assert(g.tick(false,mic,packet));
-            if(cuts!=p.cuts)replies.retire();
+            if(cuts!=p.cuts){replies.retire();++driver.epoch;}
             unsigned id=replies.tick(p.previous?packet[0]:0);
-            ack=id==blocked?0:p.previous;
-            int16_t first;
-            memcpy(&first,packet+1,2);
+            auto &out=driver.block;
+            out.epoch=driver.epoch;
+            out.response=id;
+            out.seq=p.previous;
+            memcpy(out.mono,packet+1,sizeof(out.mono));
+            // Unowned mute during the provider gap, held until new playback.
+            driver.duck=base+j>=200 && id==0;
+            ack=driver.submit(g.offered);
+            assert(!driver.failed && driver.writes==2);
+            if(base+j==240)assert(driver.codecMuted);
+            int first=driver.first;
             auto &s=g.slots[(base+j)%Gateway::capacity];
             printf("%u %u %u %u %d %u\n",unsigned(s.audio[0]),unsigned(s.evidence),id,ack,int(first),p.cuts);
         }
@@ -113,6 +162,10 @@ static int handoff(){
 }
 int main(int argc,char **argv){
     if(argc==2 && !strcmp(argv[1],"handoff"))return handoff();
+    TestTx failed;
+    failed.block.epoch=failed.block.seq=failed.block.response=1;
+    failed.shortWrite=true;
+    assert(!failed.submit(1)&&failed.failed&&!failed.submitted);
     for(unsigned mask=0;mask<8;mask++){
         uint8_t expected[732]{},wire[732]{};
         int pos=0;

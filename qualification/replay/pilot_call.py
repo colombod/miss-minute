@@ -41,6 +41,30 @@ class Pilot:
 
     tail=accept
 
+    def playback_summary(self):
+        # The meter calls the response owner "receipt". It records selection
+        # before TX, not a completed write. Reference is a separate RX clock.
+        result=dict(frames=len(self.rows),muteEdgesMs=self.edges,firstCutMs=None,
+                    firstSelectedMs=None,firstSelectedSeq=None,selectedFrames=0,
+                    firstBlockedOwnerMs=None,firstReferenceMs=None)
+        for i,row in enumerate(self.rows):
+            if not row['cuts']:continue
+            if result['firstCutMs'] is None:result['firstCutMs']=i*20
+            if row['receipt'] and row['flags']==row['receipt'] and result['firstBlockedOwnerMs'] is None:
+                result['firstBlockedOwnerMs']=i*20
+            if row['selected']:
+                result['selectedFrames']+=1
+                if result['firstSelectedMs'] is None:
+                    result.update(firstSelectedMs=i*20,firstSelectedSeq=int(row['selected']))
+            if result['firstSelectedMs'] is not None and result['firstReferenceMs'] is None:
+                # The input samples in the selection tick precede submission.
+                if i*20>result['firstSelectedMs']:
+                    for half,value in enumerate(row['ref']):
+                        if value>20:
+                            result['firstReferenceMs']=i*20+half*10
+                            break
+        return result
+
     def end(self,meta):
         n=len(self.rows)
         cuts=int(self.rows[-1]['cuts'])
@@ -85,7 +109,13 @@ def main():
         need(volume(wire)==80,'meter volume')
         stage(wire,boot,(b/'host.private').read_bytes(),(b/'auth.private').read_bytes(),checked_ping)
         meter=Pilot()
-        mute=capture(wire,None,boot,b/'started',limit=45,meter_factory=lambda:meter)
+        try:
+            mute=capture(wire,None,boot,b/'started',limit=45,meter_factory=lambda:meter)
+        finally:
+            # Partial evidence survives a transport or ASR error. This file
+            # never satisfies the supervisor's pilot.json completion check.
+            with (b/'playback.json').open('x') as out:
+                json.dump(meter.playback_summary(),out)
         need(checked_ping(wire)==boot,'boot changed')
     report=dict(meter.diagnostics)
     if mute is not None:
