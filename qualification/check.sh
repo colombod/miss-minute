@@ -18,6 +18,7 @@ done
 (cd backend && node lib/build-client.mjs)
 sh scripts/check_gateway.sh
 git apply --check qualification/meter.patch
+python3 -B qualification/staged/check_fixture.py
 cd backend
 node_modules/.bin/tsc --noEmit
 node --test test/*.test.mjs
