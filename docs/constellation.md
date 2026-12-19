@@ -41,3 +41,9 @@ The [Microsoft Constellation runtime](https://github.com/microsoft/amplifier-con
 | “Coordinate the fix and have it reviewed.” | Wrath | A plan, explicit approval requests and a final report with evidence |
 
 Keep the voice assistant available while a job runs. A tap silences playback. “Hold on, only check USB” should request a pause, wait for an acknowledgment, and offer the revised scope in the same session. “Hand it to Envy” should name the new recipient and summarize the material that would be shared. After confirmation, record a linked handoff with a separate native session for the recipient. If pause or cancellation is unsupported, report that the original work may still be running and avoid starting a second writer.
+
+### If the agent's provider changes
+
+Loading a saved ACP session can succeed while the following prompt is rejected. Check the bound session's terminal event on the instance. For a provider binding rejection, verify both that the model never started and that input was never recorded. Inspect the active account and agent identity. Keep the existing binding for recovery. With no job active, archive the workspace-specific session pointer outside the worker's lookup name and create a fresh binding on the next explicit request. Do not copy previous conversations across provider identities or replay an uncertain job. The fresh session has no previous agent conversation.
+
+The December 19 bridge check encountered this condition. The original binding was preserved. The replacement session returned the exact requested synthetic phrase through the Vercel mailbox in 11.1 seconds, measured from confirmation to observed completion including polling. This check covers the bridge and mailbox. It does not measure microphone recognition or speaker playback.
