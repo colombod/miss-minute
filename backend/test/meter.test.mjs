@@ -139,3 +139,14 @@ test('partial settlements retain a visible hold, survive reload and cannot leak 
  const bad={load:async()=>({entries:[{charge:-1}]}),save:async()=>assert.fail()}
  await assert.rejects(reserve('a','turn',bad),/Invalid budget record/)
 })
+test('recovery usage has a separate feature and shares the Live session hold',async()=>{
+ const store=memory(),finish=await reserve('a','live',store)
+ await finish([{model:'gpt-live-1.1',usd:.05,final:true},
+               {model:'gpt-realtime-2.1-mini',feature:'recovery',usd:.001,final:true}])
+ const s=summary(await store.load(),'a'),row=s.entries[0]
+ assert.equal(s.estimatedUSD['feature/live'],.05)
+ assert.equal(s.estimatedUSD['feature/recovery'],.001)
+ assert.equal(s.estimatedUSD['session/'+row.id],.05+.001)
+ assert.equal(row.reserved,600000)
+ assert.equal(row.status,'settled')
+})

@@ -60,3 +60,16 @@ test('spoken inbox rejects empty audio even with a transcript',async t=>{
   },'Clock ready.')
   await assert.rejects(result,/incomplete/)
 })
+test('a recovery response receives only the current question and no microphone waveforms or history',async t=>{
+  const question='What is seven plus five?'
+  const {seen,result}=await simulate(t,send=>{
+    send({type:'response.output_audio.delta',delta:'AAE='})
+    send({type:'response.output_audio_transcript.done',transcript:'Twelve.'})
+    send({type:'response.done',response:{status:'completed'}})
+  },{question})
+  assert.equal((await result).turn.assistant,'Twelve.')
+  assert.deepEqual(seen.map(x=>x.type),['session.update','response.create'])
+  assert.equal(seen[0].session.max_output_tokens,160)
+  assert.equal(seen[0].session.audio.input.transcription,undefined)
+  assert.deepEqual(seen[1].response.input,[{type:'message',role:'user',content:[{type:'input_text',text:question}]}])
+})

@@ -21,7 +21,7 @@ class GatewayTrial(unittest.TestCase):
         self.deadline = time.time()+3600
         self.row = dict(id='test',feature='live',execution='dpl_test',reserved=600000,
                         charge=50000,status='settled',lines=[dict(requestId='test/1',
-                        model='gpt-live-1.1',seconds=60,reportedSeconds=60,paused=0,final=True,usd=.05)])
+                        model='gpt-live-1.1',connection=1,seconds=60,reportedSeconds=60,paused=0,final=True,usd=.05)])
 
     def start(self, name='test', before=None, after=None):
         begin(self.path,name,'dpl_test',before or state(),after or state(),self.deadline)
@@ -53,6 +53,18 @@ class GatewayTrial(unittest.TestCase):
                 settle(self.path,'test',case,True)
         with self.assertRaises(ValueError):
             self.start('another')
+
+    def test_bounded_recovery(self):
+        self.start()
+        mini=dict(requestId='test/2',model='gpt-realtime-2.1-mini',feature='recovery',final=True,
+                  textIn=100,audioIn=0,textOut=0,audioOut=10,cachedText=0,cachedAudio=0,
+                  input=100,output=10,cached=0,usd=.00026)
+        def trial(**changes):
+            return state(9.94974,[dict(self.row,lines=self.row['lines']+[dict(mini,**changes)],charge=50260)])
+        for bad in [trial(feature='other'),trial(final=False),trial(audioIn=1),trial(usd=0)]:
+            with self.assertRaises(ValueError):
+                settle(self.path,'test',bad,True)
+        self.assertEqual(settle(self.path,'test',trial(),True)['charge'],50260)
 
     def test_preflight_only(self):
         self.start()

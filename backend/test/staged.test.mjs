@@ -5,7 +5,7 @@ import {EventEmitter} from 'node:events'
 import {liveConversation} from '../lib/live.mjs'
 import {CountProgress} from '../lib/count-progress.mjs'
 
-function staged(t,send=async()=>({}),numerals=undefined){
+function staged(t,send=async()=>({}),numerals=undefined,recover=undefined){
   t.mock.timers.enable({apis:['Date'],now:100000})
   const sockets=[],logs=[],count=new CountProgress()
   function create(){
@@ -14,7 +14,7 @@ function staged(t,send=async()=>({}),numerals=undefined){
     sockets.push(s)
     return s
   }
-  const live=liveConversation({numerals,adaptive:true,duplex:true,scoped:true,lab:true,count,create,
+  const live=liveConversation({recover,numerals,adaptive:true,duplex:true,scoped:true,lab:true,count,create,
     gate:{reset(){},push:pcm=>({pcm,onset:true})},box:{},id:'test',route:async()=>undefined,send,log:x=>logs.push(x)})
   t.after(()=>live.close())
   const emit=(...args)=>sockets.at(-1).emitDelta(...args)
@@ -25,7 +25,7 @@ function staged(t,send=async()=>({}),numerals=undefined){
     return live.step(b,undefined,age*2,evidence)[0]
   }
   emit('started')
-  return {emit,tick,logs,sockets,count,voice:n=>emit('output_audio.delta',Buffer.alloc(960*n,10).toString('base64'))}
+  return {emit,tick,logs,sockets,count,tap:()=>live.step(Buffer.from([1,...Buffer.alloc(960)])),voice:n=>emit('output_audio.delta',Buffer.alloc(960*n,10).toString('base64'))}
 }
 test('scoped resume after 6–11 accepts late receipts once, not the next unplayed number',t=>{
   const {tick,emit,voice,count,sockets}=staged(t)
@@ -257,4 +257,63 @@ test('all 99 paced tokens have one voiced region and receipt-derived checkpoints
   }
   assert.equal(next(),undefined)
   assert.equal(ids.size,99)
+})
+
+async function silentQuestion(t,recover,text='Stop. What is seven plus five?'){
+  const fixture=staged(t,undefined,undefined,recover)
+  const {tick,emit,voice}=fixture
+  emit('input_transcript.delta','Tell me about clocks.')
+  voice(10);tick();tick(1,1);tick();emit('started')
+  emit('input_transcript.delta',text)
+  emit('output_audio.delta',Buffer.alloc(960*10).toString('base64'))
+  for(let i=0;i<185;i++){
+    tick()
+    if(i===100)await new Promise(r=>setImmediate(r))
+  }
+  await new Promise(r=>setImmediate(r))
+  return fixture
+}
+const recovered=()=>({pcm:Buffer.alloc(960*10,8),turn:{assistant:'Twelve.'}})
+test('a sealed silent interruption can receive one generated answer with normal render receipts',async t=>{
+  const calls=[]
+  const {tick,emit,voice,logs}=await silentQuestion(t,async q=>{calls.push(q);return recovered()})
+  assert.deepEqual(calls,['Stop. What is seven plus five?'])
+  emit('output_transcript.delta','Late primary answer.')
+  voice(15)
+  for(let i=0;i<10;i++)assert.ok(tick(i?1:0)&1)
+  for(let i=0;i<250;i++)assert.equal(tick(i?0:1),2)
+  assert.ok(logs.some(m=>m.startsWith('answer write confirmed')))
+  assert.equal(calls.length,1)
+  emit('input_transcript.delta','New question')
+  voice(10)
+  assert.ok(tick()&1)
+})
+for(const event of ['primary','new user','tap']){
+  test('a late recovery response cannot override '+event,async t=>{
+    const deferred=Promise.withResolvers()
+    const {tick,emit,voice,logs,tap}=await silentQuestion(t,()=>deferred.promise)
+    assert.ok(logs.includes('handoff recovery started'))
+    if(event==='primary'){voice(10);assert.ok(tick()&1)}
+    if(event==='new user')emit('input_transcript.delta','Never mind')
+    if(event==='tap')tap()
+    deferred.resolve(recovered())
+    await new Promise(r=>setImmediate(r))
+    assert.ok(!logs.includes('handoff recovery queued'))
+  })
+}
+for(const text of ['Stop.','What is my saved preference?','What did Wrath say?','Confirm send.']){
+  test('no generated recovery for '+text,async t=>{
+    let calls=0
+    const {tick}=await silentQuestion(t,async()=>{calls++;return recovered()},text)
+    for(let i=0;i<240;i++)tick()
+    assert.equal(calls,0)
+  })
+}
+test('failure leaves microphone connected and gives a single repeat signal',async t=>{
+  const {tick,emit,voice}=await silentQuestion(t,async()=>{throw Error('offline')})
+  const frames=Array.from({length:350},()=>tick())
+  assert.equal(frames.filter(x=>x===130).length,1)
+  emit('input_transcript.delta','Another request.')
+  voice(10)
+  assert.ok(tick()&1)
 })

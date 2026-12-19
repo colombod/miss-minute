@@ -21,7 +21,8 @@ export function summary(data:State,workspace:string){
       const key='execution/'+entry.execution
       totals[key]=(totals[key]??0)+l.usd
     }
-    for(const k of ['model/'+l.model,'feature/'+entry.feature,'session/'+entry.id])totals[k]=(totals[k]??0)+l.usd
+    const feature=l.feature==='recovery'&&entry.feature==='live'?'recovery':entry.feature
+    for(const k of ['model/'+l.model,'feature/'+feature,'session/'+entry.id])totals[k]=(totals[k]??0)+l.usd
   }
   return {limitUSD:limit/1e6,remainingUSD:Math.max(0,limit-used)/1e6,entries,estimatedUSD:totals}
 }

@@ -73,8 +73,14 @@ def settle(path, name, data, launched):
             require(entry.get('execution') == deployment and entry['feature'] == 'live'
                     and entry['reserved'] == HOLD and entry.get('status') == 'settled'
                     and entry['lines'], 'Trial did not settle completely')
+            live = [x.get('connection') for x in entry['lines'] if x['model']=='gpt-live-1.1']
+            require(1 <= len(live) <= 12 and sorted(live)==list(range(1,len(live)+1)) and
+                    len(entry['lines'])-len(live)<=2,'Unexpected connection count')
             for n, line in enumerate(entry['lines'],1):
-                require(line['requestId'] == entry['id']+'/'+str(n) and line['model'] == 'gpt-live-1.1'
+                permitted = (line['model']=='gpt-live-1.1' or
+                             (line['model']=='gpt-realtime-2.1-mini' and line.get('feature')=='recovery'
+                              and line['audioIn']==0 and line.get('final') is True))
+                require(line['requestId'] == entry['id']+'/'+str(n) and permitted
                         and abs(float(price(line))/1e6-line['usd']) < 1e-10, 'Unexpected usage')
                 result['lines'].append({k:v for k,v in line.items() if k != 'requestId'})
             cost = sum(x['usd'] for x in result['lines'])*10**6

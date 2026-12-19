@@ -104,6 +104,7 @@ export class LiveTurns {
       this.log('lookup unavailable')
     }
     if(!line||!current())return
+    t.routed=true
     t.spoken=''
     t.lastOutput=undefined
     this.report(t.delegation??null,line)

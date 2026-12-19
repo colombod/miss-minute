@@ -9,7 +9,7 @@ const instructions = [
   "Your memory is limited to this session. Avoid markdown. If speech is unclear ask to repeat it."
 ].join(" ")
 
-export function reply(input: Buffer|string, history: Turn[], key: string, model='gpt-realtime-2.1-mini',
+export function reply(input: Buffer|string|{question:string}, history: Turn[], key: string, model='gpt-realtime-2.1-mini',
                       endpoint='wss://api.openai.com/v1/realtime',
                       route?:(text:string)=>Promise<string|undefined>,usage?:(u:any)=>void) {
   return new Promise<{pcm: Buffer, turn: Turn}>((resolve,reject) => {
@@ -17,10 +17,11 @@ export function reply(input: Buffer|string, history: Turn[], key: string, model=
       headers: {Authorization:'Bearer '+key}, handshakeTimeout:8000, maxPayload:4*1024*1024
     })
     const narration=typeof input==='string'
+    const recovery=!narration&&!Buffer.isBuffer(input)
     let requested=false
     let user='', assistant='', size=0, finished=false, sent=false, closed=false
     const chunks: Buffer[]=[]
-    const timeout=setTimeout(()=>fail('timeout'),narration?18000:35000)
+    const timeout=setTimeout(()=>fail('timeout'),recovery?6500:narration?18000:35000)
     function close(){
       closed=true
       clearTimeout(timeout)
@@ -39,9 +40,9 @@ export function reply(input: Buffer|string, history: Turn[], key: string, model=
     ws.on('error',()=>fail('transport'))
     ws.on('close',()=>fail('disconnected'))
     ws.on('open',()=>send({type:'session.update', session:{
-      type:'realtime', instructions:narration?'Read only the supplied notification aloud.':instructions, output_modalities:['audio'],max_output_tokens:512,
+      type:'realtime', instructions:narration?'Read only the supplied notification aloud.':instructions, output_modalities:['audio'],max_output_tokens:recovery?160:512,
       audio:{input:{format:{type:'audio/pcm',rate:24000},turn_detection:null,
-                    transcription:narration?undefined:{model:'gpt-realtime-whisper'}},
+                    transcription:narration||recovery?undefined:{model:'gpt-realtime-whisper'}},
              output:{format:{type:'audio/pcm',rate:24000},voice:'marin'}}
     }}))
     ws.on('message', async data=>{
@@ -57,6 +58,14 @@ export function reply(input: Buffer|string, history: Turn[], key: string, model=
               requested=true
               user=input
               narrate(input)
+              break
+            }
+            if(!Buffer.isBuffer(input)){
+              requested=true
+              user=input.question
+              send({type:'response.create',response:{conversation:'none',
+                input:[{type:'message',role:'user',content:[{type:'input_text',text:user}]}],
+                instructions:'Answer this standalone factual question aloud in one short sentence in the speaker’s language. An initial stop interrupts previous speech. No tools, actions or personal information. If unclear, ask the speaker to repeat.'}})
               break
             }
             for(const pair of history){

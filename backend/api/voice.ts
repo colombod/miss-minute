@@ -1,5 +1,7 @@
 import {Numerals} from '../lib/numerals.mjs'
 import {reserve} from '../lib/budget.ts'
+import {mini} from '../lib/meter.mjs'
+import {reply} from '../lib/realtime.ts'
 import {waitUntil} from '@vercel/functions'
 import {unpack,BatchOrder,downlink,voiceFailure} from '../lib/wire.mjs'
 import {convert} from '../lib/ima.mjs'
@@ -51,6 +53,14 @@ server.on('upgrade',(req,socket,head)=>{
     }
     let settle:Awaited<ReturnType<typeof reserve>>|undefined
     const charges:Parameters<Awaited<ReturnType<typeof reserve>>>[0]=[]
+    const recover=async(question:string)=>{
+      // Reserve a position before opening the socket. An incomplete usage
+      // event or early downstream close keeps the entire existing Live hold.
+      const index=charges.push({model:'gpt-realtime-2.1-mini',feature:'recovery',usd:0,final:false})-1
+      return reply({question},[],process.env.OPENAI_API_KEY||'',undefined,undefined,undefined,usage=>{
+        if(usage)charges[index]={...mini(usage),feature:'recovery',final:true}
+      })
+    }
     const start=Date.now()
     let last=start,count=0,echo:Echo|undefined,agent:ReturnType<typeof conversation>|ReturnType<typeof liveConversation>|undefined
     let processed=0,cuts=0,longest=0,slowest=0,previous=start
@@ -104,7 +114,7 @@ server.on('upgrade',(req,socket,head)=>{
           if(ws.readyState!==1){await settle([{model:'gpt-live-1.1',usd:0}]);return}
           if(!duplex)echo=new Echo(adaptive,adaptive)
           const log=(event:string)=>console.info(event)
-          agent=useLive?liveConversation({numerals:new Numerals(),onUsage:row=>charges.push(row),adaptive,duplex,scoped,lab,route:lab?async()=>undefined:route,id,authorization:lab?'':authorization,settle:(key:string)=>{update(id,key,'supersede').catch(()=>log('receipt unavailable'))},box:mailbox(id),send:lab?async()=>({}):send,log}):conversation(sdk,send,log,false,lead)
+          agent=useLive?liveConversation({recover,numerals:new Numerals(),onUsage:row=>charges.push(row),adaptive,duplex,scoped,lab,route:lab?async()=>undefined:route,id,authorization:lab?'':authorization,settle:(key:string)=>{update(id,key,'supersede').catch(()=>log('receipt unavailable'))},box:mailbox(id),send:lab?async()=>({}):send,log}):conversation(sdk,send,log,false,lead)
         }
         const responses:Buffer[]=[]
         let terminal=false
