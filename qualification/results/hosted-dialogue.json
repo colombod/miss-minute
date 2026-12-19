@@ -1,0 +1,65 @@
+{
+  "observations": [
+    {
+      "prompt": 1,
+      "onset": 2800
+    },
+    {
+      "prompt": 2,
+      "onset": 12800
+    },
+    {
+      "prompt": 4,
+      "onset": 20800
+    },
+    {
+      "prompt": 5,
+      "onset": 30260
+    },
+    {
+      "prompt": 6,
+      "onset": 38340
+    }
+  ],
+  "cuts": [
+    14400,
+    31860
+  ],
+  "votes": [
+    13000,
+    30460
+  ],
+  "notices": [],
+  "sent": 5385,
+  "received": 5385,
+  "rendered": 2076,
+  "late": 0,
+  "date": "2026-12-19",
+  "revision": "65db7f3",
+  "environment": "protected staging",
+  "source": "pinned synthetic speech with injected votes, simulated render receipts",
+  "review": "Offline Whisper small on returned digital PCM. Isolated answer windows 18.293 to 18.753 and 35.766 to 36.305 seconds.",
+  "countSegments": [
+    [
+      1,
+      4
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      10,
+      50
+    ]
+  ],
+  "answers": [
+    4,
+    7
+  ],
+  "liveSeconds": [
+    11,
+    17,
+    77
+  ]
+}
