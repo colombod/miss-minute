@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-19",
+  "gatewayRevision": "65db7f3",
+  "appSHA256": "8db661d4f26542ba295b6f1de552bf4385d248677f88ee35a7c16498ab57232f",
+  "scope": "Physical local interruption and DAC reference. Generated Daniel speech only on uplink. No room audio export. Offsets in milliseconds relative to their own clocks.",
+  "sameBootWithinCall": true,
+  "rollbackAccessAndAliasesVerified": true,
+  "capture": {
+    "frames": 5391,
+    "allZeroFrames": 0,
+    "longestZeroMs": 0,
+    "largestFrameIntervalMs": 42
+  },
+  "meta": [
+    "MMA1 FDSCOPE 5391 0 2",
+    "MMA1 FDLEVEL 26428 2741 512",
+    "MMA1 FDMEM 66023 5272120 15860",
+    "MMA1 FDAFE 3369 0 832",
+    "MMA1 FDCPU 0 0 1",
+    "MMA1 FDLOSS 0 0 0",
+    "MMA1 FDRUN 10782 2047 34259",
+    "MMA1 FDDUCK 0 0",
+    "MMA1 LIVELOW 2 13890 30330",
+    "MMA1 LINK 0 5391 5391",
+    "MMA1 CLOCK 5391 107926 0",
+    "MMA1 GAPS 0 0 2",
+    "MMA1 METEREND 1"
+  ],
+  "frames": 5391,
+  "low": [
+    13890,
+    30330
+  ],
+  "cuts": [
+    13980,
+    30420
+  ],
+  "observations": [
+    {
+      "prompt": 1,
+      "triggerMs": 2900
+    },
+    {
+      "prompt": 2,
+      "triggerMs": 12800
+    },
+    {
+      "prompt": 4,
+      "triggerMs": 20180
+    },
+    {
+      "prompt": 5,
+      "triggerMs": 30000
+    },
+    {
+      "prompt": 6,
+      "triggerMs": 36760
+    }
+  ],
+  "anchors": [
+    {
+      "prompt": 2,
+      "tick": 640,
+      "ref": [
+        107,
+        205,
+        142,
+        126,
+        133,
+        144,
+        164,
+        92,
+        166,
+        935
+      ]
+    },
+    {
+      "prompt": 5,
+      "tick": 1500,
+      "ref": [
+        420,
+        512,
+        489,
+        568,
+        520,
+        490,
+        519,
+        505,
+        444,
+        515
+      ]
+    }
+  ],
+  "uplink": "synthetic only",
+  "segments": [
+    [
+      1,
+      6
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      13,
+      38
+    ],
+    [
+      29,
+      29
+    ],
+    [
+      40,
+      50
+    ]
+  ],
+  "answers": [
+    4,
+    7
+  ],
+  "result": "FAIL. Heard 29 instead of 39, confirmed by direct playback and offline ASR."
+}

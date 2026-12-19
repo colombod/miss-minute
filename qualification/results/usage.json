@@ -1,0 +1,447 @@
+{
+  "date": "2026-12-19",
+  "currency": "USD",
+  "ceiling": 20,
+  "estimate": 0.439936445,
+  "nominalRemainder": 19.560063555,
+  "gatewayAvailableAfterHolds": 9.610306,
+  "qualificationAvailableAfterHolds": 0.0,
+  "qualificationHoldsCents": {
+    "badge1": 100,
+    "profile1": 200,
+    "badge2": 100,
+    "gateway4": 160,
+    "badge3": 100,
+    "delivery1-synthetic-voice": 60,
+    "delivery1-notification": 110,
+    "synth1-fixture": 60,
+    "synth2-fixture": 60,
+    "delivery1-turn": 10,
+    "synth3-fixture": 40
+  },
+  "estimatedUSD": {
+    "model": {
+      "gpt-live-1.1": 0.4308333333,
+      "gpt-6-luna": 0.00597564,
+      "gpt-4o-mini-tts": 0.0005375,
+      "gpt-realtime-2.1-mini": 0.0020336,
+      "gpt-realtime-whisper": 0.0005563722
+    },
+    "feature": {
+      "live": 0.4308333333,
+      "profile": 0.00597564,
+      "tts": 0.0013891,
+      "turn": 0.0017383722
+    },
+    "session": {
+      "badge-1": 0.13,
+      "badge-2": 0.0166666667,
+      "profile-0": 0.00155774,
+      "profile-1": 0.0014828,
+      "profile-read": 0.00146755,
+      "speech-1": 0.0003,
+      "speech-2": 0.0002375,
+      "profile-repeat": 0.00146755,
+      "mini-read-1": 0.0004206,
+      "mini-read-2": 0.000431,
+      "digital": 0.0875,
+      "turn": 0.0017383722,
+      "badge-3": 0.0166666667,
+      "synthetic-badge": 0.0975,
+      "ordered-badge": 0.0825
+    },
+    "source": {
+      "legacy": 0.1466666667,
+      "direct": 0.00304054,
+      "gateway": 0.2902292389
+    },
+    "execution": {
+      "badge1": 0.13,
+      "badge2": 0.0166666667,
+      "profile1": 0.00304054,
+      "gateway4": 0.00200505,
+      "delivery1-notification": 0.00231915,
+      "delivery1-synthetic-voice": 0.0875,
+      "delivery1-turn": 0.0017383722,
+      "badge3": 0.0166666667,
+      "synth2-fixture": 0.0975,
+      "synth3-fixture": 0.0825
+    }
+  },
+  "sessions": {
+    "badge-1": {
+      "feature": "live",
+      "source": "legacy",
+      "execution": "badge1",
+      "lines": [
+        {
+          "request": "badge-1/1",
+          "model": "gpt-live-1.1",
+          "seconds": 156,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 156,
+          "usd": 0.13
+        }
+      ]
+    },
+    "badge-2": {
+      "feature": "live",
+      "source": "legacy",
+      "execution": "badge2",
+      "lines": [
+        {
+          "request": "badge-2/1",
+          "model": "gpt-live-1.1",
+          "seconds": 20,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 20,
+          "usd": 0.016666666667
+        }
+      ]
+    },
+    "profile-0": {
+      "feature": "profile",
+      "source": "direct",
+      "execution": "profile1",
+      "lines": [
+        {
+          "request": "profile-0/1",
+          "model": "gpt-6-luna",
+          "input": 5867,
+          "output": 28,
+          "cached": 0,
+          "write": 5864,
+          "reasoning": null,
+          "usd": 0.0014803,
+          "originalUSD": 0.0020667
+        },
+        {
+          "request": "profile-0/2",
+          "model": "gpt-6-luna",
+          "input": 5909,
+          "output": 16,
+          "cached": 5864,
+          "write": 42,
+          "reasoning": null,
+          "usd": 7.744e-05,
+          "originalUSD": 8.164000000000001e-05
+        }
+      ]
+    },
+    "profile-1": {
+      "feature": "profile",
+      "source": "direct",
+      "execution": "profile1",
+      "lines": [
+        {
+          "request": "profile-1/1",
+          "model": "gpt-6-luna",
+          "input": 5915,
+          "output": 9,
+          "cached": 0,
+          "write": 5912,
+          "reasoning": null,
+          "usd": 0.0014828,
+          "originalUSD": 0.0020740000000000003
+        }
+      ]
+    },
+    "profile-read": {
+      "feature": "profile",
+      "source": "gateway",
+      "execution": "gateway4",
+      "lines": [
+        {
+          "request": "profile-read/1",
+          "model": "gpt-6-luna",
+          "input": 5862,
+          "output": 5,
+          "cached": 0,
+          "write": 5859,
+          "reasoning": null,
+          "usd": 0.00146755
+        }
+      ],
+      "accountedMicroUSD": 1468,
+      "reservedMicroUSD": 1000000,
+      "status": "settled"
+    },
+    "speech-1": {
+      "feature": "tts",
+      "source": "gateway",
+      "execution": "gateway4",
+      "lines": [
+        {
+          "request": "speech-1/1",
+          "model": "gpt-4o-mini-tts",
+          "seconds": 1.2,
+          "usd": 0.0003,
+          "final": false
+        }
+      ],
+      "accountedMicroUSD": 50000,
+      "reservedMicroUSD": 50000,
+      "status": "held"
+    },
+    "speech-2": {
+      "feature": "tts",
+      "source": "gateway",
+      "execution": "gateway4",
+      "lines": [
+        {
+          "request": "speech-2/1",
+          "model": "gpt-4o-mini-tts",
+          "seconds": 0.95,
+          "usd": 0.0002375,
+          "final": false
+        }
+      ],
+      "accountedMicroUSD": 50000,
+      "reservedMicroUSD": 50000,
+      "status": "held"
+    },
+    "profile-repeat": {
+      "feature": "profile",
+      "source": "gateway",
+      "execution": "delivery1-notification",
+      "lines": [
+        {
+          "request": "profile-repeat/1",
+          "model": "gpt-6-luna",
+          "input": 5862,
+          "output": 5,
+          "cached": 0,
+          "write": 5859,
+          "write30m": 0,
+          "write12h": 0,
+          "writeUnspecified": 5859,
+          "reasoning": null,
+          "usd": 0.00146755
+        }
+      ],
+      "accountedMicroUSD": 1468,
+      "reservedMicroUSD": 1000000,
+      "status": "settled"
+    },
+    "mini-read-1": {
+      "feature": "tts",
+      "source": "gateway",
+      "execution": "delivery1-notification",
+      "lines": [
+        {
+          "request": "mini-read-1/1",
+          "model": "gpt-realtime-2.1-mini",
+          "input": 37,
+          "cached": 0,
+          "output": 56,
+          "audioIn": 0,
+          "audioOut": 15,
+          "textIn": 37,
+          "textOut": 41,
+          "cachedText": 0,
+          "cachedAudio": 0,
+          "usd": 0.0004206
+        }
+      ],
+      "accountedMicroUSD": 421,
+      "reservedMicroUSD": 50000,
+      "status": "settled"
+    },
+    "mini-read-2": {
+      "feature": "tts",
+      "source": "gateway",
+      "execution": "delivery1-notification",
+      "lines": [
+        {
+          "request": "mini-read-2/1",
+          "model": "gpt-realtime-2.1-mini",
+          "input": 37,
+          "cached": 0,
+          "output": 53,
+          "audioIn": 0,
+          "audioOut": 16,
+          "textIn": 37,
+          "textOut": 37,
+          "cachedText": 0,
+          "cachedAudio": 0,
+          "usd": 0.000431
+        }
+      ],
+      "accountedMicroUSD": 431,
+      "reservedMicroUSD": 50000,
+      "status": "settled"
+    },
+    "digital": {
+      "feature": "live",
+      "source": "gateway",
+      "execution": "delivery1-synthetic-voice",
+      "lines": [
+        {
+          "request": "digital/1",
+          "model": "gpt-live-1.1",
+          "seconds": 11,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 11,
+          "usd": 0.009166666667,
+          "connection": 1
+        },
+        {
+          "request": "digital/2",
+          "model": "gpt-live-1.1",
+          "seconds": 17,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 17,
+          "usd": 0.014166666667,
+          "connection": 2
+        },
+        {
+          "request": "digital/3",
+          "model": "gpt-live-1.1",
+          "seconds": 77,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 77,
+          "usd": 0.064166666667,
+          "connection": 3
+        }
+      ],
+      "accountedMicroUSD": 87500,
+      "reservedMicroUSD": 600000,
+      "status": "settled"
+    },
+    "turn": {
+      "feature": "turn",
+      "source": "gateway",
+      "execution": "delivery1-turn",
+      "lines": [
+        {
+          "request": "turn/1",
+          "model": "gpt-realtime-2.1-mini",
+          "input": 163,
+          "cached": 0,
+          "output": 84,
+          "audioIn": 19,
+          "audioOut": 40,
+          "textIn": 144,
+          "textOut": 44,
+          "cachedText": 0,
+          "cachedAudio": 0,
+          "usd": 0.001182
+        },
+        {
+          "request": "turn/2",
+          "model": "gpt-realtime-whisper",
+          "seconds": 1.9636666666666667,
+          "usd": 0.000556372222,
+          "final": true
+        }
+      ],
+      "accountedMicroUSD": 1739,
+      "reservedMicroUSD": 500000,
+      "status": "settled"
+    },
+    "badge-3": {
+      "feature": "live",
+      "source": "gateway",
+      "execution": "badge3",
+      "lines": [
+        {
+          "request": "badge-3/1",
+          "model": "gpt-live-1.1",
+          "seconds": 20,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 20,
+          "usd": 0.016666666667
+        }
+      ],
+      "accountedMicroUSD": 16667,
+      "reservedMicroUSD": 600000,
+      "status": "settled"
+    },
+    "synthetic-badge": {
+      "feature": "live",
+      "source": "gateway",
+      "execution": "synth2-fixture",
+      "lines": [
+        {
+          "request": "synthetic-badge/1",
+          "model": "gpt-live-1.1",
+          "seconds": 13,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 13,
+          "usd": 0.010833333333,
+          "connection": 1
+        },
+        {
+          "request": "synthetic-badge/2",
+          "model": "gpt-live-1.1",
+          "seconds": 16,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 16,
+          "usd": 0.013333333333,
+          "connection": 2
+        },
+        {
+          "request": "synthetic-badge/3",
+          "model": "gpt-live-1.1",
+          "seconds": 88,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 88,
+          "usd": 0.073333333333,
+          "connection": 3
+        }
+      ],
+      "accountedMicroUSD": 97500,
+      "reservedMicroUSD": 600000,
+      "status": "settled"
+    },
+    "ordered-badge": {
+      "feature": "live",
+      "source": "gateway",
+      "execution": "synth3-fixture",
+      "lines": [
+        {
+          "request": "ordered-badge/1",
+          "model": "gpt-live-1.1",
+          "seconds": 13,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 13,
+          "usd": 0.010833333333,
+          "connection": 1
+        },
+        {
+          "request": "ordered-badge/2",
+          "model": "gpt-live-1.1",
+          "seconds": 16,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 16,
+          "usd": 0.013333333333,
+          "connection": 2
+        },
+        {
+          "request": "ordered-badge/3",
+          "model": "gpt-live-1.1",
+          "seconds": 70,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 70,
+          "usd": 0.058333333333,
+          "connection": 3
+        }
+      ],
+      "accountedMicroUSD": 82500,
+      "reservedMicroUSD": 600000,
+      "status": "settled"
+    }
+  }
+}
