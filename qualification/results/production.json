@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-19",
+  "firmware": {
+    "version": "0.7.13",
+    "imageSHA256": "73f9ef0c224987506a337dbde831597834e4a5a320a639081e4c999f23ad6a77",
+    "previousSHA256": "b95be51134ab70d568966fab726da70654dcf713f65eb88b2b09bf1fcc3c2152",
+    "appStart": "0x20000",
+    "appEndExclusive": "0x23a000",
+    "matchingFactoryReads": 2,
+    "unmodifiedOutsideApp": true,
+    "readback": true,
+    "bootChangedOnReset": true,
+    "bootStableDuringChecks": [
+      true,
+      true
+    ],
+    "wifiJoined": [
+      true,
+      true
+    ],
+    "authenticatedSilentExchanges": [
+      100,
+      100
+    ],
+    "idleInboxPollConfirmed": [
+      true,
+      true
+    ],
+    "volume": [
+      100,
+      100
+    ],
+    "serialRole": "power, status and silent check only"
+  },
+  "gateway": {
+    "source": "09ae26b",
+    "tree": "ecd6be16349e3d36c12067ad5619862a48bc2453",
+    "deployed": "dpl_9MvKY64asc4AsntM9PNmSrqVEVEW",
+    "previous": "dpl_CW73DqAjcx3Xfzu58rF4Ry9ZL9rE",
+    "domains": [
+      "miss-minute-agent.vercel.app",
+      "miss-minute-agent-wintermute-team.vercel.app"
+    ],
+    "websocketAnonymous": 401,
+    "websocketPaired": 101,
+    "usageAnonymous": 401,
+    "usagePaired": 200,
+    "ackMalformed": 400,
+    "ackUnknown": 409
+  },
+  "eve": {
+    "source": "576d017",
+    "tree": "49a6f129c958762884eaa3c75394b46ed0b3406a",
+    "deployed": "dpl_FPM8ESKy5CR2qUo1btBb5dvNajx1",
+    "previous": "dpl_CyRxy47BuUHVh8d6AXrXYF6dEn89",
+    "domains": [
+      "miss-minute-eve.vercel.app",
+      "miss-minute-eve-wintermute-team.vercel.app"
+    ],
+    "health": 200,
+    "anonymousSession": 401
+  },
+  "preference": {
+    "isolatedSyntheticPrincipal": true,
+    "matchedValueSHA256": "bcaf55bc11c443ca475760431bace1c940bf63cfc8c2a8543bbb4a7aa15039c9",
+    "valueInRecallPrompt": false,
+    "newSession": true,
+    "exactRecall": true,
+    "acknowledgements": [
+      204,
+      204
+    ],
+    "replayedAcknowledgements": [
+      204,
+      204
+    ],
+    "receiptSessions": [
+      "preference-save",
+      "preference-read"
+    ]
+  },
+  "scope": "Standalone network startup with USB observation. Dialogue evidence is from the separate protected hardware trial. No physical touch or battery check."
+}

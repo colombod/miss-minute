@@ -1,6 +1,6 @@
 # Install, configure and operate Miss Minute
 
-**Release hold.** The current badge and its production gateway remain on the previous release. The archive contains candidate source and a separate normal 0.7.13 app image for inspection. It excludes all credentials, full flash backups, diagnostic firmware and room recordings. Never use a diagnostic image as a daily app.
+**0.7.13 is installed on the paired badge.** The two production services are live. For everyday use, go to [Start and use](#start-and-use). The archive contains the source and normal app image. Credentials, backups, diagnostic firmware and room recordings are excluded.
 
 ## Reproduce the build
 

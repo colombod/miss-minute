@@ -1,6 +1,6 @@
 # Miss Minute Agent
 
-**Release held.** Start with the [December 19 delivery report](docs/delivery.md) and [installation guide](docs/installation.md). The source is on `codex/miss-minute-delivery`. The current badge app and public gateway have not been replaced by this candidate.
+**Miss Minute 0.7.13 is installed on the paired badge.** See the [delivery report](docs/delivery.md) and [installation guide](docs/installation.md). The source is on `codex/miss-minute-delivery`.
 
 [Engineering handoff](docs/handoff.md) · [System diagram](docs/architecture.md) · [Paced counting](docs/paced-counting.md) · [Earlier qualification](qualification/Acceptance.md)
 
