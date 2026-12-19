@@ -1,0 +1,413 @@
+{
+  "date": "2026-12-19",
+  "gatewayRevision": "09ae26b",
+  "deployment": "dpl_9MvKY64asc4AsntM9PNmSrqVEVEW",
+  "appSHA256": "100fbfe06d6df7eccb9a92f037eeadf7370f6ac8742af93604f9c5e9075f2c47",
+  "speakerSHA256": "e25ffc7e88aedc6d3b982b5913b7cffba50bfd28cbf6d52e4014ec103831ed8e",
+  "sameBootWithinCall": true,
+  "rollbackAccessAndAliasesVerified": true,
+  "capture": {
+    "frames": 4450,
+    "allZeroFrames": 0,
+    "longestZeroMs": 0,
+    "largestFrameIntervalMs": 42
+  },
+  "meta": [
+    "MMA1 FDSCOPE 4450 0 2",
+    "MMA1 FDLEVEL 22574 2989 512",
+    "MMA1 FDMEM 66023 5272336 15908",
+    "MMA1 FDAFE 2781 0 832",
+    "MMA1 FDCPU 0 0 1",
+    "MMA1 FDLOSS 0 0 0",
+    "MMA1 FDRUN 8901 1914 33705",
+    "MMA1 FDDUCK 0 0",
+    "MMA1 FDWINDOW 5 570",
+    "MMA1 LIVELOW 2 14650 33030",
+    "MMA1 LINK 0 4450 4449",
+    "MMA1 CLOCK 4450 89267 0",
+    "MMA1 GAPS 0 0 2",
+    "MMA1 METEREND 1"
+  ],
+  "frames": 4450,
+  "low": [
+    14650,
+    33030
+  ],
+  "cuts": [
+    14900,
+    33140
+  ],
+  "observations": [
+    {
+      "prompt": 1,
+      "triggerMs": 2900
+    },
+    {
+      "prompt": 2,
+      "triggerMs": 14300
+    },
+    {
+      "prompt": 4,
+      "triggerMs": 21420
+    },
+    {
+      "prompt": 5,
+      "triggerMs": 32660
+    },
+    {
+      "prompt": 6,
+      "triggerMs": 40000
+    }
+  ],
+  "anchors": [
+    {
+      "prompt": 2,
+      "tick": 715,
+      "ref": [
+        518,
+        608,
+        572,
+        503,
+        526,
+        463,
+        476,
+        453,
+        424,
+        398
+      ]
+    },
+    {
+      "prompt": 5,
+      "tick": 1633,
+      "ref": [
+        170,
+        172,
+        144,
+        120,
+        58,
+        121,
+        483,
+        563,
+        572,
+        464
+      ]
+    }
+  ],
+  "uplink": "physical mic only in five timed windows, silence elsewhere",
+  "comparison": [
+    {
+      "number": 1,
+      "startMs": 9075.5,
+      "correlation": 0.8427,
+      "otherPeak": 0.4747
+    },
+    {
+      "number": 2,
+      "startMs": 10115.5,
+      "correlation": 0.791,
+      "otherPeak": 0.4066
+    },
+    {
+      "number": 3,
+      "startMs": 11115.5,
+      "correlation": 0.8091,
+      "otherPeak": 0.4344
+    },
+    {
+      "number": 4,
+      "startMs": 12075.5,
+      "correlation": 0.8564,
+      "otherPeak": 0.4235
+    },
+    {
+      "number": 5,
+      "startMs": 13155.5,
+      "correlation": 0.8417,
+      "otherPeak": 0.3567
+    },
+    {
+      "number": 6,
+      "startMs": 14095.5,
+      "correlation": 0.788,
+      "otherPeak": 0.3788
+    },
+    {
+      "number": 7,
+      "startMs": 27435.5,
+      "correlation": 0.804,
+      "otherPeak": 0.4016
+    },
+    {
+      "number": 8,
+      "startMs": 28455.5,
+      "correlation": 0.8401,
+      "otherPeak": 0.5072
+    },
+    {
+      "number": 9,
+      "startMs": 29415.5,
+      "correlation": 0.82,
+      "otherPeak": 0.3868
+    },
+    {
+      "number": 10,
+      "startMs": 30355.5,
+      "correlation": 0.8035,
+      "otherPeak": 0.3632
+    },
+    {
+      "number": 11,
+      "startMs": 31455.5,
+      "correlation": 0.8559,
+      "otherPeak": 0.2862
+    },
+    {
+      "number": 12,
+      "startMs": 32515.5,
+      "correlation": 0.8382,
+      "otherPeak": 0.344
+    },
+    {
+      "number": 13,
+      "startMs": 45795.5,
+      "correlation": 0.763,
+      "otherPeak": 0.3822
+    },
+    {
+      "number": 14,
+      "startMs": 46795.5,
+      "correlation": 0.7759,
+      "otherPeak": 0.4483
+    },
+    {
+      "number": 15,
+      "startMs": 47755.5,
+      "correlation": 0.7789,
+      "otherPeak": 0.4181
+    },
+    {
+      "number": 16,
+      "startMs": 48815.5,
+      "correlation": 0.7507,
+      "otherPeak": 0.3401
+    },
+    {
+      "number": 17,
+      "startMs": 49995.5,
+      "correlation": 0.8176,
+      "otherPeak": 0.3108
+    },
+    {
+      "number": 18,
+      "startMs": 50855.5,
+      "correlation": 0.7762,
+      "otherPeak": 0.3245
+    },
+    {
+      "number": 19,
+      "startMs": 51815.5,
+      "correlation": 0.7757,
+      "otherPeak": 0.3649
+    },
+    {
+      "number": 20,
+      "startMs": 52755.5,
+      "correlation": 0.7881,
+      "otherPeak": 0.2961
+    },
+    {
+      "number": 21,
+      "startMs": 53775.5,
+      "correlation": 0.7387,
+      "otherPeak": 0.3185
+    },
+    {
+      "number": 22,
+      "startMs": 54925.5,
+      "correlation": 0.7738,
+      "otherPeak": 0.3514
+    },
+    {
+      "number": 23,
+      "startMs": 55885.5,
+      "correlation": 0.7815,
+      "otherPeak": 0.3275
+    },
+    {
+      "number": 24,
+      "startMs": 56945.5,
+      "correlation": 0.8266,
+      "otherPeak": 0.3431
+    },
+    {
+      "number": 25,
+      "startMs": 57965.5,
+      "correlation": 0.8217,
+      "otherPeak": 0.3513
+    },
+    {
+      "number": 26,
+      "startMs": 58905.5,
+      "correlation": 0.8508,
+      "otherPeak": 0.3096
+    },
+    {
+      "number": 27,
+      "startMs": 59925.5,
+      "correlation": 0.8224,
+      "otherPeak": 0.315
+    },
+    {
+      "number": 28,
+      "startMs": 60885.5,
+      "correlation": 0.8027,
+      "otherPeak": 0.358
+    },
+    {
+      "number": 29,
+      "startMs": 61905.5,
+      "correlation": 0.8176,
+      "otherPeak": 0.3292
+    },
+    {
+      "number": 30,
+      "startMs": 62765.5,
+      "correlation": 0.8466,
+      "otherPeak": 0.3451
+    },
+    {
+      "number": 31,
+      "startMs": 63805.5,
+      "correlation": 0.8361,
+      "otherPeak": 0.3452
+    },
+    {
+      "number": 32,
+      "startMs": 64925.5,
+      "correlation": 0.788,
+      "otherPeak": 0.3952
+    },
+    {
+      "number": 33,
+      "startMs": 65965.5,
+      "correlation": 0.8208,
+      "otherPeak": 0.3585
+    },
+    {
+      "number": 34,
+      "startMs": 66905.5,
+      "correlation": 0.8431,
+      "otherPeak": 0.3614
+    },
+    {
+      "number": 35,
+      "startMs": 67925.5,
+      "correlation": 0.8364,
+      "otherPeak": 0.3246
+    },
+    {
+      "number": 36,
+      "startMs": 68885.5,
+      "correlation": 0.8532,
+      "otherPeak": 0.4529
+    },
+    {
+      "number": 37,
+      "startMs": 69945.5,
+      "correlation": 0.8407,
+      "otherPeak": 0.4768
+    },
+    {
+      "number": 38,
+      "startMs": 70885.5,
+      "correlation": 0.8211,
+      "otherPeak": 0.3682
+    },
+    {
+      "number": 39,
+      "startMs": 71925.5,
+      "correlation": 0.8036,
+      "otherPeak": 0.3543
+    },
+    {
+      "number": 40,
+      "startMs": 72785.5,
+      "correlation": 0.8533,
+      "otherPeak": 0.3883
+    },
+    {
+      "number": 41,
+      "startMs": 73805.5,
+      "correlation": 0.8455,
+      "otherPeak": 0.3719
+    },
+    {
+      "number": 42,
+      "startMs": 74925.5,
+      "correlation": 0.8114,
+      "otherPeak": 0.3368
+    },
+    {
+      "number": 43,
+      "startMs": 75925.5,
+      "correlation": 0.8405,
+      "otherPeak": 0.4959
+    },
+    {
+      "number": 44,
+      "startMs": 76985.5,
+      "correlation": 0.8514,
+      "otherPeak": 0.4176
+    },
+    {
+      "number": 45,
+      "startMs": 77905.5,
+      "correlation": 0.8582,
+      "otherPeak": 0.4268
+    },
+    {
+      "number": 46,
+      "startMs": 78965.5,
+      "correlation": 0.8636,
+      "otherPeak": 0.4866
+    },
+    {
+      "number": 47,
+      "startMs": 79925.5,
+      "correlation": 0.8538,
+      "otherPeak": 0.5078
+    },
+    {
+      "number": 48,
+      "startMs": 80925.5,
+      "correlation": 0.832,
+      "otherPeak": 0.5132
+    },
+    {
+      "number": 49,
+      "startMs": 81965.5,
+      "correlation": 0.8024,
+      "otherPeak": 0.3232
+    },
+    {
+      "number": 50,
+      "startMs": 82825.5,
+      "correlation": 0.7907,
+      "otherPeak": 0.3249
+    }
+  ],
+  "reviewRegions": [
+    {
+      "startMs": 19180,
+      "endMs": 19540,
+      "candidates": []
+    },
+    {
+      "startMs": 37700,
+      "endMs": 38120,
+      "candidates": []
+    }
+  ],
+  "result": "pass",
+  "review": "No placeholders"
+}

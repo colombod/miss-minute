@@ -10,7 +10,7 @@ The following three observations predate the current delivery. Preserve the diff
 * The listener interrupted the supervised conversation successfully and heard no answer. The host stopped after 29.485 s on a second mute edge and discarded the detailed trace. The missing reply remains unresolved. The relay's first audio event can represent silence. The downstream idle close cannot explain the earlier stop.
 * The corrected host tolerates extra edges, records partial playback separately, and fails incomplete sessions. Synthetic tests exercise the real relay and firmware TX method with simulated codec calls. Neither a write receipt nor a simulated output proves intelligible sound.
 
-The release decision still depends on audible interruption, answer and continuation without spontaneous cutoffs. Measure local suppression separately from question end to answer. The 300 ms comparison is diagnostic. The arithmetic scenario does not test cloud persistence, phone setup or Wrath.
+The physical release criterion is audible interruption, answer and continuation without spontaneous cutoffs. The bounded microphone trial on 09ae26b captured both correct answers and the count through fifty with exactly two cuts. The [delivery report](delivery.md) separates this result from normal startup and service deployment. Measure local suppression separately from question end to answer. The 300 ms comparison is diagnostic. The arithmetic scenario does not test cloud persistence, phone setup or Wrath.
 
 ## Where the system runs
 

@@ -46,6 +46,17 @@ To return to the previous app, reverse the two images, use the previous app's tr
 
 On the paired badge, power up and wait for Wi-Fi. Swipe to **Phone setup** only if provisioning is needed. Scan the Wi-Fi QR, tap once, scan the setup QR, choose a 2.4 GHz network and keep the existing assistant pairing. **Debug → Test Vercel** runs a silent check. Use **Settings** to choose Live or one-turn mode.
 
-Hold the face until the listening bars appear, release and speak. In Live mode speak over the answer to interrupt or tap to cut it. Tap while listening to close the microphone. Try “Count from one to thirty-two, one number per second”, ask a short question, then say “Resume counting”. Use “Remember that I prefer brief answers” for a non-sensitive preference. Ask what was saved in a fresh session. For Wrath, review the draft, explicitly confirm a send and ask for status. Unacknowledged responses remain queued for later playback. The badge polls while idle.
+Hold the face until the listening bars appear, release and speak. In Live mode speak over the answer to interrupt or tap to cut it. Tap while listening to close the microphone. Try the conversation below. Keep speaking normally while the device is counting. Wait for each answer before asking it to resume. Use “Remember that I prefer brief answers” for a non-sensitive preference. Ask what was saved in a fresh session. For Wrath, review the draft, explicitly confirm a send and ask for status. Unacknowledged responses remain queued for later playback. The badge polls while idle.
 
 See [usage and spending](costs.md) before any billable test. If admission fails, check the ledger and service credentials. If the badge asks for repetition, restate the request. An accepted draft, a queued item or an interruption notice alone does not establish delivery.
+
+
+## Replay the interruption check
+
+1. Say “Count from one to fifty, one number per second.”
+2. During a spoken number, say “Stop. What is two plus two?” Listen for four.
+3. Say “Resume counting where you left off.” Expect the number after the last complete number you heard.
+4. During another number, say “Stop. How many days in a week?” Listen for seven.
+5. Say “Continue the count through fifty.” Check the last number and listen for any extra stop, missing word or repeat. Tap while listening to close the microphone.
+
+This uses real microphone audio and incurs model charges. Normal Live operation sends microphone-derived frames during the active session. The qualification firmware's five-window limit applies only to the automated test.

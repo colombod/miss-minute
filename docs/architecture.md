@@ -45,3 +45,11 @@ The [command parser](../backend/lib/wrath.ts) acts on the current spoken transcr
 The [home worker](../scripts/wrath.py) claims the job over authenticated HTTPS at [`/api/wrath`](../backend/api/wrath.ts), opens or resumes Wrath via the Agent Client Protocol (ACP), then posts the result back to that endpoint. Say “Agent status” to hear it. The worker requests a short conversational answer and declines interactive tool approvals. Interrupting the voice cannot stop a job already claimed by Wrath.
 
 See [live voice](live.md) for the optional USB development path and [handoff setup](constellation.md) for installation and verification.
+
+## Release and recovery boundaries
+
+The gateway and Eve are separate deployments. Each production alias can move back to its previous immutable deployment without rebuilding. Keep their existing private stores and paired identity material. A rollback must preserve the metering ledger, user preferences and unacknowledged jobs.
+
+For an upgrade, capture both projects' domain assignments and verify the source trees behind the unaliased stages. Exercise the signed check-only socket and the physical conversation before promotion. Use a disposable principal to save a random synthetic preference through the protected gateway. Promote Eve, verify its health and anonymous rejection, then promote the gateway. Check paired and unpaired requests, read back the same preference in a new session without supplying its value, and compare the usage ledger. Only then install the verified app image. A failed service check calls for restoring the original aliases. Reverse an app upgrade with the verified previous image and installation receipt. Inspect an incomplete write before taking another action.
+
+A normal startup check uses the paired Wi-Fi connection and the badge's own polling loop. A serial console can observe status and trigger a silent connectivity check. It does not forward voice, supply network credentials or implement the cloud service.
