@@ -36,6 +36,16 @@ The gate comes from the requested two-question run and the [voice and setup inst
 
 **PASS offline after repair.** The generated entry point reproduced the missing import. Pre-install now encodes both prompts. The regression checks both WAV payloads against the sealed PCM, then exercises the capture entry point with simulated I/O. Six scoring tests, transport and cleanup simulations and eight negative controls passed. A new physical attempt requires separate authorization.
 
+## December 19 corrected one-shot replay
+
+**Harness FAIL. Local stops and self-interruption INCONCLUSIVE.** On `aeb2ee65` the real prompt preparation verified 47,128 and 46,908 mono samples at 24 kHz. Preview `dpl_6zyse2g9sjcpVtPdYZLaMKSewsKB` matched the sealed provider-free bundle. Host checks returned 401 and 101. The badge passed its protected Wi-Fi check and the host sent one boot-bound start. The serial reader rejected a line as unexpected and attempted stop. The original line was discarded. Request logs establish the badge check upgrade only.
+
+The rollback receipt copy followed the start marker by 0.967 s on the same host filesystem, before the first scheduled control at 3 s. This interval measures host file events only. No qualifying controls, prompts, electrical bounds or false-stop count. No retry or paid model call.
+
+**Rollback PASS.** Both app receipts matched their intents and saved prefixes. Final readback verified release, settings, boot, OTA and tail. Badge volume 100, Mac muted at 50%, access revoked and both production aliases unchanged.
+
+**Offline only.** A synthetic ESP informational line reproduced the parser exception. The host now tolerates up to eight informational or empty lines before sample one, reports rejection category, length and sample count without retaining private data, and rejects resets, malformed headers, overflow and midstream noise. The real rejected line remains unidentified. No classifier, relay or firmware tuning.
+
 ## Single remaining measurement
 
 1. **PASS offline only.** The [sealed host checks](replay/README.md) exercise one-shot success, stall, EOF, wrong boot, serial and playback errors, timeout restoration and independent cleanup. Require a separately authorized, protected replay endpoint with no provider credentials or fallback. Verify pinned binaries, badge identity and current rollback, both production aliases, initial settings and volumes. Require check-only 401 without pairing and 101 with pairing, plus the badge check handshake.

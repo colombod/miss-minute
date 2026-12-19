@@ -35,6 +35,19 @@ class Wire:
             return b''
         if self.mode == 'error':
             raise OSError('serial error')
+        if self.mode == 'preamble' and not self.index:
+            self.mode = 'ok'
+            return b'I (100) wifi: diagnostic before sample one\r\n'
+        if self.mode == 'midstream' and self.index == 1:
+            return b'I (120) wifi: unexpected within sample stream\n'
+        if self.mode == 'overflow':
+            return b'\r\n'
+        if self.mode == 'unknown':
+            return b'unrecognized diagnostic\n'
+        if self.mode == 'reset':
+            return b'ESP-ROM:esp32s3\n'
+        if self.mode == 'broken':
+            return b'MMA1 SAMPLE\n'
         if self.index < len(rows):
             self.index += 1
             return f'MMA1 SAMPLE {self.index}\n'.encode()
@@ -66,7 +79,10 @@ class Transport(unittest.TestCase):
 
     def test_stream(self):
         for mode,reason in [('eof','EOF'),('stall','deadline'),('short','framing'),
-                            ('error','serial error'),('player','player'),('wrong','wrong terminal'),('ok',None)]:
+                            ('error','serial error'),('player','player'),('wrong','wrong terminal'),
+                            ('midstream','unexpected serial data'),('reset','unexpected serial data'),
+                            ('overflow','samples=0 preamble=8'),('unknown','kind=text'),
+                            ('broken','kind=protocol'),('preamble',None),('ok',None)]:
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as d:
                 self.mode,self.prompts = mode,[]
                 w = Wire(mode)

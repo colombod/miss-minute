@@ -39,12 +39,24 @@ def capture(wire, player, boot, marker, *, limit=60):
 
     def read_stream():
         meta = {}
+        preamble = 0
+        samples = 0
         try:
             while not cancelled.is_set():
                 raw = wire.readline()
                 need(raw.endswith(b'\n') and len(raw) <= 256, 'serial EOF or timeout')
                 parts = raw.split()
-                need(len(parts) >= 3 and parts[0] == b'MMA1', 'unexpected serial data')
+                if len(parts) < 3 or parts[0] != b'MMA1':
+                    # Only allow blank lines or informational ESP log framing
+                    # before SAMPLE 1. Never search ahead in a started stream.
+                    info = re.fullmatch(rb'(?:\x1b\[0;32m)?I \([0-9]+\) [\w.-]+: [ -~]*(?:\x1b\[0m)?\r?\n',raw)
+                    if not samples and not meta and preamble < 8 and (info or raw in (b'\n', b'\r\n')):
+                        preamble += 1
+                        continue
+                    kind = ('protocol' if raw.startswith(b'MMA1') else
+                            'reset' if raw.startswith((b'ESP-ROM:',b'rst:')) else
+                            'text' if raw.rstrip().isascii() else 'binary')
+                    raise ValueError(f'unexpected serial data kind={kind} bytes={len(raw)} samples={samples} preamble={preamble}')
                 name = parts[1].decode('ascii')
                 if name == 'SAMPLE':
                     need(len(parts) == 3 and not meta, 'sample order')
@@ -57,6 +69,7 @@ def capture(wire, player, boot, marker, *, limit=60):
                         meter.tail(index, data)
                         continue
                     prompt = meter.accept(index, data)
+                    samples = index
                     if prompt:
                         need(not cancelled.is_set() and time.monotonic() < deadline, 'late prompt')
                         player.play(prompt)
