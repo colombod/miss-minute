@@ -4,7 +4,7 @@ import {EventEmitter} from 'node:events'
 import {liveConversation} from '../lib/live.mjs'
 import {CountProgress} from '../lib/count-progress.mjs'
 
-function staged(t){
+function staged(t,send=async()=>({})){
   t.mock.timers.enable({apis:['Date'],now:100000})
   const sockets=[],logs=[],count=new CountProgress()
   function create(){
@@ -14,7 +14,7 @@ function staged(t){
     return s
   }
   const live=liveConversation({adaptive:true,duplex:true,scoped:true,lab:true,count,create,
-    gate:{reset(){},push:pcm=>({pcm,onset:true})},box:{},id:'test',send:async()=>({}),log:x=>logs.push(x)})
+    gate:{reset(){},push:pcm=>({pcm,onset:true})},box:{},id:'test',route:async()=>undefined,send,log:x=>logs.push(x)})
   t.after(()=>live.close())
   const emit=(...args)=>sockets.at(-1).emitDelta(...args)
   const tick=(age=0,evidence=8,sample=1)=>{
@@ -137,4 +137,48 @@ test('two scoped interruptions route scripted answers and resume 6 then 12 throu
   assert.equal(count.stopped,true)
   voice(12)
   assert.equal(tick()&1,0)
+})
+
+test('silent replacement transcript cannot become a completed exchange, next audible turn can',async t=>{
+  const saved=[]
+  const {tick,emit,voice}=staged(t,async op=>{if(op.op==='remember')saved.push(op.assistant);return {}})
+  async function settle(){
+    for(let i=0;i<130;i++)tick()
+    await new Promise(resolve=>setImmediate(resolve))
+    tick()
+    await new Promise(resolve=>setImmediate(resolve))
+  }
+  emit('input_transcript.delta','Count')
+  voice(10);tick();tick(1,1);tick();emit('started')
+  emit('input_transcript.delta','Two plus two?')
+  emit('output_transcript.delta','Four.')
+  emit('output_audio.delta',Buffer.alloc(960*10).toString('base64'))
+  await settle()
+  assert.deepEqual(saved,[])
+  emit('input_transcript.delta','What is three plus two?')
+  emit('output_transcript.delta','Five.')
+  voice(10)
+  for(let i=0;i<10;i++)assert.ok(tick(i?1:0)&1)
+  tick(1)
+  await settle()
+  assert.deepEqual(saved,['Five.'])
+})
+
+test('recognized interruption with silence gets one repeat signal and keeps the mic open',async t=>{
+  const {tick,emit,voice,sockets}=staged(t)
+  emit('input_transcript.delta','Count')
+  voice(10);tick();tick(1,1);tick();emit('started')
+  emit('input_transcript.delta','Two plus two?')
+  const flags=[]
+  for(let i=0;i<350;i++){
+    if(i%10===0)emit('output_audio.delta',Buffer.alloc(960*10).toString('base64'))
+    flags.push(tick())
+    if(i===110)await new Promise(resolve=>setImmediate(resolve))
+  }
+  assert.equal(flags.filter(f=>f===130).length,1)
+  assert.ok(flags.every(f=>!(f&4)))
+  assert.equal(sockets.length,2)
+  emit('input_transcript.delta','What is two plus two?')
+  voice(10)
+  assert.ok(tick()&1)
 })

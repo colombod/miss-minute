@@ -1,3 +1,5 @@
+import {reserve} from '../lib/budget.ts'
+import {waitUntil} from '@vercel/functions'
 import {unpack,BatchOrder,downlink,voiceFailure} from '../lib/wire.mjs'
 import {convert} from '../lib/ima.mjs'
 import {Playout} from '../lib/playout.mjs'
@@ -27,6 +29,7 @@ server.on('upgrade',(req,socket,head)=>{
   }
   const lead=req.headers['x-minute-buffer']==='16'?16:10
   const useLive=req.headers['x-minute-live']!=='legacy'
+  if(!useLive){socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');return}
   const adaptive=useLive&&req.headers['x-minute-buffer']==='adaptive'
   const lab=useLive&&req.headers['x-minute-lab']==='1'
   const check=req.headers['x-minute-check']==='1'
@@ -45,6 +48,8 @@ server.on('upgrade',(req,socket,head)=>{
       if(!response.ok)throw Error('Voice service')
       return response.json()
     }
+    let settle:Awaited<ReturnType<typeof reserve>>|undefined
+    const charges:Parameters<Awaited<ReturnType<typeof reserve>>>[0]=[]
     const start=Date.now()
     let last=start,count=0,echo:Echo|undefined,agent:ReturnType<typeof conversation>|ReturnType<typeof liveConversation>|undefined
     let processed=0,cuts=0,longest=0,slowest=0,previous=start
@@ -69,7 +74,15 @@ server.on('upgrade',(req,socket,head)=>{
       if(replay)console.info('fd replay closed',code,count,processed,cuts,longest,slowest)
       clearInterval(timer)
       echo?.close()
-      agent?.close().catch(()=>console.warn('Close failed'))
+      const closing=agent?.close().catch(()=>console.warn('Close failed'))
+      if(settle){
+        const finish=settle
+        waitUntil((async()=>{
+          await closing
+          await new Promise(resolve=>setTimeout(resolve,2100))
+          await finish(charges)
+        })().catch(()=>console.warn('Usage reservation held')))
+      }
     })
     ws.on('message',(packet,binary)=>{
       last=Date.now()
@@ -85,9 +98,11 @@ server.on('upgrade',(req,socket,head)=>{
         const began=Date.now()
         if(!agent&&check)agent=duplexCheck()
         if(!agent){
+          try{settle=await reserve(id,'live')}catch{stop('budget unavailable',1013);return}
+          if(ws.readyState!==1){await settle([{model:'gpt-live-1.1',usd:0}]);return}
           if(!duplex)echo=new Echo(adaptive,adaptive)
           const log=(event:string)=>console.info(event)
-          agent=useLive?liveConversation({adaptive,duplex,scoped,lab,route:lab?async()=>undefined:route,id,authorization:lab?'':authorization,settle:(key:string)=>{update(id,key,'supersede').catch(()=>log('receipt unavailable'))},box:mailbox(id),send:lab?async()=>({}):send,log}):conversation(sdk,send,log,false,lead)
+          agent=useLive?liveConversation({onUsage:row=>charges.push(row),adaptive,duplex,scoped,lab,route:lab?async()=>undefined:route,id,authorization:lab?'':authorization,settle:(key:string)=>{update(id,key,'supersede').catch(()=>log('receipt unavailable'))},box:mailbox(id),send:lab?async()=>({}):send,log}):conversation(sdk,send,log,false,lead)
         }
         const responses:Buffer[]=[]
         let terminal=false

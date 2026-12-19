@@ -90,7 +90,7 @@ export function authorize(header,key,now=Date.now()){
   const mac=createHmac('sha256',key).update('minute-review-v1/'+m[1]+'/'+m[2]).digest()
   if(timingSafeEqual(mac,Buffer.from(m[3],'hex')))return m[2]
 }
-export async function infer(rows){
+export async function infer(rows,usage=async (_u)=>{}){
   const {default:OpenAI}=await import('openai')
   const result=await new OpenAI({timeout:22000,maxRetries:0}).responses.create({
     model:'gpt-6-luna',store:false,reasoning:{effort:'low'},
@@ -102,5 +102,6 @@ export async function infer(rows){
       }
     }}}
   })
+  await usage(result.usage)
   return JSON.parse(result.output_text)
 }

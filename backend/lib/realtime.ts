@@ -11,7 +11,7 @@ const instructions = [
 
 export function reply(input: Buffer, history: Turn[], key: string, model='gpt-realtime-2.1-mini',
                       endpoint='wss://api.openai.com/v1/realtime',
-                      route?:(text:string)=>Promise<string|undefined>) {
+                      route?:(text:string)=>Promise<string|undefined>,usage?:(u:any)=>void) {
   return new Promise<{pcm: Buffer, turn: Turn}>((resolve,reject) => {
     const ws = new WebSocket(endpoint+'?model='+encodeURIComponent(model), {
       headers: {Authorization:'Bearer '+key}, handshakeTimeout:8000, maxPayload:4*1024*1024
@@ -84,6 +84,7 @@ export function reply(input: Buffer, history: Turn[], key: string, model='gpt-re
             break
           }
           case 'response.done':
+            usage?.(e.response.usage)
             if(e.response.status!=='completed' || !size || size%2) return fail('incomplete')
             finished=true
         }

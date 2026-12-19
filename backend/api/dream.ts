@@ -1,3 +1,5 @@
+import {reserve} from '../lib/budget.ts'
+import {luna} from '../lib/meter.mjs'
 import {list} from '@vercel/blob'
 import {session} from '../lib/store.ts'
 import {authorize,reflect,infer} from '../lib/review.mjs'
@@ -8,7 +10,10 @@ export async function POST(req:Request){
   async function review(path:string){
     try{
       const store=session(path),state=await store.load()
-      if(await reflect(state.journal,infer)){
+      if(await reflect(state.journal,async (rows:unknown[])=>{
+        const finish=await reserve(path.slice('minute/work/'.length,-5),'review')
+        return infer(rows,async usage=>finish([luna(usage)]))
+      })){
         await store.save(state)
         reviewed++
       }

@@ -1,3 +1,5 @@
+import {reserve} from '../lib/budget.ts'
+import {mini} from '../lib/meter.mjs'
 import {mailbox} from './wrath.ts'
 import {route} from '../lib/wrath.ts'
 import {reply} from '../lib/realtime.ts'
@@ -33,18 +35,8 @@ async function run(request:Request){
         const state=await store.load()
         return json({style:style(state.journal),history:Date.now()-state.updated<86400000?state.turns:[]})
       }
-      if(data.op==='open'){
-        const state=await store.load()
-        const upstream=await fetch('https://api.openai.com/v1/realtime/client_secrets',{
-          method:'POST',headers:{Authorization:'Bearer '+process.env.OPENAI_API_KEY,'Content-Type':'application/json'},
-          body:JSON.stringify({expires_after:{anchor:'created_at',seconds:60},
-            session:{type:'realtime',model:'gpt-realtime-2.1-mini',audio:{output:{voice:'marin'}}}}),
-          signal:AbortSignal.timeout(8000)
-        })
-        if(!upstream.ok)return json({},502)
-        const {value}=await upstream.json()
-        return json({value,history:Date.now()-state.updated<86400000?state.turns:[]})
-      }
+      // Direct client sessions bypass the relay reservation and usage ledger.
+      if(data.op==='open')return json({error:'Use the metered voice socket'},403)
       if(typeof data.user!=='string'||!data.user.trim()||data.user.length>4000)return json({},400)
       if(data.op==='review'&&command(data.user)){
         const state=await store.load()
@@ -66,7 +58,16 @@ async function run(request:Request){
     }catch{return json({},502)}
   }
   return handler(store,publicKey,process.env.OPENAI_API_KEY||'',
-    (pcm,history,key)=>reply(pcm,history,key,undefined,undefined,text=>route(text,mailbox(id))))(request)
+    async (pcm,history,key)=>{
+      const settle=await reserve(id,'turn')
+      const seconds=pcm.length/48000
+      const rows:Parameters<typeof settle>[0]=[]
+      const result=await reply(pcm,history,key,undefined,undefined,text=>route(text,mailbox(id)),u=>{
+        if(u)rows.push(mini(u))
+      })
+      await settle([...rows,{model:'gpt-realtime-whisper',seconds,usd:seconds*.017/60}],!!rows.length)
+      return result
+    })(request)
 }
 export const GET=run
 export const POST=run

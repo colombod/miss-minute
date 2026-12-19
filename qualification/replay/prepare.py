@@ -19,7 +19,7 @@ def verify():
 def isolate(s):
     # Replace only the real provider, persistent consultation and retry paths.
     s='\n'.join(l for l in s.splitlines() if not (l.startswith('import ') and any(k in l for k in ['openai','eve.mjs'])))+'\n'
-    s=s.replace('liveConversation({count=', 'liveConversation({oneShot=false,count=')
+    s=s.replace('liveConversation({onUsage=', 'liveConversation({oneShot=false,onUsage=')
     s=s.replace('create=()=>new LiveWS(new OpenAI())','create')
     s=s[:s.index('    consult:async')]+"""    consult:async()=>{throw Error('No external tools')},
 """+s[s.index('    report:(delegation_id'):]
@@ -45,7 +45,7 @@ def build(private,work):
     (work/'node_modules').symlink_to(root/'backend/node_modules',target_is_directory=True)
     for name in ['prepare.py','launch.py','score.py','generate.mjs','virtual.mjs','negative.py','dry.py','transport.py','test_transport.py']:
         shutil.copyfile(b/name,work/name)
-    for name in ['access.ts','paired.ts','ima.mjs','wire.mjs','live.mjs','live-turn.mjs','voice-policy.mjs',
+    for name in ['access.ts','paired.ts','ima.mjs','wire.mjs','meter.mjs','live.mjs','live-turn.mjs','voice-policy.mjs',
                  'review.mjs','guard.mjs','speech.mjs','provisional.mjs','count-progress.mjs','reply-scope.mjs','vad.mjs']:
         src=root/'backend/lib'/name
         require(digest(src)==LIB[name],name)
@@ -85,11 +85,12 @@ LIB={
   "guard.mjs": "3bae65101bca5a2d46696d923143805082c0fe1e069e8610bc109ffc0c0dd66c",
   "ima.mjs": "78d3566b957d6d3ec602738b6fc6a806d9bf1d2d1d3ca2a250e84e45915c111b",
   "live-turn.mjs": "c8a9eec8fc957d008e9ef6eed3a6a3c8ec74e41ce27f6bdfd7bebd81737f3bcf",
-  "live.mjs": "46d4a4f5543b2de423b22f1f8d482922d0e69c8801829ab97345ba2186994973",
+  "live.mjs": "4bf8738f9e4e43976b5482551cf3c0fbdacd6ea2b2650d13797f152559617c6a",
+  "meter.mjs": "259bbe89ca0aadcea61aa684de8e91a694c8143bbb16b50d31a1a6177b274b33",
   "paired.ts": "d66c2e01aec3a23c072b7a7180ec1dad2105aa88f1180d5a6bb233aef9f13394",
   "provisional.mjs": "69a41e1a1a5e4c0b65fe33a11466040d86c761d594239e676096d4de9fe32ff2",
   "reply-scope.mjs": "3ff44aabc8842be04e3bee24c91bec39dbe17d2e7934b9ca3882c8fdcb793f9e",
-  "review.mjs": "92a1be37f4fa94f218dfc9a315675de917b44720b33b7af12207b0b414e73148",
+  "review.mjs": "c1a2b1599df6b46cdbb574c2834e99fd3f7224e2847ad91437cf40d05e0ed690",
   "speech.mjs": "dd33ef8366f75a240969b971f5f5104e52bb1e79d76f91e93177ebda030f3b00",
   "vad.mjs": "6f69d22270f9a68f3b5d5a993af8f88ee7e017d4b827275c4987629388924c77",
   "voice-policy.mjs": "b6d6bd723a59ae307ec1905f75aec5c04fe403112d7545451b29f20b5a9217c8",
