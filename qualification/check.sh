@@ -25,6 +25,8 @@ python3 -B qualification/test_allowance.py
 python3 -B qualification/test_gateway_trial.py
 python3 -B qualification/test_reconcile.py
 python3 -B qualification/reconcile.py
+python3 -B qualification/test_resumed.py
+python3 -B qualification/resumed.py
 cd backend
 node_modules/.bin/tsc --noEmit
 node --test test/*.test.mjs

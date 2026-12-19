@@ -4,7 +4,7 @@ The delivery uses a **$20 ceiling** with two independent $10 limits. Neither led
 
 ## Audit the delivery offline
 
-Run `python3 -B qualification/reconcile.py` from the extracted source directory. The [auditor](../qualification/reconcile.py) prices the historical requests independently from the recorded units, using exact fractions before rounding. It checks request order, the five summary dimensions, each execution against its hold, the rounded gateway settlements and both spending limits. The campaign estimate and nominal remainder are rounded once to nine USD decimal places. Earlier export rounding differed by one billionth of a dollar. Individual entries are unchanged. The auditor can detect an internally inconsistent snapshot. It cannot detect a missing call that was never logged or verify an invoice.
+Run `python3 -B qualification/resumed.py` for combined totals and `python3 -B qualification/reconcile.py` for the immutable initial snapshot from the extracted source directory. The [auditor](../qualification/reconcile.py) prices the historical requests independently from the recorded units, using exact fractions before rounding. It checks request order, the five summary dimensions, each execution against its hold, the rounded gateway settlements and both spending limits. The campaign estimate and nominal remainder are rounded once to nine USD decimal places. Earlier export rounding differed by one billionth of a dollar. Individual entries are unchanged. The auditor can detect an internally inconsistent snapshot. It cannot detect a missing call that was never logged or verify an invoice.
 
 ## Inspect or reserve
 
@@ -27,7 +27,9 @@ A single immediate transaction rejects duplicate names, invalid amounts and over
 
 The original direct qualification allocation remains fully held. A resumed gateway-only Live trial uses the existing gateway balance. The gateway already reserves $0.60 atomically before opening its upstream connection. This avoids reserving that same incremental request twice. Both original $10 caps remain unchanged. No direct SDK trial is permitted by this route.
 
-[Trial accounting](../qualification/gateway_trial.py) records a unique launch in the original owner-only database, compares the prior and current authenticated global balance and workspace entries, and refuses an unresolved earlier launch. Run only against the pinned, metered deployment. A successful readback must add exactly one settled Live entry on that deployment with matching connection IDs, durations, rates, charge and balance movement. Preserve a discrepancy for investigation. A preflight without a launch requires identical balances and entries. The original delivery export remains a dated snapshot.
+[Trial accounting](../qualification/gateway_trial.py) records a unique launch in the original owner-only database, compares the prior and current authenticated global balance and workspace entries, and refuses an unresolved earlier launch. Run only against the pinned, metered deployment. A successful readback must add exactly one settled Live entry on that deployment with matching connection IDs, durations, rates, charge and balance movement. Preserve a discrepancy for investigation. A preflight without a launch requires identical balances and entries. The original delivery export remains a dated snapshot. The same serialized path supports a separate $1 profile reservation for an isolated test identity. It checks every Luna record and matches the gateway balance before allowing another operation.
+
+The [combined accounting](../qualification/results/resumed.json) contains the incremental requests and cumulative summaries. The auditor sums exact unit costs across both parts, counts each line once and reproduces the gateway's upward rounding on the binary floating-point USD values. This can debit one extra microdollar when the exact amount is an integer. It never credits that difference back to the allowance. Generate a sanitized export with `python3 -B qualification/resumed.py --export /absolute/path/to/campaign.sqlite` only after every trial has settled. The exported session names replace private request identifiers.
 
 ## Gateway admission and recovery
 
@@ -35,7 +37,7 @@ The original direct qualification allocation remains fully held. A resumed gatew
 
 | Operation | USD held | Settlement |
 | --- | ---: | --- |
-| Live | 0.60 | Active and paused seconds per connection, including retired connections |
+| Live | 0.60 | Active and paused seconds per connection, including retired connections, plus up to two text-only Mini recoveries |
 | Profile | 1.00 | Eve usage events including tool follow-ups |
 | Review | 0.10 | Responses usage for each reviewed workspace |
 | One-turn audio | 0.50 | Realtime Mini categories and estimated Whisper audio duration |

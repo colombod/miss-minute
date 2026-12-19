@@ -66,6 +66,18 @@ class GatewayTrial(unittest.TestCase):
                 settle(self.path,'test',bad,True)
         self.assertEqual(settle(self.path,'test',trial(),True)['charge'],50260)
 
+    def test_profile_budget_and_tariff(self):
+        with self.assertRaises(ValueError):
+            begin(self.path,'test','dpl_test',state(.99),state(.99),self.deadline,'profile')
+        begin(self.path,'test','dpl_test',state(),state(),self.deadline,'profile')
+        line=dict(requestId='save/1',model='gpt-6-luna',input=200,cached=0,write=0,output=20,usd=.00003)
+        row=dict(self.row,id='save',feature='profile',reserved=1000000,charge=30,lines=[line])
+        for bad in [dict(row,reserved=600000),dict(row,feature='live'),
+                    dict(row,lines=[dict(line,input=300)])]:
+            with self.assertRaises(ValueError):
+                settle(self.path,'test',state(9.99997,[bad]),True)
+        self.assertEqual(settle(self.path,'test',state(9.99997,[row]),True)['charge'],30)
+
     def test_preflight_only(self):
         self.start()
         self.assertEqual(settle(self.path,'test',state(),False)['charge'],0)
