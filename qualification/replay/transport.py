@@ -36,6 +36,52 @@ def stage(wire, boot, host, header, ping):
     need(ping(wire) == boot, 'stage boot changed')
 
 
+# The sealed duplex firmware sends these during finish(), before METEREND.
+# Always fail early termination, even if the device reports a clean end.
+FOOTER = ('FDSCOPE','FDLEVEL','FDMEM','FDAFE','FDCPU','FDLOSS','FDRUN',
+          'FDDUCK','LIVELOW','LINK','CLOCK','GAPS','METEREND')
+FAILURES = ('None','WriteFailed','PollFailed','ReadFailed','InvalidAudio','Backlog')
+
+
+def early_footer(wire, first, token, samples, deadline):
+    until=min(deadline,time.monotonic()+1)
+    original=wire.timeout
+    counters={}
+    try:
+        for index,key in enumerate(FOOTER):
+            remaining=until-time.monotonic()
+            if remaining<=0:
+                return 'unverified timeout'
+            wire.timeout=remaining
+            line=wire.read_until(b'\n',96) if index else first
+            if time.monotonic()>until or not line.endswith(b'\n') or len(line)>96:
+                return 'unverified incomplete'
+            tag,name,*fields=line.split()
+            if tag!=b'MMA1' or name!=key.encode():
+                return 'unverified order'
+            if key=='METEREND':
+                if len(fields)!=2 or fields[0] not in (b'0',b'1') or fields[1]!=token:
+                    return 'unverified terminal'
+                status=int(fields[0])
+                break
+            if len(fields)!=(2 if key=='FDDUCK' else 3) or not all(
+                    v.isdigit() and len(v)<=10 and int(v)<=0xffffffff for v in fields):
+                return 'unverified counters'
+            counters[key]=tuple(map(int,fields))
+        failure,offered,returned=counters['LINK']
+        seq,elapsed,rx_lost=counters['CLOCK']
+        if (seq!=samples or failure>=len(FAILURES) or returned>offered or
+                offered>seq+1 or elapsed>150000):
+            return 'unverified inconsistent'
+        return (f'end={status} firstFailure={FAILURES[failure]} offered={offered} returned={returned} '
+                f'badgeMs={elapsed} rxLost={rx_lost} loss={counters["FDLOSS"]} '
+                f'scope={counters["FDSCOPE"]} gaps={counters["GAPS"]}')
+    except (ValueError,OSError):
+        return 'unverified framing'
+    finally:
+        wire.timeout=original
+
+
 def capture(wire, player, boot, marker, *, limit=60, meter_factory=Meter):
     need(re.fullmatch(rb'MMA1 READY [0-9a-f]{8} 1', boot) and 0 < limit <= 60, 'boot or deadline')
     token = boot.split()[2]
@@ -100,6 +146,11 @@ def capture(wire, player, boot, marker, *, limit=60, meter_factory=Meter):
                         player.play(prompt)
                     if meter.stop_due:
                         stop()
+                elif name == 'FDSCOPE' and not stopped.is_set() and not meta:
+                    phase = 'early-footer'
+                    stop()
+                    detail = early_footer(wire, raw, token, samples, deadline)
+                    raise ValueError('early termination '+detail)
                 elif name == 'METEREND':
                     need(stopped.is_set() and parts[2:] == [b'1', token], 'wrong terminal boot or status')
                     need(FIELDS <= meta.keys(), 'missing counters')
