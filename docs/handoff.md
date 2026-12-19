@@ -1,10 +1,10 @@
 # Miss Minute engineering handoff
 
-The integration branch is `codex/miss-minute-dec18` in the private repository `colombod/miss-minute-agent`. Start from this branch in a fresh directory. The old Mac working directory contains earlier implementations and private fixtures. Do not copy it over this branch.
+Use the clean local branch `codex/miss-minute-delivery`, based on `5d46457` from `codex/miss-minute-dec18`. The [delivery report](delivery.md) records the current test matrix and deployment decision. Use the [installation guide](installation.md) for reproduction. This worktree is separate from the original development directory and the prior private checkpoint.
 
-## Product status
+## Earlier evidence
 
-The Wi-Fi prototype runs on the Waveshare ESP32-S3-Touch-LCD-1.85B. The [acceptance record](../qualification/Acceptance.md) distinguishes three different outcomes.
+The following three observations predate the current delivery. Preserve the differences between them.
 
 * Scripted voice on a physical badge answered two questions and resumed through 50 with the earlier staged relay.
 * The listener interrupted the supervised conversation successfully and heard no answer. The host stopped after 29.485 s on a second mute edge and discarded the detailed trace. The missing reply remains unresolved. The relay's first audio event can represent silence. The downstream idle close cannot explain the earlier stop.
@@ -49,11 +49,13 @@ export ONNXRUNTIME_NODE_INSTALL=skip
 npm ci --prefix backend --no-audit --no-fund
 npm ci --prefix eve --no-audit --no-fund
 npm run build --prefix eve
+npm ci --prefix live --ignore-scripts --no-audit --no-fund
+npm test --prefix live
 sh qualification/check.sh
 (cd backend && go test ./api)
 ```
 
-For the same sequence in a disposable checkout, run `sh qualification/verify-local.sh`. npm ci replaces the two node_modules directories.
+For the same sequence in a disposable checkout, run `sh qualification/verify-local.sh`. npm ci replaces the three node_modules directories.
 
 The check compiles Lean contracts, checks exported vectors, runs C++ host tests, [scripted replacement and silence controls](../scripts/check_handoff.mjs), checks the meter patch and TypeScript, and runs Node tests. The proofs cover modeled properties only. Historical remote scripts, provider probes and device installers are outside this command. Do not run them as unit tests.
 

@@ -8,11 +8,21 @@ In Wi-Fi Live mode the badge only needs internet access and its paired Vercel ad
 
 [Full-duplex audio design](duplex.md) covers the hardware reference, core assignments, playback acknowledgements and tests. The badge performs echo cancellation. A confirmed interruption keeps the badge connected to Vercel while Vercel replaces the upstream voice session. Exact model state does not transfer.
 
+## December 19 delivery changes
+
+The diagram shows the main Wi-Fi route. On the candidate gateway, signed workspace verification precedes admission. [Budget control](costs.md) reserves in private Blob before opening the first provider socket, prices each connection independently and retains uncertain usage. A profile lookup uses a second admission at the configured production inbox endpoint. Staged lab calls disable external actions and profile delegation. The isolated test route supplies fixed computer speech to the provider while the badge evaluates acoustic interruptions locally. Normal firmware sends microphone-derived frames.
+
+For [paced counts](paced-counting.md), an English command selects a server-side vocabulary. A confirmed cut discards the old audio and starts a fresh Live socket with buffered input. Speaker receipts determine the last completed word. On a replacement turn, four seconds of silence after recognition, handoff drain and turn sealing can produce one request to repeat. The microphone stays available. A repeat prompt is never an answer.
+
+One-turn voice streams through Realtime Mini with separate Whisper transcription. [Spoken notifications](../backend/api/inbox.ts) send text to Realtime Mini and retain the queued item until the badge acknowledges playback. Earlier binary synthesis omitted token counts. The optional [USB bridge](live.md) uses the same metered voice socket with fixed buffering. The gateway rejects client-secret creation. The normal Wi-Fi badge requires no Mac.
+
 ## What survives a reconnect
 
 | Location | State | Lifetime |
 | --- | --- | --- |
 | ESP32-S3 | Wi-Fi profiles, Vercel URL and signed workspace token | Saved in flash. Audio buffers are temporary. |
+| Gateway private Blob | Global reservation, per-request usage and per-workspace totals | Persistent across gateway restarts and deployments sharing the store |
+| Firmware inbox | Current audio and pending acknowledgement | RAM only. Unacknowledged items remain eligible on the gateway until expiry |
 | Vercel voice function | Speech confirmation, audio queues, interruption handling and the signed eve client | Current connection |
 | OpenAI GPT-Live 1.1 | Active model conversation | New session on reconnect, tap or confirmed fd1 interruption |
 | Vercel eve and GPT-6 Luna | A fresh agent session per delegated lookup, with a principal-scoped profile in its own private Blob store | Explicitly saved preferences can survive reconnects and deployments |

@@ -1,4 +1,6 @@
-# Miss Minute release gate mm-duy
+# Historical Miss Minute release evidence for mm-duy
+
+For the latest staged builds, results and remaining release gate see the [December 19 delivery report](../docs/delivery.md). The runs below are tied to the listed earlier revisions.
 
 **Hold release. The listener heard no answer after interrupting.** The December 19 Wi-Fi dialogue passed on 95fd6fa with the one-shot test overlay. Two attributable local stops are still unverified. Keep the existing production routing and firmware. Do not repeat the paid dialogue to measure stops.
 

@@ -1,6 +1,8 @@
 # Miss Minute Agent
 
-**Wi-Fi prototype.** [Current engineering handoff](docs/handoff.md) · [System diagram](docs/architecture.md) · [Test results and unresolved live answer](qualification/Acceptance.md)
+**Release held.** Start with the [December 19 delivery report](docs/delivery.md) and [installation guide](docs/installation.md). The source is on `codex/miss-minute-delivery`. The current badge app and public gateway have not been replaced by this candidate.
+
+[Engineering handoff](docs/handoff.md) · [System diagram](docs/architecture.md) · [Paced counting](docs/paced-counting.md) · [Earlier qualification](qualification/Acceptance.md)
 
 [Usage and spending](docs/costs.md) · [Streaming voice](docs/live.md) · [Setup and recovery](docs/prototype.md) · [Wrath voice handoff](docs/constellation.md)
 

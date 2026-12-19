@@ -10,7 +10,7 @@ Wrath is the only recipient. The badge connects to the public Vercel deployment.
 | “Cancel.” | Discard a draft or a queued message before pickup. |
 | “Agent status.” | Hear the current state or Wrath’s reply. Repeat to check again. |
 
-In a [live conversation](live.md), pause between instructions. In batch mode hold, speak and release for each step. If the readback is wrong, cancel and dictate again. Tapping during speech cuts the reply. In live mode it also requests model interruption and discards buffered audio. There is no push notification or remote cancellation after pickup. Ordinary questions stay with OpenAI Realtime. Routing uses the current speech transcript and an explicit command parser. The model cannot select an instance, execute a command or confirm on the user’s behalf.
+In a [live conversation](live.md), pause between instructions. In batch mode hold, speak and release for each step. If the readback is wrong, cancel and dictate again. Tapping during speech cuts the reply. In live mode it also requests model interruption and discards buffered audio. After pickup there is no remote cancellation. Completed replies enter the inbox. The badge polls while idle and acknowledges after playback. Ordinary questions stay with the voice model. Routing uses the current speech transcript and an explicit command parser. The model cannot select an instance, execute a command or confirm on the user’s behalf.
 
 ## Running the bridge
 
