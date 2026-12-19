@@ -109,7 +109,7 @@ def run(mode,expected):
             (root/'host.private').write_bytes(b'miss-minute-agent-abcdefghi-wintermute-team.vercel.app')
             (root/'auth.private').write_bytes(b'Cookie: _vercel_jwt=dummy')
             with patch.object(call,'b',root),patch.object(sys,'argv',['call.py','--once']), \
-                 patch.object(duplex_lab,'open_badge',lambda:wire), \
+                 patch.object(duplex_lab,'open_badge',lambda:nullcontext(wire)), \
                  patch.object(anchor,'Player',lambda *_:nullcontext(type('Silent',(),{'play':staticmethod(events.append)})())):
                 try:
                     call.main()
@@ -118,7 +118,7 @@ def run(mode,expected):
                 else:
                     require(mode=='ok' and json.loads((root/'bounds.json').read_text())['upperMs']==[240,240],'false pass')
             thread.join(5)
-            require(not errors and not thread.is_alive(),'PTY peer failed')
+            require(not errors and not thread.is_alive(),f'PTY peer failed {mode} {errors}')
             require(events==({'ok':['start',2,5,'stop'],'before':[]}.get(mode,['start','stop'])),'unexpected actions')
             print('PTY',mode,events,flush=True)
     finally:
