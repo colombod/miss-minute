@@ -26,3 +26,27 @@ with tempfile.TemporaryDirectory() as work:
     if 'inbox.poll()' in main[start:] or 'verified&&!spent' not in main[start:]:
         raise ValueError('Unexpected background work or repeat access')
     print('Disposable synthetic fixture applies, releases startup lock and isolates ADC')
+
+from inbox_fixture import prepare
+with tempfile.TemporaryDirectory() as work:
+    folder = Path(work).resolve()
+    tree = folder/'firmware/main'
+    tree.mkdir(parents=True)
+    for name in ('main.cpp', 'network.cpp', 'network.hpp', 'inbox.inc'):
+        shutil.copyfile(root/'firmware/main'/name, tree/name)
+    prepare(folder)
+    main = (tree/'main.cpp').read_text()
+    driver = main[main.index('void voice(void*)'):main.index('extern "C" void app_main()')]
+    assert 'inbox.poll()' in driver and 'if(armed)' in driver and 'id==boot' in driver
+    assert 'void touch(lv_event_t *e){return;' in main
+    assert not any(x in driver for x in ('capture(', 'duplex(', 'exchange(', 'turn(', 'voice_read'))
+    assert (tree/'inbox.inc').read_bytes() == (root/'firmware/main/inbox.inc').read_bytes()
+    net = (tree/'network.cpp').read_text()
+    assert 'return "miss-minute-gate-d.vercel.app"' in net and 'return guest[0]?guest:nullptr' in net
+    try:
+        prepare(folder)
+    except ValueError:
+        pass
+    else:
+        raise ValueError('Accepted a modified fixture')
+    print('Disposable inbox fixture keeps playback and requires fresh arming after restart')
