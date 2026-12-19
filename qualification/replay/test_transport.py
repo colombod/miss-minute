@@ -79,7 +79,7 @@ class Transport(unittest.TestCase):
 
     def test_stream(self):
         for mode,reason in [('eof','EOF'),('stall','deadline'),('short','framing'),
-                            ('error','serial error'),('player','player'),('wrong','wrong terminal'),
+                            ('error','OSError'),('player','RuntimeError'),('wrong','wrong terminal'),
                             ('midstream','unexpected serial data'),('reset','unexpected serial data'),
                             ('overflow','samples=0 preamble=8'),('unknown','kind=text'),
                             ('broken','kind=protocol'),('preamble',None),('ok',None)]:

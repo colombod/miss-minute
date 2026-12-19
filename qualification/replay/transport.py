@@ -11,6 +11,22 @@ def send(wire, data):
     need(wire.write(data) == len(data), 'short write')
 
 
+# Exact model_create printf line seen in three archived badge logs.
+VAD_BANNER = (b'MC Quantized vadnet1:vadnet1_mediumv1_Speech_1_0.5_0.1, min speech:96 ms, '
+              b'min noise:96 ms, mode:0, threshold:0.500, channel:1, tigger:v1 (May 25 2026 15:51:02)')
+
+
+def checked_ping(wire):
+    # The ordinary boot discovery ping searches a whole chunk and can
+    # consume a reset following READY. Only accept one complete reply here.
+    wire.timeout = .6
+    send(wire, b'PING\n')
+    chunk = wire.read(16384)
+    need(re.fullmatch(rb'MMA1 READY [0-9a-f]{8} 1\r?\n', chunk),
+         f'stage boot phase=before-start bytes={len(chunk)} at_ns={time.monotonic_ns()}')
+    return chunk.strip()
+
+
 def stage(wire, boot, host, header, ping):
     match = re.fullmatch(rb'miss-minute-agent-([a-z0-9]{9})-wintermute-team\.vercel\.app', host)
     need(match and re.fullmatch(rb'Cookie: _vercel_jwt=[!-~]{1,3040}', header), 'stage auth')
@@ -41,6 +57,8 @@ def capture(wire, player, boot, marker, *, limit=60):
         meta = {}
         preamble = 0
         samples = 0
+        vad_seen = False
+        phase = "startup"
         try:
             while not cancelled.is_set():
                 raw = wire.readline()
@@ -50,6 +68,10 @@ def capture(wire, player, boot, marker, *, limit=60):
                     # Only allow blank lines or informational ESP log framing
                     # before SAMPLE 1. Never search ahead in a started stream.
                     info = re.fullmatch(rb'(?:\x1b\[0;32m)?I \([0-9]+\) [\w.-]+: [ -~]*(?:\x1b\[0m)?\r?\n',raw)
+                    if not samples and not meta and not vad_seen and preamble < 8 and raw in (VAD_BANNER+b'\n',VAD_BANNER+b'\r\n'):
+                        vad_seen = True
+                        preamble += 1
+                        continue
                     if not samples and not meta and preamble < 8 and (info or raw in (b'\n', b'\r\n')):
                         preamble += 1
                         continue
@@ -57,9 +79,12 @@ def capture(wire, player, boot, marker, *, limit=60):
                             'reset' if raw.startswith((b'ESP-ROM:',b'rst:')) else
                             'text' if raw.rstrip().isascii() else 'binary')
                     raise ValueError(f'unexpected serial data kind={kind} bytes={len(raw)} samples={samples} preamble={preamble}')
+                need(parts[1].isalpha() and parts[1].isascii(), 'invalid record tag')
                 name = parts[1].decode('ascii')
                 if name == 'SAMPLE':
                     need(len(parts) == 3 and not meta, 'sample order')
+                    phase = 'sample'
+                    need(parts[2].isdigit() and len(parts[2])<=4,'invalid index')
                     index = int(parts[2])
                     if index == 1:
                         wire.timeout = 2
@@ -83,11 +108,15 @@ def capture(wire, player, boot, marker, *, limit=60):
                 else:
                     need(stopped.is_set() and name not in meta and
                          name in FIELDS | {'FDLEVEL','FDMEM','FDCPU','FDRUN','FDDUCK'}, 'unexpected status')
+                    phase = 'footer'
+                    need(all(v.isdigit() and len(v)<=10 for v in parts[2:]),'invalid counter')
                     meta[name] = list(map(int, parts[2:]))
                     if name in FIELDS:
                         need(len(meta[name]) == 3, 'counter width')
         except BaseException as exc:
-            errors.append(exc)
+            # Never include arbitrary received data in an exception.
+            detail = str(exc) if isinstance(exc, ValueError) and type(exc) is ValueError else type(exc).__name__
+            errors.append(ValueError(f'{detail} phase={phase} samples={samples} elapsed_ms={int(1000*(time.monotonic()-meter.runner.start))} bytes={len(raw) if "raw" in locals() else 0}'))
         finally:
             finished.set()
 

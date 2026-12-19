@@ -1,6 +1,6 @@
 # Miss Minute release gate mm-duy
 
-**NO SHIP for the hands-free qualification claim.** The December 19 Wi-Fi dialogue passed on 95fd6fa with the one-shot test overlay. Two attributable local stops are still unverified. Keep the existing production routing and firmware. Do not repeat the paid dialogue to measure stops.
+**Hold the quantified stop claim. The scripted dialogue passes for a supervised pilot.** The December 19 Wi-Fi dialogue passed on 95fd6fa with the one-shot test overlay. Two attributable local stops are still unverified. Keep the existing production routing and firmware. Do not repeat the paid dialogue to measure stops.
 
 ## Evidence by requirement
 
@@ -12,8 +12,8 @@ The gate comes from the requested two-question run and the [voice and setup inst
 | Continuous microphone and zero self-interruptions, requested dialogue | PASS | 104.8 s, 5,236 mic frames, zero all-zero frames, zero reported losses and gaps. Exactly two intended cuts. No general noise or all-volume claim. |
 | Correct answers and resume through 50, requested dialogue | PASS | Offline speaker transcription confirmed 1–6, four, 7–12, seven, 13–50. No missing or repeated count. [Checkpoint regressions](../backend/test/staged.test.mjs). |
 | Recovery after a false vote, requested at 44 | PASS | [Simulator evidence](../contracts/evidence/recover-wifi.json) and [suffix replay tests](../backend/test/reply-scope.test.mjs). No false vote in this live run. |
-| Local attenuation strictly under 300 ms twice, existing engineering target | INCONCLUSIVE | TX commands at +297.625 and +235.625 ms. Speaker drive already quiet 10 and 180 ms earlier. Neither command establishes a forced stop. The old 100 ms lookback also admitted two earlier natural endings. |
-| End-to-end responsiveness | INCONCLUSIVE | Badge mic onset to first electrical answer drive about 4.98 and 5.72 s, including prompt speech. Resume requests to numbers 7 and 13 took about 4.18 and 4.07 s. No agreed end-to-end limit. |
+| Local attenuation strictly under 300 ms twice, engineering hypothesis | INCONCLUSIVE | TX commands at +297.625 and +235.625 ms. Speaker drive already quiet 10 and 180 ms earlier. Neither command establishes a forced stop. The old 100 ms lookback also admitted two earlier natural endings. |
+| End of user speech to first correct answer audio | INCONCLUSIVE | Badge mic onset to first electrical answer drive about 4.98 and 5.72 s, including prompt speech. Resume requests to numbers 7 and 13 took about 4.18 and 4.07 s. No agreed end-to-end limit. |
 | Rollback and restricted staging, requested safeguards | PASS | Original app read back, protected ranges unchanged, settings matched, badge volume 100, Mac muted at 50%, access revoked and both aliases unchanged. Production never moved. |
 | Local face rendering, saved profile parsing, provisioning and tap handling, [user guide](../README.md) | PASS | [Face rendering](../scripts/test_face.cpp), [profile parser](../scripts/test_profiles.cpp), [tap handling](../backend/test/reply-scope.test.mjs) and provisioning tests passed locally. |
 | Physical swipe, phone setup, edit/forget, touch and untethered battery operation on this candidate | NOT TESTED | USB instrumentation bypassed the normal hold. No new hotspot or battery requirement. |
@@ -26,7 +26,13 @@ The gate comes from the requested two-question run and the [voice and setup inst
 
 **Timing interpretation.** Within the same relay request, confirmed cut to replacement readiness took 865 and 810 ms. Cut to first recognized transcript took 2.490 and 2.372 s. First accepted audio deltas followed recognition by 68 and 30 ms and could contain silence. Resume checkpoint to generated number took 1.432 and 1.161 s. First mic/control ingress and provider commit were not timestamped. No synchronized RTT, transport split or percentile can be derived. The relay closed 1006 after 7.027 s of inactivity following successful badge completion.
 
-**Decision notes.** The 300 ms value applies only to actual local attenuation. The 800 ms confirmation window is separate. Neither defines a product SLA. No threshold for agent duration, new agent routes or population reliability was agreed. The older [failed staging record](../contracts/evidence/staged-live.json) predates the repair. Keep its failure distinct from the December 19 result.
+## Independent decisions
+
+- **Local stop comparison.** Under 300 ms is plausible and unproven. The sealed meter’s duplex worker applies mute locally on the TX path with 10 ms observations. The live commands left just 2.375 and 64.375 ms to reach 300 ms. The first leaves less than a single measurement bin. The 96 ms VAD setting supplies no guarantee for the complete detector and codec path. Compare two forced stops during matched continuing playback using the [scorer](replay/score.py). Both conservative upper bounds must be below 300 ms for that comparison. Electrical reference is a proxy for audible output. Two observations cannot establish reliability, a human preference or a product SLA.
+- **False stops.** Require zero unrequested playback cuts on complete speaker-only controls and the scripted dialogue. Reject data loss, extra mutes and missed or repeated content even if the answer eventually recovers. The live scenario passed. Missing physical controls remain inconclusive. An empty capture cannot pass.
+- **Answer timing.** Use the last near-end speech sample to the first audible content of a correct answer on one clock. The [archive check](replay/check_timing.py) estimates 3.014 and 3.761 s from aligned prompt file ends to the first driven 10 ms bins. Clip boundaries can include silence and first drive can precede intelligible speech. No verified speech endpoints or agreed maximum exist. The 800 ms confirmation window measures neither audible silence nor the agent wait. Tool dispatch, wait, execution, return and speech need separate observations when exercised.
+
+**Recommendation.** Keep correctness, mic continuity, uninterrupted speaker-only playback, successful interruption and recovery, and verified restoration as functional gates. Keep broad hands-free qualification open pending complete physical controls. Do not block a supervised dialogue pilot solely on the provisional 300 ms comparison. Neither release nor other product routes are certified here.
 
 ## December 19 protected replay attempt
 
@@ -46,8 +52,14 @@ The rollback receipt copy followed the start marker by 0.967 s on the same host 
 
 **Offline only.** A synthetic ESP informational line reproduced the parser exception. The host now tolerates up to eight informational or empty lines before sample one, reports rejection category, length and sample count without retaining private data, and rejects resets, malformed headers, overflow and midstream noise. The real rejected line remains unidentified. No classifier, relay or firmware tuning.
 
-## Single remaining measurement
+## Offline startup finding after the corrected run
+
+The exact discarded line cannot be reconstructed. The sealed meter uses USB Serial/JTAG for console and measurement. In main.cpp, PONCE opens the gateway then initializes the duplex front end before SAMPLE 1. Normal ESP logging is disabled. The linked VAD model creation code references printf directly and the image contains its model banner. Nine instances across three older physical logs establish a plausible source. The [PTY test](replay/check_pty.py) reproduced rejection with those archived bytes on 8b07e24 (161 bytes, zero samples). This establishes parser incompatibility only.
+
+**PASS offline.** The generated host accepted this exact banner once before sampling. The PTY carried the actual setup commands, split header and binary records, a real-time first control, accelerated subsequent samples, stop, archived trailer order and final boot check. Injected resets before and after start, lost sequence and control mute all failed closed. Prompt playback and badge measurements were simulated. No physical verdict changed.
+
+## Physical comparison procedure, subject to separate authorization
 
 1. **PASS offline only.** The [sealed host checks](replay/README.md) exercise one-shot success, stall, EOF, wrong boot, serial and playback errors, timeout restoration and independent cleanup. Require a separately authorized, protected replay endpoint with no provider credentials or fallback. Verify pinned binaries, badge identity and current rollback, both production aliases, initial settings and volumes. Require check-only 401 without pairing and 101 with pairing, plus the badge check handshake.
 2. Run the identical two uninterrupted controls first. Require all 450 receipts per clip and matched electrical drive. Only then allow one prompt per matched passage. Abort on missing control, uncertainty, timeout or extra cut. Request stop at 51 seconds with a 60-second hard limit. No repeated windows.
-3. Require both independently scored bounds below 300 ms, zero false stops, continuous mic and no lost playback. On any outcome revoke access, restore and read back the exact original app, verify protected ranges, saved settings, volumes and both aliases. A passing replay qualifies local stops only. No promotion is implied.
+3. Require both independently scored bounds below 300 ms, zero false stops, continuous mic and no lost playback. On any outcome revoke access, restore and read back the exact original app, verify protected ranges, saved settings, volumes and both aliases. A passing replay supports only the local comparison for those two probes. No promotion is implied.

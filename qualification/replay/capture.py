@@ -6,7 +6,7 @@ import tempfile
 import time
 
 from launch import need, verify, b
-from transport import capture, stage
+from transport import capture, stage, checked_ping
 
 
 def main():
@@ -34,7 +34,7 @@ def main():
             else:
                 raise RuntimeError('No paired Wi-Fi')
             need(volume(wire) == 80, 'meter volume')
-            stage(wire, boot, (b/'host.private').read_bytes(), (b/'auth.private').read_bytes(), ping)
+            stage(wire, boot, (b/'host.private').read_bytes(), (b/'auth.private').read_bytes(), checked_ping)
             bounds = capture(wire, player, boot, b/'started')
             need(ping(wire) == boot, 'post-capture reboot')
             with (b/'bounds.json').open('x') as out:
