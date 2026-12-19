@@ -1,0 +1,52 @@
+[
+  {
+    "id": 20,
+    "lane": "control",
+    "sha": "7391c4fdbbd2ca98c4e6e509d69ede70d6a385709802ef687acd18fe3af3f975",
+    "device": [],
+    "baseline": [],
+    "scoped": []
+  },
+  {
+    "id": 20,
+    "lane": "mixed",
+    "sha": "1621102721567fc49e7a6b00bb60d1593740165840b41d3a60fdbdf1ee6af096",
+    "device": [
+      1680,
+      5220
+    ],
+    "baseline": [
+      1680,
+      5220
+    ],
+    "scoped": [
+      1680,
+      5220
+    ]
+  },
+  {
+    "id": 21,
+    "lane": "control",
+    "sha": "08a7627d722481de3636052c1c9c5346b535c14a040db5f3ffdbbd2ddb8d94e7",
+    "device": [],
+    "baseline": [],
+    "scoped": []
+  },
+  {
+    "id": 21,
+    "lane": "mixed",
+    "sha": "39804ddbd919ebc0a38ef7b8d7f7f0249ca96468af53cc8b6748a0df2ef630d1",
+    "device": [
+      1220,
+      4800
+    ],
+    "baseline": [
+      1220,
+      4800
+    ],
+    "scoped": [
+      1220,
+      4800
+    ]
+  }
+]

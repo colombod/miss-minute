@@ -1,0 +1,179 @@
+{
+  "diagnostics": [],
+  "telemetry": {
+    "DSTART": [
+      960,
+      362111593,
+      12355
+    ],
+    "FDLEVEL": [
+      24910,
+      2580,
+      512
+    ],
+    "FDMEM": [
+      44075,
+      4063524,
+      4336
+    ],
+    "FDAFE": [
+      600,
+      0,
+      832
+    ],
+    "FDCPU": [
+      0,
+      0,
+      1
+    ],
+    "FDLOSS": [
+      0,
+      0,
+      0
+    ],
+    "FDRUN": [
+      1921,
+      880,
+      27625
+    ],
+    "FDDUCK": [
+      0,
+      0
+    ],
+    "ROOMTIME": [
+      19267,
+      0,
+      0
+    ],
+    "ROOMCLIP": [
+      0,
+      0,
+      0
+    ],
+    "ROOMELF": "6f9989a4",
+    "FDRADIO": [
+      60,
+      6,
+      1
+    ],
+    "ROOMCAUSE": [
+      0,
+      0,
+      0
+    ],
+    "DLINK": [
+      25,
+      4,
+      49
+    ],
+    "DQOS": [
+      1
+    ],
+    "DCOUNTS": [
+      960,
+      0,
+      0
+    ],
+    "CLOCK": [
+      960,
+      19267,
+      0
+    ],
+    "GAPS": [
+      0,
+      0,
+      0
+    ],
+    "ROOMVOL": [
+      80,
+      80
+    ],
+    "DEND": [
+      1,
+      362111593
+    ],
+    "ROOM": [
+      960
+    ],
+    "ROOMEND": [
+      960,
+      1,
+      0
+    ]
+  },
+  "played": 881,
+  "span": 881,
+  "time": 19192,
+  "ducks": [],
+  "cuts": [],
+  "vad": 68,
+  "mic_rms": 1903.5,
+  "ref_mean": 253.36,
+  "min_mic": 1358.4,
+  "min_ref": 705,
+  "windows": [
+    {
+      "rebound": false,
+      "at": 3000,
+      "onset": 3171.375,
+      "confidence": 17.899248174004217,
+      "before": 99.0,
+      "duck": null,
+      "cut": null,
+      "low": null
+    },
+    {
+      "rebound": false,
+      "at": 8400,
+      "onset": 8582.375,
+      "confidence": 27.697334653214785,
+      "before": 399.0,
+      "duck": null,
+      "cut": null,
+      "low": null
+    },
+    {
+      "rebound": false,
+      "at": 13800,
+      "onset": 13983.875,
+      "confidence": 26.386514308366873,
+      "before": 393.5,
+      "duck": null,
+      "cut": null,
+      "low": null
+    }
+  ],
+  "noise": true,
+  "scale": 0.25,
+  "sources": [
+    "fbabda29d93b7ef041cbb64364c9046a4c06cb3d429567fb53777c50279f3234",
+    "c69054b29913e044352ccd1b5dac77649652d76454f3d01f3a590caa7ca9934b",
+    "608db8a824d0f0c7bdcf644006c3f2a02c1196c9e90d38e2a9366776a7168908"
+  ],
+  "replayed": [],
+  "rttGroups": [
+    118,
+    117,
+    156,
+    121,
+    117,
+    117,
+    118
+  ],
+  "run": "noise-e052bd1b",
+  "mode": "noise",
+  "seed": 151219,
+  "boot": "00000045",
+  "volume": 80,
+  "image": "e8536395d1693eef82c0326c8c3e821905ed4930f83ea58a2bc774bf617ca9bb",
+  "rtt": [
+    86,
+    117,
+    119,
+    156
+  ],
+  "batches": 318,
+  "recoveryFrames": 0,
+  "deployment": "3580130f0377a52739e9c089f534acd109019c9baabc0088a79bc0d5bf204b48",
+  "source": null
+}

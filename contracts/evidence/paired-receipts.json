@@ -1,0 +1,453 @@
+{
+  "numeric": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "matched": true,
+  "answers": [
+    "reply2",
+    "reply3",
+    "reply5",
+    "reply7"
+  ],
+  "raw51": true,
+  "delivered51": false,
+  "output": [
+    {
+      "key": "1",
+      "at": 297,
+      "offered": 19,
+      "accepted": 19,
+      "energyFraction": 1
+    },
+    {
+      "key": "2",
+      "at": 347,
+      "offered": 16,
+      "accepted": 16,
+      "energyFraction": 1
+    },
+    {
+      "key": "3",
+      "at": 397,
+      "offered": 18,
+      "accepted": 18,
+      "energyFraction": 1
+    },
+    {
+      "key": "4",
+      "at": 447,
+      "offered": 16,
+      "accepted": 16,
+      "energyFraction": 1
+    },
+    {
+      "key": "5",
+      "at": 497,
+      "offered": 17,
+      "accepted": 17,
+      "energyFraction": 1
+    },
+    {
+      "key": "6",
+      "at": 547,
+      "offered": 20,
+      "accepted": 20,
+      "energyFraction": 1
+    },
+    {
+      "key": "7",
+      "at": 597,
+      "offered": 22,
+      "accepted": 18,
+      "energyFraction": 0.9167127897202137,
+      "prediction": 8
+    },
+    {
+      "key": "reply2",
+      "at": 792,
+      "offered": 16,
+      "accepted": 16,
+      "energyFraction": 1
+    },
+    {
+      "key": "reply3",
+      "at": 1087,
+      "offered": 19,
+      "accepted": 19,
+      "energyFraction": 1
+    },
+    {
+      "key": "8",
+      "at": 1382,
+      "offered": 13,
+      "accepted": 13,
+      "energyFraction": 1
+    },
+    {
+      "key": "9",
+      "at": 1432,
+      "offered": 21,
+      "accepted": 21,
+      "energyFraction": 1
+    },
+    {
+      "key": "10",
+      "at": 1482,
+      "offered": 19,
+      "accepted": 19,
+      "energyFraction": 1
+    },
+    {
+      "key": "11",
+      "at": 1532,
+      "offered": 22,
+      "accepted": 22,
+      "energyFraction": 1
+    },
+    {
+      "key": "12",
+      "at": 1582,
+      "offered": 19,
+      "accepted": 19,
+      "energyFraction": 1
+    },
+    {
+      "key": "13",
+      "at": 1632,
+      "offered": 19,
+      "accepted": 19,
+      "energyFraction": 1
+    },
+    {
+      "key": "14",
+      "at": 1682,
+      "offered": 20,
+      "accepted": 16,
+      "energyFraction": 0.881869041918568,
+      "prediction": 14
+    },
+    {
+      "key": "reply5",
+      "at": 1877,
+      "offered": 38,
+      "accepted": 38,
+      "energyFraction": 1
+    },
+    {
+      "key": "14",
+      "at": 2172,
+      "offered": 20,
+      "accepted": 20,
+      "energyFraction": 1
+    },
+    {
+      "key": "15",
+      "at": 2222,
+      "offered": 18,
+      "accepted": 18,
+      "energyFraction": 1
+    },
+    {
+      "key": "16",
+      "at": 2272,
+      "offered": 21,
+      "accepted": 21,
+      "energyFraction": 1
+    },
+    {
+      "key": "17",
+      "at": 2322,
+      "offered": 22,
+      "accepted": 22,
+      "energyFraction": 1
+    },
+    {
+      "key": "18",
+      "at": 2372,
+      "offered": 22,
+      "accepted": 22,
+      "energyFraction": 1
+    },
+    {
+      "key": "19",
+      "at": 2422,
+      "offered": 22,
+      "accepted": 22,
+      "energyFraction": 1
+    },
+    {
+      "key": "20",
+      "at": 2472,
+      "offered": 20,
+      "accepted": 20,
+      "energyFraction": 1
+    },
+    {
+      "key": "21",
+      "at": 2522,
+      "offered": 22,
+      "accepted": 22,
+      "energyFraction": 1
+    },
+    {
+      "key": "22",
+      "at": 2572,
+      "offered": 21,
+      "accepted": 21,
+      "energyFraction": 1
+    },
+    {
+      "key": "23",
+      "at": 2622,
+      "offered": 21,
+      "accepted": 21,
+      "energyFraction": 1
+    },
+    {
+      "key": "24",
+      "at": 2672,
+      "offered": 21,
+      "accepted": 21,
+      "energyFraction": 1
+    },
+    {
+      "key": "25",
+      "at": 2722,
+      "offered": 21,
+      "accepted": 21,
+      "energyFraction": 1
+    },
+    {
+      "key": "26",
+      "at": 2772,
+      "offered": 20,
+      "accepted": 20,
+      "energyFraction": 1
+    },
+    {
+      "key": "27",
+      "at": 2822,
+      "offered": 22,
+      "accepted": 22,
+      "energyFraction": 1
+    },
+    {
+      "key": "28",
+      "at": 2872,
+      "offered": 20,
+      "accepted": 20,
+      "energyFraction": 1
+    },
+    {
+      "key": "29",
+      "at": 2922,
+      "offered": 22,
+      "accepted": 22,
+      "energyFraction": 1
+    },
+    {
+      "key": "30",
+      "at": 2972,
+      "offered": 19,
+      "accepted": 19,
+      "energyFraction": 1
+    },
+    {
+      "key": "31",
+      "at": 3022,
+      "offered": 20,
+      "accepted": 20,
+      "energyFraction": 1
+    },
+    {
+      "key": "32",
+      "at": 3072,
+      "offered": 19,
+      "accepted": 19,
+      "energyFraction": 1
+    },
+    {
+      "key": "33",
+      "at": 3122,
+      "offered": 20,
+      "accepted": 20,
+      "energyFraction": 1
+    },
+    {
+      "key": "34",
+      "at": 3172,
+      "offered": 18,
+      "accepted": 18,
+      "energyFraction": 1
+    },
+    {
+      "key": "35",
+      "at": 3222,
+      "offered": 19,
+      "accepted": 19,
+      "energyFraction": 1
+    },
+    {
+      "key": "36",
+      "at": 3272,
+      "offered": 18,
+      "accepted": 18,
+      "energyFraction": 1
+    },
+    {
+      "key": "37",
+      "at": 3322,
+      "offered": 20,
+      "accepted": 20,
+      "energyFraction": 1
+    },
+    {
+      "key": "38",
+      "at": 3372,
+      "offered": 17,
+      "accepted": 17,
+      "energyFraction": 1
+    },
+    {
+      "key": "39",
+      "at": 3422,
+      "offered": 20,
+      "accepted": 20,
+      "energyFraction": 1
+    },
+    {
+      "key": "40",
+      "at": 3472,
+      "offered": 18,
+      "accepted": 18,
+      "energyFraction": 1
+    },
+    {
+      "key": "41",
+      "at": 3522,
+      "offered": 21,
+      "accepted": 21,
+      "energyFraction": 1
+    },
+    {
+      "key": "42",
+      "at": 3572,
+      "offered": 20,
+      "accepted": 20,
+      "energyFraction": 1
+    },
+    {
+      "key": "43",
+      "at": 3622,
+      "offered": 21,
+      "accepted": 21,
+      "energyFraction": 1
+    },
+    {
+      "key": "44",
+      "at": 3672,
+      "offered": 20,
+      "accepted": 20,
+      "energyFraction": 1
+    },
+    {
+      "key": "45",
+      "at": 3722,
+      "offered": 20,
+      "accepted": 20,
+      "energyFraction": 1
+    },
+    {
+      "key": "46",
+      "at": 3772,
+      "offered": 19,
+      "accepted": 19,
+      "energyFraction": 1
+    },
+    {
+      "key": "47",
+      "at": 3822,
+      "offered": 21,
+      "accepted": 21,
+      "energyFraction": 1
+    },
+    {
+      "key": "48",
+      "at": 3872,
+      "offered": 18,
+      "accepted": 18,
+      "energyFraction": 1
+    },
+    {
+      "key": "49",
+      "at": 3922,
+      "offered": 21,
+      "accepted": 21,
+      "energyFraction": 1
+    },
+    {
+      "key": "50",
+      "at": 3972,
+      "offered": 16,
+      "accepted": 16,
+      "energyFraction": 1
+    },
+    {
+      "key": "reply7",
+      "at": 4267,
+      "offered": 32,
+      "accepted": 32,
+      "energyFraction": 1
+    }
+  ]
+}

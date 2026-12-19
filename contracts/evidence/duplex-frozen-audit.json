@@ -1,0 +1,356 @@
+[
+  {
+    "id": 14,
+    "lane": "control",
+    "host": [],
+    "device": [],
+    "matching": true
+  },
+  {
+    "id": 14,
+    "lane": "mixed",
+    "host": [
+      1640,
+      5220
+    ],
+    "device": [
+      1640,
+      5220
+    ],
+    "matching": true,
+    "localLag": [
+      {
+        "speaker": 6,
+        "mic": 6,
+        "reference": 6
+      },
+      {
+        "speaker": 6,
+        "mic": 6,
+        "reference": 6
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "lane": "control",
+    "host": [],
+    "device": [],
+    "matching": true
+  },
+  {
+    "id": 15,
+    "lane": "mixed",
+    "host": [
+      1620,
+      5220
+    ],
+    "device": [
+      1620,
+      5220
+    ],
+    "matching": true,
+    "localLag": [
+      {
+        "speaker": 0,
+        "mic": 0,
+        "reference": 0
+      },
+      {
+        "speaker": 0,
+        "mic": 0,
+        "reference": 0
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "lane": "control",
+    "host": [],
+    "device": [],
+    "matching": true
+  },
+  {
+    "id": 16,
+    "lane": "mixed",
+    "host": [
+      1600,
+      5200
+    ],
+    "device": [
+      1600,
+      5200
+    ],
+    "matching": true,
+    "localLag": [
+      {
+        "speaker": -1,
+        "mic": -1,
+        "reference": -1
+      },
+      {
+        "speaker": -1,
+        "mic": -1,
+        "reference": -1
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "lane": "control",
+    "host": [],
+    "device": [],
+    "matching": true
+  },
+  {
+    "id": 17,
+    "lane": "mixed",
+    "host": [
+      1600,
+      5200
+    ],
+    "device": [
+      1600,
+      5200
+    ],
+    "matching": true,
+    "localLag": [
+      {
+        "speaker": -1,
+        "mic": 1,
+        "reference": 1
+      },
+      {
+        "speaker": 1,
+        "mic": 1,
+        "reference": 1
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "lane": "control",
+    "host": [],
+    "device": [],
+    "matching": true
+  },
+  {
+    "id": 18,
+    "lane": "mixed",
+    "host": [
+      1580,
+      5180
+    ],
+    "device": [
+      1580,
+      5180
+    ],
+    "matching": true,
+    "localLag": [
+      {
+        "speaker": 4,
+        "mic": 4,
+        "reference": 4
+      },
+      {
+        "speaker": 1,
+        "mic": 4,
+        "reference": 4
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "lane": "control",
+    "host": [],
+    "device": [],
+    "matching": true
+  },
+  {
+    "id": 19,
+    "lane": "mixed",
+    "host": [
+      1320,
+      4920
+    ],
+    "device": [
+      1320,
+      4920
+    ],
+    "matching": true,
+    "localLag": [
+      {
+        "speaker": -3,
+        "mic": -3,
+        "reference": -3
+      },
+      {
+        "speaker": -3,
+        "mic": -3,
+        "reference": -3
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "lane": "control",
+    "host": [
+      1440
+    ],
+    "device": [
+      1440
+    ],
+    "matching": true
+  },
+  {
+    "id": 20,
+    "lane": "mixed",
+    "host": [
+      1660,
+      5180
+    ],
+    "device": [
+      1660,
+      5180
+    ],
+    "matching": true,
+    "localLag": [
+      {
+        "speaker": 241,
+        "mic": 1,
+        "reference": 125
+      },
+      {
+        "speaker": 1,
+        "mic": 1,
+        "reference": 1
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "lane": "control",
+    "host": [],
+    "device": [],
+    "matching": true
+  },
+  {
+    "id": 21,
+    "lane": "mixed",
+    "host": [
+      1240
+    ],
+    "device": [
+      1240
+    ],
+    "matching": true,
+    "localLag": [
+      {
+        "speaker": 1,
+        "mic": 1,
+        "reference": 1
+      },
+      {
+        "speaker": 1,
+        "mic": 1,
+        "reference": 1
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "lane": "control",
+    "host": [],
+    "device": [],
+    "matching": true
+  },
+  {
+    "id": 22,
+    "lane": "mixed",
+    "host": [
+      1640,
+      5200
+    ],
+    "device": [
+      1640,
+      5200
+    ],
+    "matching": true,
+    "localLag": [
+      {
+        "speaker": 4,
+        "mic": 4,
+        "reference": 4
+      },
+      {
+        "speaker": 4,
+        "mic": 4,
+        "reference": 4
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "lane": "control",
+    "host": [],
+    "device": [],
+    "matching": true
+  },
+  {
+    "id": 23,
+    "lane": "mixed",
+    "host": [
+      1680,
+      5260
+    ],
+    "device": [
+      1680,
+      5260
+    ],
+    "matching": true,
+    "localLag": [
+      {
+        "speaker": 3,
+        "mic": 3,
+        "reference": 3
+      },
+      {
+        "speaker": 3,
+        "mic": 3,
+        "reference": 3
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "lane": "control",
+    "host": [],
+    "device": [],
+    "matching": true
+  },
+  {
+    "id": 24,
+    "lane": "mixed",
+    "host": [
+      1620,
+      5200
+    ],
+    "device": [
+      1620,
+      5200
+    ],
+    "matching": true,
+    "localLag": [
+      {
+        "speaker": -2,
+        "mic": -2,
+        "reference": -2
+      },
+      {
+        "speaker": -2,
+        "mic": -2,
+        "reference": -2
+      }
+    ]
+  }
+]

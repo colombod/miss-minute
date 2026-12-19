@@ -1,0 +1,31 @@
+.private/lean-4.36.0-darwin_aarch64/bin/lean -DwarningAsError=true contracts/ProvisionalPlayback.lean
+exit 0
+.private/lean-4.36.0-darwin_aarch64/bin/lean -DwarningAsError=true contracts/PlaybackAdversaries.lean
+exit 0
+c++ -std=c++17 scripts/validate_playback_architecture.cpp -o .private/control-review/host
+exit 0
+.private/control-review/host
+active playback, no mute, no echo veto: VAD on=8 VAD off=8
+ring admission failure: hold=4 prior held ticks=228 pending=240 elapsed_ms=12780
+full-level samples submitted=0 receipt=0
+full-level samples submitted=240 receipt=0
+full-level samples submitted=480 receipt=1
+exit 0
+node scripts/validate_playback_architecture.mjs
+receipt 239 delivered
+receipt 254 delivered
+receipt 255 expired, 255 reserved for stop
+{"sample":"clean","paired":true,"first":null,"passed":0,"ok":false}
+{"sample":"clean","paired":false,"first":320,"passed":89,"ok":true}
+{"sample":"echo","paired":true,"first":null,"passed":0,"ok":true}
+{"sample":"echo","paired":false,"first":null,"passed":0,"ok":true}
+{"sample":"echo-room","paired":true,"first":null,"passed":0,"ok":true}
+{"sample":"echo-room","paired":false,"first":null,"passed":0,"ok":true}
+{"sample":"echo-fan","paired":true,"first":null,"passed":0,"ok":true}
+{"sample":"echo-fan","paired":false,"first":null,"passed":0,"ok":true}
+{"sample":"noise","paired":true,"first":null,"passed":0,"ok":true}
+{"sample":"noise","paired":false,"first":1820,"passed":53,"ok":false}
+{"sample":"echo-late","paired":true,"first":null,"passed":0,"ok":true}
+{"sample":"echo-late","paired":false,"first":null,"passed":0,"ok":true}
+failed recognition cases 2
+exit 0

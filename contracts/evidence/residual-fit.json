@@ -1,0 +1,34 @@
+{
+  "model": "ef5d1f913535c1f882f1737633da23cf6a5bbd41de21b0596965b360254c439c",
+  "sources": {
+    "experiments/residual/protocol.md": "af14c8bd9133ed276942193ce1d3b8f555872b2db49afe84fffb193d45080849",
+    "experiments/residual/front.cpp": "2c0e9290348b7f619ce0c08f013f3c90a81c97e35428e19258f148fad96aff4c",
+    "experiments/residual/run.py": "d6231d50a4e24d64f197572f2ed3eae51ff52b94e1f08c7b8d72695f5354f880",
+    "experiments/paired-intent/detector.hpp": "f6e59c02dfb78bdbba69b8ac6284968c04d5a3d8d3d5ed0221a5a705716925ef",
+    "experiments/paired-intent/features.hpp": "45954563736e737e1a80a29dc059827ba78108d1103ed6c4150d9a4b2259782a",
+    "experiments/paired-intent/portable.cpp": "339822bbea8c61e71e987916d06c859823a16e533db0a210cd330868be05d13e",
+    "firmware/main/spectrum.hpp": "c317d4e19eb1b9aafbba1a330f15d80761d504502e57d86d8a232624e37d2276",
+    "experiments/badge-fit/alignment.py": "fb29bef2cc5d88b7a0394b02838fdb43a9b9ce60f9ab0d6ec031942ee09c7500",
+    "contracts/evidence/badge-captures.json": "782fc8cb0a25704007286675a955f6ad6a24a17a850b677dba0255bd14c2ef95"
+  },
+  "training": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "seed": 4117,
+  "epochs": 128,
+  "finalLoss": 0.0521102100610733,
+  "frames": 9600,
+  "onsetFrames": 225,
+  "torch": "2.14.0"
+}

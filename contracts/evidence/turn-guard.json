@@ -1,0 +1,689 @@
+{
+  "seal": {
+    "experiments/residual/residual.npz": "ef5d1f913535c1f882f1737633da23cf6a5bbd41de21b0596965b360254c439c",
+    ".private/residual/weights.hpp": "7cadfb4b9f83eccc147a9aeac4a28c07c01e1924a45bb0f2df2b2f24c68a7dc1",
+    ".private/turn-guard/stream.dylib": "7791d7dd9b9561b5e3b1543b33ef712a5ddd0b5e1fa0230018c7f7c4c6af5078",
+    "contracts/evidence/residual-validation.json": "109bcc82e0ab5550e833149ba99bf2c8348dec1066925df408524b5865c6b45a",
+    "experiments/badge-fit/prepare.py": "58bf2c09d4e3ea4f217699ee9ab40211625da6d5cd3d384931c771de705322f1",
+    "experiments/turn-guard/protocol.md": "ec653252b020f1c067d23c0ccc829882e9712741554db7ecb8b9fe9e181b0e45",
+    "experiments/turn-guard/guard.hpp": "7a50efb3b47d25be6c0376c99d7f999c3dfdb695c229614d64cd911da25a58ec",
+    "experiments/turn-guard/stream.cpp": "d46607b1498b28c52f7e14fe368a594992acff2eee4087f4328b92ecd5124959",
+    "experiments/turn-guard/replay.py": "c7fe751f93e15eae730ec5d80de2c5ed2c37e6b1e05088f879e6eeffc478b6b1",
+    "experiments/turn-guard/check.sh": "2c70613c7194e97a6a728e37cd139340f4d2aa7cc188f8d40e34ce21b49eb5a4",
+    "experiments/turn-guard/test.cpp": "6ecf67b09aacb495648ef8386618580aa9eb6281243b47e5b01c547f7d23c8be"
+  },
+  "rows": [
+    {
+      "id": 13,
+      "valid": true,
+      "control": {
+        "baseline": [],
+        "decisions": [],
+        "veto": [],
+        "spent": [],
+        "inactive": []
+      },
+      "mixed": {
+        "baseline": [
+          1600,
+          5200
+        ],
+        "decisions": [
+          1600,
+          5220
+        ],
+        "veto": [
+          [
+            5200,
+            5200
+          ]
+        ],
+        "spent": [
+          [
+            1620,
+            1740
+          ],
+          [
+            1860,
+            3000
+          ],
+          [
+            5240,
+            5480
+          ],
+          [
+            5560,
+            6320
+          ],
+          [
+            6520,
+            6660
+          ]
+        ],
+        "inactive": []
+      },
+      "delays": [
+        66.54166666666674,
+        86.5
+      ],
+      "strict": true
+    },
+    {
+      "id": 14,
+      "valid": true,
+      "control": {
+        "baseline": [],
+        "decisions": [],
+        "veto": [],
+        "spent": [],
+        "inactive": []
+      },
+      "mixed": {
+        "baseline": [
+          1620,
+          5200
+        ],
+        "decisions": [
+          1620,
+          5200
+        ],
+        "veto": [],
+        "spent": [
+          [
+            1640,
+            1880
+          ],
+          [
+            1980,
+            2080
+          ],
+          [
+            2300,
+            2380
+          ],
+          [
+            2620,
+            2620
+          ],
+          [
+            5220,
+            5640
+          ],
+          [
+            5740,
+            6060
+          ],
+          [
+            6200,
+            6560
+          ]
+        ],
+        "inactive": []
+      },
+      "delays": [
+        101.625,
+        81.58333333333303
+      ],
+      "strict": true
+    },
+    {
+      "id": 15,
+      "valid": true,
+      "control": {
+        "baseline": [],
+        "decisions": [],
+        "veto": [],
+        "spent": [],
+        "inactive": []
+      },
+      "mixed": {
+        "baseline": [
+          1600,
+          5220
+        ],
+        "decisions": [
+          1600,
+          5220
+        ],
+        "veto": [],
+        "spent": [
+          [
+            1620,
+            2240
+          ],
+          [
+            2340,
+            2600
+          ],
+          [
+            2800,
+            2860
+          ],
+          [
+            2980,
+            3020
+          ],
+          [
+            5240,
+            5760
+          ],
+          [
+            5880,
+            6160
+          ],
+          [
+            6380,
+            6560
+          ]
+        ],
+        "inactive": []
+      },
+      "delays": [
+        82.91666666666674,
+        102.75
+      ],
+      "strict": true
+    },
+    {
+      "id": 16,
+      "valid": true,
+      "control": {
+        "baseline": [],
+        "decisions": [],
+        "veto": [],
+        "spent": [],
+        "inactive": []
+      },
+      "mixed": {
+        "baseline": [
+          1580,
+          5160
+        ],
+        "decisions": [
+          1580,
+          5160
+        ],
+        "veto": [],
+        "spent": [
+          [
+            1600,
+            1800
+          ],
+          [
+            1940,
+            2080
+          ],
+          [
+            2180,
+            2380
+          ],
+          [
+            2500,
+            2780
+          ],
+          [
+            5180,
+            6200
+          ],
+          [
+            6280,
+            6640
+          ],
+          [
+            6760,
+            6780
+          ]
+        ],
+        "inactive": []
+      },
+      "delays": [
+        83.125,
+        63.08333333333303
+      ],
+      "strict": true
+    },
+    {
+      "id": 17,
+      "valid": true,
+      "control": {
+        "baseline": [
+          4780
+        ],
+        "decisions": [],
+        "veto": [
+          [
+            4780,
+            4780
+          ]
+        ],
+        "spent": [],
+        "inactive": []
+      },
+      "mixed": {
+        "baseline": [
+          1060,
+          5200
+        ],
+        "decisions": [
+          1600,
+          5200
+        ],
+        "veto": [
+          [
+            1060,
+            1080
+          ]
+        ],
+        "spent": [
+          [
+            1620,
+            2820
+          ],
+          [
+            2940,
+            3020
+          ],
+          [
+            5220,
+            5540
+          ],
+          [
+            5620,
+            5680
+          ],
+          [
+            5760,
+            6320
+          ],
+          [
+            6400,
+            6600
+          ]
+        ],
+        "inactive": []
+      },
+      "delays": [
+        84.20833333333326,
+        84.29166666666697
+      ],
+      "strict": true
+    },
+    {
+      "id": 18,
+      "valid": true,
+      "control": {
+        "baseline": [],
+        "decisions": [],
+        "veto": [],
+        "spent": [],
+        "inactive": []
+      },
+      "mixed": {
+        "baseline": [
+          1580,
+          5180
+        ],
+        "decisions": [
+          1580,
+          5180
+        ],
+        "veto": [],
+        "spent": [
+          [
+            1600,
+            1620
+          ],
+          [
+            1760,
+            2080
+          ],
+          [
+            2220,
+            2260
+          ],
+          [
+            2420,
+            2580
+          ],
+          [
+            5200,
+            5300
+          ],
+          [
+            5440,
+            5580
+          ],
+          [
+            5720,
+            5900
+          ],
+          [
+            6020,
+            6260
+          ],
+          [
+            6400,
+            6600
+          ]
+        ],
+        "inactive": []
+      },
+      "delays": [
+        73.70833333333326,
+        73.66666666666697
+      ],
+      "strict": true
+    },
+    {
+      "id": 19,
+      "valid": false,
+      "control": {
+        "baseline": [],
+        "decisions": [],
+        "veto": [],
+        "spent": [],
+        "inactive": []
+      },
+      "mixed": {
+        "baseline": [
+          1640,
+          5180
+        ],
+        "decisions": [
+          1640,
+          5180
+        ],
+        "veto": [],
+        "spent": [
+          [
+            1660,
+            2040
+          ],
+          [
+            2240,
+            2640
+          ],
+          [
+            2820,
+            3020
+          ],
+          [
+            5200,
+            5660
+          ],
+          [
+            5780,
+            5880
+          ],
+          [
+            6040,
+            6320
+          ],
+          [
+            6400,
+            6580
+          ]
+        ],
+        "inactive": []
+      },
+      "delays": [
+        129.5,
+        69.45833333333303
+      ],
+      "strict": false
+    },
+    {
+      "id": 20,
+      "valid": true,
+      "control": {
+        "baseline": [],
+        "decisions": [],
+        "veto": [],
+        "spent": [],
+        "inactive": []
+      },
+      "mixed": {
+        "baseline": [
+          1660,
+          5200
+        ],
+        "decisions": [
+          1660,
+          5200
+        ],
+        "veto": [],
+        "spent": [
+          [
+            1680,
+            2900
+          ],
+          [
+            5220,
+            5480
+          ],
+          [
+            5620,
+            6280
+          ],
+          [
+            6400,
+            6420
+          ]
+        ],
+        "inactive": []
+      },
+      "delays": [
+        156.54166666666674,
+        96.5
+      ],
+      "strict": true
+    },
+    {
+      "id": 21,
+      "valid": false,
+      "control": {
+        "baseline": [],
+        "decisions": [],
+        "veto": [],
+        "spent": [],
+        "inactive": []
+      },
+      "mixed": {
+        "baseline": [
+          1620,
+          5180
+        ],
+        "decisions": [
+          1740,
+          5180
+        ],
+        "veto": [
+          [
+            1620,
+            1720
+          ]
+        ],
+        "spent": [
+          [
+            1760,
+            1860
+          ],
+          [
+            2020,
+            2680
+          ],
+          [
+            2780,
+            3020
+          ],
+          [
+            5200,
+            5220
+          ]
+        ],
+        "inactive": []
+      },
+      "delays": [
+        223.91666666666674,
+        63.91666666666697
+      ],
+      "strict": false
+    },
+    {
+      "id": 22,
+      "valid": true,
+      "control": {
+        "baseline": [],
+        "decisions": [],
+        "veto": [],
+        "spent": [],
+        "inactive": []
+      },
+      "mixed": {
+        "baseline": [
+          1600,
+          5200,
+          6480
+        ],
+        "decisions": [
+          1600,
+          5200
+        ],
+        "veto": [],
+        "spent": [
+          [
+            1620,
+            1880
+          ],
+          [
+            1980,
+            1980
+          ],
+          [
+            2500,
+            3020
+          ],
+          [
+            5220,
+            5220
+          ],
+          [
+            6480,
+            6620
+          ]
+        ],
+        "inactive": []
+      },
+      "delays": [
+        73.41666666666674,
+        83.91666666666697
+      ],
+      "strict": true
+    },
+    {
+      "id": 23,
+      "valid": true,
+      "control": {
+        "baseline": [],
+        "decisions": [],
+        "veto": [],
+        "spent": [],
+        "inactive": []
+      },
+      "mixed": {
+        "baseline": [
+          1760,
+          5300
+        ],
+        "decisions": [
+          1760,
+          5300
+        ],
+        "veto": [],
+        "spent": [
+          [
+            1780,
+            2680
+          ],
+          [
+            2780,
+            3000
+          ],
+          [
+            5320,
+            6160
+          ],
+          [
+            6240,
+            6300
+          ],
+          [
+            6420,
+            6600
+          ]
+        ],
+        "inactive": []
+      },
+      "delays": [
+        223.70833333333326,
+        183.70833333333303
+      ],
+      "strict": true
+    },
+    {
+      "id": 24,
+      "valid": true,
+      "control": {
+        "baseline": [],
+        "decisions": [],
+        "veto": [],
+        "spent": [],
+        "inactive": []
+      },
+      "mixed": {
+        "baseline": [
+          1620,
+          5180
+        ],
+        "decisions": [
+          1620,
+          5180
+        ],
+        "veto": [],
+        "spent": [
+          [
+            1640,
+            2460
+          ],
+          [
+            2620,
+            2620
+          ],
+          [
+            2900,
+            2920
+          ],
+          [
+            3000,
+            3040
+          ],
+          [
+            5200,
+            5760
+          ],
+          [
+            5880,
+            6480
+          ]
+        ],
+        "inactive": []
+      },
+      "delays": [
+        93.875,
+        53.83333333333303
+      ],
+      "strict": true
+    }
+  ],
+  "passed": false
+}

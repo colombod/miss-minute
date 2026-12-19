@@ -1,0 +1,182 @@
+// For deliberately spaced counts, match consecutive number words to
+// separated voiced regions confirmed by the DAC. Never advance on text alone.
+const small='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ')
+const tens='zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split(' ')
+const word=n=>n<20?small[n]:tens[Math.floor(n/10)]+(n%10?' '+small[n%10]:'')
+export class CountProgress {
+  last=0
+  target=0
+  running=false
+  stopped=false
+  settling=false
+  request=''
+  provisional=false
+  rendered=new Map()
+  resetSegment(){
+    this.provisional=false
+    this.settling=false
+    this.rendered.clear()
+    this.transcript=''
+    this.offeredEnd=-100
+    this.offering=null
+    this.words=[]
+    this.frames=0
+    this.start=this.last+1
+  }
+  input(delta){
+    if(this.stopped){
+      if(!/[\p{L}\p{N}]/u.test(delta))return
+      this.stopped=this.running=this.settling=false
+      this.request=''
+      this.last=this.target=0
+      this.rendered.clear()
+    }
+    this.request=(this.request+delta).slice(-200)
+    if(this.provisional&&this.frames>=7&&/[a-z0-9]/i.test(delta)){
+      // An unrelated one-word answer must never arm a later resume.
+      this.running=this.provisional=false
+      this.rendered.clear()
+    }
+    if(this.running)return
+    const request=this.request.toLowerCase().replace(/[^a-z0-9]+/g,' ')
+    if(this.last&&(!this.target||this.last<this.target)&&/\b(resume|continue|pick up|where (you|we) left off)\b/.test(request)){
+      this.running=true
+      this.resetSegment()
+      return this.last+1
+    }
+    // Pace and punctuation often arrive in separate transcript deltas.
+    // Arm only for an ascending count starting at one. No fixed endpoint.
+    const match=request.match(/\bcount(?:ing)? (?:(?:slowly|quickly|aloud|out loud|up|please) )*(?:(?:from |starting (?:at |with ))?(one\b|1(?= ))|(?:to|through) (\w+))/)
+    if(match&&(match[1]||small.includes(match[2])||tens.includes(match[2])||/^\d+$/.test(match[2]))){
+      this.last=this.target=0
+      this.running=true
+      this.resetSegment()
+    }
+  }
+  output(delta){
+    // Read the complete request after fragmented input deltas. Only an
+    // integer may cross into a replacement session's instructions.
+    if(this.running&&this.request){
+      // Preserve the clause break in "fifty, one number per second".
+      // ASR may omit punctuation. Split the rate phrase before matching
+      // compound numbers, without turning "fifty-one" into "fifty".
+      const end=this.request.toLowerCase().match(/\b(?:to|through)\s+([^,.;:!?]+)/)?.[1]
+        ?.replace(/\s+(?:one|1)\s+(?:number|digit|step|count|per|every|each|at)\b.*$/,'')
+        .replace(/[^a-z0-9]+/g,' ').trim()
+      if(end&&!/\b(?:hundred|thousand|million|billion)\b/.test(end))for(let n=99;n>0;n--){
+        if(new RegExp('^(?:'+word(n)+'|'+n+')(?: |$)').test(end)){
+          this.target=n
+          break
+        }
+      }
+    }
+    this.request=''
+    // A clipped initial request can still yield a correctly spoken count.
+    // Tentatively follow a number-only sequence. It cannot issue commands
+    // or create a checkpoint on the strength of the transcript alone.
+    if(!this.running&&!this.last&&/^\s*(?:one|1)\b/i.test(delta)){
+      this.resetSegment()
+      this.running=this.provisional=true
+    }
+    if(!this.running)return
+    this.transcript=(this.transcript+delta).slice(0,2000)
+    if(this.provisional){
+      const tokens=this.transcript.toLowerCase().match(/[a-z]+|[0-9]+/g)??[]
+      if(tokens.slice(0,3).some((t,i)=>t!==small[i+1]&&t!==String(i+1))){
+        this.running=this.provisional=false
+        this.rendered.clear()
+      }else if(tokens.length>=3)this.provisional=false
+    }
+  }
+  firstNumber(){
+    const tokens=this.transcript.toLowerCase().match(/[a-z]+|[0-9]+/g)??[]
+    for(const [i,t] of tokens.entries()){
+      if(/^\d{1,2}$/.test(t))return Number(t)
+      const n=small.indexOf(t)
+      if(n>=0)return n
+      const d=tens.indexOf(t)
+      if(d>=2&&tokens[i+1]){
+        const u=small.indexOf(tokens[i+1])
+        return d*10+(u>0&&u<10?u:0)
+      }
+    }
+  }
+  // Check before releasing the next frame. The final word may have a
+  // quiet consonant or multiple syllables. Use the same inter-word gap
+  // as offer(), without fabricating a receipt or flushing the badge DAC.
+  boundary(seq){
+    if(this.stopped)return true
+    if(!this.running||this.provisional||!this.target||seq-this.offeredEnd<=9)return false
+    const needed=this.target-this.start+1
+    if(needed<1||this.words.length<needed||this.words.filter(w=>w.frames>=7).length<needed)return false
+    const text=' '+this.transcript.toLowerCase().replace(/[^a-z0-9]+/g,' ')+' '
+    let offset=0
+    for(let n=this.start;n<=this.target;n++){
+      const m=new RegExp(' (?:'+word(n)+'|'+n+') ').exec(text.slice(offset))
+      if(!m)return false
+      offset+=m.index+m[0].length-1
+    }
+    this.stopped=true
+    return true
+  }
+  offer(seq,flags,pcm){
+    if(!this.running||!(flags&1))return
+    let energy=0
+    for(let i=0;i<960;i+=2)energy+=pcm.readInt16LE(i)**2
+    if(energy<=480*130**2)return
+    // Keep an offered length per paced word. An interruption can arrive
+    // after a syllable but before the last queued frames reach the DAC.
+    if(seq-this.offeredEnd>9){
+      if(this.words.length>=99)return
+      this.offering={frames:0,heard:0,energy:0,played:0}
+      this.words.push(this.offering)
+    }
+    this.offeredEnd=seq
+    const region=this.offering
+    region.energy+=energy
+    this.rendered.set(seq,{region,index:region.frames++,energy})
+  }
+  observe(seq,control){
+    if(!this.running&&!this.settling)return
+    const age=control>>>1
+    const receipt=age&&this.rendered.get(seq-age)
+    if(receipt){
+      this.rendered.delete(seq-age)
+      const {region,index,energy}=receipt
+      // Receipts come from one ordered DAC queue. A gap cannot be
+      // repaired by later syllables or the next spoken number.
+      if(index===region.heard){
+        region.played+=energy
+        this.frames=++region.heard
+        if(this.settling)this.checkpoint()
+      }
+    }
+    this.rendered.delete(seq-254)
+  }
+  interrupt(){
+    this.stopped=false
+    this.request=''
+    if(!this.running||this.provisional){this.running=this.provisional=false;return}
+    this.running=false
+    this.settling=true
+    return this.checkpoint()
+  }
+  checkpoint(){
+    const text=' '+this.transcript.toLowerCase().replace(/[^a-z0-9]+/g,' ')+' '
+    let offset=0,n=this.start
+    for(const {frames,heard,energy,played} of this.words){
+      // A very short isolated sound cannot represent a paced number.
+      if(frames<5)continue
+      // Estimate the resume point only. Never change delivery receipts.
+      // Permit a missing quiet tail only after most of the word AND
+      // at least 90% of its energy were submitted to the speaker.
+      if(n>=100||heard<7||(10*heard<9*frames&&
+          (4*heard<3*frames||10*played<9*energy)))break
+      const index=text.slice(offset).search(new RegExp(' (?:'+word(n)+'|'+n+') '))
+      if(index<0)break
+      offset+=index+1
+      this.last=n++
+    }
+    if(this.last&&this.last<(this.target||99))return this.last+1
+  }
+}

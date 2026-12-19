@@ -1,0 +1,510 @@
+{
+  "start": "2026-12-16T18:29:06.856013+00:00",
+  "sha256": {
+    "contracts/InterruptControl.lean": "f5173e3d04d747e62e642b29507422f7c0de7430a4c1a6e7a6bde647dd0c2372",
+    "experiments/interrupt-control/control.test.mjs": "922d5fbae7b4f91c7e38c0b955a84e41ea8cb7dc63003e3fe0686387ee0a978e",
+    "experiments/interrupt-control/controller.mjs": "739665f95ce75c6868e86cf683f773eff4eb99967e44737f8f3bc096948890ba",
+    "experiments/interrupt-control/score.mjs": "49c8cb07decc46de1ad360fecbf7b0e2bcc0787ff0786896e17557d9aec2ada1",
+    "experiments/interrupt-control/once.py": "9a14c9bc2b711a575998fb687e14d3792070f6f5d14bd0edf8eb5887ee073033",
+    "experiments/interrupt-control/contract.md": "32b56a879aa7fa9969028d744f2953976681c998e49b7cb91b5b7794db5d4cea",
+    "experiments/interrupt-control/fixtures.json": "c1bf4adc386a4200ac4ad186edcf7205cdbc9aeab39a9b8eeb0ddad6db56b66a",
+    "backend/lib/ima.mjs": "78d3566b957d6d3ec602738b6fc6a806d9bf1d2d1d3ca2a250e84e45915c111b",
+    "backend/lib/vad.mjs": "6f69d22270f9a68f3b5d5a993af8f88ee7e017d4b827275c4987629388924c77",
+    "backend/lib/voice-policy.mjs": "b6d6bd723a59ae307ec1905f75aec5c04fe403112d7545451b29f20b5a9217c8",
+    "backend/lib/wire.mjs": "551223106d8ac754d2f59b06fb6b899486013eddb9dcf50d0d6a73711fb123e3"
+  },
+  "checks": [
+    "",
+    "{\n  window: 10,\n  ticks: 800,\n  holds: 4,\n  refused: 0,\n  peak: 53,\n  written: 389760\n}\n{\n  window: 63,\n  ticks: 800,\n  holds: 3,\n  refused: 1,\n  peak: 202,\n  written: 389760\n}\n{\n  window: 10,\n  ticks: 5000,\n  holds: 22,\n  refused: 3,\n  peak: 233,\n  written: 2405760\n}\n481 partial boundaries, stale decisions, expiry, epoch fence and terminal faults passed\n",
+    ""
+  ],
+  "passed": false,
+  "results": [
+    {
+      "name": "near",
+      "ok": false,
+      "delays": [
+        {
+          "at": 2000,
+          "pause": 220,
+          "cut": 400
+        },
+        {
+          "at": 6400,
+          "pause": -2980,
+          "cut": null
+        }
+      ],
+      "pauses": [
+        {
+          "ms": 2220,
+          "source": "local",
+          "ticket": 1
+        },
+        {
+          "ms": 3420,
+          "source": "remote",
+          "ticket": 2
+        },
+        {
+          "ms": 6600,
+          "source": "remote",
+          "ticket": 3
+        }
+      ],
+      "cuts": [
+        {
+          "ms": 2400,
+          "ticket": 1,
+          "route": "paired",
+          "voiced": 17
+        },
+        {
+          "ms": 6660,
+          "ticket": 3,
+          "route": "paired",
+          "voiced": 9
+        }
+      ],
+      "local": [
+        2220,
+        2980,
+        6640
+      ],
+      "remote": [
+        2340,
+        2940,
+        3420,
+        3720,
+        3960,
+        6600,
+        6900,
+        7080
+      ]
+    },
+    {
+      "name": "talk",
+      "ok": false,
+      "delays": [
+        {
+          "at": 2000,
+          "pause": 340,
+          "cut": 400
+        },
+        {
+          "at": 6400,
+          "pause": -2860,
+          "cut": null
+        }
+      ],
+      "pauses": [
+        {
+          "ms": 2340,
+          "source": "remote",
+          "ticket": 1
+        },
+        {
+          "ms": 3540,
+          "source": "remote",
+          "ticket": 2
+        },
+        {
+          "ms": 6600,
+          "source": "remote",
+          "ticket": 3
+        }
+      ],
+      "cuts": [
+        {
+          "ms": 2400,
+          "ticket": 1,
+          "route": "paired",
+          "voiced": 49
+        },
+        {
+          "ms": 6660,
+          "ticket": 3,
+          "route": "paired",
+          "voiced": 60
+        }
+      ],
+      "local": [
+        2400,
+        3080,
+        6640
+      ],
+      "remote": [
+        2340,
+        3240,
+        3540,
+        6600,
+        6960,
+        7320
+      ]
+    },
+    {
+      "name": "talk-room",
+      "ok": false,
+      "delays": [
+        {
+          "at": 2000,
+          "pause": 340,
+          "cut": 400
+        },
+        {
+          "at": 6400,
+          "pause": -2920,
+          "cut": null
+        }
+      ],
+      "pauses": [
+        {
+          "ms": 2340,
+          "source": "remote",
+          "ticket": 1
+        },
+        {
+          "ms": 3480,
+          "source": "remote",
+          "ticket": 2
+        },
+        {
+          "ms": 6600,
+          "source": "remote",
+          "ticket": 3
+        }
+      ],
+      "cuts": [
+        {
+          "ms": 2400,
+          "ticket": 1,
+          "route": "paired",
+          "voiced": 49
+        },
+        {
+          "ms": 6660,
+          "ticket": 3,
+          "route": "paired",
+          "voiced": 60
+        }
+      ],
+      "local": [
+        2400,
+        2980,
+        6640
+      ],
+      "remote": [
+        2340,
+        3000,
+        3240,
+        3480,
+        3720,
+        3960,
+        6600,
+        6960,
+        7140,
+        7620
+      ]
+    },
+    {
+      "name": "talk-fan",
+      "ok": false,
+      "delays": [
+        {
+          "at": 2000,
+          "pause": 340,
+          "cut": 400
+        },
+        {
+          "at": 6400,
+          "pause": -2940,
+          "cut": null
+        }
+      ],
+      "pauses": [
+        {
+          "ms": 2340,
+          "source": "remote",
+          "ticket": 1
+        },
+        {
+          "ms": 3460,
+          "source": "local",
+          "ticket": 2
+        },
+        {
+          "ms": 6540,
+          "source": "remote",
+          "ticket": 3
+        }
+      ],
+      "cuts": [
+        {
+          "ms": 2400,
+          "ticket": 1,
+          "route": "paired",
+          "voiced": 50
+        },
+        {
+          "ms": 6600,
+          "ticket": 3,
+          "route": "remote",
+          "voiced": 60
+        }
+      ],
+      "local": [
+        2400,
+        3460,
+        6640
+      ],
+      "remote": [
+        2340,
+        3300,
+        3600,
+        6540,
+        7440,
+        7500,
+        7560
+      ]
+    },
+    {
+      "name": "talk-late",
+      "ok": false,
+      "delays": [
+        {
+          "at": 2000,
+          "pause": 340,
+          "cut": 400
+        },
+        {
+          "at": 6400,
+          "pause": -2940,
+          "cut": -2920
+        }
+      ],
+      "pauses": [
+        {
+          "ms": 2340,
+          "source": "remote",
+          "ticket": 1
+        },
+        {
+          "ms": 3460,
+          "source": "local",
+          "ticket": 2
+        },
+        {
+          "ms": 6600,
+          "source": "remote",
+          "ticket": 3
+        }
+      ],
+      "cuts": [
+        {
+          "ms": 2400,
+          "ticket": 1,
+          "route": "paired",
+          "voiced": 50
+        },
+        {
+          "ms": 3480,
+          "ticket": 2,
+          "route": "paired",
+          "voiced": 54
+        },
+        {
+          "ms": 6660,
+          "ticket": 3,
+          "route": "paired",
+          "voiced": 60
+        }
+      ],
+      "local": [
+        2400,
+        3460,
+        6640
+      ],
+      "remote": [
+        2340,
+        3300,
+        6600,
+        6960,
+        7440
+      ]
+    },
+    {
+      "name": "echo",
+      "ok": true,
+      "delays": [],
+      "pauses": [],
+      "cuts": [],
+      "local": [],
+      "remote": []
+    },
+    {
+      "name": "echo-room",
+      "ok": true,
+      "delays": [],
+      "pauses": [],
+      "cuts": [],
+      "local": [],
+      "remote": []
+    },
+    {
+      "name": "echo-fan",
+      "ok": true,
+      "delays": [],
+      "pauses": [],
+      "cuts": [],
+      "local": [],
+      "remote": []
+    },
+    {
+      "name": "echo-late",
+      "ok": true,
+      "delays": [],
+      "pauses": [],
+      "cuts": [],
+      "local": [],
+      "remote": []
+    },
+    {
+      "name": "noise",
+      "ok": false,
+      "delays": [],
+      "pauses": [
+        {
+          "ms": 1640,
+          "source": "local",
+          "ticket": 1
+        },
+        {
+          "ms": 2880,
+          "source": "local",
+          "ticket": 2
+        },
+        {
+          "ms": 7500,
+          "source": "local",
+          "ticket": 3
+        },
+        {
+          "ms": 8940,
+          "source": "local",
+          "ticket": 4
+        }
+      ],
+      "cuts": [
+        {
+          "ms": 1800,
+          "ticket": 1,
+          "route": "paired",
+          "voiced": 35
+        }
+      ],
+      "local": [
+        1640,
+        2880,
+        7500,
+        8940
+      ],
+      "remote": [
+        1740
+      ]
+    },
+    {
+      "name": "ask3",
+      "ok": false,
+      "delays": [
+        {
+          "at": 0,
+          "pause": 360,
+          "cut": 420
+        }
+      ],
+      "pauses": [
+        {
+          "ms": 360,
+          "source": "remote",
+          "ticket": 1
+        }
+      ],
+      "cuts": [
+        {
+          "ms": 420,
+          "ticket": 1,
+          "route": "remote",
+          "voiced": 21
+        }
+      ],
+      "local": [],
+      "remote": [
+        360,
+        720,
+        780,
+        1200
+      ]
+    },
+    {
+      "name": "ask7",
+      "ok": false,
+      "delays": [
+        {
+          "at": 0,
+          "pause": 360,
+          "cut": 420
+        }
+      ],
+      "pauses": [
+        {
+          "ms": 360,
+          "source": "remote",
+          "ticket": 1
+        }
+      ],
+      "cuts": [
+        {
+          "ms": 420,
+          "ticket": 1,
+          "route": "remote",
+          "voiced": 21
+        }
+      ],
+      "local": [],
+      "remote": [
+        360,
+        600,
+        840
+      ]
+    },
+    {
+      "name": "ask4",
+      "ok": false,
+      "delays": [],
+      "pauses": [
+        {
+          "ms": 20,
+          "source": "local",
+          "ticket": 1
+        },
+        {
+          "ms": 1740,
+          "source": "remote",
+          "ticket": 2
+        }
+      ],
+      "cuts": [],
+      "local": [
+        20
+      ],
+      "remote": [
+        240,
+        480,
+        720,
+        960,
+        1740
+      ]
+    }
+  ],
+  "end": "2026-12-16T18:29:07.445004+00:00"
+}

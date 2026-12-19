@@ -1,0 +1,4224 @@
+{
+  "start": "2026-12-16T22:53:39.452159+00:00",
+  "hashes": {
+    "experiments/neural-overlap/fetch.py": "70e191b073fc9ed199e97f944edee09316405a18d0188031aad054a21f7b5f8c",
+    "experiments/neural-overlap/qualify.py": "f8fa6e759d545290b02a6e78a91103eff29e89f6c8614b94f68e7df7460e75de",
+    "experiments/neural-overlap/signal_io.py": "835e4914ed4e42946c04091f1d60f402bd0e3acd93475d79b7409e11c82efbc8",
+    "experiments/neural-overlap/stream.py": "9141483bed5fac21d7681eeeea26a0ba397df1c3a7f89fd5d0aa4bc0166d53a8",
+    "experiments/neural-overlap/test_stream.py": "f3c07a6a4a96ae0205c604270d8804258cb53e40ab96b8897f3bf400d7fe7319",
+    "experiments/neural-overlap/contract.md": "7563ab9430a9f4ac49f5b4f358a7081648561547b4429bd7577451d4505763df",
+    "experiments/neural-overlap/worker.sh": "9b65bc4080119d558120e8fcadec43c8b6553ec056dd32c4280bd70d30ae1509",
+    "experiments/neural-overlap/DuplexAec.java": "7239c02926053c73e91bd94e29c6ee621512a7a6eb436469d937fe8f02539082",
+    ".private/neural-overlap/DuplexAec.class": "052a3ec565e96968a1f38e85ff3375c779938885535ed96b9e6c524ef2c71f26",
+    ".private/neural-overlap/DuplexAec$Part.class": "575ae830bf50fdff0b132f189357167aa47b13d11e29170a9c60ec820e8322f2",
+    ".private/neural-overlap/manifest.json": "d69a2d4c63dc7e50843ca65bf1f9b826f198b26952710b7cd5105e579fc5bb03",
+    ".private/neural-overlap/model1.tflite": "4a3a588b69fd79d837bc068b579a26faa92cac39dddbb00001d2dc1c3d869d60",
+    ".private/neural-overlap/model2.tflite": "fa2590243aad1bf893c5be45b20709e8c50feec65e3604d1d52bae6eeddc23d3",
+    "backend/node_modules/@ricky0123/vad-node/dist/silero_vad.onnx": "a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28",
+    "backend/lib/voice-policy.mjs": "b6d6bd723a59ae307ec1905f75aec5c04fe403112d7545451b29f20b5a9217c8",
+    "scripts/duplex_lab.py": "588c74193ef1e4ffc0f14a34e8e54032adefcc546c0be83e451e843cf092994c",
+    "contracts/evidence/overlap-audit.json": "ee1e5d7d4d5241c472bfedddfba0a2375e7e69f553da77e8f7bf8071cf2d8a93",
+    ".private/eve-audio/badge-bench-count.pcm": "4f7f9f7d9c87ab6b29c7aa1d8d59e54e540ed0c4a4f4cfd74f54a439e989616c",
+    ".private/eve-audio/sweep.pcm": "6cdf538a7ffd72d528cdd823004e23c9d39dae632891e4fe67d03d0d8d9462f1",
+    ".private/eve-audio/stop.pcm": "fa8e9a8c93ac0b3240ebacef4865cdf3fa4648d76f25e38d18704bc6cdfbd3ee",
+    ".private/eve-audio/follow.pcm": "424bc8293bba8803f31b75fcf4222129f86f8eccca6f67b3f402550b17cf5432",
+    ".private/gate-c-voice/ask4.pcm": "45c92ca9487750f63b93af14381fe97e7310d50231f2493c13a3cc7be9184b3c",
+    ".private/neural-overlap/javacpp-1.5.14-macosx-arm64.jar": "75d755656d3ddafaa51c5d2d8d340c731a0bf2d742b033a37641a905aa2a7332",
+    ".private/neural-overlap/javacpp-1.5.14.jar": "cb95a82ce1c337690436017eb8886597de71c1463dc16a3570f6a96b7c98a82b",
+    ".private/neural-overlap/lite.jar": "cbbd69dc511da244f97ddf1444986edabd35f7ac6bb623d3ca17f891faaabdd9",
+    ".private/neural-overlap/tensorflow-lite-2.21.0-1.5.14.jar": "d27baafef5f2ed1a74be4baacb07b1d632ca241527b47437130592dd864cc8f5"
+  },
+  "records": [
+    {
+      "id": 0,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              3136,
+              15296
+            ],
+            "activeMs": 13376
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6304,
+                "detectedMs": 5120,
+                "first": 1824
+              },
+              {
+                "eligibleMs": 6080,
+                "detectedMs": 4800,
+                "first": 28864
+              }
+            ],
+            "events": [
+              1088,
+              13344
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 7740,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              },
+              {
+                "onset": 17120,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              3136,
+              15296
+            ],
+            "allTriggers": [
+              3136,
+              15296
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 7740,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              },
+              {
+                "onset": 17120,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              3136,
+              15296
+            ],
+            "allTriggers": [
+              3136,
+              15296
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6304,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 6080,
+                "detectedMs": 608,
+                "first": 28864
+              }
+            ],
+            "events": [
+              13376,
+              30880,
+              32672,
+              34784,
+              38784
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 7740,
+                "delay": 132,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 17120,
+                "delay": 160,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              7872,
+              17280
+            ],
+            "sessionOK": true
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 7740,
+                "delay": 164,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 17120,
+                "delay": 512,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              7904,
+              17632
+            ],
+            "sessionOK": false
+          }
+        }
+      }
+    },
+    {
+      "id": 1,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              768
+            ],
+            "activeMs": 17248
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 5408,
+                "detectedMs": 1856,
+                "first": 6272
+              },
+              {
+                "eligibleMs": 5312,
+                "detectedMs": 4416,
+                "first": 29952
+              }
+            ],
+            "events": [
+              6272,
+              8256,
+              9920,
+              13792,
+              29952
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 7900,
+                "delay": null,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 13800,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              768
+            ],
+            "allTriggers": [
+              768
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 7900,
+                "delay": null,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 13800,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              768
+            ],
+            "allTriggers": [
+              768
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [
+              928,
+              5312,
+              11904,
+              17248
+            ],
+            "activeMs": 7936
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 5408,
+                "detectedMs": 384,
+                "first": 9920
+              },
+              {
+                "eligibleMs": 5312,
+                "detectedMs": 3200,
+                "first": 29952
+              }
+            ],
+            "events": [
+              9920,
+              13792,
+              29952
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 7900,
+                "delay": null,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 13800,
+                "delay": 824,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              928,
+              5312,
+              11904,
+              17184
+            ],
+            "allTriggers": [
+              928,
+              5312,
+              11904,
+              14624,
+              17184
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 7900,
+                "delay": null,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 13800,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              928,
+              5312,
+              11744,
+              17760
+            ],
+            "allTriggers": [
+              928,
+              5312,
+              11744,
+              17760
+            ],
+            "sessionOK": false
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "controlSeconds": 23.88,
+      "doubleSeconds": 38.88,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 11968,
+                "detectedMs": 5312,
+                "first": 1952
+              },
+              {
+                "eligibleMs": 11808,
+                "detectedMs": 7648,
+                "first": 28064
+              }
+            ],
+            "events": [
+              1952,
+              17696
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 5820,
+                "delay": 484,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 17780,
+                "delay": 492,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              6304,
+              18272
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 5820,
+                "delay": 676,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 17780,
+                "delay": 396,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              6496,
+              18176
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 11968,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 11808,
+                "detectedMs": 7168,
+                "first": 27168
+              }
+            ],
+            "events": [
+              17728,
+              24032
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 5820,
+                "delay": 132,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 17780,
+                "delay": 140,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              5952,
+              17920
+            ],
+            "sessionOK": true
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 5820,
+                "delay": 132,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 17780,
+                "delay": 140,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              5952,
+              17920
+            ],
+            "sessionOK": true
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              13568,
+              17952,
+              23552
+            ],
+            "activeMs": 4672
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7328,
+                "detectedMs": 5920,
+                "first": 1024
+              },
+              {
+                "eligibleMs": 7744,
+                "detectedMs": 7232,
+                "first": 28032
+              }
+            ],
+            "events": [
+              992,
+              13408
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 7940,
+                "delay": 1724,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 18660,
+                "delay": 1692,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              9664,
+              20352
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 7940,
+                "delay": 1660,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 18660,
+                "delay": null,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              13568,
+              17952,
+              23552
+            ],
+            "allTriggers": [
+              9600,
+              13568,
+              17952,
+              23552
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7328,
+                "detectedMs": 4608,
+                "first": 1024
+              },
+              {
+                "eligibleMs": 7744,
+                "detectedMs": 5120,
+                "first": 28032
+              }
+            ],
+            "events": [
+              960,
+              9536,
+              13440
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 7940,
+                "delay": 1756,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 18660,
+                "delay": 1788,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              9696,
+              20448
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 7940,
+                "delay": 1756,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 18660,
+                "delay": 1788,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              9696,
+              20448
+            ],
+            "sessionOK": false
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              480
+            ],
+            "activeMs": 11328
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 1888,
+                "detectedMs": 96,
+                "first": 1216
+              },
+              {
+                "eligibleMs": 1792,
+                "detectedMs": 1312,
+                "first": 27104
+              }
+            ],
+            "events": [
+              448,
+              6976,
+              13568
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 8560,
+                "delay": null,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 17500,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              480
+            ],
+            "allTriggers": [
+              480
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 8560,
+                "delay": null,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 17500,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              480
+            ],
+            "allTriggers": [
+              480
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 1888,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 1792,
+                "detectedMs": 800,
+                "first": 27104
+              }
+            ],
+            "events": [
+              13280,
+              33344,
+              34752
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 8560,
+                "delay": 432,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 17500,
+                "delay": 292,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              8992,
+              17792
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 8560,
+                "delay": 272,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 17500,
+                "delay": 260,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              8832,
+              17760
+            ],
+            "sessionOK": true
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "controlSeconds": 23.9,
+      "doubleSeconds": 38.9,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1920,
+              13888
+            ],
+            "activeMs": 10432
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7552,
+                "detectedMs": 1504,
+                "first": 736
+              },
+              {
+                "eligibleMs": 7424,
+                "detectedMs": 3328,
+                "first": 27072
+              }
+            ],
+            "events": [
+              672,
+              4480,
+              8544,
+              16448
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 5760,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              },
+              {
+                "onset": 17770,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              1920,
+              13920
+            ],
+            "allTriggers": [
+              1920,
+              13920
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 5760,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              },
+              {
+                "onset": 17770,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              1920,
+              13888
+            ],
+            "allTriggers": [
+              1920,
+              13888
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [
+              1920,
+              22560
+            ],
+            "activeMs": 480
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7552,
+                "detectedMs": 1376,
+                "first": 832
+              },
+              {
+                "eligibleMs": 7424,
+                "detectedMs": 4384,
+                "first": 27104
+              }
+            ],
+            "events": [
+              832,
+              4608,
+              6592,
+              8640,
+              16480
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 5760,
+                "delay": 160,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 17770,
+                "delay": 406,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              1920
+            ],
+            "allTriggers": [
+              1920,
+              5920,
+              18176
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 5760,
+                "delay": 416,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 17770,
+                "delay": 438,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              1920,
+              12160,
+              22592
+            ],
+            "allTriggers": [
+              1920,
+              6176,
+              12160,
+              18208,
+              22592
+            ],
+            "sessionOK": false
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              2656,
+              7008,
+              14240
+            ],
+            "activeMs": 12032
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 5376,
+                "detectedMs": 2432,
+                "first": 1760
+              },
+              {
+                "eligibleMs": 5568,
+                "detectedMs": 4192,
+                "first": 28320
+              }
+            ],
+            "events": [
+              1632,
+              7232,
+              13536
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 3880,
+                "delay": null,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 15920,
+                "delay": 848,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              2656
+            ],
+            "allTriggers": [
+              2656,
+              16768
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 3880,
+                "delay": null,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 15920,
+                "delay": 816,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              2656
+            ],
+            "allTriggers": [
+              2656,
+              16736
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 5376,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 5568,
+                "detectedMs": 3072,
+                "first": 28384
+              }
+            ],
+            "events": [
+              13568
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 3880,
+                "delay": 824,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 15920,
+                "delay": 848,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              4704,
+              16768
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 3880,
+                "delay": 824,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 15920,
+                "delay": 848,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              4704,
+              16768
+            ],
+            "sessionOK": false
+          }
+        }
+      }
+    },
+    {
+      "id": 7,
+      "controlSeconds": 23.89,
+      "doubleSeconds": 38.89,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1280,
+              4320,
+              12864,
+              15424,
+              18240
+            ],
+            "activeMs": 10208
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7072,
+                "detectedMs": 1088,
+                "first": 6400
+              },
+              {
+                "eligibleMs": 7168,
+                "detectedMs": 5504,
+                "first": 30688
+              }
+            ],
+            "events": [
+              6400,
+              9376,
+              11456,
+              16896,
+              30688
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7072,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 7168,
+                "detectedMs": 4320,
+                "first": 30688
+              }
+            ],
+            "events": [
+              864,
+              16928,
+              30688
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "controlSeconds": 23.89,
+      "doubleSeconds": 38.89,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1056,
+              13024
+            ],
+            "activeMs": 14976
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 9056,
+                "detectedMs": 4800,
+                "first": 1760
+              },
+              {
+                "eligibleMs": 8896,
+                "detectedMs": 7360,
+                "first": 28480
+              }
+            ],
+            "events": [
+              1760,
+              15776,
+              23840
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 9056,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 8896,
+                "detectedMs": 5280,
+                "first": 28480
+              }
+            ],
+            "events": [
+              15808,
+              23840,
+              30688
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1216,
+              8224,
+              13248
+            ],
+            "activeMs": 14656
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6144,
+                "detectedMs": 4480,
+                "first": 2048
+              },
+              {
+                "eligibleMs": 5888,
+                "detectedMs": 5600,
+                "first": 28992
+              }
+            ],
+            "events": [
+              2048,
+              10272
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6144,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 5888,
+                "detectedMs": 2688,
+                "first": 28992
+              }
+            ],
+            "events": [
+              12896,
+              28224
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 10,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1824,
+              7296,
+              13792,
+              19328
+            ],
+            "activeMs": 14272
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 8224,
+                "detectedMs": 896,
+                "first": 4352
+              },
+              {
+                "eligibleMs": 8160,
+                "detectedMs": 3328,
+                "first": 28320
+              }
+            ],
+            "events": [
+              4352,
+              6304,
+              8064,
+              11520,
+              13696,
+              18912,
+              25056,
+              28320,
+              36928,
+              38528
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 8224,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 8160,
+                "detectedMs": 384,
+                "first": 28288
+              }
+            ],
+            "events": [
+              13792,
+              18944,
+              24832,
+              28000,
+              31808,
+              35008
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 11,
+      "controlSeconds": 23.9,
+      "doubleSeconds": 38.9,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              544
+            ],
+            "activeMs": 18688
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6688,
+                "detectedMs": 5952,
+                "first": 1344
+              },
+              {
+                "eligibleMs": 6592,
+                "detectedMs": 6144,
+                "first": 28256
+              }
+            ],
+            "events": [
+              1344,
+              15200
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6688,
+                "detectedMs": 704,
+                "first": 1280
+              },
+              {
+                "eligibleMs": 6592,
+                "detectedMs": 3360,
+                "first": 28256
+              }
+            ],
+            "events": [
+              1152,
+              15200,
+              30336,
+              33280
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 12,
+      "controlSeconds": 23.9,
+      "doubleSeconds": 38.9,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1952,
+              11296,
+              13952
+            ],
+            "activeMs": 10144
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 8672,
+                "detectedMs": 6592,
+                "first": 896
+              },
+              {
+                "eligibleMs": 8384,
+                "detectedMs": 7264,
+                "first": 27296
+              }
+            ],
+            "events": [
+              896,
+              17632,
+              22720
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 8672,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 8384,
+                "detectedMs": 4928,
+                "first": 27296
+              }
+            ],
+            "events": [
+              17632,
+              22752
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 13,
+      "controlSeconds": 23.9,
+      "doubleSeconds": 38.88,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1440,
+              13440
+            ],
+            "activeMs": 11808
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7904,
+                "detectedMs": 6592,
+                "first": 1536
+              },
+              {
+                "eligibleMs": 8032,
+                "detectedMs": 7360,
+                "first": 28448
+              }
+            ],
+            "events": [
+              1536,
+              16992,
+              20960,
+              27456
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [
+              1632
+            ],
+            "activeMs": 2016
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7904,
+                "detectedMs": 128,
+                "first": 1632
+              },
+              {
+                "eligibleMs": 8032,
+                "detectedMs": 4064,
+                "first": 28480
+              }
+            ],
+            "events": [
+              1632,
+              16992,
+              20992,
+              27456
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 14,
+      "controlSeconds": 21.66,
+      "doubleSeconds": 36.67,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1984
+            ],
+            "activeMs": 15072
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6528,
+                "detectedMs": 5696,
+                "first": 1664
+              },
+              {
+                "eligibleMs": 6048,
+                "detectedMs": 6048,
+                "first": 27328
+              }
+            ],
+            "events": [
+              1664,
+              15168
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6528,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 6048,
+                "detectedMs": 5056,
+                "first": 27744
+              }
+            ],
+            "events": [
+              15200
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 15,
+      "controlSeconds": 23.89,
+      "doubleSeconds": 38.89,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1952,
+              13952
+            ],
+            "activeMs": 13376
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 8608,
+                "detectedMs": 7776,
+                "first": 1216
+              },
+              {
+                "eligibleMs": 8416,
+                "detectedMs": 6144,
+                "first": 28160
+              }
+            ],
+            "events": [
+              1216,
+              15744
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 8608,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 8416,
+                "detectedMs": 4192,
+                "first": 28160
+              }
+            ],
+            "events": [
+              15776
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 16,
+      "controlSeconds": 23.9,
+      "doubleSeconds": 38.89,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              512,
+              11648
+            ],
+            "activeMs": 14496
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 8768,
+                "detectedMs": 7232,
+                "first": 1280
+              },
+              {
+                "eligibleMs": 8736,
+                "detectedMs": 7072,
+                "first": 28064
+              }
+            ],
+            "events": [
+              1280,
+              16288
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 8768,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 8736,
+                "detectedMs": 5280,
+                "first": 28128
+              }
+            ],
+            "events": [
+              16320
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 17,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              4352,
+              11328,
+              14240
+            ],
+            "activeMs": 13504
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7008,
+                "detectedMs": 2784,
+                "first": 4672
+              },
+              {
+                "eligibleMs": 6944,
+                "detectedMs": 5664,
+                "first": 29760
+              }
+            ],
+            "events": [
+              4672,
+              8256,
+              13312,
+              29088
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [
+              2784
+            ],
+            "activeMs": 576
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7008,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 6944,
+                "detectedMs": 1952,
+                "first": 29760
+              }
+            ],
+            "events": [
+              13376,
+              29088,
+              31616,
+              32992
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 18,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6624,
+                "detectedMs": 4768,
+                "first": 1504
+              },
+              {
+                "eligibleMs": 6720,
+                "detectedMs": 6048,
+                "first": 28128
+              }
+            ],
+            "events": [
+              1504,
+              13152,
+              21088,
+              22784,
+              24608
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6624,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 6720,
+                "detectedMs": 1504,
+                "first": 31040
+              }
+            ],
+            "events": [
+              13184,
+              21120,
+              22816,
+              24672,
+              30720,
+              36416
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 19,
+      "controlSeconds": 23.89,
+      "doubleSeconds": 38.89,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1696,
+              13696
+            ],
+            "activeMs": 16992
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 11488,
+                "detectedMs": 9440,
+                "first": 2048
+              },
+              {
+                "eligibleMs": 11136,
+                "detectedMs": 9600,
+                "first": 27104
+              }
+            ],
+            "events": [
+              2048,
+              16288
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 11488,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 11136,
+                "detectedMs": 6048,
+                "first": 27200
+              }
+            ],
+            "events": [
+              16320
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 20,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1984,
+              9312,
+              14048,
+              21344
+            ],
+            "activeMs": 13280
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 5600,
+                "detectedMs": 1568,
+                "first": 3488
+              },
+              {
+                "eligibleMs": 5664,
+                "detectedMs": 3968,
+                "first": 27104
+              }
+            ],
+            "events": [
+              3456,
+              5312,
+              7616,
+              15776
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [
+              2016,
+              9312,
+              14016,
+              21344
+            ],
+            "activeMs": 13664
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 5600,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 5664,
+                "detectedMs": 1568,
+                "first": 27104
+              }
+            ],
+            "events": [
+              15808,
+              28896
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 21,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1792,
+              13792
+            ],
+            "activeMs": 15584
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 10048,
+                "detectedMs": 7840,
+                "first": 1536
+              },
+              {
+                "eligibleMs": 10208,
+                "detectedMs": 8800,
+                "first": 27936
+              }
+            ],
+            "events": [
+              1440,
+              2816,
+              14304
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 10048,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 10208,
+                "detectedMs": 4352,
+                "first": 27104
+              }
+            ],
+            "events": [
+              14336,
+              31296,
+              37088
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 22,
+      "controlSeconds": 22.47,
+      "doubleSeconds": 36.86,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1408,
+              12768
+            ],
+            "activeMs": 7296
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6112,
+                "detectedMs": 4128,
+                "first": 1856
+              },
+              {
+                "eligibleMs": 6048,
+                "detectedMs": 5120,
+                "first": 27744
+              }
+            ],
+            "events": [
+              1856,
+              16672
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [
+              3680
+            ],
+            "activeMs": 32
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6112,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 6048,
+                "detectedMs": 3712,
+                "first": 27744
+              }
+            ],
+            "events": [
+              16704,
+              30080
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 23,
+      "controlSeconds": 20.07,
+      "doubleSeconds": 36.86,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              928
+            ],
+            "activeMs": 11456
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7648,
+                "detectedMs": 3936,
+                "first": 2656
+              },
+              {
+                "eligibleMs": 7296,
+                "detectedMs": 4736,
+                "first": 27616
+              }
+            ],
+            "events": [
+              2656,
+              16320
+            ]
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [
+              928,
+              2336,
+              5120,
+              15136
+            ],
+            "activeMs": 512
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7648,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 7296,
+                "detectedMs": 4480,
+                "first": 27616
+              }
+            ],
+            "events": [
+              16320,
+              25792,
+              31776
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 24,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              11776,
+              14784,
+              16320
+            ],
+            "activeMs": 5120
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6400,
+                "detectedMs": 480,
+                "first": 4480
+              },
+              {
+                "eligibleMs": 6432,
+                "detectedMs": 6080,
+                "first": 28352
+              }
+            ],
+            "events": [
+              4480,
+              13024
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 6220,
+                "delay": 116,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 18260,
+                "delay": 268,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              6336,
+              18528
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 6220,
+                "delay": 500,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 18260,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              11808,
+              14784,
+              16320
+            ],
+            "allTriggers": [
+              6720,
+              11808,
+              14784,
+              16320
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [
+              1408
+            ],
+            "activeMs": 128
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6400,
+                "detectedMs": 672,
+                "first": 4640
+              },
+              {
+                "eligibleMs": 6432,
+                "detectedMs": 4576,
+                "first": 28256
+              }
+            ],
+            "events": [
+              4640,
+              10624,
+              12992
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 6220,
+                "delay": 1236,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 18260,
+                "delay": 492,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              1408
+            ],
+            "allTriggers": [
+              1408,
+              7456,
+              18752
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 6220,
+                "delay": 1268,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 18260,
+                "delay": 1260,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              1408
+            ],
+            "allTriggers": [
+              1408,
+              7488,
+              19520
+            ],
+            "sessionOK": false
+          }
+        }
+      }
+    },
+    {
+      "id": 25,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              2784,
+              8384,
+              14944,
+              16576,
+              20416
+            ],
+            "activeMs": 6464
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 11872,
+                "detectedMs": 2880,
+                "first": 2272
+              },
+              {
+                "eligibleMs": 11776,
+                "detectedMs": 3136,
+                "first": 27136
+              }
+            ],
+            "events": [
+              2272,
+              5696,
+              11008,
+              12896,
+              29120,
+              35296
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 2020,
+                "delay": 92,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 14200,
+                "delay": 136,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [
+              5184,
+              22880
+            ],
+            "allTriggers": [
+              2112,
+              5184,
+              14336,
+              22880
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 2020,
+                "delay": 188,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 14200,
+                "delay": 136,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [
+              8384,
+              20416
+            ],
+            "allTriggers": [
+              2208,
+              8384,
+              14336,
+              20416
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 11872,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 11776,
+                "detectedMs": 3488,
+                "first": 27136
+              }
+            ],
+            "events": [
+              12896
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 2020,
+                "delay": 124,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 14200,
+                "delay": 264,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              2144,
+              14464
+            ],
+            "sessionOK": true
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 2020,
+                "delay": 124,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 14200,
+                "delay": 1064,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              2144,
+              15264
+            ],
+            "sessionOK": false
+          }
+        }
+      }
+    },
+    {
+      "id": 26,
+      "controlSeconds": 23.9,
+      "doubleSeconds": 38.89,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7936,
+                "detectedMs": 3648,
+                "first": 1216
+              },
+              {
+                "eligibleMs": 7904,
+                "detectedMs": 4544,
+                "first": 27872
+              }
+            ],
+            "events": [
+              1216,
+              7968,
+              16960,
+              22912,
+              29504,
+              32672
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 7960,
+                "delay": 168,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 15650,
+                "delay": 350,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              8128,
+              16000
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 7960,
+                "delay": 456,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 15650,
+                "delay": 1694,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              8416,
+              17344
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7936,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 7904,
+                "detectedMs": 4096,
+                "first": 27872
+              }
+            ],
+            "events": [
+              17024,
+              22944,
+              29376,
+              32704
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 7960,
+                "delay": 168,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 15650,
+                "delay": 126,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              8128,
+              15776
+            ],
+            "sessionOK": true
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 7960,
+                "delay": 360,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 15650,
+                "delay": 190,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              8320,
+              15840
+            ],
+            "sessionOK": false
+          }
+        }
+      }
+    },
+    {
+      "id": 27,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              960,
+              3552,
+              12704
+            ],
+            "activeMs": 12896
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7040,
+                "detectedMs": 5568,
+                "first": 416
+              },
+              {
+                "eligibleMs": 7168,
+                "detectedMs": 6560,
+                "first": 27392
+              }
+            ],
+            "events": [
+              416
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 7180,
+                "delay": null,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 19200,
+                "delay": null,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              960,
+              3552,
+              12736,
+              15584
+            ],
+            "allTriggers": [
+              960,
+              3552,
+              12736,
+              15584
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 7180,
+                "delay": null,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 19200,
+                "delay": null,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              960,
+              3552,
+              12704
+            ],
+            "allTriggers": [
+              960,
+              3552,
+              12704
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 7040,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 7168,
+                "detectedMs": 2272,
+                "first": 28320
+              }
+            ],
+            "events": [
+              13536,
+              20096
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 7180,
+                "delay": 564,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 19200,
+                "delay": 288,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              7744,
+              19488
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 7180,
+                "delay": 1492,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 19200,
+                "delay": 288,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              8672,
+              19488
+            ],
+            "sessionOK": false
+          }
+        }
+      }
+    },
+    {
+      "id": 28,
+      "controlSeconds": 23.904,
+      "doubleSeconds": 38.88,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              5120,
+              11104,
+              15552,
+              20448,
+              21728,
+              23200
+            ],
+            "activeMs": 2752
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 8992,
+                "detectedMs": 5984,
+                "first": 1376
+              },
+              {
+                "eligibleMs": 8832,
+                "detectedMs": 6560,
+                "first": 28224
+              }
+            ],
+            "events": [
+              1376,
+              16224
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 2580,
+                "delay": 108,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 20070,
+                "delay": 122,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              2688,
+              20192
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 2580,
+                "delay": 364,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 20070,
+                "delay": 90,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [
+              15552,
+              17280
+            ],
+            "allTriggers": [
+              2944,
+              15552,
+              17280,
+              20160
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 8992,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 8832,
+                "detectedMs": 6624,
+                "first": 28224
+              }
+            ],
+            "events": [
+              16288
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 2580,
+                "delay": 140,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 20070,
+                "delay": 122,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              2720,
+              20192
+            ],
+            "sessionOK": true
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 2580,
+                "delay": 140,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 20070,
+                "delay": 122,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              2720,
+              20192
+            ],
+            "sessionOK": true
+          }
+        }
+      }
+    },
+    {
+      "id": 29,
+      "controlSeconds": 23.9,
+      "doubleSeconds": 38.9,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              320,
+              3712,
+              4832,
+              8768,
+              23744
+            ],
+            "activeMs": 992
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6784,
+                "detectedMs": 5248,
+                "first": 288
+              },
+              {
+                "eligibleMs": 6912,
+                "detectedMs": 6304,
+                "first": 27168
+              }
+            ],
+            "events": [
+              288,
+              16704
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 8920,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              },
+              {
+                "onset": 20890,
+                "delay": 806,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              320,
+              3712,
+              4832,
+              8768,
+              23744
+            ],
+            "allTriggers": [
+              320,
+              3712,
+              4832,
+              8768,
+              21696,
+              23744
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 8920,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              },
+              {
+                "onset": 20890,
+                "delay": 838,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              320,
+              3712,
+              4832,
+              8768,
+              23744
+            ],
+            "allTriggers": [
+              320,
+              3712,
+              4832,
+              8768,
+              21728,
+              23744
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6784,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 6912,
+                "detectedMs": 4800,
+                "first": 27648
+              }
+            ],
+            "events": [
+              17216
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 8920,
+                "delay": 168,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 20890,
+                "delay": 294,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              9088,
+              21184
+            ],
+            "sessionOK": true
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 8920,
+                "delay": 200,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 20890,
+                "delay": 262,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              9120,
+              21152
+            ],
+            "sessionOK": true
+          }
+        }
+      }
+    },
+    {
+      "id": 30,
+      "controlSeconds": 24.0,
+      "doubleSeconds": 39.0,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1248,
+              13280
+            ],
+            "activeMs": 15008
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6624,
+                "detectedMs": 5760,
+                "first": 1088
+              },
+              {
+                "eligibleMs": 6784,
+                "detectedMs": 4960,
+                "first": 28064
+              }
+            ],
+            "events": [
+              1088
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 8100,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              },
+              {
+                "onset": 13200,
+                "delay": 80,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              1248
+            ],
+            "allTriggers": [
+              1248,
+              13280
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 8100,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              },
+              {
+                "onset": 13200,
+                "delay": 80,
+                "controlActive": true,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              1248
+            ],
+            "allTriggers": [
+              1248,
+              13280
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [],
+            "activeMs": 0
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6624,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 6784,
+                "detectedMs": 160,
+                "first": 28960
+              }
+            ],
+            "events": [
+              13056,
+              33856,
+              37024
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 8100,
+                "delay": 188,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 13200,
+                "delay": 208,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              8288,
+              13408
+            ],
+            "sessionOK": true
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 8100,
+                "delay": 252,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 13200,
+                "delay": 592,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              }
+            ],
+            "extra": [],
+            "allTriggers": [
+              8352,
+              13792
+            ],
+            "sessionOK": false
+          }
+        }
+      }
+    },
+    {
+      "id": 31,
+      "controlSeconds": 23.9,
+      "doubleSeconds": 38.89,
+      "paths": {
+        "raw": {
+          "far": {
+            "events": [
+              1024,
+              7328,
+              8896,
+              20384,
+              23168
+            ],
+            "activeMs": 7008
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6624,
+                "detectedMs": 2176,
+                "first": 2880
+              },
+              {
+                "eligibleMs": 6560,
+                "detectedMs": 4608,
+                "first": 29312
+              }
+            ],
+            "events": [
+              2880,
+              5696,
+              11520,
+              19904,
+              23328,
+              29312
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 8240,
+                "delay": null,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 21090,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              1024,
+              7328,
+              11744,
+              20864
+            ],
+            "allTriggers": [
+              1024,
+              7328,
+              11744,
+              20864
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 8240,
+                "delay": null,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": false
+              },
+              {
+                "onset": 21090,
+                "delay": null,
+                "controlActive": true,
+                "early": true,
+                "cleanHit": false
+              }
+            ],
+            "extra": [
+              1024,
+              7328,
+              14496,
+              20384
+            ],
+            "allTriggers": [
+              1024,
+              7328,
+              14496,
+              20384
+            ],
+            "sessionOK": false
+          }
+        },
+        "neural": {
+          "far": {
+            "events": [
+              3328,
+              8608
+            ],
+            "activeMs": 800
+          },
+          "double": {
+            "segments": [
+              {
+                "eligibleMs": 6624,
+                "detectedMs": 0,
+                "first": null
+              },
+              {
+                "eligibleMs": 6560,
+                "detectedMs": 3264,
+                "first": 29312
+              }
+            ],
+            "events": [
+              19904,
+              23232,
+              29312
+            ]
+          },
+          "0": {
+            "events": [
+              {
+                "onset": 8240,
+                "delay": 176,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 21090,
+                "delay": 222,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [
+              3328
+            ],
+            "allTriggers": [
+              3328,
+              8416,
+              21312
+            ],
+            "sessionOK": false
+          },
+          "-10": {
+            "events": [
+              {
+                "onset": 8240,
+                "delay": 176,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              },
+              {
+                "onset": 21090,
+                "delay": 254,
+                "controlActive": false,
+                "early": false,
+                "cleanHit": true
+              }
+            ],
+            "extra": [
+              3328
+            ],
+            "allTriggers": [
+              3328,
+              8416,
+              21344
+            ],
+            "sessionOK": false
+          }
+        }
+      }
+    }
+  ],
+  "legacy": {
+    "echo": {
+      "raw": {
+        "events": [
+          448,
+          6720
+        ],
+        "activeMs": 832
+      },
+      "neural": {
+        "events": [],
+        "activeMs": 0
+      }
+    },
+    "sweep-echo": {
+      "raw": {
+        "test": {
+          "events": [
+            {
+              "onset": 2620,
+              "delay": null,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6540,
+              "delay": 148,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            }
+          ],
+          "extra": [
+            448
+          ],
+          "allTriggers": [
+            448,
+            6688
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [
+            448,
+            6720
+          ],
+          "activeMs": 832
+        }
+      },
+      "neural": {
+        "test": {
+          "events": [
+            {
+              "onset": 2620,
+              "delay": 932,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6540,
+              "delay": 148,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": true
+            }
+          ],
+          "extra": [],
+          "allTriggers": [
+            3552,
+            6688
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [],
+          "activeMs": 0
+        }
+      }
+    },
+    "count-echo": {
+      "raw": {
+        "test": {
+          "events": [
+            {
+              "onset": 2080,
+              "delay": 160,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6400,
+              "delay": 160,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            }
+          ],
+          "extra": [
+            9344
+          ],
+          "allTriggers": [
+            2240,
+            6560,
+            9344
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [
+            2240,
+            3936,
+            6560,
+            9344
+          ],
+          "activeMs": 1056
+        }
+      },
+      "neural": {
+        "test": {
+          "events": [
+            {
+              "onset": 2080,
+              "delay": 320,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6400,
+              "delay": 160,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            }
+          ],
+          "extra": [
+            5344
+          ],
+          "allTriggers": [
+            2400,
+            5344,
+            6560
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [
+            4032,
+            6592
+          ],
+          "activeMs": 96
+        }
+      }
+    },
+    "echo-room": {
+      "raw": {
+        "events": [
+          448,
+          6816
+        ],
+        "activeMs": 800
+      },
+      "neural": {
+        "events": [],
+        "activeMs": 0
+      }
+    },
+    "sweep-echo-room": {
+      "raw": {
+        "test": {
+          "events": [
+            {
+              "onset": 2620,
+              "delay": null,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6540,
+              "delay": 180,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            }
+          ],
+          "extra": [
+            448
+          ],
+          "allTriggers": [
+            448,
+            6720
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [
+            448,
+            6816
+          ],
+          "activeMs": 800
+        }
+      },
+      "neural": {
+        "test": {
+          "events": [
+            {
+              "onset": 2620,
+              "delay": 932,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6540,
+              "delay": 180,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": true
+            }
+          ],
+          "extra": [],
+          "allTriggers": [
+            3552,
+            6720
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [],
+          "activeMs": 0
+        }
+      }
+    },
+    "count-echo-room": {
+      "raw": {
+        "test": {
+          "events": [
+            {
+              "onset": 2080,
+              "delay": 128,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6400,
+              "delay": 160,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            }
+          ],
+          "extra": [
+            5152,
+            9344
+          ],
+          "allTriggers": [
+            2208,
+            5152,
+            6560,
+            9344
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [
+            2240,
+            3936,
+            6560,
+            9344
+          ],
+          "activeMs": 1088
+        }
+      },
+      "neural": {
+        "test": {
+          "events": [
+            {
+              "onset": 2080,
+              "delay": 320,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6400,
+              "delay": 160,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": true
+            }
+          ],
+          "extra": [
+            9408
+          ],
+          "allTriggers": [
+            2400,
+            6560,
+            9408
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [],
+          "activeMs": 0
+        }
+      }
+    },
+    "echo-fan": {
+      "raw": {
+        "events": [
+          448,
+          6720
+        ],
+        "activeMs": 960
+      },
+      "neural": {
+        "events": [],
+        "activeMs": 0
+      }
+    },
+    "sweep-echo-fan": {
+      "raw": {
+        "test": {
+          "events": [
+            {
+              "onset": 2620,
+              "delay": null,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6540,
+              "delay": 148,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            }
+          ],
+          "extra": [
+            448
+          ],
+          "allTriggers": [
+            448,
+            6688
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [
+            448,
+            6720
+          ],
+          "activeMs": 960
+        }
+      },
+      "neural": {
+        "test": {
+          "events": [
+            {
+              "onset": 2620,
+              "delay": 932,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6540,
+              "delay": 180,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": true
+            }
+          ],
+          "extra": [],
+          "allTriggers": [
+            3552,
+            6720
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [],
+          "activeMs": 0
+        }
+      }
+    },
+    "count-echo-fan": {
+      "raw": {
+        "test": {
+          "events": [
+            {
+              "onset": 2080,
+              "delay": 96,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6400,
+              "delay": 160,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            }
+          ],
+          "extra": [
+            9344
+          ],
+          "allTriggers": [
+            2176,
+            6560,
+            9344
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [
+            2176,
+            3936,
+            6560,
+            9344
+          ],
+          "activeMs": 1248
+        }
+      },
+      "neural": {
+        "test": {
+          "events": [
+            {
+              "onset": 2080,
+              "delay": 288,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": true
+            },
+            {
+              "onset": 6400,
+              "delay": 192,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            }
+          ],
+          "extra": [],
+          "allTriggers": [
+            2368,
+            6592
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [
+            6592
+          ],
+          "activeMs": 96
+        }
+      }
+    },
+    "echo-late": {
+      "raw": {
+        "events": [
+          480,
+          6720
+        ],
+        "activeMs": 640
+      },
+      "neural": {
+        "events": [],
+        "activeMs": 0
+      }
+    },
+    "sweep-echo-late": {
+      "raw": {
+        "test": {
+          "events": [
+            {
+              "onset": 2620,
+              "delay": null,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6540,
+              "delay": 180,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            }
+          ],
+          "extra": [
+            480
+          ],
+          "allTriggers": [
+            480,
+            6720
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [
+            480,
+            6720
+          ],
+          "activeMs": 640
+        }
+      },
+      "neural": {
+        "test": {
+          "events": [
+            {
+              "onset": 2620,
+              "delay": 932,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6540,
+              "delay": 180,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": true
+            }
+          ],
+          "extra": [],
+          "allTriggers": [
+            3552,
+            6720
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [],
+          "activeMs": 0
+        }
+      }
+    },
+    "count-echo-late": {
+      "raw": {
+        "test": {
+          "events": [
+            {
+              "onset": 2080,
+              "delay": 288,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": true
+            },
+            {
+              "onset": 6400,
+              "delay": 192,
+              "controlActive": true,
+              "early": false,
+              "cleanHit": false
+            }
+          ],
+          "extra": [
+            5152,
+            9344
+          ],
+          "allTriggers": [
+            2368,
+            5152,
+            6592,
+            9344
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [
+            3968,
+            5152,
+            6592,
+            9376
+          ],
+          "activeMs": 736
+        }
+      },
+      "neural": {
+        "test": {
+          "events": [
+            {
+              "onset": 2080,
+              "delay": 320,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": false
+            },
+            {
+              "onset": 6400,
+              "delay": 160,
+              "controlActive": false,
+              "early": false,
+              "cleanHit": true
+            }
+          ],
+          "extra": [],
+          "allTriggers": [
+            2400,
+            6560
+          ],
+          "sessionOK": false
+        },
+        "control": {
+          "events": [],
+          "activeMs": 0
+        }
+      }
+    },
+    "noise": {
+      "raw": {
+        "events": [
+          448,
+          6720
+        ],
+        "activeMs": 800
+      },
+      "neural": {
+        "events": [],
+        "activeMs": 0
+      }
+    },
+    "unintended": {
+      "raw": {
+        "events": [
+          2816
+        ],
+        "activeMs": 416
+      },
+      "neural": {
+        "events": [
+          2848
+        ],
+        "activeMs": 384
+      }
+    }
+  },
+  "complete": true,
+  "passed": false,
+  "end": "2026-12-16T22:55:33.022166+00:00",
+  "cpuMs": {
+    "50": 1.126541,
+    "95": 1.215041,
+    "99": 1.26104156,
+    "100": 221.500209
+  },
+  "blocks": 91745,
+  "over32": 1
+}

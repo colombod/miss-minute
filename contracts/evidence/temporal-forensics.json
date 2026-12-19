@@ -1,0 +1,430 @@
+{
+  "vad": "a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28",
+  "script": "b1c82fc08e3383f6db2523a82793f7ef3f547c565706c9d17ba5a9932a5bd63f",
+  "rows": [
+    {
+      "id": 20,
+      "lane": "control",
+      "current": {
+        "sha": "21ae281a288191a5e7630a953cb4386976e7a5740b96047a71902a1ef389948e",
+        "lead": {
+          "mic": 524.86,
+          "ref": 4.22,
+          "pred": 7.78,
+          "res": 525.08,
+          "speechMs": 0
+        },
+        "beforeSecond": {
+          "mic": 260.7,
+          "ref": 0.96,
+          "pred": 6.77,
+          "res": 260.74,
+          "speechMs": 160
+        },
+        "spans": [
+          {
+            "mic": 712.64,
+            "ref": 0.95,
+            "pred": 6.59,
+            "res": 712.72,
+            "speechMs": 1536
+          },
+          {
+            "mic": 754.53,
+            "ref": 0.95,
+            "pred": 6.58,
+            "res": 754.61,
+            "speechMs": 1760
+          }
+        ],
+        "baseline": [
+          260,
+          3900
+        ],
+        "replay": [
+          260,
+          3900
+        ],
+        "events": [
+          {
+            "mic": 541.14,
+            "ref": 10.09,
+            "pred": 73.28,
+            "res": 537.35,
+            "speechMs": 32,
+            "ms": 300,
+            "run": 8,
+            "sim": 0.0,
+            "history": 0,
+            "route": 0,
+            "vadPeak": 0.9876
+          },
+          {
+            "mic": 226.82,
+            "ref": 13.35,
+            "pred": 99.8,
+            "res": 203.94,
+            "speechMs": 32,
+            "ms": 3900,
+            "run": 3,
+            "sim": 0.1487,
+            "history": 0,
+            "route": 1,
+            "vadPeak": 0.9973
+          }
+        ]
+      },
+      "prior": {
+        "sha": "95391df9a67e75100fe36d8f3a9081422ebf6fd8343ab4f00756969440efb448",
+        "lead": {
+          "mic": 350.02,
+          "ref": 3.85,
+          "pred": 7.59,
+          "res": 349.51,
+          "speechMs": 0
+        },
+        "beforeSecond": {
+          "mic": 6.06,
+          "ref": 0.95,
+          "pred": 6.81,
+          "res": 8.93,
+          "speechMs": 0
+        },
+        "spans": [
+          {
+            "mic": 298.53,
+            "ref": 62.15,
+            "pred": 304.52,
+            "res": 22.71,
+            "speechMs": 0
+          },
+          {
+            "mic": 654.97,
+            "ref": 140.24,
+            "pred": 680.5,
+            "res": 56.54,
+            "speechMs": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "lane": "mixed",
+      "current": {
+        "sha": "ab3cc9d96f78cab544e30f8b646be83e5157a743a0332130719669197cf3f2da",
+        "lead": {
+          "mic": 780.73,
+          "ref": 4.84,
+          "pred": 8.62,
+          "res": 779.84,
+          "speechMs": 0
+        },
+        "beforeSecond": {
+          "mic": 854.09,
+          "ref": 0.95,
+          "pred": 6.63,
+          "res": 854.07,
+          "speechMs": 0
+        },
+        "spans": [
+          {
+            "mic": 641.01,
+            "ref": 0.95,
+            "pred": 6.59,
+            "res": 641.11,
+            "speechMs": 1376
+          },
+          {
+            "mic": 724.11,
+            "ref": 0.95,
+            "pred": 6.64,
+            "res": 724.15,
+            "speechMs": 1280
+          }
+        ],
+        "baseline": [
+          260,
+          3860
+        ],
+        "replay": [
+          260,
+          3860
+        ],
+        "events": [
+          {
+            "mic": 146.36,
+            "ref": 7.52,
+            "pred": 54.39,
+            "res": 135.12,
+            "speechMs": 0,
+            "ms": 280,
+            "run": 4,
+            "sim": 0.0,
+            "history": 0,
+            "route": 0,
+            "vadPeak": 0.9781
+          },
+          {
+            "mic": 135.03,
+            "ref": 13.23,
+            "pred": 98.54,
+            "res": 95.41,
+            "speechMs": 32,
+            "ms": 3900,
+            "run": 115,
+            "sim": 0.0,
+            "history": 0,
+            "route": 0,
+            "vadPeak": 0.9923
+          }
+        ]
+      },
+      "prior": {
+        "sha": "577c30b0d0c96567a6829ceda12f2f6110e7bfac40b55c66d1f58cc12a72aa62",
+        "lead": {
+          "mic": 353.6,
+          "ref": 3.78,
+          "pred": 7.68,
+          "res": 353.15,
+          "speechMs": 0
+        },
+        "beforeSecond": {
+          "mic": 10.37,
+          "ref": 0.94,
+          "pred": 6.4,
+          "res": 12.17,
+          "speechMs": 0
+        },
+        "spans": [
+          {
+            "mic": 403.51,
+            "ref": 72.62,
+            "pred": 342.35,
+            "res": 227.44,
+            "speechMs": 0
+          },
+          {
+            "mic": 350.23,
+            "ref": 63.77,
+            "pred": 312.42,
+            "res": 175.41,
+            "speechMs": 448
+          }
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "lane": "control",
+      "current": {
+        "sha": "c393db4c12e0f66068f7585cd1f231130a74c6f07828c87aec3481f191c76453",
+        "lead": {
+          "mic": 1092.87,
+          "ref": 8.46,
+          "pred": 12.17,
+          "res": 1092.0,
+          "speechMs": 0
+        },
+        "beforeSecond": {
+          "mic": 536.99,
+          "ref": 0.92,
+          "pred": 6.52,
+          "res": 537.06,
+          "speechMs": 96
+        },
+        "spans": [
+          {
+            "mic": 897.49,
+            "ref": 0.94,
+            "pred": 6.53,
+            "res": 897.57,
+            "speechMs": 672
+          },
+          {
+            "mic": 862.67,
+            "ref": 0.95,
+            "pred": 6.62,
+            "res": 862.71,
+            "speechMs": 1376
+          }
+        ],
+        "baseline": [
+          380,
+          3860
+        ],
+        "replay": [
+          380,
+          3860
+        ],
+        "events": [
+          {
+            "mic": 485.51,
+            "ref": 4.29,
+            "pred": 21.04,
+            "res": 485.63,
+            "speechMs": 0,
+            "ms": 380,
+            "run": 3,
+            "sim": 0.0437,
+            "history": 2,
+            "route": 1,
+            "vadPeak": 0.9128
+          },
+          {
+            "mic": 379.51,
+            "ref": 2.65,
+            "pred": 13.65,
+            "res": 379.45,
+            "speechMs": 0,
+            "ms": 3880,
+            "run": 7,
+            "sim": 0.0,
+            "history": 0,
+            "route": 0,
+            "vadPeak": 0.9889
+          }
+        ]
+      },
+      "prior": {
+        "sha": "0bcf261f60a027875fd8b878dff3f5bb3bff5deef9d30c4fbe8fc5497af7c55e",
+        "lead": {
+          "mic": 349.22,
+          "ref": 3.78,
+          "pred": 7.69,
+          "res": 348.76,
+          "speechMs": 0
+        },
+        "beforeSecond": {
+          "mic": 18.69,
+          "ref": 4.72,
+          "pred": 19.5,
+          "res": 9.56,
+          "speechMs": 0
+        },
+        "spans": [
+          {
+            "mic": 421.13,
+            "ref": 133.09,
+            "pred": 421.81,
+            "res": 41.59,
+            "speechMs": 0
+          },
+          {
+            "mic": 389.12,
+            "ref": 124.09,
+            "pred": 392.02,
+            "res": 39.03,
+            "speechMs": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "lane": "mixed",
+      "current": {
+        "sha": "09d999d683cbe688f85bd7377d7d170057fe63cfa7dded207a5c9f6eb08c8f44",
+        "lead": {
+          "mic": 429.45,
+          "ref": 4.49,
+          "pred": 8.08,
+          "res": 428.72,
+          "speechMs": 0
+        },
+        "beforeSecond": {
+          "mic": 52.75,
+          "ref": 0.95,
+          "pred": 6.66,
+          "res": 53.1,
+          "speechMs": 128
+        },
+        "spans": [
+          {
+            "mic": 815.0,
+            "ref": 0.95,
+            "pred": 6.53,
+            "res": 815.0,
+            "speechMs": 1728
+          },
+          {
+            "mic": 752.1,
+            "ref": 0.95,
+            "pred": 6.62,
+            "res": 752.12,
+            "speechMs": 992
+          }
+        ],
+        "baseline": [
+          860,
+          3920
+        ],
+        "replay": [
+          860,
+          3920
+        ],
+        "events": [
+          {
+            "mic": 1498.09,
+            "ref": 4.06,
+            "pred": 17.52,
+            "res": 1497.36,
+            "speechMs": 0,
+            "ms": 860,
+            "run": 3,
+            "sim": 0.1152,
+            "history": 26,
+            "route": 1,
+            "vadPeak": 0.9936
+          },
+          {
+            "mic": 543.61,
+            "ref": 4.5,
+            "pred": 16.61,
+            "res": 543.69,
+            "speechMs": 0,
+            "ms": 3920,
+            "run": 3,
+            "sim": 0.0155,
+            "history": 0,
+            "route": 1,
+            "vadPeak": 0.9841
+          }
+        ]
+      },
+      "prior": {
+        "sha": "61987da23f2c7bd6844e28890e718d1b09bd556b27d23d3f235f87ad7e65a33a",
+        "lead": {
+          "mic": 349.48,
+          "ref": 3.8,
+          "pred": 7.62,
+          "res": 348.99,
+          "speechMs": 0
+        },
+        "beforeSecond": {
+          "mic": 4.99,
+          "ref": 0.94,
+          "pred": 6.36,
+          "res": 8.08,
+          "speechMs": 0
+        },
+        "spans": [
+          {
+            "mic": 190.39,
+            "ref": 39.03,
+            "pred": 111.52,
+            "res": 154.63,
+            "speechMs": 416
+          },
+          {
+            "mic": 405.08,
+            "ref": 124.1,
+            "pred": 391.97,
+            "res": 122.2,
+            "speechMs": 0
+          }
+        ]
+      }
+    }
+  ]
+}

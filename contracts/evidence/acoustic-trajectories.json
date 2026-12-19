@@ -1,0 +1,3121 @@
+[
+  {
+    "path": ".private/badge-fit/7/mixed.pcm",
+    "owner": 1,
+    "onset": 1531.7083333333333,
+    "mute": null,
+    "lagSamples": 2,
+    "first": 1580,
+    "opportunities": [
+      1580,
+      1600,
+      1620
+    ],
+    "result": {
+      "at": null,
+      "delay": null,
+      "status": "miss"
+    },
+    "mixed": [
+      0.522,
+      0.11,
+      1.271
+    ],
+    "control": [
+      0.515,
+      0.047,
+      1.487
+    ],
+    "points": [
+      {
+        "at": 1240,
+        "mixed": {
+          "z": 0.611785888671875,
+          "fence": 1,
+          "run": 0,
+          "residual": 249,
+          "prediction": 46051,
+          "reference": 21.71587361048748
+        },
+        "control": {
+          "z": 0.733642578125,
+          "fence": 1,
+          "run": 0,
+          "residual": 303,
+          "prediction": 47244,
+          "reference": 21.712851417229075
+        }
+      },
+      {
+        "at": 1260,
+        "mixed": {
+          "z": 0.6641845703125,
+          "fence": 1,
+          "run": 0,
+          "residual": 269,
+          "prediction": 63073,
+          "reference": 20.5085348087083
+        },
+        "control": {
+          "z": 1.0643463134765625,
+          "fence": 1,
+          "run": 0,
+          "residual": 430,
+          "prediction": 62917,
+          "reference": 20.525593779474445
+        }
+      },
+      {
+        "at": 1280,
+        "mixed": {
+          "z": 0.6240386962890625,
+          "fence": 1,
+          "run": 0,
+          "residual": 244,
+          "prediction": 57054,
+          "reference": 54.66208695247557
+        },
+        "control": {
+          "z": 0.8222198486328125,
+          "fence": 1,
+          "run": 0,
+          "residual": 333,
+          "prediction": 59660,
+          "reference": 55.252714865425396
+        }
+      },
+      {
+        "at": 1300,
+        "mixed": {
+          "z": 0.5491485595703125,
+          "fence": 1,
+          "run": 0,
+          "residual": 458,
+          "prediction": 129678,
+          "reference": 36.822773750312
+        },
+        "control": {
+          "z": 0.5786285400390625,
+          "fence": 1,
+          "run": 0,
+          "residual": 482,
+          "prediction": 129746,
+          "reference": 36.03088952551685
+        }
+      },
+      {
+        "at": 1320,
+        "mixed": {
+          "z": 0.5558319091796875,
+          "fence": 1.0474166870117188,
+          "run": 0,
+          "residual": 438,
+          "prediction": 110307,
+          "reference": 32.62776169664927
+        },
+        "control": {
+          "z": 0.6580963134765625,
+          "fence": 1.4509124755859375,
+          "run": 0,
+          "residual": 512,
+          "prediction": 108241,
+          "reference": 32.65555720955725
+        }
+      },
+      {
+        "at": 1340,
+        "mixed": {
+          "z": 0.697601318359375,
+          "fence": 1.0780487060546875,
+          "run": 0,
+          "residual": 962,
+          "prediction": 188905,
+          "reference": 56.450826684233185
+        },
+        "control": {
+          "z": 0.766204833984375,
+          "fence": 1.6723556518554688,
+          "run": 0,
+          "residual": 1052,
+          "prediction": 187647,
+          "reference": 56.49697632027163
+        }
+      },
+      {
+        "at": 1360,
+        "mixed": {
+          "z": 0.3055877685546875,
+          "fence": 1.0780487060546875,
+          "run": 0,
+          "residual": 459,
+          "prediction": 137625,
+          "reference": 44.50587508033818
+        },
+        "control": {
+          "z": 0.3646697998046875,
+          "fence": 1.6723556518554688,
+          "run": 0,
+          "residual": 543,
+          "prediction": 135025,
+          "reference": 44.31729816523867
+        }
+      },
+      {
+        "at": 1380,
+        "mixed": {
+          "z": 0.6930389404296875,
+          "fence": 1.0474166870117188,
+          "run": 0,
+          "residual": 508,
+          "prediction": 95449,
+          "reference": 32.390359934194414
+        },
+        "control": {
+          "z": 0.65899658203125,
+          "fence": 1.4509124755859375,
+          "run": 0,
+          "residual": 487,
+          "prediction": 96773,
+          "reference": 32.44216006988437
+        }
+      },
+      {
+        "at": 1400,
+        "mixed": {
+          "z": 0.5163116455078125,
+          "fence": 1.0474166870117188,
+          "run": 0,
+          "residual": 174,
+          "prediction": 30691,
+          "reference": 24.928815321497595
+        },
+        "control": {
+          "z": 0.5044097900390625,
+          "fence": 1.4509124755859375,
+          "run": 0,
+          "residual": 171,
+          "prediction": 31027,
+          "reference": 24.865471374310737
+        }
+      },
+      {
+        "at": 1420,
+        "mixed": {
+          "z": 0.521820068359375,
+          "fence": 1.0566177368164062,
+          "run": 0,
+          "residual": 251,
+          "prediction": 60233,
+          "reference": 33.98219509292084
+        },
+        "control": {
+          "z": 0.5146942138671875,
+          "fence": 1.368011474609375,
+          "run": 0,
+          "residual": 245,
+          "prediction": 59353,
+          "reference": 34.03640820258997
+        }
+      },
+      {
+        "at": 1440,
+        "mixed": {
+          "z": 0.1840057373046875,
+          "fence": 1.0780487060546875,
+          "run": 0,
+          "residual": 122,
+          "prediction": 46461,
+          "reference": 71.60582203983137
+        },
+        "control": {
+          "z": 0.231109619140625,
+          "fence": 1.2871017456054688,
+          "run": 0,
+          "residual": 153,
+          "prediction": 46560,
+          "reference": 72.22532739051216
+        }
+      },
+      {
+        "at": 1460,
+        "mixed": {
+          "z": 0.0743255615234375,
+          "fence": 1.0780487060546875,
+          "run": 0,
+          "residual": 434,
+          "prediction": 190537,
+          "reference": 143.4138460888627
+        },
+        "control": {
+          "z": 0.0711212158203125,
+          "fence": 1.2871017456054688,
+          "run": 0,
+          "residual": 416,
+          "prediction": 192303,
+          "reference": 144.053050123904
+        }
+      },
+      {
+        "at": 1480,
+        "mixed": {
+          "z": 0.10552978515625,
+          "fence": 1.0780487060546875,
+          "run": 0,
+          "residual": 648,
+          "prediction": 219892,
+          "reference": 161.5750212749483
+        },
+        "control": {
+          "z": 0.1286163330078125,
+          "fence": 1.2871017456054688,
+          "run": 0,
+          "residual": 790,
+          "prediction": 219691,
+          "reference": 160.87659608117852
+        }
+      },
+      {
+        "at": 1500,
+        "mixed": {
+          "z": 0.192474365234375,
+          "fence": 1.087249755859375,
+          "run": 0,
+          "residual": 1137,
+          "prediction": 578310,
+          "reference": 167.83624831960466
+        },
+        "control": {
+          "z": 0.217041015625,
+          "fence": 1.368011474609375,
+          "run": 0,
+          "residual": 1288,
+          "prediction": 583262,
+          "reference": 167.68971221674076
+        }
+      },
+      {
+        "at": 1520,
+        "mixed": {
+          "z": 0.3181304931640625,
+          "fence": 1.087249755859375,
+          "run": 0,
+          "residual": 1179,
+          "prediction": 395737,
+          "reference": 159.1910408911255
+        },
+        "control": {
+          "z": 0.3398284912109375,
+          "fence": 1.368011474609375,
+          "run": 0,
+          "residual": 1255,
+          "prediction": 393283,
+          "reference": 160.26995455584722
+        }
+      },
+      {
+        "at": 1540,
+        "mixed": {
+          "z": 1.6321868896484375,
+          "fence": 1.101715087890625,
+          "run": 1,
+          "residual": 3661,
+          "prediction": 33574,
+          "reference": 155.5257146476642
+        },
+        "control": {
+          "z": 0.0687103271484375,
+          "fence": 1.475860595703125,
+          "run": 0,
+          "residual": 154,
+          "prediction": 33444,
+          "reference": 154.45763982399833
+        }
+      },
+      {
+        "at": 1560,
+        "mixed": {
+          "z": 0.1103973388671875,
+          "fence": 1.2713851928710938,
+          "run": 2,
+          "residual": 589,
+          "prediction": 74617,
+          "reference": 184.1036110002553
+        },
+        "control": {
+          "z": 0.046661376953125,
+          "fence": 1.4874420166015625,
+          "run": 0,
+          "residual": 249,
+          "prediction": 74567,
+          "reference": 184.2008980253173
+        }
+      },
+      {
+        "at": 1580,
+        "mixed": {
+          "z": 0.0888824462890625,
+          "fence": 1.2713851928710938,
+          "run": 3,
+          "residual": 700,
+          "prediction": 70218,
+          "reference": 183.6344251041545
+        },
+        "control": {
+          "z": 0.016754150390625,
+          "fence": 1.4874420166015625,
+          "run": 0,
+          "residual": 132,
+          "prediction": 69608,
+          "reference": 184.68644035229008
+        }
+      },
+      {
+        "at": 1600,
+        "mixed": {
+          "z": 0.05029296875,
+          "fence": 1.3717498779296875,
+          "run": 4,
+          "residual": 320,
+          "prediction": 51214,
+          "reference": 177.4485019191014
+        },
+        "control": {
+          "z": 0.025146484375,
+          "fence": 1.321929931640625,
+          "run": 0,
+          "residual": 160,
+          "prediction": 51245,
+          "reference": 176.26538939905362
+        }
+      },
+      {
+        "at": 1620,
+        "mixed": {
+          "z": 0.083465576171875,
+          "fence": 1.284088134765625,
+          "run": 5,
+          "residual": 201,
+          "prediction": 75629,
+          "reference": 136.96752960708122
+        },
+        "control": {
+          "z": 0.0855712890625,
+          "fence": 1.4523162841796875,
+          "run": 0,
+          "residual": 206,
+          "prediction": 75148,
+          "reference": 137.25992678127145
+        }
+      }
+    ]
+  },
+  {
+    "path": ".private/badge-fit/9/mixed.pcm",
+    "owner": 2,
+    "onset": 5129.041666666667,
+    "mute": null,
+    "lagSamples": 2,
+    "first": 5240,
+    "opportunities": [
+      5240
+    ],
+    "result": {
+      "at": 6140,
+      "delay": 1010.958333333333,
+      "status": "late"
+    },
+    "mixed": [
+      0.168,
+      0.381,
+      1
+    ],
+    "control": [
+      0.162,
+      0.135,
+      1
+    ],
+    "points": [
+      {
+        "at": 4840,
+        "mixed": {
+          "z": 0.1907958984375,
+          "fence": 1,
+          "run": 0,
+          "residual": 2346,
+          "prediction": 2301499,
+          "reference": 187.91035650898365
+        },
+        "control": {
+          "z": 0.1616668701171875,
+          "fence": 1,
+          "run": 0,
+          "residual": 1991,
+          "prediction": 2307800,
+          "reference": 188.93717540494777
+        }
+      },
+      {
+        "at": 4860,
+        "mixed": {
+          "z": 0.228057861328125,
+          "fence": 1,
+          "run": 0,
+          "residual": 3930,
+          "prediction": 3825679,
+          "reference": 212.60396966347233
+        },
+        "control": {
+          "z": 0.2037200927734375,
+          "fence": 1,
+          "run": 0,
+          "residual": 3515,
+          "prediction": 3824825,
+          "reference": 211.526323224006
+        }
+      },
+      {
+        "at": 4880,
+        "mixed": {
+          "z": 0.2155609130859375,
+          "fence": 1,
+          "run": 0,
+          "residual": 4979,
+          "prediction": 4887601,
+          "reference": 231.70325400534767
+        },
+        "control": {
+          "z": 0.19207763671875,
+          "fence": 1,
+          "run": 0,
+          "residual": 4438,
+          "prediction": 4889074,
+          "reference": 231.88195631973323
+        }
+      },
+      {
+        "at": 4900,
+        "mixed": {
+          "z": 0.22723388671875,
+          "fence": 1,
+          "run": 0,
+          "residual": 4433,
+          "prediction": 4044659,
+          "reference": 249.21233416506496
+        },
+        "control": {
+          "z": 0.219024658203125,
+          "fence": 1,
+          "run": 0,
+          "residual": 4259,
+          "prediction": 4033033,
+          "reference": 248.96306201924816
+        }
+      },
+      {
+        "at": 4920,
+        "mixed": {
+          "z": 0.2899932861328125,
+          "fence": 1,
+          "run": 0,
+          "residual": 2519,
+          "prediction": 1384080,
+          "reference": 164.893551521378
+        },
+        "control": {
+          "z": 0.27691650390625,
+          "fence": 1,
+          "run": 0,
+          "residual": 2399,
+          "prediction": 1377637,
+          "reference": 165.06638815943117
+        }
+      },
+      {
+        "at": 4940,
+        "mixed": {
+          "z": 0.16802978515625,
+          "fence": 1,
+          "run": 0,
+          "residual": 266,
+          "prediction": 40851,
+          "reference": 82.91883581752299
+        },
+        "control": {
+          "z": 0.145751953125,
+          "fence": 1,
+          "run": 0,
+          "residual": 230,
+          "prediction": 40317,
+          "reference": 82.41110109283417
+        }
+      },
+      {
+        "at": 4960,
+        "mixed": {
+          "z": 0.0300445556640625,
+          "fence": 1,
+          "run": 0,
+          "residual": 39,
+          "prediction": 4451,
+          "reference": 44.780064388817785
+        },
+        "control": {
+          "z": 0.038543701171875,
+          "fence": 1,
+          "run": 0,
+          "residual": 50,
+          "prediction": 4297,
+          "reference": 44.80032086938664
+        }
+      },
+      {
+        "at": 4980,
+        "mixed": {
+          "z": 0.0202178955078125,
+          "fence": 1,
+          "run": 0,
+          "residual": 27,
+          "prediction": 7128,
+          "reference": 71.2055855721071
+        },
+        "control": {
+          "z": 0.0464324951171875,
+          "fence": 1,
+          "run": 0,
+          "residual": 62,
+          "prediction": 6931,
+          "reference": 71.10192214935778
+        }
+      },
+      {
+        "at": 5000,
+        "mixed": {
+          "z": 0.085601806640625,
+          "fence": 1,
+          "run": 0,
+          "residual": 225,
+          "prediction": 102670,
+          "reference": 128.6370702143567
+        },
+        "control": {
+          "z": 0.1046600341796875,
+          "fence": 1,
+          "run": 0,
+          "residual": 276,
+          "prediction": 104303,
+          "reference": 128.60116802217104
+        }
+      },
+      {
+        "at": 5020,
+        "mixed": {
+          "z": 0.1121978759765625,
+          "fence": 1,
+          "run": 0,
+          "residual": 493,
+          "prediction": 583095,
+          "reference": 161.88501577766033
+        },
+        "control": {
+          "z": 0.125274658203125,
+          "fence": 1,
+          "run": 0,
+          "residual": 551,
+          "prediction": 583939,
+          "reference": 162.87800905381098
+        }
+      },
+      {
+        "at": 5040,
+        "mixed": {
+          "z": 0.1705169677734375,
+          "fence": 1,
+          "run": 0,
+          "residual": 368,
+          "prediction": 128084,
+          "reference": 152.02377829361652
+        },
+        "control": {
+          "z": 0.2165374755859375,
+          "fence": 1,
+          "run": 0,
+          "residual": 466,
+          "prediction": 127008,
+          "reference": 151.80788297494084
+        }
+      },
+      {
+        "at": 5060,
+        "mixed": {
+          "z": 0.12152099609375,
+          "fence": 1,
+          "run": 0,
+          "residual": 114,
+          "prediction": 22220,
+          "reference": 86.4716114301875
+        },
+        "control": {
+          "z": 0.13140869140625,
+          "fence": 1,
+          "run": 0,
+          "residual": 123,
+          "prediction": 21985,
+          "reference": 85.20827424610827
+        }
+      },
+      {
+        "at": 5080,
+        "mixed": {
+          "z": 0.0496673583984375,
+          "fence": 1,
+          "run": 0,
+          "residual": 39,
+          "prediction": 4982,
+          "reference": 48.43933061056893
+        },
+        "control": {
+          "z": 0.0765228271484375,
+          "fence": 1,
+          "run": 0,
+          "residual": 60,
+          "prediction": 4810,
+          "reference": 48.36781815766898
+        }
+      },
+      {
+        "at": 5100,
+        "mixed": {
+          "z": 0.126495361328125,
+          "fence": 1,
+          "run": 0,
+          "residual": 21,
+          "prediction": 7090,
+          "reference": 22.852653018851004
+        },
+        "control": {
+          "z": 0.17962646484375,
+          "fence": 1,
+          "run": 0,
+          "residual": 30,
+          "prediction": 7253,
+          "reference": 22.793959360614235
+        }
+      },
+      {
+        "at": 5120,
+        "mixed": {
+          "z": 0.272857666015625,
+          "fence": 1,
+          "run": 0,
+          "residual": 182,
+          "prediction": 190246,
+          "reference": 38.44476557348217
+        },
+        "control": {
+          "z": 0.1907501220703125,
+          "fence": 1,
+          "run": 0,
+          "residual": 128,
+          "prediction": 191937,
+          "reference": 38.343757640586034
+        }
+      },
+      {
+        "at": 5140,
+        "mixed": {
+          "z": 0.358428955078125,
+          "fence": 1,
+          "run": 0,
+          "residual": 138,
+          "prediction": 69341,
+          "reference": 25.48165189569415
+        },
+        "control": {
+          "z": 0.1773681640625,
+          "fence": 1,
+          "run": 0,
+          "residual": 69,
+          "prediction": 70050,
+          "reference": 25.570531541861488
+        }
+      },
+      {
+        "at": 5160,
+        "mixed": {
+          "z": 0.298065185546875,
+          "fence": 1,
+          "run": 0,
+          "residual": 510,
+          "prediction": 40550,
+          "reference": 121.75501358602583
+        },
+        "control": {
+          "z": 0.099761962890625,
+          "fence": 1,
+          "run": 0,
+          "residual": 171,
+          "prediction": 40623,
+          "reference": 121.83580138859021
+        }
+      },
+      {
+        "at": 5180,
+        "mixed": {
+          "z": 0.438751220703125,
+          "fence": 1,
+          "run": 1,
+          "residual": 1304,
+          "prediction": 89594,
+          "reference": 181.5583010128335
+        },
+        "control": {
+          "z": 0.262603759765625,
+          "fence": 1,
+          "run": 0,
+          "residual": 781,
+          "prediction": 89355,
+          "reference": 181.65205407591733
+        }
+      },
+      {
+        "at": 5200,
+        "mixed": {
+          "z": 0.38067626953125,
+          "fence": 1,
+          "run": 2,
+          "residual": 670,
+          "prediction": 49195,
+          "reference": 116.76598748494072
+        },
+        "control": {
+          "z": 0.13519287109375,
+          "fence": 1,
+          "run": 0,
+          "residual": 237,
+          "prediction": 48545,
+          "reference": 116.47838676481287
+        }
+      },
+      {
+        "at": 5220,
+        "mixed": {
+          "z": 0.2904052734375,
+          "fence": 1,
+          "run": 3,
+          "residual": 221,
+          "prediction": 1489,
+          "reference": 44.63801164179844
+        },
+        "control": {
+          "z": 0.0643768310546875,
+          "fence": 1,
+          "run": 0,
+          "residual": 49,
+          "prediction": 1434,
+          "reference": 44.43759669469086
+        }
+      },
+      {
+        "at": 5240,
+        "mixed": {
+          "z": 4.956512451171875,
+          "fence": 1,
+          "run": 4,
+          "residual": 228,
+          "prediction": 501,
+          "reference": 19.36276495407272
+        },
+        "control": {
+          "z": 1.227264404296875,
+          "fence": 1,
+          "run": 0,
+          "residual": 54,
+          "prediction": 467,
+          "reference": 19.285843253537035
+        }
+      }
+    ]
+  },
+  {
+    "path": ".private/badge-fit/14/mixed.pcm",
+    "owner": 2,
+    "onset": 5118.416666666667,
+    "mute": null,
+    "lagSamples": 0,
+    "first": 5200,
+    "opportunities": [
+      5200,
+      5220,
+      5240,
+      5260,
+      5280,
+      5300,
+      5320,
+      5340,
+      5360,
+      5380,
+      5400
+    ],
+    "result": {
+      "at": 5200,
+      "delay": 81.58333333333303,
+      "status": "pass"
+    },
+    "mixed": [
+      0.141,
+      5.367,
+      1
+    ],
+    "control": [
+      0.135,
+      0.605,
+      1
+    ],
+    "points": [
+      {
+        "at": 4820,
+        "mixed": {
+          "z": 0.0861663818359375,
+          "fence": 1,
+          "run": 0,
+          "residual": 38,
+          "prediction": 4153,
+          "reference": 82.01063193269516
+        },
+        "control": {
+          "z": 0.099761962890625,
+          "fence": 1,
+          "run": 0,
+          "residual": 44,
+          "prediction": 4112,
+          "reference": 81.85631466172906
+        }
+      },
+      {
+        "at": 4840,
+        "mixed": {
+          "z": 0.1541748046875,
+          "fence": 1,
+          "run": 0,
+          "residual": 70,
+          "prediction": 7251,
+          "reference": 71.40102415231871
+        },
+        "control": {
+          "z": 0.1501007080078125,
+          "fence": 1,
+          "run": 0,
+          "residual": 68,
+          "prediction": 7142,
+          "reference": 71.35058689317138
+        }
+      },
+      {
+        "at": 4860,
+        "mixed": {
+          "z": 0.11505126953125,
+          "fence": 1,
+          "run": 0,
+          "residual": 110,
+          "prediction": 22836,
+          "reference": 107.54747013915917
+        },
+        "control": {
+          "z": 0.099151611328125,
+          "fence": 1,
+          "run": 0,
+          "residual": 95,
+          "prediction": 23313,
+          "reference": 107.45109352631084
+        }
+      },
+      {
+        "at": 4880,
+        "mixed": {
+          "z": 0.04193115234375,
+          "fence": 1,
+          "run": 0,
+          "residual": 38,
+          "prediction": 11115,
+          "reference": 140.47949138575353
+        },
+        "control": {
+          "z": 0.1068267822265625,
+          "fence": 1,
+          "run": 0,
+          "residual": 97,
+          "prediction": 11320,
+          "reference": 140.570926640848
+        }
+      },
+      {
+        "at": 4900,
+        "mixed": {
+          "z": 0.1008453369140625,
+          "fence": 1,
+          "run": 0,
+          "residual": 177,
+          "prediction": 48459,
+          "reference": 193.22519784783074
+        },
+        "control": {
+          "z": 0.078582763671875,
+          "fence": 1,
+          "run": 0,
+          "residual": 138,
+          "prediction": 48459,
+          "reference": 193.20250063081482
+        }
+      },
+      {
+        "at": 4920,
+        "mixed": {
+          "z": 0.1161956787109375,
+          "fence": 1,
+          "run": 0,
+          "residual": 299,
+          "prediction": 73096,
+          "reference": 209.95058942522644
+        },
+        "control": {
+          "z": 0.090087890625,
+          "fence": 1,
+          "run": 0,
+          "residual": 232,
+          "prediction": 73370,
+          "reference": 209.86299598388786
+        }
+      },
+      {
+        "at": 4940,
+        "mixed": {
+          "z": 0.1094818115234375,
+          "fence": 1,
+          "run": 0,
+          "residual": 434,
+          "prediction": 154166,
+          "reference": 233.7849216338242
+        },
+        "control": {
+          "z": 0.109527587890625,
+          "fence": 1,
+          "run": 0,
+          "residual": 434,
+          "prediction": 154207,
+          "reference": 233.82961211104123
+        }
+      },
+      {
+        "at": 4960,
+        "mixed": {
+          "z": 0.1601409912109375,
+          "fence": 1,
+          "run": 0,
+          "residual": 659,
+          "prediction": 216709,
+          "reference": 256.5008487640278
+        },
+        "control": {
+          "z": 0.1349334716796875,
+          "fence": 1,
+          "run": 0,
+          "residual": 555,
+          "prediction": 216086,
+          "reference": 256.4788774603736
+        }
+      },
+      {
+        "at": 4980,
+        "mixed": {
+          "z": 0.271942138671875,
+          "fence": 1,
+          "run": 0,
+          "residual": 536,
+          "prediction": 161403,
+          "reference": 248.1303756764442
+        },
+        "control": {
+          "z": 0.2260589599609375,
+          "fence": 1,
+          "run": 0,
+          "residual": 444,
+          "prediction": 160637,
+          "reference": 248.16283716543862
+        }
+      },
+      {
+        "at": 5000,
+        "mixed": {
+          "z": 0.281829833984375,
+          "fence": 1,
+          "run": 0,
+          "residual": 374,
+          "prediction": 129388,
+          "reference": 241.40425120531742
+        },
+        "control": {
+          "z": 0.287750244140625,
+          "fence": 1,
+          "run": 0,
+          "residual": 383,
+          "prediction": 130243,
+          "reference": 241.38901003704925
+        }
+      },
+      {
+        "at": 5020,
+        "mixed": {
+          "z": 0.2282257080078125,
+          "fence": 1,
+          "run": 0,
+          "residual": 359,
+          "prediction": 154566,
+          "reference": 244.10063669178197
+        },
+        "control": {
+          "z": 0.2704010009765625,
+          "fence": 1,
+          "run": 0,
+          "residual": 424,
+          "prediction": 154163,
+          "reference": 244.02526337792705
+        }
+      },
+      {
+        "at": 5040,
+        "mixed": {
+          "z": 0.285247802734375,
+          "fence": 1,
+          "run": 0,
+          "residual": 445,
+          "prediction": 145828,
+          "reference": 242.03632647462928
+        },
+        "control": {
+          "z": 0.2427825927734375,
+          "fence": 1,
+          "run": 0,
+          "residual": 379,
+          "prediction": 145491,
+          "reference": 242.00750246634917
+        }
+      },
+      {
+        "at": 5060,
+        "mixed": {
+          "z": 0.3775634765625,
+          "fence": 1,
+          "run": 0,
+          "residual": 478,
+          "prediction": 108935,
+          "reference": 231.64996042880446
+        },
+        "control": {
+          "z": 0.438323974609375,
+          "fence": 1,
+          "run": 0,
+          "residual": 558,
+          "prediction": 110055,
+          "reference": 231.5972842745211
+        }
+      },
+      {
+        "at": 5080,
+        "mixed": {
+          "z": 0.1411895751953125,
+          "fence": 1,
+          "run": 0,
+          "residual": 85,
+          "prediction": 22256,
+          "reference": 118.88931301845427
+        },
+        "control": {
+          "z": 0.1613922119140625,
+          "fence": 1,
+          "run": 0,
+          "residual": 97,
+          "prediction": 22037,
+          "reference": 119.05749661403098
+        }
+      },
+      {
+        "at": 5100,
+        "mixed": {
+          "z": 0.0399627685546875,
+          "fence": 1,
+          "run": 0,
+          "residual": 57,
+          "prediction": 10491,
+          "reference": 157.85584800697123
+        },
+        "control": {
+          "z": 0.0659637451171875,
+          "fence": 1,
+          "run": 0,
+          "residual": 94,
+          "prediction": 10000,
+          "reference": 157.74835577590025
+        }
+      },
+      {
+        "at": 5120,
+        "mixed": {
+          "z": 0.03662109375,
+          "fence": 1,
+          "run": 0,
+          "residual": 30,
+          "prediction": 4519,
+          "reference": 115.52600717298826
+        },
+        "control": {
+          "z": 0.0415496826171875,
+          "fence": 1,
+          "run": 0,
+          "residual": 34,
+          "prediction": 4356,
+          "reference": 115.53913478413565
+        }
+      },
+      {
+        "at": 5140,
+        "mixed": {
+          "z": 4.3250885009765625,
+          "fence": 1,
+          "run": 0,
+          "residual": 2275,
+          "prediction": 26129,
+          "reference": 51.183391674774086
+        },
+        "control": {
+          "z": 0.10284423828125,
+          "fence": 1,
+          "run": 0,
+          "residual": 54,
+          "prediction": 25678,
+          "reference": 51.27552210038106
+        }
+      },
+      {
+        "at": 5160,
+        "mixed": {
+          "z": 5.2128753662109375,
+          "fence": 1,
+          "run": 1,
+          "residual": 2914,
+          "prediction": 206325,
+          "reference": 55.15359235806857
+        },
+        "control": {
+          "z": 0.32257080078125,
+          "fence": 1,
+          "run": 0,
+          "residual": 180,
+          "prediction": 204975,
+          "reference": 55.15903144544872
+        }
+      },
+      {
+        "at": 5180,
+        "mixed": {
+          "z": 17.307281494140625,
+          "fence": 1,
+          "run": 2,
+          "residual": 6646,
+          "prediction": 188642,
+          "reference": 47.812873092226255
+        },
+        "control": {
+          "z": 0.9294891357421875,
+          "fence": 1,
+          "run": 0,
+          "residual": 356,
+          "prediction": 188064,
+          "reference": 47.81468132279039
+        }
+      },
+      {
+        "at": 5200,
+        "mixed": {
+          "z": 5.36688232421875,
+          "fence": 1,
+          "run": 3,
+          "residual": 1653,
+          "prediction": 64571,
+          "reference": 47.14671250469114
+        },
+        "control": {
+          "z": 0.60516357421875,
+          "fence": 1,
+          "run": 0,
+          "residual": 187,
+          "prediction": 64313,
+          "reference": 47.18862857370054
+        }
+      },
+      {
+        "at": 5220,
+        "mixed": {
+          "z": 2.3070526123046875,
+          "fence": 1,
+          "run": 4,
+          "residual": 1405,
+          "prediction": 38231,
+          "reference": 101.87539365977112
+        },
+        "control": {
+          "z": 0.1829986572265625,
+          "fence": 1,
+          "run": 0,
+          "residual": 112,
+          "prediction": 38945,
+          "reference": 101.93897275657955
+        }
+      },
+      {
+        "at": 5240,
+        "mixed": {
+          "z": 0.6817626953125,
+          "fence": 1,
+          "run": 5,
+          "residual": 1986,
+          "prediction": 320355,
+          "reference": 177.1940673386104
+        },
+        "control": {
+          "z": 0.3492889404296875,
+          "fence": 1,
+          "run": 0,
+          "residual": 1021,
+          "prediction": 322175,
+          "reference": 177.27212485328877
+        }
+      },
+      {
+        "at": 5260,
+        "mixed": {
+          "z": 0.767486572265625,
+          "fence": 10.638427734375,
+          "run": 6,
+          "residual": 1809,
+          "prediction": 407778,
+          "reference": 156.42700640660914
+        },
+        "control": {
+          "z": 0.3534393310546875,
+          "fence": 1,
+          "run": 0,
+          "residual": 832,
+          "prediction": 408037,
+          "reference": 156.39268152101405
+        }
+      },
+      {
+        "at": 5280,
+        "mixed": {
+          "z": 0.8712158203125,
+          "fence": 10.600936889648438,
+          "run": 7,
+          "residual": 1299,
+          "prediction": 18216,
+          "reference": 127.93507467982865
+        },
+        "control": {
+          "z": 0.0562896728515625,
+          "fence": 1,
+          "run": 0,
+          "residual": 84,
+          "prediction": 18460,
+          "reference": 127.96106178573751
+        }
+      },
+      {
+        "at": 5300,
+        "mixed": {
+          "z": 2.121185302734375,
+          "fence": 10.572509765625,
+          "run": 8,
+          "residual": 3063,
+          "prediction": 14240,
+          "reference": 110.27542223904655
+        },
+        "control": {
+          "z": 0.0429229736328125,
+          "fence": 1,
+          "run": 0,
+          "residual": 62,
+          "prediction": 14469,
+          "reference": 110.24891344891643
+        }
+      },
+      {
+        "at": 5320,
+        "mixed": {
+          "z": 5.951080322265625,
+          "fence": 10.470382690429688,
+          "run": 9,
+          "residual": 4624,
+          "prediction": 91843,
+          "reference": 89.39724082244746
+        },
+        "control": {
+          "z": 0.143585205078125,
+          "fence": 1,
+          "run": 0,
+          "residual": 111,
+          "prediction": 91266,
+          "reference": 89.27808848386783
+        }
+      },
+      {
+        "at": 5340,
+        "mixed": {
+          "z": 8.557876586914062,
+          "fence": 10.470382690429688,
+          "run": 10,
+          "residual": 5323,
+          "prediction": 32583,
+          "reference": 76.24039556997764
+        },
+        "control": {
+          "z": 0.125396728515625,
+          "fence": 1,
+          "run": 0,
+          "residual": 78,
+          "prediction": 32473,
+          "reference": 76.19425557962577
+        }
+      },
+      {
+        "at": 5360,
+        "mixed": {
+          "z": 21.327484130859375,
+          "fence": 10.470382690429688,
+          "run": 11,
+          "residual": 12178,
+          "prediction": 22660,
+          "reference": 67.99777876274096
+        },
+        "control": {
+          "z": 0.1132354736328125,
+          "fence": 1,
+          "run": 0,
+          "residual": 65,
+          "prediction": 22849,
+          "reference": 68.03213088925948
+        }
+      },
+      {
+        "at": 5380,
+        "mixed": {
+          "z": 3.438323974609375,
+          "fence": 12.604316711425781,
+          "run": 12,
+          "residual": 3122,
+          "prediction": 63251,
+          "reference": 97.65244492586962
+        },
+        "control": {
+          "z": 0.073944091796875,
+          "fence": 1,
+          "run": 0,
+          "residual": 67,
+          "prediction": 62930,
+          "reference": 97.58209150932016
+        }
+      },
+      {
+        "at": 5400,
+        "mixed": {
+          "z": 43.86363220214844,
+          "fence": 12.850860595703125,
+          "run": 13,
+          "residual": 11580,
+          "prediction": 18008,
+          "reference": 45.94985944846113
+        },
+        "control": {
+          "z": 0.27923583984375,
+          "fence": 1,
+          "run": 0,
+          "residual": 74,
+          "prediction": 18149,
+          "reference": 45.966291997506175
+        }
+      }
+    ]
+  },
+  {
+    "path": ".private/badge-fit/22/mixed.pcm",
+    "owner": 2,
+    "onset": 5116.083333333333,
+    "mute": null,
+    "lagSamples": 1,
+    "first": 5200,
+    "opportunities": [
+      5200
+    ],
+    "result": {
+      "at": 6480,
+      "delay": 1363.916666666667,
+      "status": "late"
+    },
+    "mixed": [
+      0.231,
+      0.395,
+      1.103
+    ],
+    "control": [
+      0.199,
+      0.287,
+      1.046
+    ],
+    "points": [
+      {
+        "at": 4820,
+        "mixed": {
+          "z": 0.0774993896484375,
+          "fence": 1.1664276123046875,
+          "run": 0,
+          "residual": 31,
+          "prediction": 4042,
+          "reference": 20.189931484116862
+        },
+        "control": {
+          "z": 0.14178466796875,
+          "fence": 1.6928482055664062,
+          "run": 0,
+          "residual": 57,
+          "prediction": 4191,
+          "reference": 20.26367850778004
+        }
+      },
+      {
+        "at": 4840,
+        "mixed": {
+          "z": 0.3398590087890625,
+          "fence": 1.1664276123046875,
+          "run": 0,
+          "residual": 52,
+          "prediction": 2160,
+          "reference": 10.286824096872659
+        },
+        "control": {
+          "z": 0.19866943359375,
+          "fence": 1.6928482055664062,
+          "run": 0,
+          "residual": 30,
+          "prediction": 1891,
+          "reference": 10.203961648954456
+        }
+      },
+      {
+        "at": 4860,
+        "mixed": {
+          "z": 0.2312774658203125,
+          "fence": 1.177001953125,
+          "run": 0,
+          "residual": 34,
+          "prediction": 1643,
+          "reference": 8.514203818717677
+        },
+        "control": {
+          "z": 0.353729248046875,
+          "fence": 1.7209548950195312,
+          "run": 0,
+          "residual": 52,
+          "prediction": 1639,
+          "reference": 8.395187113261185
+        }
+      },
+      {
+        "at": 4880,
+        "mixed": {
+          "z": 0.432830810546875,
+          "fence": 1.1883316040039062,
+          "run": 0,
+          "residual": 29,
+          "prediction": 2643,
+          "reference": 6.558550398779698
+        },
+        "control": {
+          "z": 0.7536163330078125,
+          "fence": 1.09442138671875,
+          "run": 0,
+          "residual": 52,
+          "prediction": 2872,
+          "reference": 6.49519052838329
+        }
+      },
+      {
+        "at": 4900,
+        "mixed": {
+          "z": 0.2328643798828125,
+          "fence": 1,
+          "run": 0,
+          "residual": 34,
+          "prediction": 1473,
+          "reference": 7.015310636980613
+        },
+        "control": {
+          "z": 0.296539306640625,
+          "fence": 1,
+          "run": 0,
+          "residual": 43,
+          "prediction": 1485,
+          "reference": 6.945622122363602
+        }
+      },
+      {
+        "at": 4920,
+        "mixed": {
+          "z": 0.263153076171875,
+          "fence": 1,
+          "run": 0,
+          "residual": 40,
+          "prediction": 2260,
+          "reference": 9.208804663653874
+        },
+        "control": {
+          "z": 0.29998779296875,
+          "fence": 1,
+          "run": 0,
+          "residual": 45,
+          "prediction": 2095,
+          "reference": 9.239633831128447
+        }
+      },
+      {
+        "at": 4940,
+        "mixed": {
+          "z": 0.6712493896484375,
+          "fence": 1,
+          "run": 0,
+          "residual": 439,
+          "prediction": 146857,
+          "reference": 25.820776518145227
+        },
+        "control": {
+          "z": 0.6488494873046875,
+          "fence": 1,
+          "run": 0,
+          "residual": 425,
+          "prediction": 147446,
+          "reference": 25.823438965405053
+        }
+      },
+      {
+        "at": 4960,
+        "mixed": {
+          "z": 0.1056976318359375,
+          "fence": 1,
+          "run": 0,
+          "residual": 89,
+          "prediction": 12757,
+          "reference": 18.868735163403684
+        },
+        "control": {
+          "z": 0.0785675048828125,
+          "fence": 1,
+          "run": 0,
+          "residual": 66,
+          "prediction": 12516,
+          "reference": 18.82224968842283
+        }
+      },
+      {
+        "at": 4980,
+        "mixed": {
+          "z": 0.0333251953125,
+          "fence": 1,
+          "run": 0,
+          "residual": 68,
+          "prediction": 15664,
+          "reference": 25.013996082193664
+        },
+        "control": {
+          "z": 0.0333404541015625,
+          "fence": 1,
+          "run": 0,
+          "residual": 68,
+          "prediction": 15682,
+          "reference": 25.038720015208444
+        }
+      },
+      {
+        "at": 5000,
+        "mixed": {
+          "z": 0.0227508544921875,
+          "fence": 1,
+          "run": 0,
+          "residual": 110,
+          "prediction": 10471,
+          "reference": 48.38747685782621
+        },
+        "control": {
+          "z": 0.027313232421875,
+          "fence": 1,
+          "run": 0,
+          "residual": 132,
+          "prediction": 10716,
+          "reference": 48.40110191583108
+        }
+      },
+      {
+        "at": 5020,
+        "mixed": {
+          "z": 0.01300048828125,
+          "fence": 1,
+          "run": 0,
+          "residual": 275,
+          "prediction": 14334,
+          "reference": 70.11977847464533
+        },
+        "control": {
+          "z": 0.0149383544921875,
+          "fence": 1,
+          "run": 0,
+          "residual": 316,
+          "prediction": 14360,
+          "reference": 70.11489083402088
+        }
+      },
+      {
+        "at": 5040,
+        "mixed": {
+          "z": 0.072662353515625,
+          "fence": 1,
+          "run": 0,
+          "residual": 545,
+          "prediction": 238575,
+          "reference": 145.5315544249196
+        },
+        "control": {
+          "z": 0.0679779052734375,
+          "fence": 1,
+          "run": 0,
+          "residual": 510,
+          "prediction": 238579,
+          "reference": 145.739600829699
+        }
+      },
+      {
+        "at": 5060,
+        "mixed": {
+          "z": 0.0588836669921875,
+          "fence": 1,
+          "run": 0,
+          "residual": 599,
+          "prediction": 166764,
+          "reference": 141.2477138458059
+        },
+        "control": {
+          "z": 0.0489044189453125,
+          "fence": 1,
+          "run": 0,
+          "residual": 498,
+          "prediction": 168472,
+          "reference": 141.44851095009804
+        }
+      },
+      {
+        "at": 5080,
+        "mixed": {
+          "z": 0.517669677734375,
+          "fence": 1,
+          "run": 0,
+          "residual": 3630,
+          "prediction": 424103,
+          "reference": 226.3890318677122
+        },
+        "control": {
+          "z": 0.508514404296875,
+          "fence": 1,
+          "run": 0,
+          "residual": 3578,
+          "prediction": 428204,
+          "reference": 226.80691586310442
+        }
+      },
+      {
+        "at": 5100,
+        "mixed": {
+          "z": 0.4764404296875,
+          "fence": 1,
+          "run": 0,
+          "residual": 3449,
+          "prediction": 452667,
+          "reference": 216.4315374816403
+        },
+        "control": {
+          "z": 0.447601318359375,
+          "fence": 1,
+          "run": 0,
+          "residual": 3238,
+          "prediction": 452518,
+          "reference": 215.68824917768083
+        }
+      },
+      {
+        "at": 5120,
+        "mixed": {
+          "z": 0.3099822998046875,
+          "fence": 1,
+          "run": 0,
+          "residual": 2572,
+          "prediction": 431571,
+          "reference": 231.82782314323993
+        },
+        "control": {
+          "z": 0.309356689453125,
+          "fence": 1,
+          "run": 0,
+          "residual": 2569,
+          "prediction": 432039,
+          "reference": 231.8680883965421
+        }
+      },
+      {
+        "at": 5140,
+        "mixed": {
+          "z": 0.522186279296875,
+          "fence": 1,
+          "run": 0,
+          "residual": 4506,
+          "prediction": 556543,
+          "reference": 227.77275773600905
+        },
+        "control": {
+          "z": 0.3024444580078125,
+          "fence": 1,
+          "run": 0,
+          "residual": 2612,
+          "prediction": 556844,
+          "reference": 228.03022460483902
+        }
+      },
+      {
+        "at": 5160,
+        "mixed": {
+          "z": 0.870361328125,
+          "fence": 1,
+          "run": 1,
+          "residual": 8574,
+          "prediction": 587140,
+          "reference": 219.7696663554823
+        },
+        "control": {
+          "z": 0.2130279541015625,
+          "fence": 1.0456466674804688,
+          "run": 0,
+          "residual": 2096,
+          "prediction": 585760,
+          "reference": 219.7606794902127
+        }
+      },
+      {
+        "at": 5180,
+        "mixed": {
+          "z": 0.3665771484375,
+          "fence": 1,
+          "run": 2,
+          "residual": 3980,
+          "prediction": 522786,
+          "reference": 225.2505780606715
+        },
+        "control": {
+          "z": 0.2871856689453125,
+          "fence": 1.0456466674804688,
+          "run": 0,
+          "residual": 3116,
+          "prediction": 521604,
+          "reference": 225.59647788326248
+        }
+      },
+      {
+        "at": 5200,
+        "mixed": {
+          "z": 0.394622802734375,
+          "fence": 1.1027755737304688,
+          "run": 3,
+          "residual": 3616,
+          "prediction": 524018,
+          "reference": 206.7155856081813
+        },
+        "control": {
+          "z": 0.3524627685546875,
+          "fence": 1.0456466674804688,
+          "run": 0,
+          "residual": 3229,
+          "prediction": 523626,
+          "reference": 206.7942012404281
+        }
+      }
+    ]
+  },
+  {
+    "path": ".private/duplex-frozen/14/mixed.pcm",
+    "owner": 1,
+    "onset": 1557.2916666666667,
+    "mute": 1690,
+    "lagSamples": 6,
+    "first": 1640,
+    "opportunities": [
+      1640,
+      1660,
+      1680
+    ],
+    "result": {
+      "at": 1640,
+      "delay": 82.70833333333326,
+      "status": "pass"
+    },
+    "mixed": [
+      0.25,
+      7.319,
+      1
+    ],
+    "control": [
+      0.213,
+      0.535,
+      1
+    ],
+    "points": [
+      {
+        "at": 1260,
+        "mixed": {
+          "z": 0.2818603515625,
+          "fence": 1.3596115112304688,
+          "run": 0,
+          "residual": 157,
+          "prediction": 25636,
+          "reference": 89.57022384699057
+        },
+        "control": {
+          "z": 0.2992706298828125,
+          "fence": 1.4420318603515625,
+          "run": 0,
+          "residual": 167,
+          "prediction": 26029,
+          "reference": 89.73109132290769
+        }
+      },
+      {
+        "at": 1280,
+        "mixed": {
+          "z": 0.64508056640625,
+          "fence": 1.3596115112304688,
+          "run": 0,
+          "residual": 887,
+          "prediction": 108463,
+          "reference": 122.59221019298086
+        },
+        "control": {
+          "z": 0.5791778564453125,
+          "fence": 1.4982452392578125,
+          "run": 0,
+          "residual": 779,
+          "prediction": 102491,
+          "reference": 124.72731924749553
+        }
+      },
+      {
+        "at": 1300,
+        "mixed": {
+          "z": 0.07696533203125,
+          "fence": 1.4776458740234375,
+          "run": 0,
+          "residual": 129,
+          "prediction": 32799,
+          "reference": 174.17496591071864
+        },
+        "control": {
+          "z": 0.09320068359375,
+          "fence": 1.5044021606445312,
+          "run": 0,
+          "residual": 158,
+          "prediction": 35120,
+          "reference": 173.48970910883062
+        }
+      },
+      {
+        "at": 1320,
+        "mixed": {
+          "z": 0.1053314208984375,
+          "fence": 1.4776458740234375,
+          "run": 0,
+          "residual": 268,
+          "prediction": 69082,
+          "reference": 204.07607343831367
+        },
+        "control": {
+          "z": 0.1143341064453125,
+          "fence": 1.5044021606445312,
+          "run": 0,
+          "residual": 291,
+          "prediction": 68952,
+          "reference": 208.05180644893875
+        }
+      },
+      {
+        "at": 1340,
+        "mixed": {
+          "z": 0.13592529296875,
+          "fence": 1.3372268676757812,
+          "run": 0,
+          "residual": 522,
+          "prediction": 144744,
+          "reference": 229.71697713345728
+        },
+        "control": {
+          "z": 0.13427734375,
+          "fence": 1.3172149658203125,
+          "run": 0,
+          "residual": 517,
+          "prediction": 145550,
+          "reference": 228.48648756545757
+        }
+      },
+      {
+        "at": 1360,
+        "mixed": {
+          "z": 0.2652740478515625,
+          "fence": 1.4444961547851562,
+          "run": 0,
+          "residual": 890,
+          "prediction": 177229,
+          "reference": 252.98031461624308
+        },
+        "control": {
+          "z": 0.212890625,
+          "fence": 1.3612136840820312,
+          "run": 0,
+          "residual": 713,
+          "prediction": 175032,
+          "reference": 252.76202576072748
+        }
+      },
+      {
+        "at": 1380,
+        "mixed": {
+          "z": 0.2722015380859375,
+          "fence": 1.4438323974609375,
+          "run": 0,
+          "residual": 711,
+          "prediction": 181864,
+          "reference": 249.23918398464824
+        },
+        "control": {
+          "z": 0.2592926025390625,
+          "fence": 1.2674026489257812,
+          "run": 0,
+          "residual": 676,
+          "prediction": 179764,
+          "reference": 249.71991393692787
+        }
+      },
+      {
+        "at": 1400,
+        "mixed": {
+          "z": 0.2945556640625,
+          "fence": 1.2319259643554688,
+          "run": 0,
+          "residual": 585,
+          "prediction": 164712,
+          "reference": 240.55254103833533
+        },
+        "control": {
+          "z": 0.27471923828125,
+          "fence": 1.1604766845703125,
+          "run": 0,
+          "residual": 550,
+          "prediction": 167431,
+          "reference": 241.18513808552413
+        }
+      },
+      {
+        "at": 1420,
+        "mixed": {
+          "z": 0.249847412109375,
+          "fence": 1,
+          "run": 0,
+          "residual": 410,
+          "prediction": 117358,
+          "reference": 251.0672179251339
+        },
+        "control": {
+          "z": 0.2419891357421875,
+          "fence": 1,
+          "run": 0,
+          "residual": 401,
+          "prediction": 119569,
+          "reference": 251.64913156350582
+        }
+      },
+      {
+        "at": 1440,
+        "mixed": {
+          "z": 0.38580322265625,
+          "fence": 1,
+          "run": 0,
+          "residual": 544,
+          "prediction": 98316,
+          "reference": 242.66867844862057
+        },
+        "control": {
+          "z": 0.3008575439453125,
+          "fence": 1,
+          "run": 0,
+          "residual": 420,
+          "prediction": 97856,
+          "reference": 244.17212166830186
+        }
+      },
+      {
+        "at": 1460,
+        "mixed": {
+          "z": 0.44512939453125,
+          "fence": 1,
+          "run": 0,
+          "residual": 787,
+          "prediction": 159437,
+          "reference": 239.16893001251927
+        },
+        "control": {
+          "z": 0.42352294921875,
+          "fence": 1,
+          "run": 0,
+          "residual": 745,
+          "prediction": 159467,
+          "reference": 238.36086088114382
+        }
+      },
+      {
+        "at": 1480,
+        "mixed": {
+          "z": 0.2057037353515625,
+          "fence": 1,
+          "run": 0,
+          "residual": 238,
+          "prediction": 41283,
+          "reference": 171.21733873452575
+        },
+        "control": {
+          "z": 0.203277587890625,
+          "fence": 1,
+          "run": 0,
+          "residual": 235,
+          "prediction": 41539,
+          "reference": 173.64336655916344
+        }
+      },
+      {
+        "at": 1500,
+        "mixed": {
+          "z": 0.0594024658203125,
+          "fence": 1,
+          "run": 0,
+          "residual": 84,
+          "prediction": 15970,
+          "reference": 144.59686055835837
+        },
+        "control": {
+          "z": 0.04248046875,
+          "fence": 1,
+          "run": 0,
+          "residual": 60,
+          "prediction": 15467,
+          "reference": 142.41087856387003
+        }
+      },
+      {
+        "at": 1520,
+        "mixed": {
+          "z": 0.0389251708984375,
+          "fence": 1,
+          "run": 0,
+          "residual": 54,
+          "prediction": 6225,
+          "reference": 145.42260255315654
+        },
+        "control": {
+          "z": 0.0425567626953125,
+          "fence": 1,
+          "run": 0,
+          "residual": 59,
+          "prediction": 6299,
+          "reference": 146.24586176481486
+        }
+      },
+      {
+        "at": 1540,
+        "mixed": {
+          "z": 0.186431884765625,
+          "fence": 1,
+          "run": 0,
+          "residual": 77,
+          "prediction": 4568,
+          "reference": 51.059095663750256
+        },
+        "control": {
+          "z": 0.05059814453125,
+          "fence": 1,
+          "run": 0,
+          "residual": 21,
+          "prediction": 4942,
+          "reference": 50.04239869017738
+        }
+      },
+      {
+        "at": 1560,
+        "mixed": {
+          "z": 0.529052734375,
+          "fence": 1,
+          "run": 0,
+          "residual": 264,
+          "prediction": 107144,
+          "reference": 54.723966413263575
+        },
+        "control": {
+          "z": 0.365264892578125,
+          "fence": 1,
+          "run": 0,
+          "residual": 183,
+          "prediction": 111467,
+          "reference": 54.7416850611427
+        }
+      },
+      {
+        "at": 1580,
+        "mixed": {
+          "z": 6.4213409423828125,
+          "fence": 1,
+          "run": 0,
+          "residual": 2286,
+          "prediction": 95441,
+          "reference": 48.20803442719204
+        },
+        "control": {
+          "z": 1.2331390380859375,
+          "fence": 1,
+          "run": 0,
+          "residual": 439,
+          "prediction": 95943,
+          "reference": 48.27374199983534
+        }
+      },
+      {
+        "at": 1600,
+        "mixed": {
+          "z": 19.0,
+          "fence": 1,
+          "run": 1,
+          "residual": 5434,
+          "prediction": 108228,
+          "reference": 43.328228866025285
+        },
+        "control": {
+          "z": 2.740203857421875,
+          "fence": 1,
+          "run": 0,
+          "residual": 770,
+          "prediction": 107309,
+          "reference": 43.56874357457037
+        }
+      },
+      {
+        "at": 1620,
+        "mixed": {
+          "z": 7.3189544677734375,
+          "fence": 1,
+          "run": 2,
+          "residual": 4245,
+          "prediction": 93836,
+          "reference": 79.54836055297851
+        },
+        "control": {
+          "z": 0.5349578857421875,
+          "fence": 1,
+          "run": 0,
+          "residual": 306,
+          "prediction": 88761,
+          "reference": 79.75720970545547
+        }
+      },
+      {
+        "at": 1640,
+        "mixed": {
+          "z": 5.6466064453125,
+          "fence": 1,
+          "run": 3,
+          "residual": 10418,
+          "prediction": 83078,
+          "reference": 173.03770663259112
+        },
+        "control": {
+          "z": 0.4962005615234375,
+          "fence": 1,
+          "run": 0,
+          "residual": 917,
+          "prediction": 83601,
+          "reference": 173.9319011854927
+        }
+      },
+      {
+        "at": 1660,
+        "mixed": {
+          "z": 4.1750030517578125,
+          "fence": 1,
+          "run": 4,
+          "residual": 9590,
+          "prediction": 305424,
+          "reference": 168.02386983203706
+        },
+        "control": {
+          "z": 0.513397216796875,
+          "fence": 1,
+          "run": 0,
+          "residual": 1168,
+          "prediction": 303278,
+          "reference": 167.85947744070535
+        }
+      },
+      {
+        "at": 1680,
+        "mixed": {
+          "z": 10.5975341796875,
+          "fence": 1.0429840087890625,
+          "run": 5,
+          "residual": 17274,
+          "prediction": 179813,
+          "reference": 130.80174247055479
+        },
+        "control": {
+          "z": 0.3221588134765625,
+          "fence": 1,
+          "run": 0,
+          "residual": 519,
+          "prediction": 175649,
+          "reference": 130.91023483033453
+        }
+      }
+    ]
+  },
+  {
+    "path": ".private/duplex-frozen/14/mixed.pcm",
+    "owner": 2,
+    "onset": 5157.333333333333,
+    "mute": 5240,
+    "lagSamples": 6,
+    "first": 5220,
+    "opportunities": [
+      5220,
+      5240
+    ],
+    "result": {
+      "at": 5220,
+      "delay": 62.66666666666697,
+      "status": "pass"
+    },
+    "mixed": [
+      0.2,
+      28.346,
+      1.002
+    ],
+    "control": [
+      0.195,
+      1.078,
+      1
+    ],
+    "points": [
+      {
+        "at": 4860,
+        "mixed": {
+          "z": 0.2408294677734375,
+          "fence": 1,
+          "run": 0,
+          "residual": 230,
+          "prediction": 22738,
+          "reference": 107.84257430779986
+        },
+        "control": {
+          "z": 0.382598876953125,
+          "fence": 1.139556884765625,
+          "run": 0,
+          "residual": 220,
+          "prediction": 22027,
+          "reference": 108.51869078642628
+        }
+      },
+      {
+        "at": 4880,
+        "mixed": {
+          "z": 0.08819580078125,
+          "fence": 1,
+          "run": 0,
+          "residual": 80,
+          "prediction": 11157,
+          "reference": 141.1262068150349
+        },
+        "control": {
+          "z": 0.076995849609375,
+          "fence": 1.1406326293945312,
+          "run": 0,
+          "residual": 70,
+          "prediction": 11123,
+          "reference": 141.26135647562404
+        }
+      },
+      {
+        "at": 4900,
+        "mixed": {
+          "z": 0.0969085693359375,
+          "fence": 1.0365829467773438,
+          "run": 0,
+          "residual": 170,
+          "prediction": 48123,
+          "reference": 193.9842240149097
+        },
+        "control": {
+          "z": 0.139007568359375,
+          "fence": 1.3604736328125,
+          "run": 0,
+          "residual": 243,
+          "prediction": 47786,
+          "reference": 195.1380547629464
+        }
+      },
+      {
+        "at": 4920,
+        "mixed": {
+          "z": 0.11468505859375,
+          "fence": 1.08197021484375,
+          "run": 0,
+          "residual": 295,
+          "prediction": 72766,
+          "reference": 210.3494909272027
+        },
+        "control": {
+          "z": 0.11627197265625,
+          "fence": 1.3604736328125,
+          "run": 0,
+          "residual": 300,
+          "prediction": 74447,
+          "reference": 209.639775368766
+        }
+      },
+      {
+        "at": 4940,
+        "mixed": {
+          "z": 0.154327392578125,
+          "fence": 1.23382568359375,
+          "run": 0,
+          "residual": 611,
+          "prediction": 152853,
+          "reference": 234.89031571494527
+        },
+        "control": {
+          "z": 0.15240478515625,
+          "fence": 1.294677734375,
+          "run": 0,
+          "residual": 606,
+          "prediction": 155830,
+          "reference": 239.25225965495082
+        }
+      },
+      {
+        "at": 4960,
+        "mixed": {
+          "z": 0.2002410888671875,
+          "fence": 1.2497940063476562,
+          "run": 0,
+          "residual": 821,
+          "prediction": 212679,
+          "reference": 257.4078840090179
+        },
+        "control": {
+          "z": 0.19451904296875,
+          "fence": 1.2178878784179688,
+          "run": 0,
+          "residual": 796,
+          "prediction": 211778,
+          "reference": 258.19227735029824
+        }
+      },
+      {
+        "at": 4980,
+        "mixed": {
+          "z": 0.324462890625,
+          "fence": 1.20672607421875,
+          "run": 0,
+          "residual": 635,
+          "prediction": 158638,
+          "reference": 248.80448314556818
+        },
+        "control": {
+          "z": 0.3358917236328125,
+          "fence": 1.0168075561523438,
+          "run": 0,
+          "residual": 656,
+          "prediction": 157958,
+          "reference": 246.60806877175233
+        }
+      },
+      {
+        "at": 5000,
+        "mixed": {
+          "z": 0.383148193359375,
+          "fence": 1,
+          "run": 0,
+          "residual": 505,
+          "prediction": 127555,
+          "reference": 241.9412936712816
+        },
+        "control": {
+          "z": 0.416015625,
+          "fence": 1,
+          "run": 0,
+          "residual": 545,
+          "prediction": 127113,
+          "reference": 241.23778898284849
+        }
+      },
+      {
+        "at": 5020,
+        "mixed": {
+          "z": 0.4588775634765625,
+          "fence": 1,
+          "run": 0,
+          "residual": 720,
+          "prediction": 154512,
+          "reference": 245.15266502052688
+        },
+        "control": {
+          "z": 0.337066650390625,
+          "fence": 1,
+          "run": 0,
+          "residual": 662,
+          "prediction": 156041,
+          "reference": 246.40701846741297
+        }
+      },
+      {
+        "at": 5040,
+        "mixed": {
+          "z": 0.49224853515625,
+          "fence": 1,
+          "run": 0,
+          "residual": 763,
+          "prediction": 143966,
+          "reference": 242.4194926499655
+        },
+        "control": {
+          "z": 0.4494476318359375,
+          "fence": 1,
+          "run": 0,
+          "residual": 698,
+          "prediction": 143612,
+          "reference": 243.18417231938977
+        }
+      },
+      {
+        "at": 5060,
+        "mixed": {
+          "z": 0.5035552978515625,
+          "fence": 1,
+          "run": 0,
+          "residual": 635,
+          "prediction": 107962,
+          "reference": 231.78986532345772
+        },
+        "control": {
+          "z": 0.559051513671875,
+          "fence": 1,
+          "run": 0,
+          "residual": 691,
+          "prediction": 105557,
+          "reference": 229.6723934941536
+        }
+      },
+      {
+        "at": 5080,
+        "mixed": {
+          "z": 0.204010009765625,
+          "fence": 1,
+          "run": 0,
+          "residual": 122,
+          "prediction": 21464,
+          "reference": 119.50700816270148
+        },
+        "control": {
+          "z": 0.1432952880859375,
+          "fence": 1,
+          "run": 0,
+          "residual": 139,
+          "prediction": 21778,
+          "reference": 120.66766516621868
+        }
+      },
+      {
+        "at": 5100,
+        "mixed": {
+          "z": 0.0575408935546875,
+          "fence": 1,
+          "run": 0,
+          "residual": 82,
+          "prediction": 10163,
+          "reference": 158.53655598420616
+        },
+        "control": {
+          "z": 0.037811279296875,
+          "fence": 1,
+          "run": 0,
+          "residual": 54,
+          "prediction": 10051,
+          "reference": 160.8957154494799
+        }
+      },
+      {
+        "at": 5120,
+        "mixed": {
+          "z": 0.0746612548828125,
+          "fence": 1,
+          "run": 0,
+          "residual": 61,
+          "prediction": 4300,
+          "reference": 115.60988639962126
+        },
+        "control": {
+          "z": 0.056365966796875,
+          "fence": 1,
+          "run": 0,
+          "residual": 46,
+          "prediction": 4172,
+          "reference": 111.92003283594944
+        }
+      },
+      {
+        "at": 5140,
+        "mixed": {
+          "z": 0.1347198486328125,
+          "fence": 1,
+          "run": 0,
+          "residual": 71,
+          "prediction": 26487,
+          "reference": 51.52944142267926
+        },
+        "control": {
+          "z": 0.2727203369140625,
+          "fence": 1,
+          "run": 0,
+          "residual": 144,
+          "prediction": 26127,
+          "reference": 51.42895585173784
+        }
+      },
+      {
+        "at": 5160,
+        "mixed": {
+          "z": 0.84503173828125,
+          "fence": 1,
+          "run": 0,
+          "residual": 469,
+          "prediction": 203229,
+          "reference": 54.87047247837401
+        },
+        "control": {
+          "z": 0.9010772705078125,
+          "fence": 1,
+          "run": 0,
+          "residual": 501,
+          "prediction": 204413,
+          "reference": 54.252438501263086
+        }
+      },
+      {
+        "at": 5180,
+        "mixed": {
+          "z": 18.77545166015625,
+          "fence": 1,
+          "run": 1,
+          "residual": 7191,
+          "prediction": 186581,
+          "reference": 47.62175185773829
+        },
+        "control": {
+          "z": 2.352630615234375,
+          "fence": 1,
+          "run": 0,
+          "residual": 894,
+          "prediction": 185316,
+          "reference": 47.74107682768233
+        }
+      },
+      {
+        "at": 5200,
+        "mixed": {
+          "z": 46.87907409667969,
+          "fence": 1,
+          "run": 2,
+          "residual": 14345,
+          "prediction": 62957,
+          "reference": 47.26362237493017
+        },
+        "control": {
+          "z": 1.07843017578125,
+          "fence": 1,
+          "run": 0,
+          "residual": 330,
+          "prediction": 63565,
+          "reference": 47.56775868870286
+        }
+      },
+      {
+        "at": 5220,
+        "mixed": {
+          "z": 28.346466064453125,
+          "fence": 1.0018310546875,
+          "run": 3,
+          "residual": 17263,
+          "prediction": 38117,
+          "reference": 103.60594416666771
+        },
+        "control": {
+          "z": 0.185211181640625,
+          "fence": 1,
+          "run": 0,
+          "residual": 183,
+          "prediction": 38006,
+          "reference": 109.4857772346101
+        }
+      },
+      {
+        "at": 5240,
+        "mixed": {
+          "z": 1.822418212890625,
+          "fence": 1.05859375,
+          "run": 4,
+          "residual": 5316,
+          "prediction": 320689,
+          "reference": 177.93550446720857
+        },
+        "control": {
+          "z": 0.5137939453125,
+          "fence": 1,
+          "run": 0,
+          "residual": 1507,
+          "prediction": 326510,
+          "reference": 180.7068355560095
+        }
+      }
+    ]
+  },
+  {
+    "path": ".private/duplex-frozen/22/mixed.pcm",
+    "owner": 2,
+    "onset": 5121.708333333333,
+    "mute": 5270,
+    "lagSamples": 4,
+    "first": 5200,
+    "opportunities": [
+      5200,
+      5220
+    ],
+    "result": {
+      "at": 6540,
+      "delay": 1418.291666666667,
+      "status": "afterMute"
+    },
+    "mixed": [
+      0.289,
+      1.299,
+      1.445
+    ],
+    "control": [
+      0.344,
+      0.299,
+      1.171
+    ],
+    "points": [
+      {
+        "at": 4840,
+        "mixed": {
+          "z": 0.7012939453125,
+          "fence": 1.7837753295898438,
+          "run": 0,
+          "residual": 108,
+          "prediction": 2229,
+          "reference": 10.278314550547671
+        },
+        "control": {
+          "z": 0.344146728515625,
+          "fence": 1.5999603271484375,
+          "run": 0,
+          "residual": 53,
+          "prediction": 2257,
+          "reference": 10.276287429482174
+        }
+      },
+      {
+        "at": 4860,
+        "mixed": {
+          "z": 0.189178466796875,
+          "fence": 1.84820556640625,
+          "run": 0,
+          "residual": 28,
+          "prediction": 1726,
+          "reference": 8.548269805444063
+        },
+        "control": {
+          "z": 0.371612548828125,
+          "fence": 1.6322860717773438,
+          "run": 0,
+          "residual": 55,
+          "prediction": 1729,
+          "reference": 8.58547707857092
+        }
+      },
+      {
+        "at": 4880,
+        "mixed": {
+          "z": 0.6212005615234375,
+          "fence": 1.7212677001953125,
+          "run": 0,
+          "residual": 41,
+          "prediction": 2573,
+          "reference": 6.440917377723974
+        },
+        "control": {
+          "z": 0.7246246337890625,
+          "fence": 1.7322616577148438,
+          "run": 0,
+          "residual": 50,
+          "prediction": 2975,
+          "reference": 6.499839741614148
+        }
+      },
+      {
+        "at": 4900,
+        "mixed": {
+          "z": 0.3219146728515625,
+          "fence": 1.6678619384765625,
+          "run": 0,
+          "residual": 47,
+          "prediction": 1490,
+          "reference": 6.860515043833566
+        },
+        "control": {
+          "z": 0.301361083984375,
+          "fence": 1.5844039916992188,
+          "run": 0,
+          "residual": 44,
+          "prediction": 1561,
+          "reference": 7.000148807942109
+        }
+      },
+      {
+        "at": 4920,
+        "mixed": {
+          "z": 0.289459228515625,
+          "fence": 1.3838424682617188,
+          "run": 0,
+          "residual": 44,
+          "prediction": 2303,
+          "reference": 9.185813337242744
+        },
+        "control": {
+          "z": 0.3973388671875,
+          "fence": 1.2215118408203125,
+          "run": 0,
+          "residual": 60,
+          "prediction": 2109,
+          "reference": 9.273056849460879
+        }
+      },
+      {
+        "at": 4940,
+        "mixed": {
+          "z": 1.1996917724609375,
+          "fence": 1.1836090087890625,
+          "run": 0,
+          "residual": 787,
+          "prediction": 146762,
+          "reference": 25.932484454830007
+        },
+        "control": {
+          "z": 1.355926513671875,
+          "fence": 1.2215118408203125,
+          "run": 0,
+          "residual": 880,
+          "prediction": 145946,
+          "reference": 25.839972265206995
+        }
+      },
+      {
+        "at": 4960,
+        "mixed": {
+          "z": 0.12127685546875,
+          "fence": 1.1836090087890625,
+          "run": 0,
+          "residual": 102,
+          "prediction": 12495,
+          "reference": 18.764882982138026
+        },
+        "control": {
+          "z": 0.1068878173828125,
+          "fence": 1.2215118408203125,
+          "run": 0,
+          "residual": 90,
+          "prediction": 12636,
+          "reference": 18.842881060672934
+        }
+      },
+      {
+        "at": 4980,
+        "mixed": {
+          "z": 0.0333709716796875,
+          "fence": 1.1836090087890625,
+          "run": 0,
+          "residual": 68,
+          "prediction": 15317,
+          "reference": 25.068323305186038
+        },
+        "control": {
+          "z": 0.0392608642578125,
+          "fence": 1,
+          "run": 0,
+          "residual": 80,
+          "prediction": 15335,
+          "reference": 25.158828801569175
+        }
+      },
+      {
+        "at": 5000,
+        "mixed": {
+          "z": 0.0248260498046875,
+          "fence": 1.3838424682617188,
+          "run": 0,
+          "residual": 120,
+          "prediction": 10724,
+          "reference": 48.686390124277374
+        },
+        "control": {
+          "z": 0.0223236083984375,
+          "fence": 1.2215118408203125,
+          "run": 0,
+          "residual": 108,
+          "prediction": 10919,
+          "reference": 48.87784518572806
+        }
+      },
+      {
+        "at": 5020,
+        "mixed": {
+          "z": 0.0186767578125,
+          "fence": 1.2068634033203125,
+          "run": 0,
+          "residual": 395,
+          "prediction": 14668,
+          "reference": 70.3822894389396
+        },
+        "control": {
+          "z": 0.02142333984375,
+          "fence": 1.0328598022460938,
+          "run": 0,
+          "residual": 453,
+          "prediction": 14205,
+          "reference": 70.17870047243679
+        }
+      },
+      {
+        "at": 5040,
+        "mixed": {
+          "z": 0.10626220703125,
+          "fence": 1.1784820556640625,
+          "run": 0,
+          "residual": 797,
+          "prediction": 238612,
+          "reference": 145.87528920279814
+        },
+        "control": {
+          "z": 0.1075897216796875,
+          "fence": 1.0767364501953125,
+          "run": 0,
+          "residual": 810,
+          "prediction": 243245,
+          "reference": 146.70544468423793
+        }
+      },
+      {
+        "at": 5060,
+        "mixed": {
+          "z": 0.0723114013671875,
+          "fence": 1.2698516845703125,
+          "run": 0,
+          "residual": 736,
+          "prediction": 167472,
+          "reference": 141.8057283163601
+        },
+        "control": {
+          "z": 0.078887939453125,
+          "fence": 1.09820556640625,
+          "run": 0,
+          "residual": 803,
+          "prediction": 167059,
+          "reference": 142.52667878915395
+        }
+      },
+      {
+        "at": 5080,
+        "mixed": {
+          "z": 0.5220489501953125,
+          "fence": 1.28033447265625,
+          "run": 0,
+          "residual": 3668,
+          "prediction": 426133,
+          "reference": 227.32345714128726
+        },
+        "control": {
+          "z": 0.515533447265625,
+          "fence": 1.1132431030273438,
+          "run": 0,
+          "residual": 3632,
+          "prediction": 428030,
+          "reference": 227.42568383247013
+        }
+      },
+      {
+        "at": 5100,
+        "mixed": {
+          "z": 0.70196533203125,
+          "fence": 1.3028564453125,
+          "run": 0,
+          "residual": 5076,
+          "prediction": 451863,
+          "reference": 215.25347461384527
+        },
+        "control": {
+          "z": 0.6750030517578125,
+          "fence": 1.1132431030273438,
+          "run": 0,
+          "residual": 4877,
+          "prediction": 451026,
+          "reference": 214.09672171707814
+        }
+      },
+      {
+        "at": 5120,
+        "mixed": {
+          "z": 0.354949951171875,
+          "fence": 1,
+          "run": 0,
+          "residual": 2950,
+          "prediction": 432754,
+          "reference": 231.89914743985872
+        },
+        "control": {
+          "z": 0.351226806640625,
+          "fence": 1,
+          "run": 0,
+          "residual": 2924,
+          "prediction": 433818,
+          "reference": 232.47896858282328
+        }
+      },
+      {
+        "at": 5140,
+        "mixed": {
+          "z": 0.7076416015625,
+          "fence": 1.1966552734375,
+          "run": 0,
+          "residual": 6107,
+          "prediction": 556150,
+          "reference": 228.4259954923403
+        },
+        "control": {
+          "z": 0.3180694580078125,
+          "fence": 1,
+          "run": 0,
+          "residual": 2746,
+          "prediction": 556426,
+          "reference": 228.99672031858157
+        }
+      },
+      {
+        "at": 5160,
+        "mixed": {
+          "z": 1.984954833984375,
+          "fence": 1.4445343017578125,
+          "run": 1,
+          "residual": 19528,
+          "prediction": 584912,
+          "reference": 219.88445829571495
+        },
+        "control": {
+          "z": 0.2626800537109375,
+          "fence": 1.170501708984375,
+          "run": 0,
+          "residual": 2582,
+          "prediction": 583829,
+          "reference": 221.90673247260136
+        }
+      },
+      {
+        "at": 5180,
+        "mixed": {
+          "z": 1.2993621826171875,
+          "fence": 1.4445343017578125,
+          "run": 2,
+          "residual": 14089,
+          "prediction": 520290,
+          "reference": 225.98753652948798
+        },
+        "control": {
+          "z": 0.298980712890625,
+          "fence": 1.170501708984375,
+          "run": 0,
+          "residual": 3242,
+          "prediction": 521178,
+          "reference": 224.393618076213
+        }
+      },
+      {
+        "at": 5200,
+        "mixed": {
+          "z": 0.4610748291015625,
+          "fence": 1.4445343017578125,
+          "run": 3,
+          "residual": 4217,
+          "prediction": 520990,
+          "reference": 206.82965011493556
+        },
+        "control": {
+          "z": 0.3824462890625,
+          "fence": 1.170501708984375,
+          "run": 0,
+          "residual": 3501,
+          "prediction": 523413,
+          "reference": 207.8156635097557
+        }
+      },
+      {
+        "at": 5220,
+        "mixed": {
+          "z": 0.276397705078125,
+          "fence": 1.6464462280273438,
+          "run": 4,
+          "residual": 2659,
+          "prediction": 390379,
+          "reference": 213.39801428316994
+        },
+        "control": {
+          "z": 0.2510528564453125,
+          "fence": 1.170501708984375,
+          "run": 0,
+          "residual": 2414,
+          "prediction": 389117,
+          "reference": 213.67174980953067
+        }
+      }
+    ]
+  }
+]

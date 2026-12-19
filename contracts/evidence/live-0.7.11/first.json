@@ -1,0 +1,69 @@
+{
+  "meta": [
+    "MMA1 FDLEVEL 27834 2563 512",
+    "MMA1 FDMEM 44075 4064204 11104",
+    "MMA1 FDAFE 3331 0 832",
+    "MMA1 FDCPU 0 0 1",
+    "MMA1 FDLOSS 0 0 0",
+    "MMA1 FDRUN 10663 2004 28364",
+    "MMA1 FDDUCK 2 713",
+    "MMA1 CLOCK 5331 106685 0",
+    "MMA1 GAPS 0 0 2",
+    "MMA1 METEREND 1 0000006d"
+  ],
+  "boot": "MMA1 READY 0000006d 1",
+  "frames": 5331,
+  "low": [
+    14240,
+    69100
+  ],
+  "cuts": [
+    14620,
+    69400
+  ],
+  "observations": [
+    {
+      "prompt": 1,
+      "start": 2900,
+      "onset": 3092.25,
+      "confidence": 107.5633751371776,
+      "before": 0.0
+    },
+    {
+      "prompt": 2,
+      "start": 13880,
+      "onset": 14060.25,
+      "confidence": 55.125263128217824,
+      "before": 150.0,
+      "overlap": true,
+      "duck": 179.75,
+      "quiet": 219.75,
+      "cut": 559.75
+    },
+    {
+      "prompt": 4,
+      "start": 21700,
+      "onset": 21883.125,
+      "confidence": 183.3152653577743,
+      "before": 0.0
+    },
+    {
+      "prompt": 5,
+      "start": 32240,
+      "onset": 32415.375,
+      "confidence": 18.25495699882455,
+      "before": 279.5,
+      "overlap": true,
+      "duck": null,
+      "quiet": null,
+      "cut": null
+    },
+    {
+      "prompt": 6,
+      "start": 71020,
+      "onset": 71229.875,
+      "confidence": 120.7516390724039,
+      "before": 0.0
+    }
+  ]
+}

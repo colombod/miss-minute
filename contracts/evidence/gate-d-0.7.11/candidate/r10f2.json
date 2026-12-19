@@ -1,0 +1,141 @@
+{
+  "diagnostics": [],
+  "telemetry": {
+    "DSTART": [
+      1200,
+      2779519266,
+      16223
+    ],
+    "FDLEVEL": [
+      24769,
+      2582,
+      512
+    ],
+    "FDMEM": [
+      44075,
+      4063300,
+      4336
+    ],
+    "FDAFE": [
+      750,
+      0,
+      832
+    ],
+    "FDCPU": [
+      0,
+      0,
+      1
+    ],
+    "FDLOSS": [
+      0,
+      0,
+      0
+    ],
+    "FDRUN": [
+      2401,
+      1110,
+      27500
+    ],
+    "FDDUCK": [
+      0,
+      0
+    ],
+    "ROOMTIME": [
+      24069,
+      0,
+      0
+    ],
+    "ROOMCLIP": [
+      0,
+      0,
+      0
+    ],
+    "ROOMELF": "6f9989a4",
+    "FDRADIO": [
+      62,
+      6,
+      1
+    ],
+    "ROOMCAUSE": [
+      0,
+      0,
+      0
+    ],
+    "DLINK": [
+      31,
+      33,
+      40
+    ],
+    "DQOS": [
+      1
+    ],
+    "DCOUNTS": [
+      1200,
+      0,
+      0
+    ],
+    "CLOCK": [
+      1200,
+      24069,
+      0
+    ],
+    "GAPS": [
+      0,
+      0,
+      0
+    ],
+    "ROOMVOL": [
+      80,
+      80
+    ],
+    "DEND": [
+      1,
+      2779519266
+    ],
+    "ROOM": [
+      1200
+    ],
+    "ROOMEND": [
+      1200,
+      1,
+      0
+    ]
+  },
+  "played": 1111,
+  "span": 1111,
+  "time": 23992,
+  "ducks": [],
+  "cuts": [],
+  "vad": 39,
+  "mic_rms": 1885.17,
+  "ref_mean": 253.96,
+  "min_mic": 927.9,
+  "min_ref": 698,
+  "replayed": [],
+  "rttGroups": [
+    336,
+    314,
+    327,
+    311,
+    313,
+    311,
+    312,
+    310
+  ],
+  "run": "slow200-dbaf707f",
+  "mode": "slow200",
+  "seed": 151219,
+  "boot": "00000039",
+  "volume": 80,
+  "image": "e8536395d1693eef82c0326c8c3e821905ed4930f83ea58a2bc774bf617ca9bb",
+  "rtt": [
+    284,
+    310,
+    316,
+    336
+  ],
+  "batches": 395,
+  "recoveryFrames": 0,
+  "deployment": "3580130f0377a52739e9c089f534acd109019c9baabc0088a79bc0d5bf204b48",
+  "source": null
+}

@@ -1,0 +1,546 @@
+{
+  "start": "2026-12-16T19:27:04.063901+00:00",
+  "passed": false,
+  "checks": {
+    "experiments/interrupt-control/control.test.mjs": "{\n  window: 10,\n  ticks: 800,\n  holds: 4,\n  refused: 0,\n  peak: 53,\n  written: 389760\n}\n{\n  window: 63,\n  ticks: 800,\n  holds: 3,\n  refused: 1,\n  peak: 202,\n  written: 389760\n}\n{\n  window: 10,\n  ticks: 5000,\n  holds: 22,\n  refused: 3,\n  peak: 233,\n  written: 2405760\n}\n481 partial boundaries, stale decisions, expiry, epoch fence and terminal faults passed\n",
+    "experiments/two-stage/continuity.mjs": "481 expiry boundaries, 4 injected decisions, stale, duplicate and idle events, 24 continuous input frames passed\n",
+    "backend/test/rendered-count.mjs": "Estimated next number at 11360 ms is 6\nEstimated next number at 33260 ms is 13\n",
+    "backend/test/live-count-replay.mjs": "Reconstructed checkpoints 6, 32, 50 with 0 unacknowledged quiet frames per cut\nReconstructed checkpoints 6, 32, 50 with 4 unacknowledged quiet frames per cut\nReconstructed endpoint at 99540 ms\n"
+  },
+  "hashes": {
+    "experiments/two-stage/continuity.mjs": "d1f3942fb5f5f54cc5705f3ed887cd531a3d6b4c2f3538d277ab30d5c9917a54",
+    "experiments/two-stage/contract.md": "e0845b9bc9fc6a356bb871d241bb6e491acf9c38bc7b4ab2688eda08640a1771",
+    "experiments/two-stage/loop.mjs": "9ad7418e5363ac64313a558d567ab9ff9b7b73873255922222e3453f0e83e256",
+    "experiments/two-stage/prepare.py": "c75c0f0235ed1fe6cdd8a9e187087868e7feb6309bc6d24eacec933ba8587f36",
+    "experiments/two-stage/qualify.py": "0bbb7d6fb859ae1de266173573e457493444313df3c8a6358138851fa3d259dd",
+    "experiments/two-stage/score.mjs": "c7203c1d68963c89f82f8e4528a545610df988bad2a8bc49446c031687a1b239",
+    "contracts/TwoStage.lean": "365ab84bfce53e42037b68156039b275a4608d655c5ef6e2f30408aee36b67f2",
+    "scripts/duplex_lab.py": "588c74193ef1e4ffc0f14a34e8e54032adefcc546c0be83e451e843cf092994c",
+    "experiments/interrupt-control/controller.mjs": "739665f95ce75c6868e86cf683f773eff4eb99967e44737f8f3bc096948890ba",
+    "experiments/interrupt-control/fixtures.json": "c1bf4adc386a4200ac4ad186edcf7205cdbc9aeab39a9b8eeb0ddad6db56b66a",
+    "experiments/interrupt-control/control.test.mjs": "922d5fbae7b4f91c7e38c0b955a84e41ea8cb7dc63003e3fe0686387ee0a978e",
+    "backend/lib/count-progress.mjs": "cb6888fb91553c47752eb62d703182813968d7d5dd892c0f5e1fd4b00c9d27e9",
+    "backend/lib/ima.mjs": "78d3566b957d6d3ec602738b6fc6a806d9bf1d2d1d3ca2a250e84e45915c111b",
+    "backend/lib/vad.mjs": "6f69d22270f9a68f3b5d5a993af8f88ee7e017d4b827275c4987629388924c77",
+    "backend/lib/wire.mjs": "551223106d8ac754d2f59b06fb6b899486013eddb9dcf50d0d6a73711fb123e3",
+    "backend/lib/voice-policy.mjs": "b6d6bd723a59ae307ec1905f75aec5c04fe403112d7545451b29f20b5a9217c8",
+    "backend/test/rendered-count.mjs": "3c2832d14a7109f5ab7dd125c2ea5fa20ee9185a5998aa27ead28f82fdf0604d",
+    "backend/test/live-count-replay.mjs": "95db6101b7502a11e84a248ecbcd80c245311e2c8fdeec87da550678d039290d",
+    ".private/eve-audio/sweep.pcm": "6cdf538a7ffd72d528cdd823004e23c9d39dae632891e4fe67d03d0d8d9462f1",
+    ".private/eve-audio/stop.pcm": "fa8e9a8c93ac0b3240ebacef4865cdf3fa4648d76f25e38d18704bc6cdfbd3ee",
+    ".private/eve-audio/follow.pcm": "424bc8293bba8803f31b75fcf4222129f86f8eccca6f67b3f402550b17cf5432",
+    ".private/eve-audio/physical-066.pcm": "230e5c2c4698d6b0d47d58c795a012a6a5351c5ba91849fe3f60bb2eb73d963e",
+    ".private/live-one/reply.s16": "91e846b35ea45c5d6f0b12544c2ff6ba86fe069caf7f7b7fe3a3fe1ac951ea0f",
+    ".private/live-three/reply.s16": "299fa998ee94a1fe88cdb378136b7535483e559fb380945ceabd2f28de10a7df"
+  },
+  "results": [
+    {
+      "name": "near",
+      "edges": [
+        2220,
+        6450
+      ],
+      "vetoed": [],
+      "pauses": [
+        {
+          "id": 1,
+          "at": 2220,
+          "epoch": 1
+        },
+        {
+          "id": 2,
+          "at": 6460,
+          "epoch": 2
+        }
+      ],
+      "cuts": [
+        {
+          "id": 1,
+          "at": 2400,
+          "scoreAt": 2400,
+          "first": 61,
+          "last": 120,
+          "contiguous": true,
+          "nonempty": true
+        },
+        {
+          "id": 2,
+          "at": 6660,
+          "scoreAt": 6660,
+          "first": 274,
+          "last": 333,
+          "contiguous": true,
+          "nonempty": true
+        }
+      ],
+      "expired": [],
+      "refused": 0,
+      "captures": 525,
+      "peak": 23,
+      "submitted": 98880,
+      "delays": [
+        {
+          "onset": 2000,
+          "stop": 220,
+          "confirmed": 400,
+          "retained": true
+        },
+        {
+          "onset": 6400,
+          "stop": 60,
+          "confirmed": 260,
+          "retained": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "talk",
+      "edges": [
+        2220,
+        6450
+      ],
+      "vetoed": [],
+      "pauses": [
+        {
+          "id": 1,
+          "at": 2220,
+          "epoch": 1
+        },
+        {
+          "id": 2,
+          "at": 6460,
+          "epoch": 2
+        }
+      ],
+      "cuts": [
+        {
+          "id": 1,
+          "at": 2400,
+          "scoreAt": 2400,
+          "first": 61,
+          "last": 120,
+          "contiguous": true,
+          "nonempty": true
+        },
+        {
+          "id": 2,
+          "at": 6660,
+          "scoreAt": 6660,
+          "first": 274,
+          "last": 333,
+          "contiguous": true,
+          "nonempty": true
+        }
+      ],
+      "expired": [],
+      "refused": 0,
+      "captures": 525,
+      "peak": 23,
+      "submitted": 98880,
+      "delays": [
+        {
+          "onset": 2000,
+          "stop": 220,
+          "confirmed": 400,
+          "retained": true
+        },
+        {
+          "onset": 6400,
+          "stop": 60,
+          "confirmed": 260,
+          "retained": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "talk-room",
+      "edges": [
+        2220,
+        6450
+      ],
+      "vetoed": [],
+      "pauses": [
+        {
+          "id": 1,
+          "at": 2220,
+          "epoch": 1
+        },
+        {
+          "id": 2,
+          "at": 6460,
+          "epoch": 2
+        }
+      ],
+      "cuts": [
+        {
+          "id": 1,
+          "at": 2400,
+          "scoreAt": 2400,
+          "first": 61,
+          "last": 120,
+          "contiguous": true,
+          "nonempty": true
+        },
+        {
+          "id": 2,
+          "at": 6660,
+          "scoreAt": 6660,
+          "first": 274,
+          "last": 333,
+          "contiguous": true,
+          "nonempty": true
+        }
+      ],
+      "expired": [],
+      "refused": 0,
+      "captures": 525,
+      "peak": 23,
+      "submitted": 98880,
+      "delays": [
+        {
+          "onset": 2000,
+          "stop": 220,
+          "confirmed": 400,
+          "retained": true
+        },
+        {
+          "onset": 6400,
+          "stop": 60,
+          "confirmed": 260,
+          "retained": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "talk-fan",
+      "edges": [
+        2220,
+        6450
+      ],
+      "vetoed": [],
+      "pauses": [
+        {
+          "id": 1,
+          "at": 2220,
+          "epoch": 1
+        },
+        {
+          "id": 2,
+          "at": 6460,
+          "epoch": 2
+        }
+      ],
+      "cuts": [
+        {
+          "id": 1,
+          "at": 2400,
+          "scoreAt": 2400,
+          "first": 61,
+          "last": 120,
+          "contiguous": true,
+          "nonempty": true
+        },
+        {
+          "id": 2,
+          "at": 6660,
+          "scoreAt": 6660,
+          "first": 274,
+          "last": 333,
+          "contiguous": true,
+          "nonempty": true
+        }
+      ],
+      "expired": [],
+      "refused": 0,
+      "captures": 525,
+      "peak": 23,
+      "submitted": 98880,
+      "delays": [
+        {
+          "onset": 2000,
+          "stop": 220,
+          "confirmed": 400,
+          "retained": true
+        },
+        {
+          "onset": 6400,
+          "stop": 60,
+          "confirmed": 260,
+          "retained": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "talk-late",
+      "edges": [
+        2220,
+        6450
+      ],
+      "vetoed": [],
+      "pauses": [
+        {
+          "id": 1,
+          "at": 2220,
+          "epoch": 1
+        },
+        {
+          "id": 2,
+          "at": 6460,
+          "epoch": 2
+        }
+      ],
+      "cuts": [
+        {
+          "id": 1,
+          "at": 2400,
+          "scoreAt": 2400,
+          "first": 61,
+          "last": 120,
+          "contiguous": true,
+          "nonempty": true
+        },
+        {
+          "id": 2,
+          "at": 6660,
+          "scoreAt": 6660,
+          "first": 274,
+          "last": 333,
+          "contiguous": true,
+          "nonempty": true
+        }
+      ],
+      "expired": [],
+      "refused": 0,
+      "captures": 525,
+      "peak": 23,
+      "submitted": 98880,
+      "delays": [
+        {
+          "onset": 2000,
+          "stop": 220,
+          "confirmed": 400,
+          "retained": true
+        },
+        {
+          "onset": 6400,
+          "stop": 60,
+          "confirmed": 260,
+          "retained": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "echo",
+      "edges": [],
+      "vetoed": [],
+      "pauses": [],
+      "cuts": [],
+      "expired": [],
+      "refused": 0,
+      "captures": 525,
+      "peak": 13,
+      "submitted": 252000,
+      "delays": [],
+      "passed": true
+    },
+    {
+      "name": "echo-room",
+      "edges": [],
+      "vetoed": [],
+      "pauses": [],
+      "cuts": [],
+      "expired": [],
+      "refused": 0,
+      "captures": 525,
+      "peak": 13,
+      "submitted": 252000,
+      "delays": [],
+      "passed": true
+    },
+    {
+      "name": "echo-fan",
+      "edges": [],
+      "vetoed": [],
+      "pauses": [],
+      "cuts": [],
+      "expired": [],
+      "refused": 0,
+      "captures": 525,
+      "peak": 13,
+      "submitted": 252000,
+      "delays": [],
+      "passed": true
+    },
+    {
+      "name": "echo-late",
+      "edges": [],
+      "vetoed": [],
+      "pauses": [],
+      "cuts": [],
+      "expired": [],
+      "refused": 0,
+      "captures": 525,
+      "peak": 13,
+      "submitted": 252000,
+      "delays": [],
+      "passed": true
+    },
+    {
+      "name": "noise",
+      "edges": [
+        1520,
+        2630,
+        6700,
+        8780
+      ],
+      "vetoed": [
+        1520
+      ],
+      "pauses": [
+        {
+          "id": 1,
+          "at": 2640,
+          "epoch": 1
+        },
+        {
+          "id": 2,
+          "at": 6700,
+          "epoch": 1
+        },
+        {
+          "id": 3,
+          "at": 8780,
+          "epoch": 1
+        }
+      ],
+      "cuts": [],
+      "expired": [
+        1,
+        2,
+        3
+      ],
+      "refused": 0,
+      "captures": 525,
+      "peak": 73,
+      "submitted": 223200,
+      "delays": [],
+      "passed": false
+    },
+    {
+      "name": "ask3",
+      "edges": [
+        2080
+      ],
+      "vetoed": [],
+      "pauses": [
+        {
+          "id": 1,
+          "at": 2080,
+          "epoch": 1
+        }
+      ],
+      "cuts": [
+        {
+          "id": 1,
+          "at": 2160,
+          "scoreAt": 2160,
+          "first": 49,
+          "last": 108,
+          "contiguous": true,
+          "nonempty": true
+        }
+      ],
+      "expired": [],
+      "refused": 0,
+      "captures": 525,
+      "peak": 17,
+      "submitted": 178080,
+      "delays": [
+        {
+          "onset": 2000,
+          "stop": 80,
+          "confirmed": 160,
+          "retained": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "ask7",
+      "edges": [
+        2080
+      ],
+      "vetoed": [],
+      "pauses": [
+        {
+          "id": 1,
+          "at": 2080,
+          "epoch": 1
+        }
+      ],
+      "cuts": [
+        {
+          "id": 1,
+          "at": 2160,
+          "scoreAt": 2160,
+          "first": 49,
+          "last": 108,
+          "contiguous": true,
+          "nonempty": true
+        }
+      ],
+      "expired": [],
+      "refused": 0,
+      "captures": 525,
+      "peak": 17,
+      "submitted": 178080,
+      "delays": [
+        {
+          "onset": 2000,
+          "stop": 80,
+          "confirmed": 160,
+          "retained": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "ask4",
+      "edges": [
+        2080
+      ],
+      "vetoed": [],
+      "pauses": [
+        {
+          "id": 1,
+          "at": 2080,
+          "epoch": 1
+        }
+      ],
+      "cuts": [
+        {
+          "id": 1,
+          "at": 2160,
+          "scoreAt": 2160,
+          "first": 49,
+          "last": 108,
+          "contiguous": true,
+          "nonempty": true
+        }
+      ],
+      "expired": [],
+      "refused": 0,
+      "captures": 525,
+      "peak": 17,
+      "submitted": 178080,
+      "delays": [],
+      "passed": false
+    }
+  ],
+  "end": "2026-12-16T19:27:13.941357+00:00"
+}

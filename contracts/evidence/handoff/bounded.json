@@ -1,0 +1,1060 @@
+{
+  "diagnostics": [
+    {
+      "tick": 636,
+      "mic_low": [
+        57,
+        154,
+        334
+      ],
+      "ref_low": [
+        0,
+        0,
+        0
+      ],
+      "mic_peak": 347,
+      "ref_peak": 0
+    },
+    {
+      "tick": 1720,
+      "mic_low": [
+        12,
+        18,
+        6
+      ],
+      "ref_low": [
+        0,
+        0,
+        0
+      ],
+      "mic_peak": 14,
+      "ref_peak": 0
+    }
+  ],
+  "telemetry": {
+    "ROOM": [
+      6060
+    ],
+    "FDLEVEL": [
+      14723,
+      1417,
+      512
+    ],
+    "FDMEM": [
+      56047,
+      5282460,
+      11376
+    ],
+    "FDAFE": [
+      3787,
+      0,
+      832
+    ],
+    "FDCPU": [
+      0,
+      0,
+      1
+    ],
+    "FDLOSS": [
+      0,
+      0,
+      0
+    ],
+    "FDRUN": [
+      12121,
+      1239,
+      33090
+    ],
+    "FDDUCK": [
+      2,
+      637
+    ],
+    "ROOMVOL": [
+      80,
+      80
+    ],
+    "ROOMTIME": [
+      121251,
+      0,
+      0
+    ],
+    "ROOMCAUSE": [
+      96,
+      0,
+      0
+    ],
+    "ROOMELF": "a814c7c8",
+    "ROOMCLIP": [
+      0,
+      0,
+      0
+    ],
+    "ROOMEND": [
+      6060,
+      1,
+      2
+    ]
+  },
+  "played": 1260,
+  "span": 4719,
+  "time": 121190,
+  "ducks": [
+    12720,
+    34400
+  ],
+  "cuts": [
+    13080,
+    35040
+  ],
+  "vad": 692,
+  "mic_rms": 669.0,
+  "ref_mean": 37.1,
+  "min_mic": 5.9,
+  "min_ref": 0,
+  "events": [
+    [
+      0,
+      "epoch",
+      0
+    ],
+    [
+      0,
+      "ready",
+      0
+    ],
+    [
+      297,
+      "input",
+      1
+    ],
+    [
+      297,
+      "word",
+      "1"
+    ],
+    [
+      347,
+      "word",
+      "2"
+    ],
+    [
+      397,
+      "word",
+      "3"
+    ],
+    [
+      447,
+      "word",
+      "4"
+    ],
+    [
+      497,
+      "word",
+      "5"
+    ],
+    [
+      547,
+      "word",
+      "6"
+    ],
+    [
+      597,
+      "word",
+      "7"
+    ],
+    [
+      647,
+      "word",
+      "8"
+    ],
+    [
+      651,
+      "epoch",
+      1
+    ],
+    [
+      651,
+      "estimate",
+      "cut estimate 8"
+    ],
+    [
+      651,
+      "cut",
+      1
+    ],
+    [
+      693,
+      "handoff",
+      "handoff queued 102"
+    ],
+    [
+      693,
+      "handoff",
+      "handoff nonzero 102"
+    ],
+    [
+      693,
+      "ready",
+      1
+    ],
+    [
+      732,
+      "handoff",
+      "handoff drained"
+    ],
+    [
+      795,
+      "input",
+      2
+    ],
+    [
+      795,
+      "word",
+      "reply2"
+    ],
+    [
+      1077,
+      "input",
+      3
+    ],
+    [
+      1077,
+      "word",
+      "reply3"
+    ],
+    [
+      1371,
+      "checkpoint",
+      8
+    ],
+    [
+      1371,
+      "input",
+      4
+    ],
+    [
+      1371,
+      "word",
+      "8"
+    ],
+    [
+      1421,
+      "word",
+      "9"
+    ],
+    [
+      1471,
+      "word",
+      "10"
+    ],
+    [
+      1521,
+      "word",
+      "11"
+    ],
+    [
+      1571,
+      "word",
+      "12"
+    ],
+    [
+      1621,
+      "word",
+      "13"
+    ],
+    [
+      1671,
+      "word",
+      "14"
+    ],
+    [
+      1721,
+      "word",
+      "15"
+    ],
+    [
+      1749,
+      "epoch",
+      2
+    ],
+    [
+      1749,
+      "estimate",
+      "cut estimate 15"
+    ],
+    [
+      1749,
+      "cut",
+      2
+    ],
+    [
+      1809,
+      "handoff",
+      "handoff queued 120"
+    ],
+    [
+      1809,
+      "handoff",
+      "handoff nonzero 120"
+    ],
+    [
+      1809,
+      "ready",
+      2
+    ],
+    [
+      1855,
+      "handoff",
+      "handoff drained"
+    ],
+    [
+      1869,
+      "input",
+      5
+    ],
+    [
+      1869,
+      "word",
+      "reply5"
+    ],
+    [
+      2202,
+      "checkpoint",
+      15
+    ],
+    [
+      2202,
+      "input",
+      6
+    ],
+    [
+      2202,
+      "word",
+      "15"
+    ],
+    [
+      2252,
+      "word",
+      "16"
+    ],
+    [
+      2302,
+      "word",
+      "17"
+    ],
+    [
+      2352,
+      "word",
+      "18"
+    ],
+    [
+      2402,
+      "word",
+      "19"
+    ],
+    [
+      2452,
+      "word",
+      "20"
+    ],
+    [
+      2502,
+      "word",
+      "21"
+    ],
+    [
+      2552,
+      "word",
+      "22"
+    ],
+    [
+      2602,
+      "word",
+      "23"
+    ],
+    [
+      2652,
+      "word",
+      "24"
+    ],
+    [
+      2702,
+      "word",
+      "25"
+    ],
+    [
+      2752,
+      "word",
+      "26"
+    ],
+    [
+      2802,
+      "word",
+      "27"
+    ],
+    [
+      2852,
+      "word",
+      "28"
+    ],
+    [
+      2902,
+      "word",
+      "29"
+    ],
+    [
+      2952,
+      "word",
+      "30"
+    ],
+    [
+      3002,
+      "word",
+      "31"
+    ],
+    [
+      3052,
+      "word",
+      "32"
+    ],
+    [
+      3102,
+      "word",
+      "33"
+    ],
+    [
+      3152,
+      "word",
+      "34"
+    ],
+    [
+      3202,
+      "word",
+      "35"
+    ],
+    [
+      3252,
+      "word",
+      "36"
+    ],
+    [
+      3302,
+      "word",
+      "37"
+    ],
+    [
+      3352,
+      "word",
+      "38"
+    ],
+    [
+      3402,
+      "word",
+      "39"
+    ],
+    [
+      3452,
+      "word",
+      "40"
+    ],
+    [
+      3502,
+      "word",
+      "41"
+    ],
+    [
+      3552,
+      "word",
+      "42"
+    ],
+    [
+      3602,
+      "word",
+      "43"
+    ],
+    [
+      3652,
+      "word",
+      "44"
+    ],
+    [
+      3702,
+      "word",
+      "45"
+    ],
+    [
+      3752,
+      "word",
+      "46"
+    ],
+    [
+      3802,
+      "word",
+      "47"
+    ],
+    [
+      3852,
+      "word",
+      "48"
+    ],
+    [
+      3902,
+      "word",
+      "49"
+    ],
+    [
+      3952,
+      "word",
+      "50"
+    ],
+    [
+      4977,
+      "input",
+      7
+    ],
+    [
+      4977,
+      "word",
+      "reply7"
+    ]
+  ],
+  "discarded": [
+    {
+      "key": "8",
+      "start": 647,
+      "credited": 0,
+      "ratio": 0.0,
+      "reference": 0.0
+    },
+    {
+      "key": "15",
+      "start": 1721,
+      "credited": 0,
+      "ratio": 0.0,
+      "reference": 0.0
+    }
+  ],
+  "words": [
+    {
+      "key": "1",
+      "start": 297,
+      "credited": 20,
+      "ratio": 1.0,
+      "reference": 0.9898
+    },
+    {
+      "key": "2",
+      "start": 347,
+      "credited": 17,
+      "ratio": 1.0,
+      "reference": 0.9836
+    },
+    {
+      "key": "3",
+      "start": 397,
+      "credited": 20,
+      "ratio": 1.0,
+      "reference": 0.9911
+    },
+    {
+      "key": "4",
+      "start": 447,
+      "credited": 19,
+      "ratio": 1.0,
+      "reference": 0.9871
+    },
+    {
+      "key": "5",
+      "start": 497,
+      "credited": 20,
+      "ratio": 1.0,
+      "reference": 0.9852
+    },
+    {
+      "key": "6",
+      "start": 547,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9629
+    },
+    {
+      "key": "7",
+      "start": 597,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9722
+    },
+    {
+      "key": "reply2",
+      "start": 795,
+      "credited": 19,
+      "ratio": 1.0,
+      "reference": 0.9871
+    },
+    {
+      "key": "reply3",
+      "start": 1077,
+      "credited": 20,
+      "ratio": 1.0,
+      "reference": 0.9934
+    },
+    {
+      "key": "8",
+      "start": 1371,
+      "credited": 16,
+      "ratio": 1.0,
+      "reference": 0.986
+    },
+    {
+      "key": "9",
+      "start": 1421,
+      "credited": 22,
+      "ratio": 1.0,
+      "reference": 0.991
+    },
+    {
+      "key": "10",
+      "start": 1471,
+      "credited": 20,
+      "ratio": 1.0,
+      "reference": 0.9865
+    },
+    {
+      "key": "11",
+      "start": 1521,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9912
+    },
+    {
+      "key": "12",
+      "start": 1571,
+      "credited": 21,
+      "ratio": 1.0,
+      "reference": 0.9879
+    },
+    {
+      "key": "13",
+      "start": 1621,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9866
+    },
+    {
+      "key": "14",
+      "start": 1671,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9882
+    },
+    {
+      "key": "reply5",
+      "start": 1869,
+      "credited": 40,
+      "ratio": 1.0,
+      "reference": 0.9856
+    },
+    {
+      "key": "15",
+      "start": 2202,
+      "credited": 22,
+      "ratio": 1.0,
+      "reference": 0.9879
+    },
+    {
+      "key": "16",
+      "start": 2252,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9824
+    },
+    {
+      "key": "17",
+      "start": 2302,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9841
+    },
+    {
+      "key": "18",
+      "start": 2352,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.988
+    },
+    {
+      "key": "19",
+      "start": 2402,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9876
+    },
+    {
+      "key": "20",
+      "start": 2452,
+      "credited": 21,
+      "ratio": 1.0,
+      "reference": 0.9859
+    },
+    {
+      "key": "21",
+      "start": 2502,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9905
+    },
+    {
+      "key": "22",
+      "start": 2552,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9852
+    },
+    {
+      "key": "23",
+      "start": 2602,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9874
+    },
+    {
+      "key": "24",
+      "start": 2652,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9855
+    },
+    {
+      "key": "25",
+      "start": 2702,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9887
+    },
+    {
+      "key": "26",
+      "start": 2752,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9815
+    },
+    {
+      "key": "27",
+      "start": 2802,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9829
+    },
+    {
+      "key": "28",
+      "start": 2852,
+      "credited": 22,
+      "ratio": 1.0,
+      "reference": 0.9898
+    },
+    {
+      "key": "29",
+      "start": 2902,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9929
+    },
+    {
+      "key": "30",
+      "start": 2952,
+      "credited": 22,
+      "ratio": 1.0,
+      "reference": 0.9856
+    },
+    {
+      "key": "31",
+      "start": 3002,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9916
+    },
+    {
+      "key": "32",
+      "start": 3052,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9839
+    },
+    {
+      "key": "33",
+      "start": 3102,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9878
+    },
+    {
+      "key": "34",
+      "start": 3152,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9856
+    },
+    {
+      "key": "35",
+      "start": 3202,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9865
+    },
+    {
+      "key": "36",
+      "start": 3252,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9774
+    },
+    {
+      "key": "37",
+      "start": 3302,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9854
+    },
+    {
+      "key": "38",
+      "start": 3352,
+      "credited": 22,
+      "ratio": 1.0,
+      "reference": 0.9902
+    },
+    {
+      "key": "39",
+      "start": 3402,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9902
+    },
+    {
+      "key": "40",
+      "start": 3452,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9878
+    },
+    {
+      "key": "41",
+      "start": 3502,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9923
+    },
+    {
+      "key": "42",
+      "start": 3552,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9859
+    },
+    {
+      "key": "43",
+      "start": 3602,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9879
+    },
+    {
+      "key": "44",
+      "start": 3652,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9861
+    },
+    {
+      "key": "45",
+      "start": 3702,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9853
+    },
+    {
+      "key": "46",
+      "start": 3752,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9809
+    },
+    {
+      "key": "47",
+      "start": 3802,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9845
+    },
+    {
+      "key": "48",
+      "start": 3852,
+      "credited": 22,
+      "ratio": 1.0,
+      "reference": 0.9923
+    },
+    {
+      "key": "49",
+      "start": 3902,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9913
+    },
+    {
+      "key": "50",
+      "start": 3952,
+      "credited": 22,
+      "ratio": 1.0,
+      "reference": 0.9758
+    },
+    {
+      "key": "reply7",
+      "start": 4977,
+      "credited": 37,
+      "ratio": 1.0,
+      "reference": 0.9886
+    }
+  ],
+  "external": [
+    {
+      "at": 2400,
+      "onset": 2592.625,
+      "confidence": 131.09976537461586,
+      "active": false
+    },
+    {
+      "at": 12360,
+      "onset": 12539.625,
+      "confidence": 60.94228899118224,
+      "active": true
+    },
+    {
+      "at": 18000,
+      "onset": 18176.25,
+      "confidence": 119.97805554543181,
+      "active": false
+    },
+    {
+      "at": 23880,
+      "onset": 24065.75,
+      "confidence": 208.66014280772555,
+      "active": false
+    },
+    {
+      "at": 33840,
+      "onset": 34016.0,
+      "confidence": 79.42608135974966,
+      "active": true
+    },
+    {
+      "at": 40500,
+      "onset": 40677.125,
+      "confidence": 174.92995848895248,
+      "active": false
+    },
+    {
+      "at": 96000,
+      "onset": 96211.25,
+      "confidence": 105.18982422600838,
+      "active": false
+    },
+    {
+      "at": 59400,
+      "onset": 59611.5,
+      "confidence": 24.83019524717202,
+      "active": true
+    }
+  ],
+  "recognized": [
+    {
+      "at": 2400,
+      "match": 1,
+      "confidence": 177.49333229955275,
+      "epoch": 0,
+      "prefix": 63.56048802981346,
+      "suffix": 70.57540775707415
+    },
+    {
+      "at": 12360,
+      "match": 2,
+      "confidence": 76.19218934082409,
+      "epoch": 1,
+      "prefix": 16.925785456841204,
+      "suffix": 83.19500251122106
+    },
+    {
+      "at": 18000,
+      "match": 3,
+      "confidence": 201.41984698611395,
+      "epoch": 1,
+      "prefix": 146.1689057007061,
+      "suffix": 131.41264518205242
+    },
+    {
+      "at": 23880,
+      "match": 4,
+      "confidence": 235.73570976702652,
+      "epoch": 1,
+      "prefix": 83.26986950576551,
+      "suffix": 77.93826787383117
+    },
+    {
+      "at": 33840,
+      "match": 5,
+      "confidence": 83.9625089915164,
+      "epoch": 2,
+      "prefix": 66.69507563187051,
+      "suffix": 103.99160954326831
+    },
+    {
+      "at": 40500,
+      "match": 6,
+      "confidence": 311.4328315121323,
+      "epoch": 2,
+      "prefix": 151.0125732632785,
+      "suffix": 94.88801284141076
+    },
+    {
+      "at": 96000,
+      "match": 7,
+      "confidence": 233.04402960471913,
+      "epoch": 2,
+      "prefix": 85.75427740494143,
+      "suffix": 135.52832839128803
+    }
+  ],
+  "epochs": [
+    0,
+    1,
+    2
+  ],
+  "inputs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "checkpoints": [
+    8,
+    15
+  ],
+  "boundaries": [
+    [
+      7,
+      8
+    ],
+    [
+      14,
+      15
+    ]
+  ],
+  "late": 9718,
+  "duplicates": 0,
+  "stale": 0,
+  "post50": true,
+  "boot": "00000066",
+  "image": "d6b9606e88902d596a6d45902f6301134fb01c5dd7751a9a838c65a05fde7329",
+  "manifest": "62a7ba78550b65af9005f393d70f0771f7c7107d4a65407d6261754bd8156039"
+}

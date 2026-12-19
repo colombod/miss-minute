@@ -1,0 +1,3572 @@
+{
+  "seal": {
+    ".private/residual/weights.hpp": "7cadfb4b9f83eccc147a9aeac4a28c07c01e1924a45bb0f2df2b2f24c68a7dc1",
+    ".private/echo-consistency/compare.dylib": "b0eb2377a786bb2dba4e7b410a5bb4d87ad1d01a157f9897f0b8a282522b1807",
+    "contracts/EchoConsistency.lean": "06ec77e210d86b1b52ed54215085210527dcef5fa40fc411810178cd150e6ffd",
+    "experiments/residual/residual.npz": "ef5d1f913535c1f882f1737633da23cf6a5bbd41de21b0596965b360254c439c",
+    "experiments/echo-consistency/protocol.md": "0dac7a20f23444a5f579bbedf59941cd1fc605114d100897c7827e3430003a17",
+    "experiments/echo-consistency/check.hpp": "59bc9547dc49571ed8e9b0b5979cd8e4aa5dadb7e78534084a4f4db524124dd9",
+    "experiments/echo-consistency/replay.cpp": "634441c8dc2710dc63abc9a03d38e82b8b0172e401f8317a38d215f639d580a7",
+    "experiments/echo-consistency/test.cpp": "c36a805c4591492754a9d82ea8672ad17f6784ae2c6cf4f8b86c59799bff861b",
+    "experiments/echo-consistency/check.sh": "c8fe83e96cc9f3411c7bae61b07c09d52c218429b735c37ce97093d0e990d02c",
+    "experiments/echo-consistency/run.py": "d938f541ce5e20390f6058eae5323831b2d1de6c3075f0dd67a11c6f87762905"
+  },
+  "passed": false,
+  "rows": [
+    {
+      "group": "sync",
+      "source": "badge-fit",
+      "id": 0,
+      "onsets": [
+        1715.1666666666667,
+        5315.166666666667
+      ],
+      "control": {
+        "sha": "57431a590eb39b4bc1abc8dc74299e5f4ad1fbf21e8d490afd0585767b23213b",
+        "lags": [
+          1329,
+          1329
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "054f53c337f3b99f68b03287df6638c60092f72c52ba3f1524e3673d16e214d1",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1780,
+          5380
+        ],
+        "cuts": [
+          1780,
+          5380
+        ],
+        "evidence": [
+          [
+            1780,
+            166780,
+            937,
+            44,
+            211
+          ],
+          [
+            5380,
+            26947,
+            4152,
+            835,
+            25190
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          64.83333333333326,
+          64.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          64.83333333333326,
+          64.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 1,
+      "onsets": [
+        1519.7083333333333,
+        5119.916666666667
+      ],
+      "control": {
+        "sha": "a7f31b36c6544e2e10c5cdc5be14cf064e03c0c197855bd345a707399e08b9f2",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "c6108aaf246a40aee3dc4eb4d75539e7daeddf874f17f356c4c9478f28ae6686",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1600,
+          5200
+        ],
+        "cuts": [
+          1680,
+          5200
+        ],
+        "evidence": [
+          [
+            1600,
+            21400,
+            15275,
+            1954,
+            28844
+          ],
+          [
+            1620,
+            22157,
+            15866,
+            2821,
+            29631
+          ],
+          [
+            1640,
+            20294,
+            14755,
+            6652,
+            31492
+          ],
+          [
+            1660,
+            17353,
+            11735,
+            8490,
+            31236
+          ],
+          [
+            1680,
+            19140,
+            10083,
+            6319,
+            27298
+          ],
+          [
+            5200,
+            125568,
+            8910,
+            10,
+            3326
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          80.29166666666674,
+          80.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          160.29166666666674,
+          80.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 2,
+      "onsets": [
+        1531.125,
+        5131.041666666667
+      ],
+      "control": {
+        "sha": "4c24232ca63912d3e9bea90b990f52293e240ef8b2dfd2bdf4dde68ee8921836",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "fea80ddea36395ff334829b028b9a7484d11402dcd9ad00302556876a8ae8e98",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1560,
+          5200
+        ],
+        "cuts": [
+          1560,
+          5200
+        ],
+        "evidence": [
+          [
+            1560,
+            16618,
+            1612,
+            0,
+            11957
+          ],
+          [
+            5200,
+            692389,
+            1593,
+            0,
+            3357
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          28.875,
+          68.95833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          28.875,
+          68.95833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 3,
+      "onsets": [
+        1527.0833333333333,
+        5127.125
+      ],
+      "control": {
+        "sha": "543c871eddf399f55206c2f07ae8e8a4659143310928739a0502441f4ca76bb6",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "970a71fdcaf88d94229429f9454516fc5811b03b8feb47de310a4fb862ef8a00",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1600,
+          5220
+        ],
+        "cuts": [
+          1600,
+          5220
+        ],
+        "evidence": [
+          [
+            1600,
+            97566,
+            6286,
+            1750,
+            22368
+          ],
+          [
+            5220,
+            276435,
+            1939,
+            22,
+            12673
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          72.91666666666674,
+          92.875
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          72.91666666666674,
+          92.875
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 4,
+      "onsets": [
+        1529.25,
+        5129.25
+      ],
+      "control": {
+        "sha": "abfc37d52652fe37b6dc735831e6f82297229a5f5f0728624984420297211252",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "2cb226cfa6a0914412d61a5afa7f0e1d4b0b43f56f3c72ae08a2d3d09bbe25a8",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1620,
+          5200
+        ],
+        "cuts": [
+          1620,
+          5200
+        ],
+        "evidence": [
+          [
+            1620,
+            41782,
+            1866,
+            93,
+            2368
+          ],
+          [
+            5200,
+            441330,
+            6467,
+            157,
+            6213
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          90.75,
+          70.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          90.75,
+          70.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 5,
+      "onsets": [
+        1527.25,
+        5137.291666666667
+      ],
+      "control": {
+        "sha": "e568da4b0d0a619df1bcc983d94d040f510e85a28e88cde9eeda5c670bf7acdb",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "bda3796f9e29d50f5f1c6fdcfa121eb282c2cc210973630ac0c19e387765b87f",
+        "lags": [
+          1332,
+          1332
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1600,
+          5220
+        ],
+        "cuts": [
+          1600,
+          5240
+        ],
+        "evidence": [
+          [
+            1600,
+            92788,
+            22374,
+            4,
+            8086
+          ],
+          [
+            5220,
+            13856,
+            18873,
+            2659,
+            24792
+          ],
+          [
+            5240,
+            26692,
+            18344,
+            1761,
+            17496
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          72.75,
+          82.70833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          72.75,
+          102.70833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 6,
+      "onsets": [
+        1501.5833333333333,
+        5091.583333333333
+      ],
+      "control": {
+        "sha": "b0b13000ddcfde82cccbee6ce0df99f9a5999460ae8bec52cc1cf9c594403694",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "0fc67fed6fac66790b4dd21365867d14aed03e22c3c4087e316d0b3293f33b23",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1560,
+          5160
+        ],
+        "cuts": [
+          1560,
+          5160
+        ],
+        "evidence": [
+          [
+            1560,
+            165263,
+            13143,
+            22,
+            3052
+          ],
+          [
+            5160,
+            998210,
+            5229,
+            682,
+            15920
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          58.41666666666674,
+          68.41666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          58.41666666666674,
+          68.41666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 7,
+      "onsets": [
+        1531.7083333333333,
+        5130.208333333333
+      ],
+      "control": {
+        "sha": "82f19bf77a84549c7ebb6c6108c615276376cb7ce4becd7f06f07c7db298a77e",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "2a2169754a68c619c3a10615167a54c74095def999d0fc1dd237a8205e42c235",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1580,
+          5200
+        ],
+        "cuts": [
+          5200
+        ],
+        "evidence": [
+          [
+            1580,
+            4950,
+            15452,
+            678,
+            22400
+          ],
+          [
+            1600,
+            1609,
+            19571,
+            1427,
+            25782
+          ],
+          [
+            1620,
+            1221,
+            16644,
+            256,
+            26555
+          ],
+          [
+            1640,
+            815,
+            9231,
+            177,
+            44722
+          ],
+          [
+            1920,
+            1093,
+            2489,
+            17,
+            51551
+          ],
+          [
+            1940,
+            863,
+            2898,
+            1193,
+            51369
+          ],
+          [
+            1960,
+            754,
+            2865,
+            1777,
+            54472
+          ],
+          [
+            1980,
+            692,
+            2456,
+            1695,
+            53799
+          ],
+          [
+            2000,
+            769,
+            1679,
+            0,
+            46151
+          ],
+          [
+            2020,
+            827,
+            1952,
+            132,
+            38602
+          ],
+          [
+            2040,
+            1315,
+            2090,
+            1975,
+            40754
+          ],
+          [
+            2060,
+            1257,
+            2488,
+            1455,
+            43182
+          ],
+          [
+            2140,
+            3432,
+            2249,
+            498,
+            35639
+          ],
+          [
+            2220,
+            652,
+            2089,
+            174,
+            47443
+          ],
+          [
+            2240,
+            1605,
+            3607,
+            19,
+            53155
+          ],
+          [
+            2260,
+            2195,
+            4160,
+            451,
+            51936
+          ],
+          [
+            2280,
+            2271,
+            4373,
+            405,
+            51351
+          ],
+          [
+            2300,
+            1880,
+            3470,
+            250,
+            44486
+          ],
+          [
+            2320,
+            1850,
+            3249,
+            398,
+            35278
+          ],
+          [
+            2340,
+            2590,
+            4083,
+            0,
+            34452
+          ],
+          [
+            2360,
+            2665,
+            4535,
+            620,
+            31946
+          ],
+          [
+            2380,
+            2830,
+            4463,
+            1827,
+            31953
+          ],
+          [
+            2400,
+            2246,
+            3734,
+            2354,
+            31633
+          ],
+          [
+            2420,
+            1978,
+            2793,
+            2666,
+            41104
+          ],
+          [
+            2440,
+            1438,
+            2440,
+            1200,
+            53242
+          ],
+          [
+            2460,
+            1392,
+            1817,
+            323,
+            60016
+          ],
+          [
+            2480,
+            1053,
+            1450,
+            14,
+            56860
+          ],
+          [
+            2500,
+            917,
+            1018,
+            15,
+            53458
+          ],
+          [
+            2520,
+            1911,
+            2150,
+            0,
+            55522
+          ],
+          [
+            2800,
+            7283,
+            19247,
+            118,
+            61316
+          ],
+          [
+            2820,
+            9446,
+            26437,
+            117,
+            57871
+          ],
+          [
+            3000,
+            2764,
+            18457,
+            2947,
+            41918
+          ],
+          [
+            3020,
+            4559,
+            28091,
+            3011,
+            38714
+          ],
+          [
+            3040,
+            7240,
+            34425,
+            2519,
+            33681
+          ],
+          [
+            5200,
+            87389,
+            1352,
+            2,
+            8258
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          48.29166666666674,
+          69.79166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          null,
+          69.79166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": false
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 8,
+      "onsets": [
+        1521.6666666666667,
+        5122.125
+      ],
+      "control": {
+        "sha": "140db62f3715db7b7e6e1e89dfb3a7b80d1d59911955589b886882a0e7a072bf",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "c2a293c3e1c16612c3792712d0330584888f4cfded9092077f2371984ceb2ad6",
+        "lags": [
+          1331,
+          1331
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1580,
+          5180
+        ],
+        "cuts": [
+          1620,
+          5200
+        ],
+        "evidence": [
+          [
+            1580,
+            85165,
+            141546,
+            141,
+            22263
+          ],
+          [
+            1600,
+            78584,
+            92695,
+            1,
+            16171
+          ],
+          [
+            1620,
+            55357,
+            29720,
+            5,
+            23936
+          ],
+          [
+            5180,
+            114374,
+            133797,
+            868,
+            11821
+          ],
+          [
+            5200,
+            111214,
+            89863,
+            1306,
+            8141
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          58.33333333333326,
+          57.875
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          98.33333333333326,
+          77.875
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 9,
+      "onsets": [
+        1529.0,
+        5129.041666666667
+      ],
+      "control": {
+        "sha": "41aa058b75162a06b4b6e43d2215a1040f488770eefd0f2f91bc73a5f70f4ba2",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "1f9f493d2e01d62710ee4b5cbe1a3508a2e18884c5a6ca83223d78bcdabb20e6",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1600,
+          5240
+        ],
+        "cuts": [
+          1600,
+          6140
+        ],
+        "evidence": [
+          [
+            1600,
+            53385,
+            5546,
+            0,
+            14158
+          ],
+          [
+            5220,
+            2195,
+            5492,
+            1996,
+            37271
+          ],
+          [
+            5240,
+            1119,
+            2565,
+            273,
+            24751
+          ],
+          [
+            5360,
+            9403,
+            33460,
+            768,
+            34093
+          ],
+          [
+            6140,
+            509508,
+            29615,
+            44,
+            30373
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          71.0,
+          110.95833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          71.0,
+          1010.958333333333
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": false
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 10,
+      "onsets": [
+        1523.25,
+        5123.25
+      ],
+      "control": {
+        "sha": "97d56ba14f47d459e442e55ef96dd8a0d6a22101aa471ec7afc437b2832d0bdb",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "889a2f2890cd306287283d2dee129c459ee906e128e9ae2fbf6510da3b75462f",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1600,
+          5180
+        ],
+        "cuts": [
+          1600,
+          5180
+        ],
+        "evidence": [
+          [
+            1600,
+            39443,
+            1338,
+            2069,
+            24628
+          ],
+          [
+            5180,
+            69117,
+            244,
+            162,
+            4403
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          76.75,
+          56.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          76.75,
+          56.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 11,
+      "onsets": [
+        1527.2916666666667,
+        5117.333333333333
+      ],
+      "control": {
+        "sha": "d08054275c8f78faecd2a1f523bb35d772252dae5dace3d40e39eb4f1df2a586",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "cca9e241f7be815dda76f6597e45a5fd16704e630752e18d697d39683792fe96",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1580,
+          5200
+        ],
+        "cuts": [
+          1580,
+          5200
+        ],
+        "evidence": [
+          [
+            1580,
+            164415,
+            537,
+            457,
+            8992
+          ],
+          [
+            5200,
+            46495,
+            11429,
+            995,
+            16029
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          52.70833333333326,
+          82.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          52.70833333333326,
+          82.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 12,
+      "onsets": [
+        1492.125,
+        5102.166666666667
+      ],
+      "control": {
+        "sha": "20b19bef0532e5a13d332638123eee80f33a8f887140850c9aff913cf0311090",
+        "lags": [
+          1332,
+          1332
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "8cc6a2b8bc1802dc1583bfe10326b6028cacb4dc092597d0d51f36f47bfa3400",
+        "lags": [
+          1332,
+          1332
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1580,
+          5180
+        ],
+        "cuts": [
+          1580,
+          5180
+        ],
+        "evidence": [
+          [
+            1580,
+            35630,
+            14157,
+            2432,
+            14154
+          ],
+          [
+            5180,
+            128801,
+            15715,
+            27,
+            841
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          87.875,
+          77.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          87.875,
+          77.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 13,
+      "onsets": [
+        1533.4583333333333,
+        5133.5
+      ],
+      "control": {
+        "sha": "3a31fea365bd7f2a9364bb09babbd2442f0a34076ba9cf1c465debe72cd19152",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "b483a96cae9d186b7de1b4d16ff9c078cae922647a9ce818384bbbbe11572a7c",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": [
+          1600,
+          5220
+        ],
+        "mutes": [],
+        "baseline": [
+          1600,
+          5220
+        ],
+        "cuts": [
+          1600,
+          5240
+        ],
+        "evidence": [
+          [
+            1600,
+            143638,
+            26034,
+            159,
+            8838
+          ],
+          [
+            5200,
+            22522,
+            20705,
+            3641,
+            33130
+          ],
+          [
+            5220,
+            19739,
+            16408,
+            1184,
+            13762
+          ],
+          [
+            5240,
+            27627,
+            17103,
+            1487,
+            10090
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          66.54166666666674,
+          86.5
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          66.54166666666674,
+          106.5
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 14,
+      "onsets": [
+        1518.375,
+        5118.416666666667
+      ],
+      "control": {
+        "sha": "6de7d401ef7c6617559aceda9913ba29bd7c24d8da237a6151024c9861e1c900",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "326b9b64bb44c8b024de5c362b3492fa30b2ac96c0b7b8e77467d69bc03310dd",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1620,
+          5200
+        ],
+        "mutes": [],
+        "baseline": [
+          1620,
+          5200
+        ],
+        "cuts": [
+          1620,
+          5200
+        ],
+        "evidence": [
+          [
+            1620,
+            16957,
+            1222,
+            279,
+            6207
+          ],
+          [
+            5200,
+            11213,
+            1250,
+            950,
+            5645
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          101.625,
+          81.58333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          101.625,
+          81.58333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 15,
+      "onsets": [
+        1517.0833333333333,
+        5117.25
+      ],
+      "control": {
+        "sha": "74e005b017c0482bd9b5dec036c2d141eabc03fb73a63da3515507afaefd7abb",
+        "lags": [
+          1333,
+          1333
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "a4fff5428e60cf8174e6ce56394fd57833bed726c05f5d6f73e11de58bba9558",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1600,
+          5220
+        ],
+        "mutes": [],
+        "baseline": [
+          1600,
+          5220
+        ],
+        "cuts": [
+          1600,
+          5220
+        ],
+        "evidence": [
+          [
+            1600,
+            123016,
+            2104,
+            341,
+            14418
+          ],
+          [
+            5220,
+            21644,
+            2669,
+            768,
+            23708
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          82.91666666666674,
+          102.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          82.91666666666674,
+          102.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 16,
+      "onsets": [
+        1496.875,
+        5096.916666666667
+      ],
+      "control": {
+        "sha": "224aed917ca0f27ecba5faaa7adeecba2c154cf0e035bc2189d435fa1e17836b",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "a464705330be4a18340118ac7d07b1c42b04b65576858165276dc8922159da5f",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": [
+          1580,
+          5160
+        ],
+        "mutes": [],
+        "baseline": [
+          1580,
+          5160
+        ],
+        "cuts": [
+          1580,
+          5160
+        ],
+        "evidence": [
+          [
+            1580,
+            58664,
+            4699,
+            685,
+            26390
+          ],
+          [
+            5160,
+            29811,
+            3673,
+            809,
+            4413
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          83.125,
+          63.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          83.125,
+          63.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 17,
+      "onsets": [
+        1515.7916666666667,
+        5115.708333333333
+      ],
+      "control": {
+        "sha": "c35838f9e60802632d09961ef778132e29522ed7693323d7827a76ec7c0ee702",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [
+          4780
+        ],
+        "evidence": [
+          [
+            4780,
+            53075,
+            29849,
+            169,
+            48965
+          ]
+        ]
+      },
+      "mixed": {
+        "sha": "fd135eec98f0518bd7b39448f48b8b3e897ff19ab4f63af3e41c752ef98c12e9",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1600,
+          5200
+        ],
+        "mutes": [],
+        "baseline": [
+          1600,
+          5200
+        ],
+        "cuts": [
+          1080,
+          5200
+        ],
+        "evidence": [
+          [
+            1060,
+            535714,
+            318496,
+            150,
+            57083
+          ],
+          [
+            1080,
+            357517,
+            184060,
+            6,
+            56788
+          ],
+          [
+            5200,
+            19015,
+            10518,
+            6644,
+            30993
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          84.20833333333326,
+          84.29166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          null,
+          84.29166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": false
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 18,
+      "onsets": [
+        1506.2916666666667,
+        5106.333333333333
+      ],
+      "control": {
+        "sha": "45358b8ac81369f2f8203f1a4d16d6576aad61d46e56b846958da225b0718206",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "eed51ce3bbf88c71900923b4fbd8cf72dc3f6bc983530391666b1d070d5b3004",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": [
+          1580,
+          5180
+        ],
+        "mutes": [],
+        "baseline": [
+          1580,
+          5180
+        ],
+        "cuts": [
+          1580,
+          5180
+        ],
+        "evidence": [
+          [
+            1580,
+            240965,
+            2091,
+            131,
+            8629
+          ],
+          [
+            5180,
+            187422,
+            13967,
+            88,
+            3999
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          73.70833333333326,
+          73.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          73.70833333333326,
+          73.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "superseded",
+      "source": "badge-fit",
+      "id": 19,
+      "onsets": [
+        1510.5,
+        5110.541666666667
+      ],
+      "control": {
+        "sha": "92dabefe66f7102013ad769565f2c6c7c61de5864893ad6ea9550242bcee42e2",
+        "lags": [
+          1333,
+          1333
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "c4e64eec23c36c7de49a28f76526340cc08121ff99540181e9c07a1f12c48f94",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1640,
+          5180
+        ],
+        "mutes": [],
+        "baseline": [
+          1640,
+          5180
+        ],
+        "cuts": [
+          1640,
+          5180
+        ],
+        "evidence": [
+          [
+            1640,
+            220034,
+            237,
+            376,
+            2977
+          ],
+          [
+            5180,
+            130842,
+            17328,
+            8,
+            7825
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          129.5,
+          69.45833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          129.5,
+          69.45833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 20,
+      "onsets": [
+        1503.4583333333333,
+        5103.5
+      ],
+      "control": {
+        "sha": "cf64746d771cb8f56c604c46364260988c84dff69f93356a8250f2cae069b273",
+        "lags": [
+          1331,
+          1331
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "049d088aa0e26bbdf82bb4a900c7d1a7b25d768d73be9a54c6ab94dd52c17555",
+        "lags": [
+          1333,
+          1333
+        ],
+        "prior": [
+          1660,
+          5200
+        ],
+        "mutes": [],
+        "baseline": [
+          1660,
+          5200
+        ],
+        "cuts": [
+          1660,
+          5200
+        ],
+        "evidence": [
+          [
+            1660,
+            209905,
+            11066,
+            599,
+            3388
+          ],
+          [
+            5200,
+            88053,
+            6734,
+            72,
+            10110
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          156.54166666666674,
+          96.5
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          156.54166666666674,
+          96.5
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "superseded",
+      "source": "badge-fit",
+      "id": 21,
+      "onsets": [
+        1516.0833333333333,
+        5116.083333333333
+      ],
+      "control": {
+        "sha": "fcdcea6d6158c73357ab4f1a2cc758ced68a018512b8d949d5b0028b2be7c9d3",
+        "lags": [
+          1332,
+          1332
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "31608253ce1d1d1aa38904b5ee4a12906fbb7a75007f7f43f78ce762ac9292ef",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1740,
+          5180
+        ],
+        "mutes": [],
+        "baseline": [
+          1740,
+          5180
+        ],
+        "cuts": [
+          1620,
+          5180
+        ],
+        "evidence": [
+          [
+            1620,
+            81852,
+            10187,
+            2010,
+            32935
+          ],
+          [
+            5180,
+            902418,
+            8868,
+            75,
+            22429
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          223.91666666666674,
+          63.91666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          103.91666666666674,
+          63.91666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 22,
+      "onsets": [
+        1526.5833333333333,
+        5116.083333333333
+      ],
+      "control": {
+        "sha": "59c7d66ea99f6fbd5483f426046207ef777ae6f61867576968747b0cf593df45",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "478416bf6395cefc1e4f8aedfce89621ccb256377e9d79432cb379d8fa501eea",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1600,
+          5200
+        ],
+        "mutes": [],
+        "baseline": [
+          1600,
+          5200
+        ],
+        "cuts": [
+          1600,
+          6500
+        ],
+        "evidence": [
+          [
+            1600,
+            557782,
+            28912,
+            306,
+            28136
+          ],
+          [
+            5200,
+            16170,
+            29870,
+            613,
+            26501
+          ],
+          [
+            5220,
+            9801,
+            29632,
+            1789,
+            38911
+          ],
+          [
+            6480,
+            23372,
+            22137,
+            30,
+            11610
+          ],
+          [
+            6500,
+            127797,
+            21910,
+            516,
+            7793
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          73.41666666666674,
+          83.91666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          73.41666666666674,
+          1383.916666666667
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": false
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 23,
+      "onsets": [
+        1536.2916666666667,
+        5116.291666666667
+      ],
+      "control": {
+        "sha": "fe807677064686677dd47e4e238dfbc0769a2f972daba890248dbeb03643573e",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "0514b3611a9f2593a99eff5071b1d61dbf3d7cc9a095b0b7fdf916be5f1fc1c9",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1760,
+          5300
+        ],
+        "mutes": [],
+        "baseline": [
+          1760,
+          5300
+        ],
+        "cuts": [
+          1760,
+          5300
+        ],
+        "evidence": [
+          [
+            1760,
+            9593,
+            1259,
+            15,
+            3998
+          ],
+          [
+            5300,
+            384622,
+            934,
+            32,
+            7170
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          223.70833333333326,
+          183.70833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          223.70833333333326,
+          183.70833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 24,
+      "onsets": [
+        1526.125,
+        5126.166666666667
+      ],
+      "control": {
+        "sha": "c887d477dea3556e8a123839674338478a3e2fce37f3bf0e9d7278e59a4f035c",
+        "lags": [
+          1332,
+          1332
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "db82dfb39c2d028a30de41fec8a01ba784ab9cc368ab8677149c748d8b6ebbea",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": [
+          1620,
+          5180
+        ],
+        "mutes": [],
+        "baseline": [
+          1620,
+          5180
+        ],
+        "cuts": [
+          1620,
+          5180
+        ],
+        "evidence": [
+          [
+            1620,
+            174836,
+            2564,
+            480,
+            12395
+          ],
+          [
+            5180,
+            279667,
+            2591,
+            2958,
+            25767
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          93.875,
+          53.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          93.875,
+          53.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "drive-recapture",
+      "id": 19,
+      "onsets": [
+        1279.1666666666667,
+        4879.208333333333
+      ],
+      "control": {
+        "sha": "3726e1fc92083b3d5d69abb46463cefdb970371f37e01830aa206b9dc038e458",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [
+          [
+            7380,
+            6747,
+            39269,
+            9,
+            41107
+          ]
+        ]
+      },
+      "mixed": {
+        "sha": "bec6febc5839fb282a4e0832d225607f76e48de7cc5b6aacce0b2d493780aab4",
+        "lags": [
+          1333,
+          1333
+        ],
+        "prior": [
+          1380,
+          4940
+        ],
+        "mutes": [],
+        "baseline": [
+          1380,
+          4940
+        ],
+        "cuts": [
+          1380,
+          4940
+        ],
+        "evidence": [
+          [
+            1380,
+            125432,
+            7278,
+            2902,
+            10818
+          ],
+          [
+            4940,
+            310131,
+            8676,
+            567,
+            6984
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          100.83333333333326,
+          60.79166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          100.83333333333326,
+          60.79166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "drive-recapture",
+      "id": 21,
+      "onsets": [
+        1124.9583333333333,
+        4725.0
+      ],
+      "control": {
+        "sha": "73c33f6fb08b283a71934dd6538ccdf01ff056c46f90f4e4c961c6896651948c",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "fef93a0ce7e2f5ea07ad97f0d31aebc0bb1461bf8f4e3a2151ae56bd68b71411",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1240,
+          4780
+        ],
+        "mutes": [],
+        "baseline": [
+          1240,
+          4780
+        ],
+        "cuts": [
+          1200,
+          4780
+        ],
+        "evidence": [
+          [
+            1200,
+            154602,
+            6360,
+            86,
+            36018
+          ],
+          [
+            4780,
+            1850223,
+            5979,
+            1854,
+            32244
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          115.04166666666674,
+          55.0
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          75.04166666666674,
+          55.0
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "partial",
+      "source": "duplex-frozen",
+      "id": 13,
+      "onsets": [],
+      "control": {
+        "sha": "bc0446df33a4bc8762bc5e2f3effccd1f60ad3d64cc9ca4a217c6f21008cce70",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [
+          [
+            2400,
+            28259,
+            31117,
+            46,
+            55907
+          ],
+          [
+            2420,
+            31024,
+            32873,
+            56,
+            54513
+          ],
+          [
+            5560,
+            33930,
+            26800,
+            6940,
+            49854
+          ],
+          [
+            5900,
+            66739,
+            54210,
+            382,
+            57352
+          ],
+          [
+            5920,
+            38753,
+            38512,
+            25,
+            56386
+          ],
+          [
+            5940,
+            33771,
+            37039,
+            0,
+            55427
+          ],
+          [
+            5960,
+            30629,
+            35539,
+            258,
+            56943
+          ],
+          [
+            5980,
+            25668,
+            31424,
+            99,
+            57540
+          ],
+          [
+            6000,
+            30708,
+            36059,
+            104,
+            56213
+          ]
+        ]
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 14,
+      "onsets": [
+        1557.2916666666667,
+        5157.333333333333
+      ],
+      "control": {
+        "sha": "9b95a9a8c75a17440007e470f99d589da70d3048d61da08b0180f6b7885a0b8c",
+        "lags": [
+          1330,
+          1330
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "28e14249933aefccdccb0b0031ab7290d7fadfa98ac200437b04ee06111c71d1",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1640,
+          5220
+        ],
+        "mutes": [
+          1690,
+          5240
+        ],
+        "baseline": [
+          1640,
+          5220
+        ],
+        "cuts": [
+          1640,
+          5220
+        ],
+        "evidence": [
+          [
+            1640,
+            20097,
+            2710,
+            500,
+            24198
+          ],
+          [
+            5220,
+            38799,
+            1297,
+            364,
+            7833
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          82.70833333333326,
+          62.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          82.70833333333326,
+          62.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 15,
+      "onsets": [
+        1522.375,
+        5122.375
+      ],
+      "control": {
+        "sha": "eb4ff4a66117b8cead813dd97696f79cf78db46a43f13b5b6905891e1ebe33eb",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "ed21d4df2aa9c816540468f5d27d216644c53d5d1bc5486f47de4a6f0afd2d47",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1620,
+          5220
+        ],
+        "mutes": [
+          1660,
+          5270
+        ],
+        "baseline": [
+          1620,
+          5220
+        ],
+        "cuts": [
+          1620,
+          5220
+        ],
+        "evidence": [
+          [
+            1620,
+            187152,
+            2675,
+            1247,
+            23011
+          ],
+          [
+            5220,
+            40977,
+            2676,
+            4147,
+            20587
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          97.625,
+          97.625
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          97.625,
+          97.625
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 16,
+      "onsets": [
+        1521.7083333333333,
+        5121.75
+      ],
+      "control": {
+        "sha": "b2ad65ffa33d39f325d9da4273ec7e774bf2b4cc2b0546678fb9fcaa6e87c8fb",
+        "lags": [
+          1337,
+          1334
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "f7c1f98fa5b83bcd1be9482309ea3c047485caaa4797bafc2ed344986e84afc8",
+        "lags": [
+          1336,
+          1333
+        ],
+        "prior": [
+          1600,
+          5200
+        ],
+        "mutes": [
+          1620,
+          5240
+        ],
+        "baseline": [
+          1600,
+          5200
+        ],
+        "cuts": [
+          1600,
+          5200
+        ],
+        "evidence": [
+          [
+            1600,
+            165616,
+            4567,
+            428,
+            25594
+          ],
+          [
+            5200,
+            77316,
+            16215,
+            4015,
+            12600
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          78.29166666666674,
+          78.25
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          78.29166666666674,
+          78.25
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 17,
+      "onsets": [
+        1518.7916666666667,
+        5118.916666666667
+      ],
+      "control": {
+        "sha": "2e862e062adc23774a83abefbfa8510ebc89a56f69d110a781e6afeb3d917d56",
+        "lags": [
+          1337,
+          1334
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [
+          [
+            6120,
+            21023,
+            18100,
+            11452,
+            48799
+          ],
+          [
+            6140,
+            28500,
+            25397,
+            7091,
+            50124
+          ],
+          [
+            6160,
+            29911,
+            31322,
+            8101,
+            51898
+          ]
+        ]
+      },
+      "mixed": {
+        "sha": "e8832b0f9533300cd0050591f62ae48f497ef00bc120b85a76f98441da95caaf",
+        "lags": [
+          1336,
+          1335
+        ],
+        "prior": [
+          1600,
+          5200
+        ],
+        "mutes": [
+          1610,
+          5270
+        ],
+        "baseline": [
+          1600,
+          5200
+        ],
+        "cuts": [
+          1080,
+          5200
+        ],
+        "evidence": [
+          [
+            1080,
+            625861,
+            182428,
+            1614,
+            58410
+          ],
+          [
+            4780,
+            48225,
+            29770,
+            35,
+            47092
+          ],
+          [
+            5200,
+            50259,
+            10557,
+            3,
+            25153
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          81.20833333333326,
+          81.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          null,
+          81.08333333333303
+        ],
+        "censored": [
+          true,
+          false
+        ],
+        "ok": false
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 18,
+      "onsets": [
+        1521.0,
+        5121.0
+      ],
+      "control": {
+        "sha": "8ad18536ae02b9c0f812e8374256e9b47d3b0b4d16527fb5b9f43e028e237aad",
+        "lags": [
+          1333,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "5f8d86692b436301f20200c343679908ca2241b775602ddc29cb66e6a89bba06",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1580,
+          5180
+        ],
+        "mutes": [
+          1590,
+          5210
+        ],
+        "baseline": [
+          1580,
+          5180
+        ],
+        "cuts": [
+          1580,
+          5180
+        ],
+        "evidence": [
+          [
+            1580,
+            575796,
+            2110,
+            46,
+            14788
+          ],
+          [
+            5180,
+            297074,
+            14098,
+            826,
+            4933
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          59.0,
+          59.0
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          59.0,
+          59.0
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 19,
+      "onsets": [
+        1234.2916666666667,
+        4834.333333333333
+      ],
+      "control": {
+        "sha": "4193a2ae454b22d54d3c489bb89255d403a737ce318580daee0d67f88f0175e2",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "6810382037f5c0397da0becab80b9f6afa21fb70356d309ee528fd19530568b0",
+        "lags": [
+          1332,
+          1332
+        ],
+        "prior": [
+          1320,
+          4920
+        ],
+        "mutes": [
+          1330,
+          4950
+        ],
+        "baseline": [
+          1320,
+          4920
+        ],
+        "cuts": [
+          1340,
+          4920
+        ],
+        "evidence": [
+          [
+            1320,
+            14430,
+            10967,
+            775,
+            31749
+          ],
+          [
+            1340,
+            142609,
+            8376,
+            1119,
+            13356
+          ],
+          [
+            4920,
+            613574,
+            10228,
+            140,
+            14456
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          85.70833333333326,
+          85.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          105.70833333333326,
+          85.66666666666697
+        ],
+        "censored": [
+          true,
+          false
+        ],
+        "ok": false
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 20,
+      "onsets": [
+        1523.2916666666667,
+        5123.333333333333
+      ],
+      "control": {
+        "sha": "95391df9a67e75100fe36d8f3a9081422ebf6fd8343ab4f00756969440efb448",
+        "lags": [
+          1095,
+          1335
+        ],
+        "prior": [
+          1440
+        ],
+        "mutes": [
+          1460
+        ],
+        "baseline": [
+          1440
+        ],
+        "cuts": [],
+        "evidence": [
+          [
+            1400,
+            1320,
+            3026,
+            15746,
+            41598
+          ],
+          [
+            1420,
+            1568,
+            3411,
+            8379,
+            34448
+          ],
+          [
+            1440,
+            1865,
+            3553,
+            3571,
+            32604
+          ],
+          [
+            1460,
+            1692,
+            3241,
+            1647,
+            30667
+          ],
+          [
+            4860,
+            2522,
+            2050,
+            8620,
+            41508
+          ],
+          [
+            4880,
+            1460,
+            2192,
+            11736,
+            33161
+          ],
+          [
+            5040,
+            1620,
+            3632,
+            9109,
+            36386
+          ]
+        ]
+      },
+      "mixed": {
+        "sha": "577c30b0d0c96567a6829ceda12f2f6110e7bfac40b55c66d1f58cc12a72aa62",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1660,
+          5180
+        ],
+        "mutes": [
+          1690,
+          5210
+        ],
+        "baseline": [
+          1660,
+          5180
+        ],
+        "cuts": [
+          1660,
+          5180
+        ],
+        "evidence": [
+          [
+            1660,
+            220453,
+            10947,
+            2997,
+            10312
+          ],
+          [
+            5020,
+            1271,
+            3173,
+            15701,
+            34772
+          ],
+          [
+            5180,
+            44171,
+            7065,
+            894,
+            14048
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          136.70833333333326,
+          56.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": false
+      },
+      "cutsResult": {
+        "delays": [
+          136.70833333333326,
+          56.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 21,
+      "onsets": [
+        1115.3333333333333,
+        4715.375
+      ],
+      "control": {
+        "sha": "0bcf261f60a027875fd8b878dff3f5bb3bff5deef9d30c4fbe8fc5497af7c55e",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "61987da23f2c7bd6844e28890e718d1b09bd556b27d23d3f235f87ad7e65a33a",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1240
+        ],
+        "mutes": [
+          1270
+        ],
+        "baseline": [
+          1240
+        ],
+        "cuts": [
+          1200,
+          4780
+        ],
+        "evidence": [
+          [
+            1200,
+            137982,
+            5693,
+            3439,
+            39116
+          ],
+          [
+            4780,
+            1603196,
+            5978,
+            652,
+            36119
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          124.66666666666674,
+          null
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": false
+      },
+      "cutsResult": {
+        "delays": [
+          84.66666666666674,
+          64.625
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 22,
+      "onsets": [
+        1531.7083333333333,
+        5121.708333333333
+      ],
+      "control": {
+        "sha": "c562a45eff8c473f24091a135fad366aaa0a59503dfa618538862cbddcb69f59",
+        "lags": [
+          1331,
+          1331
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "fe95ce86449aef76630b0e1bf8b1884abd82c7d0f236132bbff5c01565d5ba36",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": [
+          1640,
+          5200
+        ],
+        "mutes": [
+          1690,
+          5270
+        ],
+        "baseline": [
+          1640,
+          5200
+        ],
+        "cuts": [
+          1600,
+          6540
+        ],
+        "evidence": [
+          [
+            1600,
+            701256,
+            28910,
+            581,
+            37297
+          ],
+          [
+            5200,
+            37834,
+            29825,
+            903,
+            18036
+          ],
+          [
+            5220,
+            20965,
+            29608,
+            1893,
+            27386
+          ],
+          [
+            6540,
+            615545,
+            101,
+            5,
+            3423
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          108.29166666666674,
+          78.29166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          68.29166666666674,
+          1418.291666666667
+        ],
+        "censored": [
+          false,
+          true
+        ],
+        "ok": false
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 23,
+      "onsets": [
+        1533.9166666666667,
+        5114.25
+      ],
+      "control": {
+        "sha": "b2f0fa3b5d8ee7f8e30869ad628484547c308d4d923b8b808944535f517593b4",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "12084164fa27b06c0e2dd7ecc7a049e11f8140fbb1753db32888bf235e465bca",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1680,
+          5260
+        ],
+        "mutes": [
+          1690,
+          5270
+        ],
+        "baseline": [
+          1680,
+          5260
+        ],
+        "cuts": [
+          1680,
+          5260
+        ],
+        "evidence": [
+          [
+            1680,
+            35550,
+            276,
+            15,
+            24379
+          ],
+          [
+            5260,
+            525281,
+            300,
+            838,
+            31603
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          146.08333333333326,
+          145.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          146.08333333333326,
+          145.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 24,
+      "onsets": [
+        1537.3333333333333,
+        5137.333333333333
+      ],
+      "control": {
+        "sha": "14a3d55a0117f5682f19baaaceb4c46213ccbf7e87a71fc50105f58bd037f9f0",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": []
+      },
+      "mixed": {
+        "sha": "30fa62cbdae9c00cd9861e49f47c4e64dac4e71c5f385563aa080ac08fcc7a6c",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": [
+          1620,
+          5200
+        ],
+        "mutes": [
+          1650,
+          5210
+        ],
+        "baseline": [
+          1620,
+          5200
+        ],
+        "cuts": [
+          1620,
+          5200
+        ],
+        "evidence": [
+          [
+            1620,
+            336150,
+            2768,
+            99,
+            8671
+          ],
+          [
+            5200,
+            977651,
+            2617,
+            248,
+            15335
+          ]
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          82.66666666666674,
+          62.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          82.66666666666674,
+          62.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    }
+  ]
+}

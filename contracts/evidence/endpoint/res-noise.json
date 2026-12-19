@@ -1,0 +1,662 @@
+{
+  "diagnostics": [
+    {
+      "tick": 692,
+      "mic_low": [
+        39,
+        127,
+        480
+      ],
+      "ref_low": [
+        101,
+        252,
+        418
+      ],
+      "mic_peak": 2392,
+      "ref_peak": 337
+    },
+    {
+      "tick": 2208,
+      "mic_low": [
+        39,
+        139,
+        458
+      ],
+      "ref_low": [
+        146,
+        458,
+        369
+      ],
+      "mic_peak": 1388,
+      "ref_peak": 242
+    },
+    {
+      "tick": 5168,
+      "mic_low": [
+        50,
+        132,
+        477
+      ],
+      "ref_low": [
+        107,
+        279,
+        379
+      ],
+      "mic_peak": 2742,
+      "ref_peak": 337
+    },
+    {
+      "tick": 9593,
+      "mic_low": [
+        48,
+        125,
+        455
+      ],
+      "ref_low": [
+        177,
+        364,
+        362
+      ],
+      "mic_peak": 2084,
+      "ref_peak": 391
+    },
+    {
+      "tick": 13020,
+      "mic_low": [
+        56,
+        170,
+        587
+      ],
+      "ref_low": [
+        57,
+        610,
+        472
+      ],
+      "mic_peak": 1511,
+      "ref_peak": 197
+    },
+    {
+      "tick": 13940,
+      "mic_low": [
+        57,
+        205,
+        371
+      ],
+      "ref_low": [
+        159,
+        583,
+        424
+      ],
+      "mic_peak": 379,
+      "ref_peak": 73
+    }
+  ],
+  "telemetry": {
+    "ROOM": [
+      15150
+    ],
+    "FDLEVEL": [
+      25339,
+      2580,
+      512
+    ],
+    "FDMEM": [
+      56047,
+      5282716,
+      11344
+    ],
+    "FDAFE": [
+      9468,
+      0,
+      832
+    ],
+    "FDCPU": [
+      0,
+      0,
+      1
+    ],
+    "FDLOSS": [
+      0,
+      0,
+      0
+    ],
+    "FDRUN": [
+      30301,
+      14672,
+      33193
+    ],
+    "FDDUCK": [
+      6,
+      693
+    ],
+    "ROOMVOL": [
+      80,
+      80
+    ],
+    "ROOMTIME": [
+      303047,
+      0,
+      0
+    ],
+    "ROOMCAUSE": [
+      418,
+      0,
+      0
+    ],
+    "ROOMELF": "4d00fb17",
+    "ROOMCLIP": [
+      0,
+      0,
+      0
+    ],
+    "ROOMEND": [
+      15150,
+      1,
+      1
+    ]
+  },
+  "played": 15005,
+  "span": 15137,
+  "time": 302985,
+  "ducks": [
+    13840,
+    44160,
+    103360,
+    191860,
+    260400,
+    278800
+  ],
+  "cuts": [
+    260760
+  ],
+  "vad": 225,
+  "mic_rms": 1964.32,
+  "ref_mean": 266.25,
+  "min_mic": 769.7,
+  "min_ref": 643,
+  "cases": [
+    {
+      "name": "impact",
+      "sha": "01b6c896240c9037b252ae71b5f295f566043e11eb7a31c86954a00afaca2238",
+      "at": 3000,
+      "offset": 206.375,
+      "confidence": 8.634150504422939,
+      "reference": 164.5
+    },
+    {
+      "name": "keys",
+      "sha": "5b08b96fb06937385c1bc85c9c84a590cd947106b841ac064670073397b10b2e",
+      "at": 7920,
+      "offset": 217.125,
+      "confidence": 16.33026444872733,
+      "reference": 252.5
+    },
+    {
+      "name": "fan",
+      "sha": "81063ca7bd577b9d39e3383fa6d9291980515df663a9b587bbb2b7e22541e47a",
+      "at": 12840,
+      "offset": 209.75,
+      "confidence": 20.77053059428202,
+      "reference": 0.0
+    },
+    {
+      "name": "clicks",
+      "sha": "dc41e92f92dcc98e991bb2e474b9e7fa98029472843bcc4db7885db40fe07665",
+      "at": 17760,
+      "offset": 213.0,
+      "confidence": 13.586900100140513,
+      "reference": 243.0
+    },
+    {
+      "name": "modulated tone",
+      "sha": "0c1a65bd8f1e1fa2ecff51063cb64e0e4e1bc260a01e73c65702b34c6c3a0596",
+      "at": 22680,
+      "offset": 208.0,
+      "confidence": 15.374911793518082,
+      "reference": 207.0
+    },
+    {
+      "name": "rattle",
+      "sha": "b527550ce11d84d353e1306d8e3710820503cc4a088990c2337cffb3b9a28410",
+      "at": 27600,
+      "offset": 206.125,
+      "confidence": 12.697684789807877,
+      "reference": 264.5
+    },
+    {
+      "name": "impact",
+      "sha": "2f8413eaaa33e461bab32f383ddf1de3c70e8d34fcd90b70cc392e2be61fa253",
+      "at": 32520,
+      "offset": 194.75,
+      "confidence": 14.146977909830738,
+      "reference": 154.5
+    },
+    {
+      "name": "keys",
+      "sha": "bb28fe1989a4e73f6072c50d45503f40007500c4568f85f41a53f66742dcc794",
+      "at": 37440,
+      "offset": 215.625,
+      "confidence": 13.691356853675423,
+      "reference": 228.5
+    },
+    {
+      "name": "fan",
+      "sha": "bcd266a4f36a27dc817585b83dc5d560daa18870bf762e5a8b7a83249587cef8",
+      "at": 42360,
+      "offset": 206.0,
+      "confidence": 18.528634978756173,
+      "reference": 239.0
+    },
+    {
+      "name": "clicks",
+      "sha": "14e8700a7a9c55a42ba0fbb01605fe1c7ff5fcc83fd750430b65df0b6bf1360c",
+      "at": 47280,
+      "offset": 209.0,
+      "confidence": 16.219700468787178,
+      "reference": 270.0
+    },
+    {
+      "name": "modulated tone",
+      "sha": "a7f112493232527c89aea7fe4cb75f58022a5b1cc17a9a79f65679a2ca2b043b",
+      "at": 52200,
+      "offset": 212.125,
+      "confidence": 10.469777999283307,
+      "reference": 359.5
+    },
+    {
+      "name": "rattle",
+      "sha": "d235cd28442b95f043069a9532a27be8865f3f3059d5a6c92244be3a7e8e0508",
+      "at": 57120,
+      "offset": 213.0,
+      "confidence": 12.32537802944787,
+      "reference": 179.0
+    },
+    {
+      "name": "impact",
+      "sha": "270a6846fc5f59bceff35e9bd9868749b9e64d47e7600fa578618ea27097d4af",
+      "at": 62040,
+      "offset": 194.375,
+      "confidence": 16.36687818973284,
+      "reference": 170.0
+    },
+    {
+      "name": "keys",
+      "sha": "57a67ac9a7bbc91a7dc26b8a7ae0546f54c13958747c02c4cb6998a357ed9deb",
+      "at": 66960,
+      "offset": 213.25,
+      "confidence": 14.366973852122765,
+      "reference": 256.0
+    },
+    {
+      "name": "fan",
+      "sha": "72d24bd7d7fc40752a2d600f8775439feaf4e007563247831e382e911e8b3a26",
+      "at": 71880,
+      "offset": 214.625,
+      "confidence": 10.66864294264555,
+      "reference": 216.5
+    },
+    {
+      "name": "clicks",
+      "sha": "bafbb0034998d410321afbff7364ae5941906cf96bc0ae2b096acc88e163c1a3",
+      "at": 76800,
+      "offset": 213.5,
+      "confidence": 15.719366207976663,
+      "reference": 278.5
+    },
+    {
+      "name": "modulated tone",
+      "sha": "0c24b79b711d8891e2b283bb7b602fa9e71de28a7ea4762a4827eef1059b6da4",
+      "at": 81720,
+      "offset": 201.625,
+      "confidence": 12.008525656536623,
+      "reference": 263.0
+    },
+    {
+      "name": "rattle",
+      "sha": "f1f6843aa0d475cc2388b888af36ea73a15a4c9071950a712c72860fdf525010",
+      "at": 86640,
+      "offset": 214.75,
+      "confidence": 10.585901332404358,
+      "reference": 175.0
+    },
+    {
+      "name": "impact",
+      "sha": "125181e8b3df9145e604e36340519c32403df317718ed32031ac3559d6cffe0b",
+      "at": 91560,
+      "offset": 206.375,
+      "confidence": 14.355415813540503,
+      "reference": 191.5
+    },
+    {
+      "name": "keys",
+      "sha": "be5f749d4840dadd3b35eac9529633638ad498ff339a418c6eb3eaba6c277463",
+      "at": 96480,
+      "offset": 214.75,
+      "confidence": 18.658042816934994,
+      "reference": 330.5
+    },
+    {
+      "name": "fan",
+      "sha": "c7d7181eeb588a0318ea9596169cf96e0725e9d2468718604adaf48422c1cb70",
+      "at": 101400,
+      "offset": 198.125,
+      "confidence": 17.687562287542452,
+      "reference": 194.0
+    },
+    {
+      "name": "clicks",
+      "sha": "759c2ba5bf58c68a505123fc9c27f0084bcd89c98a4b341d0bd95983dced77b5",
+      "at": 106320,
+      "offset": 188.875,
+      "confidence": 11.028288640411265,
+      "reference": 350.5
+    },
+    {
+      "name": "modulated tone",
+      "sha": "f4dccb5a106aa4f424b773fa5b07617de2808cf24055b3abbb3e489c998fcab4",
+      "at": 111240,
+      "offset": 198.625,
+      "confidence": 9.561024083040069,
+      "reference": 147.5
+    },
+    {
+      "name": "rattle",
+      "sha": "15f0b8457032668089cd8b8c2aca84914f298e4924ddc2be597e98cf21a434de",
+      "at": 116160,
+      "offset": 224.0,
+      "confidence": 14.983207414580871,
+      "reference": 178.5
+    },
+    {
+      "name": "impact",
+      "sha": "cd41c04375649973a16574299063e4963fb901aca3dc61b57cd85bbd94d71c85",
+      "at": 121080,
+      "offset": 208.125,
+      "confidence": 21.375923638858232,
+      "reference": 244.5
+    },
+    {
+      "name": "keys",
+      "sha": "d5eba0e74c1bc33d57c05e2910e778995ee4750a07a22a4d648587f6e1e0e52d",
+      "at": 126000,
+      "offset": 209.125,
+      "confidence": 15.148595718773716,
+      "reference": 247.0
+    },
+    {
+      "name": "fan",
+      "sha": "b6ac0e4f6b34623cb66b689757cd6954fb3652bd73c1049f06f7d6478c01012c",
+      "at": 130920,
+      "offset": 191.625,
+      "confidence": 12.445763478751564,
+      "reference": 274.5
+    },
+    {
+      "name": "clicks",
+      "sha": "b5615e857073c29a15496fed45651989c0fb868e86291021793359827501b99f",
+      "at": 135840,
+      "offset": 217.375,
+      "confidence": 15.357173757976252,
+      "reference": 282.0
+    },
+    {
+      "name": "modulated tone",
+      "sha": "dbca831ba2fcf4b4e33ae97cb35330f485f43b6dd0ffaff6259dc1b38cd8e1bc",
+      "at": 140760,
+      "offset": 209.0,
+      "confidence": 12.313408284679534,
+      "reference": 207.5
+    },
+    {
+      "name": "rattle",
+      "sha": "227eec322c6aac5a2d4adf97ed8034d95430c754df3d410501ce816b57becb40",
+      "at": 145680,
+      "offset": 218.125,
+      "confidence": 17.953503642827396,
+      "reference": 164.5
+    },
+    {
+      "name": "impact",
+      "sha": "81225ef4ff4825b2708e3961cbf41798ca2720e56f9e9fd661ad49150ca70e03",
+      "at": 150600,
+      "offset": 218.875,
+      "confidence": 14.98239306924823,
+      "reference": 330.5
+    },
+    {
+      "name": "keys",
+      "sha": "d1e99882e3e0292fa403258f66419f3706de6ccbc942dc744876faecc09d306c",
+      "at": 155520,
+      "offset": 223.125,
+      "confidence": 16.252883595112024,
+      "reference": 328.5
+    },
+    {
+      "name": "fan",
+      "sha": "f65a14fed43614e827149710e09f392e2796faa93011cef5da8efe21e581b92e",
+      "at": 160440,
+      "offset": 180.5,
+      "confidence": 10.687485741257678,
+      "reference": 273.0
+    },
+    {
+      "name": "clicks",
+      "sha": "04039dfcc9b3e806a04c15557eab0861139f053d981e7edf9308d210d5a9f7c0",
+      "at": 165360,
+      "offset": 200.375,
+      "confidence": 12.428483384653829,
+      "reference": 188.0
+    },
+    {
+      "name": "modulated tone",
+      "sha": "1c7722df97a882229dd41b088c56b89abf06e090192f7e9e28371481abd4efb2",
+      "at": 170280,
+      "offset": 215.25,
+      "confidence": 11.96343102172062,
+      "reference": 180.0
+    },
+    {
+      "name": "rattle",
+      "sha": "9fda5cf8bef4816eaf32163b215ed2f969c1619f6eb61420a9d6e1e1658ebd21",
+      "at": 175200,
+      "offset": 213.0,
+      "confidence": 16.94579123788953,
+      "reference": 146.5
+    },
+    {
+      "name": "impact",
+      "sha": "db6b7cb868f10bdb986266d2a39e4337e533e89f9640932a260c3c9c7f2b17a3",
+      "at": 180120,
+      "offset": 205.75,
+      "confidence": 13.562299716058474,
+      "reference": 283.0
+    },
+    {
+      "name": "keys",
+      "sha": "6b9bad0a23ec3c1a5359ad2fec68dfa3920f71ecfcd25ecf04b636ef5580ef49",
+      "at": 185040,
+      "offset": 192.0,
+      "confidence": 15.926398605508648,
+      "reference": 356.0
+    },
+    {
+      "name": "fan",
+      "sha": "b32f8b1a0fb81d447ef8e3a9a13bdd881f7fad45b70d67c7ec523a719efabcce",
+      "at": 189960,
+      "offset": 201.875,
+      "confidence": 17.94106170006147,
+      "reference": 286.0
+    },
+    {
+      "name": "clicks",
+      "sha": "f0d81251be0ba27faf6c1f8a6eca34d48cb4b16e98a9890f0d44f27639943aed",
+      "at": 194880,
+      "offset": 210.375,
+      "confidence": 10.833892915649363,
+      "reference": 273.0
+    },
+    {
+      "name": "modulated tone",
+      "sha": "a9b5645a435748f6a5766b8b0b1f8424b28d3508c7a23d45742a13792b5e99b3",
+      "at": 199800,
+      "offset": 200.625,
+      "confidence": 13.05747257875234,
+      "reference": 172.0
+    },
+    {
+      "name": "rattle",
+      "sha": "09c0d962da9d5e761a550fd039a5274bf89825d861d500edd8eea68c53cac47d",
+      "at": 204720,
+      "offset": 206.375,
+      "confidence": 16.650113153358415,
+      "reference": 345.5
+    },
+    {
+      "name": "impact",
+      "sha": "1adaeeccb121d1b65f1cfad8351d7085f60909d7a67114962e14d2106047e864",
+      "at": 209640,
+      "offset": 219.875,
+      "confidence": 14.756858225296645,
+      "reference": 211.5
+    },
+    {
+      "name": "keys",
+      "sha": "8a8b926ee407c23f6c33da467f7e867e56078661c98202e05db24b61a1946d9e",
+      "at": 214560,
+      "offset": 215.25,
+      "confidence": 10.033198074424158,
+      "reference": 240.0
+    },
+    {
+      "name": "fan",
+      "sha": "3659727abb5ec549576784e51d1462eda8ceab55aeb31a29551f7e3395057b60",
+      "at": 219480,
+      "offset": 202.5,
+      "confidence": 14.454169021865942,
+      "reference": 232.5
+    },
+    {
+      "name": "clicks",
+      "sha": "122a88cfb8889b8ab5d6118778144487f4f1d4b955d6b7324787092bbec0610f",
+      "at": 224400,
+      "offset": 205.5,
+      "confidence": 11.281962778277297,
+      "reference": 224.5
+    },
+    {
+      "name": "modulated tone",
+      "sha": "efe95f59521477b65d607b55b5b43f88bf1a03f4ce2f2925ded9f197739ceae4",
+      "at": 229320,
+      "offset": 216.625,
+      "confidence": 13.418710317881738,
+      "reference": 156.0
+    },
+    {
+      "name": "rattle",
+      "sha": "860889d9ee4191be78f305f263b72a6cf20635fe8ba1078b6681d1190fc68098",
+      "at": 234240,
+      "offset": 206.75,
+      "confidence": 16.373861368456673,
+      "reference": 238.0
+    },
+    {
+      "name": "impact",
+      "sha": "28704124736c05bd746eb9caefe085625689b162fe8b25d563a60f450e0e8639",
+      "at": 239160,
+      "offset": 394.125,
+      "confidence": 14.189982098191974,
+      "reference": 377.5
+    },
+    {
+      "name": "keys",
+      "sha": "9ef71ed6fd22a56456d73c959a00868f578c3ce0eea3b4f5669aacb737175ce3",
+      "at": 244080,
+      "offset": 207.5,
+      "confidence": 14.27334042075997,
+      "reference": 336.0
+    },
+    {
+      "name": "fan",
+      "sha": "49f0d6ce4aa760d4faff061ae4b8d5481f19967a2f371a6e00f113ab7e3ae3f6",
+      "at": 249000,
+      "offset": 205.25,
+      "confidence": 9.790044535849592,
+      "reference": 351.0
+    },
+    {
+      "name": "clicks",
+      "sha": "e7a36a8c5e72c82c4d1ffef2a94a851cb0ce380120fe490112c81c0ca3043b0f",
+      "at": 253920,
+      "offset": 214.75,
+      "confidence": 12.386356376028871,
+      "reference": 156.0
+    },
+    {
+      "name": "modulated tone",
+      "sha": "8bbc84d516375ca4473dad6d0df40b6745f8fb52fa2907e97c2870fece385e51",
+      "at": 258840,
+      "offset": 207.625,
+      "confidence": 39.02385951512892,
+      "reference": 90.0
+    },
+    {
+      "name": "rattle",
+      "sha": "0c927823973eafdfb7aea25086bb06e969394a8cc428186f85322de1e6055aa7",
+      "at": 263760,
+      "offset": 219.0,
+      "confidence": 15.531150429673755,
+      "reference": 306.0
+    },
+    {
+      "name": "impact",
+      "sha": "3690f36886d3326aa7ca5e56d1150c530418b11bf850442259ec0faf47e4b939",
+      "at": 268680,
+      "offset": 217.25,
+      "confidence": 9.103628216479521,
+      "reference": 208.0
+    },
+    {
+      "name": "keys",
+      "sha": "cde0dc2decd53be7361da9d7a1f66f72531cd2d62f1cb64668fdad9b54e1e554",
+      "at": 273600,
+      "offset": 215.625,
+      "confidence": 14.8187843016913,
+      "reference": 154.5
+    },
+    {
+      "name": "fan",
+      "sha": "9927294723f9b07eb6ef78e5a9355af7aa2ed5217c00e0a45ade10d8cb6c630c",
+      "at": 278520,
+      "offset": 201.25,
+      "confidence": 16.418005938346045,
+      "reference": 0.0
+    },
+    {
+      "name": "clicks",
+      "sha": "091de1310fe011ed4b427141a299b424c0f4b4b8a447ab8d650f57c359b90253",
+      "at": 283440,
+      "offset": 210.75,
+      "confidence": 16.537945435378163,
+      "reference": 268.0
+    },
+    {
+      "name": "modulated tone",
+      "sha": "52bcdad48735772cc1fb782340cd3900b36b0fa77091d6f69cade08c46a94d40",
+      "at": 288360,
+      "offset": 214.5,
+      "confidence": 10.137321439852427,
+      "reference": 347.0
+    },
+    {
+      "name": "rattle",
+      "sha": "d732a0fc0aa8f2d473bde0e8883e4c83ff72f3e55d0474be599b73c667b3aafc",
+      "at": 293280,
+      "offset": 193.25,
+      "confidence": 12.09329015841329,
+      "reference": 183.5
+    }
+  ],
+  "seed": 20261216,
+  "image": "7c9f94b038281bf48771cb0b7cf0b212957a66f7a950ad0998cfdc434cb07843",
+  "boot": "00000016"
+}

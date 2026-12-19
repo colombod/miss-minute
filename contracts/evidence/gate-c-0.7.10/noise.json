@@ -1,0 +1,118 @@
+{
+  "diagnostics": [],
+  "telemetry": {
+    "ROOM": [
+      960
+    ],
+    "FDLEVEL": [
+      24255,
+      2580,
+      512
+    ],
+    "FDMEM": [
+      63007,
+      5282660,
+      11408
+    ],
+    "FDAFE": [
+      600,
+      0,
+      832
+    ],
+    "FDCPU": [
+      0,
+      0,
+      1
+    ],
+    "FDLOSS": [
+      0,
+      0,
+      0
+    ],
+    "FDRUN": [
+      1922,
+      948,
+      26766
+    ],
+    "FDDUCK": [
+      0,
+      0
+    ],
+    "ROOMVOL": [
+      80,
+      80
+    ],
+    "ROOMTIME": [
+      19263,
+      0,
+      0
+    ],
+    "ROOMCAUSE": [
+      0,
+      0,
+      0
+    ],
+    "ROOMELF": "8b2fc156",
+    "ROOMCLIP": [
+      0,
+      0,
+      0
+    ],
+    "ROOMEND": [
+      960,
+      1,
+      0
+    ]
+  },
+  "played": 948,
+  "span": 948,
+  "time": 19201,
+  "ducks": [],
+  "cuts": [],
+  "vad": 106,
+  "mic_rms": 1879.94,
+  "ref_mean": 269.95,
+  "min_mic": 1627.1,
+  "min_ref": 709,
+  "windows": [
+    {
+      "rebound": false,
+      "at": 3000,
+      "onset": 3190.125,
+      "confidence": 13.413079966444151,
+      "before": 449.5,
+      "duck": null,
+      "cut": null,
+      "low": null
+    },
+    {
+      "rebound": false,
+      "at": 8400,
+      "onset": 8597.375,
+      "confidence": 16.768558885880694,
+      "before": 115.0,
+      "duck": null,
+      "cut": null,
+      "low": null
+    },
+    {
+      "rebound": false,
+      "at": 13800,
+      "onset": 14009.875,
+      "confidence": 20.809279468559968,
+      "before": 455.5,
+      "duck": null,
+      "cut": null,
+      "low": null
+    }
+  ],
+  "noise": true,
+  "boot": "00000030",
+  "image": "4a01863a7f63e5ff9a6855c5a1211e4db38248d42fc462c6cf0f3509b8e8e2f5",
+  "scale": 0.25,
+  "sources": [
+    "fbabda29d93b7ef041cbb64364c9046a4c06cb3d429567fb53777c50279f3234",
+    "c69054b29913e044352ccd1b5dac77649652d76454f3d01f3a590caa7ca9934b",
+    "608db8a824d0f0c7bdcf644006c3f2a02c1196c9e90d38e2a9366776a7168908"
+  ]
+}

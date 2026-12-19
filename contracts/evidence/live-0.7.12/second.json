@@ -1,0 +1,57 @@
+{
+  "meta": [
+    "MMA1 FDLEVEL 24188 2610 512",
+    "MMA1 FDMEM 42891 4064168 11072",
+    "MMA1 FDAFE 1153 0 832",
+    "MMA1 FDCPU 0 0 1",
+    "MMA1 FDLOSS 0 0 0",
+    "MMA1 FDRUN 3691 186 34737",
+    "MMA1 FDDUCK 1 775",
+    "MMA1 CLOCK 1845 36967 0",
+    "MMA1 GAPS 0 0 1",
+    "MMA1 METEREND 1 0000006e"
+  ],
+  "boot": "MMA1 READY 0000006e 1",
+  "frames": 1845,
+  "low": [
+    15480
+  ],
+  "cuts": [
+    15720
+  ],
+  "observations": [
+    {
+      "prompt": 1,
+      "start": 2900,
+      "onset": 3319.375,
+      "confidence": 142.1137953779073,
+      "before": 0.0
+    },
+    {
+      "prompt": 2,
+      "start": 14900,
+      "onset": 15113.375,
+      "confidence": 24.505545446477687,
+      "before": 141.5,
+      "overlap": true,
+      "duck": 366.625,
+      "quiet": 366.625,
+      "cut": 606.625
+    }
+  ],
+  "result": "failed",
+  "deployment": "dpl_ELZ2Q9zEnNgdkoHLgv9odRAn3Afg",
+  "unit": "ms at 20 ms per frame",
+  "model": "gpt-live-1.1",
+  "upstreamReady": 2,
+  "firstSpeechRecognized": 1,
+  "firstAudioReceived": 1,
+  "cutEstimate": 7,
+  "postCutSpeechFrames": 76,
+  "postCutSelectedFrames": 0,
+  "questionsPlayed": 1,
+  "answers": 0,
+  "lastCountHeardByLocalASR": 6,
+  "secondInterruption": null,
+  "resume": null
+}

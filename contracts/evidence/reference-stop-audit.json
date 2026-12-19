@@ -1,0 +1,92 @@
+[
+  {
+    "version": "0.7.12",
+    "source": "f410a80a8311fd16f3b5c37dca99ca92eb90cf0fae3642ef297028a2eb299bf6",
+    "events": [
+      {
+        "prompt": 2,
+        "onset": 15113.375,
+        "mute": 15480.0,
+        "cut": 15720.0,
+        "previousQuietOffset": 366.625,
+        "alreadyLowMs": 10,
+        "binsBeforeMute": [
+          105.0,
+          116.0,
+          93.0,
+          93.0,
+          74.0,
+          89.0,
+          76.0,
+          63.0,
+          32.0,
+          11.0
+        ],
+        "stopEvidence": {
+          "version": 1,
+          "status": "already quiet before mute",
+          "transition": null,
+          "upper": null
+        }
+      }
+    ]
+  },
+  {
+    "version": "0.7.13",
+    "source": "a72df4d2192f233ae9c1f917ddb54877d687143e74fce33c852a1260340fb012",
+    "events": [
+      {
+        "prompt": 2,
+        "onset": 14434.625,
+        "mute": 14820.0,
+        "cut": 15000.0,
+        "previousQuietOffset": 385.375,
+        "alreadyLowMs": 140,
+        "binsBeforeMute": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stopEvidence": {
+          "version": 1,
+          "status": "already quiet before mute",
+          "transition": null,
+          "upper": null
+        }
+      },
+      {
+        "prompt": 5,
+        "onset": 31516.375,
+        "mute": 31700.0,
+        "cut": 32120.0,
+        "previousQuietOffset": 183.625,
+        "alreadyLowMs": 170,
+        "binsBeforeMute": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stopEvidence": {
+          "version": 1,
+          "status": "already quiet before mute",
+          "transition": null,
+          "upper": null
+        }
+      }
+    ]
+  }
+]

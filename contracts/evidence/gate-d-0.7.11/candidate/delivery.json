@@ -1,0 +1,65 @@
+{
+  "events": [
+    "MMA1 READY 00000036 1",
+    "MMA1 DNET 1 0 1",
+    "MMA1 DTLS 1",
+    "MMA1 DPAUSE 1",
+    [
+      "reply2",
+      201
+    ],
+    [
+      "reply2",
+      409
+    ],
+    [
+      "reply7",
+      201
+    ],
+    [
+      "reply7",
+      409
+    ],
+    409,
+    "MMA1 DHEARD 0 9010",
+    {
+      "items": [
+        {
+          "key": "a9c37b95-dacd-526d-a108-5a5f14c382c2",
+          "at": 1797360202018,
+          "text": "reply2"
+        },
+        {
+          "key": "f613d922-a99e-533d-b56c-acfba6f6c0f9",
+          "at": 1797360203130,
+          "text": "reply7"
+        }
+      ],
+      "closed": [
+        "9a2f2540-1952-5dd5-ab92-513c51de8b0a",
+        "752f4fcc-426b-5ec8-a2b2-ca465edad0eb"
+      ]
+    },
+    "MMA1 READY 00000037 1",
+    "MMA1 DHEARD 1 9010",
+    "MMA1 DHEARD 1 18471",
+    {
+      "items": [],
+      "closed": [
+        "9a2f2540-1952-5dd5-ab92-513c51de8b0a",
+        "752f4fcc-426b-5ec8-a2b2-ca465edad0eb",
+        "a9c37b95-dacd-526d-a108-5a5f14c382c2",
+        "f613d922-a99e-533d-b56c-acfba6f6c0f9"
+      ]
+    },
+    {
+      "state": "00000037-1-0",
+      "at": 1797360226984,
+      "ack": "f613d922-a99e-533d-b56c-acfba6f6c0f9"
+    }
+  ],
+  "jobs": [
+    "a9c37b95-dacd-526d-a108-5a5f14c382c2",
+    "f613d922-a99e-533d-b56c-acfba6f6c0f9"
+  ]
+}

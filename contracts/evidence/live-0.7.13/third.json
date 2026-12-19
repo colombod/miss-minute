@@ -1,0 +1,125 @@
+{
+  "meta": [
+    "MMA1 FDLEVEL 31360 3401 512",
+    "MMA1 FDMEM 42895 4067308 11072",
+    "MMA1 FDAFE 3345 0 832",
+    "MMA1 FDCPU 0 0 1",
+    "MMA1 FDLOSS 0 0 0",
+    "MMA1 FDRUN 10706 2261 34403",
+    "MMA1 FDDUCK 2 742",
+    "MMA1 CLOCK 5353 107117 0",
+    "MMA1 GAPS 0 0 2",
+    "MMA1 METEREND 1 0000006f"
+  ],
+  "boot": "MMA1 READY 0000006f 1",
+  "frames": 5353,
+  "low": [
+    14820,
+    31700
+  ],
+  "cuts": [
+    15000,
+    32120
+  ],
+  "observations": [
+    {
+      "prompt": 1,
+      "start": 2900,
+      "onset": 3120.375,
+      "confidence": 158.6386972423143,
+      "before": 0.0
+    },
+    {
+      "prompt": 2,
+      "start": 14220,
+      "onset": 14434.625,
+      "confidence": 27.275287145322448,
+      "before": 151.5,
+      "overlap": true,
+      "duck": 385.375,
+      "quiet": 385.375,
+      "cut": 565.375
+    },
+    {
+      "prompt": 4,
+      "start": 21360,
+      "onset": 21567.25,
+      "confidence": 199.46010658962211,
+      "before": 0.0
+    },
+    {
+      "prompt": 5,
+      "start": 31300,
+      "onset": 31516.375,
+      "confidence": 52.53443668488916,
+      "before": 243.5,
+      "overlap": true,
+      "duck": 183.625,
+      "quiet": 183.625,
+      "cut": 603.625
+    },
+    {
+      "prompt": 6,
+      "start": 38240,
+      "onset": 38447.875,
+      "confidence": 172.40752427237663,
+      "before": 0.0
+    }
+  ],
+  "deployment": "dpl_AzGvSsxX85EaVvxVAwEhqZdxD7c7",
+  "result": "failed endpoint",
+  "model": "gpt-live-1.1",
+  "durationMs": 107117,
+  "units": "milliseconds on audio sample clock",
+  "readyEvents": 3,
+  "providerCheckpoints": [
+    7,
+    12
+  ],
+  "providerResumeNumbers": [
+    7,
+    12
+  ],
+  "serverFrames": 5352,
+  "closeCode": 1006,
+  "transcribedRanges": [
+    [
+      1,
+      6
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      12,
+      51
+    ]
+  ],
+  "receiptChecks": [
+    {
+      "startSeconds": 18.8,
+      "endSeconds": 19.9,
+      "localASR": 4,
+      "creditedFrames": 27
+    },
+    {
+      "startSeconds": 35,
+      "endSeconds": 36.8,
+      "localASR": 7,
+      "creditedFrames": 28
+    },
+    {
+      "startSeconds": 98.7,
+      "endSeconds": 99.9,
+      "localASR": 50,
+      "creditedFrames": 32
+    },
+    {
+      "startSeconds": 100,
+      "endSeconds": 102,
+      "localASR": 51,
+      "creditedFrames": 56
+    }
+  ]
+}

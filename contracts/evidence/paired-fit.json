@@ -1,0 +1,42 @@
+{
+  "hashes": {
+    ".private/paired-intent/train.json": "b3c861cd26eb680e8a2035cad559600764eb177a5c79f9f17a76e000cfdb72a6",
+    ".private/paired-intent/features.dylib": "e7c3aadfab36a2ad3fe8582aa3b9b38c1ea984bd8b124ed17005e0fdff590922",
+    ".private/paired-intent/examples.f16": "d81fbb7ed4791e96caa4eed3391b065fe3a87a802770ae03bad93eeb9ec357a8",
+    "firmware/main/spectrum.hpp": "c317d4e19eb1b9aafbba1a330f15d80761d504502e57d86d8a232624e37d2276",
+    "experiments/paired-intent/train.py": "f59374fbfc0c505cd1c07fdc6a5dea2e07159db06dae5f000fdc0710207731c3",
+    "experiments/paired-intent/clips.py": "93d40bcc1324d4c443a4cc7a8e7673996627379ca554bf3a7cbe51b2b8c91d93",
+    "experiments/paired-intent/synthesize.py": "9695026d6b5584b3d9b367bbee23136f69bd3e35c891a4eb61996df92c560f34",
+    "experiments/paired-intent/features.hpp": "45954563736e737e1a80a29dc059827ba78108d1103ed6c4150d9a4b2259782a",
+    "experiments/paired-intent/features.cpp": "70af1f5c0af9a1406722bef0c3c48591a96060b034971f65d2bdc154a0594fad",
+    "experiments/paired-intent/contract.md": "18ba2530c12141173eefc0eb4a93f7837d873c12b74a922425818ef48203adc9"
+  },
+  "torch": "2.14.0",
+  "numpy": "2.5.3",
+  "seed": 4117,
+  "count": 24576,
+  "positive": 1017668,
+  "frames": 3686400,
+  "parameters": 21073,
+  "started": "2026-12-16T23:20:15.192166+00:00",
+  "loss": [
+    0.3982992662737767,
+    0.2702492217843731,
+    0.22822281702732047,
+    0.20763437186057368,
+    0.19406577727446953,
+    0.1859117729278902,
+    0.18039119181533655,
+    0.1766800625870625,
+    0.1729519609361887,
+    0.17049439018592238,
+    0.16855150119711956,
+    0.16702939088766774,
+    0.16545917155841985,
+    0.16463923764725527,
+    0.1638926644809544,
+    0.16339244646951556
+  ],
+  "seconds": 49.649117542023305,
+  "sha": "c8cd6f0d3cc872e993df8d03049e15847051ccd435e81e9d5b1c8d44aa6a5dac"
+}

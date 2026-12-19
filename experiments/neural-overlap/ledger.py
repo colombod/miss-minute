@@ -14,7 +14,11 @@ def verify(private=False):
             if Path(path).is_absolute():
                 parts=Path(path).parts
                 path=Path(*parts[parts.index('experiments'):])
-            assert sha(path)==h,path
+            # The deployed gateway and badge evolved after this experiment.
+            # Compare the source bytes captured at the time with the original digest.
+            frozen=Path(__file__).parent/'frozen'/path
+            candidate=frozen if frozen.is_file() else Path(path)
+            assert sha(candidate)==h,path
     assert sha('experiments/paired-intent/adc-gru.npz')==read('paired-fit')['sha']
     assert read('neural-overlap')['complete'] and not read('neural-overlap')['passed']
     assert read('neural-handoff')['frames']==19180

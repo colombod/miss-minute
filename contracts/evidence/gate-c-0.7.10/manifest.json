@@ -1,0 +1,429 @@
+{
+  "1": {
+    "text": "1.",
+    "voice": "Samantha",
+    "samples": 9531,
+    "rms": 1048,
+    "sha": "5990e7ebadaf6de0e9c1274704ce119035bcd870a6bcae7056ecb0913db9d069"
+  },
+  "2": {
+    "text": "2.",
+    "voice": "Samantha",
+    "samples": 8373,
+    "rms": 1033,
+    "sha": "e3083beff2ba2c051ac8e019b3f24b7fdfbb7beb5eccd2febb63a29c3e341da3"
+  },
+  "3": {
+    "text": "3.",
+    "voice": "Samantha",
+    "samples": 9514,
+    "rms": 1036,
+    "sha": "0265822fc6b93aa6fe20d9358bf560d4d5cfbe9d2f5900d12542deeeb8f42e47"
+  },
+  "4": {
+    "text": "4.",
+    "voice": "Samantha",
+    "samples": 9010,
+    "rms": 978,
+    "sha": "0bcda789b8d1f531400828f704d0d8910a594f7680aef91d0a30f1d9c0371e41"
+  },
+  "5": {
+    "text": "5.",
+    "voice": "Samantha",
+    "samples": 9604,
+    "rms": 999,
+    "sha": "177dc8da1391d6ae788bc6ca077c8a31ea664c2e5fb8a83f1e4eb9353bfbbbac"
+  },
+  "6": {
+    "text": "6.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 938,
+    "sha": "07cf4dd8610f9ea65e316dbdf5b47aae348ed0b6ed89f2ed4881d69e758a7cf4"
+  },
+  "7": {
+    "text": "7.",
+    "voice": "Samantha",
+    "samples": 10986,
+    "rms": 1019,
+    "sha": "bb819d440a28c44e3ab73c8cd49cb6162569c038005f432b91e98e62555617cc"
+  },
+  "8": {
+    "text": "8.",
+    "voice": "Samantha",
+    "samples": 7949,
+    "rms": 1010,
+    "sha": "a28c0e9f4c4bbb39c8ef990ef49472850cded147e553a8af11407fc0d05e47fc"
+  },
+  "9": {
+    "text": "9.",
+    "voice": "Samantha",
+    "samples": 10606,
+    "rms": 1044,
+    "sha": "60e8a4ee7342d16b5c770259a87e3426fcd93e53c8cc1be38a760f037f68a90f"
+  },
+  "10": {
+    "text": "10.",
+    "voice": "Samantha",
+    "samples": 9587,
+    "rms": 1050,
+    "sha": "41da7eaf73e4ac2bae942a088f5a3ff81613be3bd1f8e423a8e25affa2b4c87f"
+  },
+  "11": {
+    "text": "11.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1043,
+    "sha": "2d9d95e9c16987e2be6ebc004fb251eeb9f9330a9e608a82e1233d2d0e299f0c"
+  },
+  "12": {
+    "text": "12.",
+    "voice": "Samantha",
+    "samples": 9854,
+    "rms": 1010,
+    "sha": "cb7f1b99c063d130ada6dfa7aa3535227a54e4f9d235af46615621b275c88d56"
+  },
+  "13": {
+    "text": "13.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1036,
+    "sha": "764e23b1558dd703a8ff5622c2c554ad7026c75cacd74625ee51d6dc915e1862"
+  },
+  "14": {
+    "text": "14.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1033,
+    "sha": "b3c5146dc442b7bda50acbfad4eee45d44bfcdf0c24185c8b21ae5d10afe42e8"
+  },
+  "15": {
+    "text": "15.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1035,
+    "sha": "82f6f57294ef539f3f44a5bd2518f3fa8689ffad33ea8c6ea986fb0d1b6fee6c"
+  },
+  "16": {
+    "text": "16.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1028,
+    "sha": "35835579a76f01ed76b11ed052debe00e25b12cf948c0fd0626cf0f1823a7908"
+  },
+  "17": {
+    "text": "17.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1046,
+    "sha": "041ffaa4eb4397c12ae851cd429f0fb91dd080ab7f27ab67564bcb0d18195092"
+  },
+  "18": {
+    "text": "18.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1048,
+    "sha": "c67fb5f1347c7ee810c1bbb2f246e02efde06cf245ed82ab3776bd1ff929fd7a"
+  },
+  "19": {
+    "text": "19.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1056,
+    "sha": "2c2bd92b882ec83666889b40585ff9b72f141812c94141efde8cf4ef821463ee"
+  },
+  "20": {
+    "text": "20.",
+    "voice": "Samantha",
+    "samples": 10002,
+    "rms": 1042,
+    "sha": "24a7d6aae97437db20d52ed2a70e99bef0ed88396ba017ed1368e6e78d0f1ee5"
+  },
+  "21": {
+    "text": "21.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1053,
+    "sha": "a8fa4041154109665f5bef6b697a326e7fff6ad4e4e5dab51f98e7b3a0d8feeb"
+  },
+  "22": {
+    "text": "22.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1038,
+    "sha": "84352fbb28a48efca17303a9f686f627352c1226011faa1536679ca33fd9c4b5"
+  },
+  "23": {
+    "text": "23.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1037,
+    "sha": "507371c8f2efc8c6a1613e6af9550f6d0bcba0a491e2940b76118b3b7e2d06f8"
+  },
+  "24": {
+    "text": "24.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1018,
+    "sha": "78050702adbdcda901728a16b8ba1d05369fb9baa3d95c8090cf2af183a18201"
+  },
+  "25": {
+    "text": "25.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1028,
+    "sha": "3000c08373b6b336ca6be63dbaff6efa4d3512f5411f790df4c5531a6e25f3db"
+  },
+  "26": {
+    "text": "26.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1015,
+    "sha": "d350cccb6479e7a6359906dd9e6b1e88deb258af13d84cc55ef3d86948bbe154"
+  },
+  "27": {
+    "text": "27.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1041,
+    "sha": "96034400e0925e3c5c7bab603395e1b1a59bef365cfac59bf185e1fc3b4ed71a"
+  },
+  "28": {
+    "text": "28.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1041,
+    "sha": "f4fcbb69af58b1aaa2d6619563da66bc167182c1e3ab0c00f57cce1b0cf766d1"
+  },
+  "29": {
+    "text": "29.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1055,
+    "sha": "d82c05b894ede14eea74246bc328d5262602631797659635ce67fe04c5dde709"
+  },
+  "30": {
+    "text": "30.",
+    "voice": "Samantha",
+    "samples": 10644,
+    "rms": 1018,
+    "sha": "d7824670c98f33ba9858f440d1bc32a4075effdd029aa847051958abe727fb8d"
+  },
+  "31": {
+    "text": "31.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1048,
+    "sha": "994aceb5d7e0e0b364c2e83e7d013a812c3b227a3713475c32e663d52062d42f"
+  },
+  "32": {
+    "text": "32.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1030,
+    "sha": "cb9ebdd06d89e864301172c8dd6f170e679298f45bfd1ed51ebdb6a0d0c0d1ab"
+  },
+  "33": {
+    "text": "33.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1030,
+    "sha": "77e0437569d5cf07312de68ac428182f00105c531810c0eac5f32c121a2c78ce"
+  },
+  "34": {
+    "text": "34.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1010,
+    "sha": "d300dc9dc9217c36bb3be1bb647234d5f7cab14a780f6b2169b19891a5ef175b"
+  },
+  "35": {
+    "text": "35.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1020,
+    "sha": "7f2e438394c5988516d2b95427f1a15c840e706332cd3365fed36f422adb149b"
+  },
+  "36": {
+    "text": "36.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1005,
+    "sha": "5cf6f1e0335403dad4a9b5264e4c4e5b92523d870b80f6284d53e0b2d4c36615"
+  },
+  "37": {
+    "text": "37.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1034,
+    "sha": "46f8cfc462e90fb5091fe5a4fc764436f54f5386b7bb71d0912a10a6ced98c7c"
+  },
+  "38": {
+    "text": "38.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1034,
+    "sha": "74fe1819777826de4d037b4ae0be57ed0b03281f171706ad34013538dbde82a5"
+  },
+  "39": {
+    "text": "39.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1050,
+    "sha": "054628aef35f62711c1e713aa5dc37b6bbfcf40689a4ea07eb9f18413a0bc6d0"
+  },
+  "40": {
+    "text": "40.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1007,
+    "sha": "519ee58e8cb9c8747ff9d61879f3d538146bfeaca874396fd8b634e7c81838de"
+  },
+  "41": {
+    "text": "41.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1045,
+    "sha": "231cb455914b141f05041293bcf05f9e9edd0e49ac90513cb8185a046eaca99b"
+  },
+  "42": {
+    "text": "42.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1028,
+    "sha": "bff9bdd5fc6783a5d40db3511e0f6cfb73b45e64b5f5fff215e3f17beed73e0e"
+  },
+  "43": {
+    "text": "43.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1029,
+    "sha": "ef28addf314e0e2d1b7ceb4758a616aaf98716871ac7eea18a78353a330873a0"
+  },
+  "44": {
+    "text": "44.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1014,
+    "sha": "b46bcc04fb5dd9099e861812349ffae4a38bfcb226f8babd940f144b3075b4fa"
+  },
+  "45": {
+    "text": "45.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1021,
+    "sha": "fdc8e3776edd821ddf7d70b10cc7bb46f0bf551f0df1d95d0c4aad69cdb92bc9"
+  },
+  "46": {
+    "text": "46.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1005,
+    "sha": "2d573160081d0961330dc9926e9420b60c828267aa89086100f4bfa15700639d"
+  },
+  "47": {
+    "text": "47.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1032,
+    "sha": "ba839274c24ec7ba672ee32eaa504548e5a1b1ca54b4737b01e46657f6ee5166"
+  },
+  "48": {
+    "text": "48.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1033,
+    "sha": "e04591ec02936d88ef4ee82e45c34b3d4e78097910cdc3748b903d828894c2cf"
+  },
+  "49": {
+    "text": "49.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 1048,
+    "sha": "7fe13cc854fad4bc42ed041f37516fc839844caff4aea203d9df25c3d353e80d"
+  },
+  "50": {
+    "text": "50.",
+    "voice": "Samantha",
+    "samples": 11040,
+    "rms": 997,
+    "sha": "87f0285bdfae94bf68d36ad983fa96ea85cd7c24724ecf162c654e3ab33f045b"
+  },
+  "ask1": {
+    "text": "Count from one to fifty, one number per second.",
+    "voice": "Daniel",
+    "samples": 55200,
+    "rms": 1003,
+    "sha": "b3a6de91c8db04faceb207bf746a6df1575fa338fc60692981001950b472c162"
+  },
+  "ask2": {
+    "text": "Stop. What is two plus two?",
+    "voice": "Daniel",
+    "samples": 47128,
+    "rms": 1003,
+    "sha": "59d601b2e9ba21c35e15d5adf80e4b03c5ddf6ff00762a9d705289899468da64"
+  },
+  "ask3": {
+    "text": "What color is grass?",
+    "voice": "Daniel",
+    "samples": 32247,
+    "rms": 1019,
+    "sha": "a7263f0d7c289f0c6d928844e56128bb499deda13dbf6bbfa35fbe60a5972e83"
+  },
+  "ask4": {
+    "text": "Resume counting where you left off.",
+    "voice": "Daniel",
+    "samples": 45083,
+    "rms": 1049,
+    "sha": "45c92ca9487750f63b93af14381fe97e7310d50231f2493c13a3cc7be9184b3c"
+  },
+  "ask5": {
+    "text": "Stop. How many days in a week?",
+    "voice": "Daniel",
+    "samples": 46908,
+    "rms": 1029,
+    "sha": "1cf92a2a2fe94692aed3015ad0d1311ebf430200104284a2f25305eb6f52293e"
+  },
+  "ask6": {
+    "text": "Continue the count through fifty.",
+    "voice": "Daniel",
+    "samples": 40933,
+    "rms": 1029,
+    "sha": "bf56e76028b6bb3ff2698d14c11d7c93bd3849cec2ccef0a8ca473c80eac702f"
+  },
+  "ask7": {
+    "text": "What comes after fifty?",
+    "voice": "Daniel",
+    "samples": 35372,
+    "rms": 994,
+    "sha": "8fc1b72ef05930987817a534a867e6d8a92e6004abb461f39103e0131028bf6d"
+  },
+  "reply2": {
+    "text": "Four.",
+    "voice": "Samantha",
+    "samples": 9010,
+    "rms": 978,
+    "sha": "0bcda789b8d1f531400828f704d0d8910a594f7680aef91d0a30f1d9c0371e41"
+  },
+  "reply3": {
+    "text": "Green.",
+    "voice": "Samantha",
+    "samples": 9691,
+    "rms": 1048,
+    "sha": "14d77629b2ca0bd4667c4a4754037af31c1721243a1eb434612ab6a292b73f7e"
+  },
+  "reply5": {
+    "text": "Seven days.",
+    "voice": "Samantha",
+    "samples": 18971,
+    "rms": 1035,
+    "sha": "d7dade4d1e214a19cb7526c2c714d86587fd984ffdbf29955d5e0732b8409b17"
+  },
+  "reply7": {
+    "text": "Fifty one.",
+    "voice": "Samantha",
+    "samples": 18471,
+    "rms": 1042,
+    "sha": "09ae43cda4d12b240349f74dd8bad9df162648c2f8a0c795f43d44a9fe75e685"
+  }
+}

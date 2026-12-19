@@ -1,0 +1,593 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Miss Minute · Interruption timing</title>
+<style>body{font:16px/1.5 system-ui;color:#192838;background:#f6f7fa;margin:auto;max-width:970px;padding:24px}h1{line-height:1.15}article{background:white;border:1px solid #dfe4eb;border-radius:12px;padding:16px;margin:12px 0}svg{width:100%;display:block}b{color:#087566}strong{color:#a3481c}small{float:right}p{max-width:80ch}text{font:13px system-ui;fill:#475367}</style>
+<h1>What changed when speech began?</h1>
+<p>Seven difficult interruptions, measured every 20 ms. Each line shows residual energy divided by predicted echo error, on a logarithmic scale. A value of 1 means they are equal. The signal must exceed the current threshold in two of three frames to override an echo veto.</p>
+<p><b>● Speech plus playback</b> &nbsp; <span style="color:#5366b4">● Playback control</span> &nbsp; <strong>– – Threshold</strong> &nbsp; ◆ First frozen vote</p>
+<p>Time is relative to speech onset. Each trace ends at the last eligible vote within the deadline. The live rule never sees the control. Hover over a point for its value.</p>
+<article><small>Missed</small><b>Badge 7 · interruption 1</b><svg viewBox="0 0 885 212">
+<path d="M70 180.0H862" stroke="#e0e5ef"/><text x="60" y="184.0" text-anchor="end">0.01</text>
+<path d="M70 142.0H862" stroke="#e0e5ef"/><text x="60" y="146.0" text-anchor="end">0.1</text>
+<path d="M70 104.0H862" stroke="#e0e5ef"/><text x="60" y="108.0" text-anchor="end">1</text>
+<path d="M70 66.0H862" stroke="#e0e5ef"/><text x="60" y="70.0" text-anchor="end">10</text>
+<path d="M70 28.0H862" stroke="#e0e5ef"/><text x="60" y="32.0" text-anchor="end">100</text>
+<path d="M70.0 18V185" stroke="#e0e5ef"/><text x="70.0" y="202" text-anchor="middle">-300 ms</text>
+<path d="M202.0 18V185" stroke="#e0e5ef"/><text x="202.0" y="202" text-anchor="middle">-200 ms</text>
+<path d="M334.0 18V185" stroke="#e0e5ef"/><text x="334.0" y="202" text-anchor="middle">-100 ms</text>
+<path d="M466.0 18V185" stroke="#263549"/><text x="466.0" y="202" text-anchor="middle">Onset</text>
+<path d="M598.0 18V185" stroke="#e0e5ef"/><text x="598.0" y="202" text-anchor="middle">100 ms</text>
+<path d="M730.0 18V185" stroke="#e0e5ef"/><text x="730.0" y="202" text-anchor="middle">200 ms</text>
+<path d="M862.0 18V185" stroke="#e0e5ef"/><text x="862.0" y="202" text-anchor="middle">300 ms</text>
+<polyline points="80.9,109.1 107.3,103.0 133.7,107.2 160.1,113.0 186.5,110.9 212.9,108.4 239.3,120.6 265.7,110.9 292.1,115.3 318.5,115.0 344.9,128.2 371.3,147.6 397.7,137.8 424.1,129.2 450.5,121.8 476.9,148.2 503.3,154.6 529.7,171.5 556.1,164.8 582.5,144.6" fill="none" stroke="#5366b4" stroke-width="2.2" />
+<circle cx="80.9450000000001" cy="109.11158792190261" r="2.6" fill="#5366b4"><title>-291.7 ms · control z 0.734</title></circle>
+<circle cx="107.3450000000001" cy="102.97084751039374" r="2.6" fill="#5366b4"><title>-271.7 ms · control z 1.064</title></circle>
+<circle cx="133.74500000000012" cy="107.23045765036166" r="2.6" fill="#5366b4"><title>-251.7 ms · control z 0.822</title></circle>
+<circle cx="160.1450000000001" cy="113.02880566941492" r="2.6" fill="#5366b4"><title>-231.7 ms · control z 0.579</title></circle>
+<circle cx="186.5450000000001" cy="110.9050005969004" r="2.6" fill="#5366b4"><title>-211.7 ms · control z 0.658</title></circle>
+<circle cx="212.9450000000001" cy="108.39489427049705" r="2.6" fill="#5366b4"><title>-191.7 ms · control z 0.766</title></circle>
+<circle cx="239.3450000000001" cy="120.64780765217246" r="2.6" fill="#5366b4"><title>-171.7 ms · control z 0.365</title></circle>
+<circle cx="265.7450000000001" cy="110.8824398410802" r="2.6" fill="#5366b4"><title>-151.7 ms · control z 0.659</title></circle>
+<circle cx="292.1450000000001" cy="115.29422672788506" r="2.6" fill="#5366b4"><title>-131.7 ms · control z 0.504</title></circle>
+<circle cx="318.5450000000001" cy="114.96112713240713" r="2.6" fill="#5366b4"><title>-111.7 ms · control z 0.515</title></circle>
+<circle cx="344.9450000000001" cy="128.174915169134" r="2.6" fill="#5366b4"><title>-91.7 ms · control z 0.231</title></circle>
+<circle cx="371.34500000000014" cy="147.62403145226233" r="2.6" fill="#5366b4"><title>-71.7 ms · control z 0.071</title></circle>
+<circle cx="397.7450000000001" cy="137.8467473179042" r="2.6" fill="#5366b4"><title>-51.7 ms · control z 0.129</title></circle>
+<circle cx="424.1450000000001" cy="129.2114111059073" r="2.6" fill="#5366b4"><title>-31.7 ms · control z 0.217</title></circle>
+<circle cx="450.54500000000013" cy="121.81212808273858" r="2.6" fill="#5366b4"><title>-11.7 ms · control z 0.340</title></circle>
+<circle cx="476.9450000000001" cy="148.19316337910914" r="2.6" fill="#5366b4"><title>+8.3 ms · control z 0.069</title></circle>
+<circle cx="503.34500000000014" cy="154.57961308280113" r="2.6" fill="#5366b4"><title>+28.3 ms · control z 0.047</title></circle>
+<circle cx="529.7450000000001" cy="171.48334843936578" r="2.6" fill="#5366b4"><title>+48.3 ms · control z 0.017</title></circle>
+<circle cx="556.1450000000001" cy="164.7818634839789" r="2.6" fill="#5366b4"><title>+68.3 ms · control z 0.025</title></circle>
+<circle cx="582.5450000000001" cy="144.5715331752737" r="2.6" fill="#5366b4"><title>+88.3 ms · control z 0.086</title></circle>
+<polyline points="80.9,104.0 107.3,104.0 133.7,104.0 160.1,104.0 186.5,103.2 212.9,102.8 239.3,102.8 265.7,103.2 292.1,103.2 318.5,103.1 344.9,102.8 371.3,102.8 397.7,102.8 424.1,102.6 450.5,102.6 476.9,102.4 503.3,100.0 529.7,100.0 556.1,98.8 582.5,99.9" fill="none" stroke="#a3481c" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="80.9450000000001" cy="104.0" r="2.6" fill="#a3481c"><title>-291.7 ms · mixed fence 1.000</title></circle>
+<circle cx="107.3450000000001" cy="104.0" r="2.6" fill="#a3481c"><title>-271.7 ms · mixed fence 1.000</title></circle>
+<circle cx="133.74500000000012" cy="104.0" r="2.6" fill="#a3481c"><title>-251.7 ms · mixed fence 1.000</title></circle>
+<circle cx="160.1450000000001" cy="104.0" r="2.6" fill="#a3481c"><title>-231.7 ms · mixed fence 1.000</title></circle>
+<circle cx="186.5450000000001" cy="103.2354594323797" r="2.6" fill="#a3481c"><title>-211.7 ms · mixed fence 1.047</title></circle>
+<circle cx="212.9450000000001" cy="102.75974145953563" r="2.6" fill="#a3481c"><title>-191.7 ms · mixed fence 1.078</title></circle>
+<circle cx="239.3450000000001" cy="102.75974145953563" r="2.6" fill="#a3481c"><title>-171.7 ms · mixed fence 1.078</title></circle>
+<circle cx="265.7450000000001" cy="103.2354594323797" r="2.6" fill="#a3481c"><title>-151.7 ms · mixed fence 1.047</title></circle>
+<circle cx="292.1450000000001" cy="103.2354594323797" r="2.6" fill="#a3481c"><title>-131.7 ms · mixed fence 1.047</title></circle>
+<circle cx="318.5450000000001" cy="103.09111992705432" r="2.6" fill="#a3481c"><title>-111.7 ms · mixed fence 1.057</title></circle>
+<circle cx="344.9450000000001" cy="102.75974145953563" r="2.6" fill="#a3481c"><title>-91.7 ms · mixed fence 1.078</title></circle>
+<circle cx="371.34500000000014" cy="102.75974145953563" r="2.6" fill="#a3481c"><title>-71.7 ms · mixed fence 1.078</title></circle>
+<circle cx="397.7450000000001" cy="102.75974145953563" r="2.6" fill="#a3481c"><title>-51.7 ms · mixed fence 1.078</title></circle>
+<circle cx="424.1450000000001" cy="102.61948588495092" r="2.6" fill="#a3481c"><title>-31.7 ms · mixed fence 1.087</title></circle>
+<circle cx="450.54500000000013" cy="102.61948588495092" r="2.6" fill="#a3481c"><title>-11.7 ms · mixed fence 1.087</title></circle>
+<circle cx="476.9450000000001" cy="102.4013667102997" r="2.6" fill="#a3481c"><title>+8.3 ms · mixed fence 1.102</title></circle>
+<circle cx="503.34500000000014" cy="100.03746833293557" r="2.6" fill="#a3481c"><title>+28.3 ms · mixed fence 1.271</title></circle>
+<circle cx="529.7450000000001" cy="100.03746833293557" r="2.6" fill="#a3481c"><title>+48.3 ms · mixed fence 1.271</title></circle>
+<circle cx="556.1450000000001" cy="98.78355265160984" r="2.6" fill="#a3481c"><title>+68.3 ms · mixed fence 1.372</title></circle>
+<circle cx="582.5450000000001" cy="99.87339634512009" r="2.6" fill="#a3481c"><title>+88.3 ms · mixed fence 1.284</title></circle>
+<polyline points="80.9,112.1 107.3,110.8 133.7,111.8 160.1,113.9 186.5,113.7 212.9,109.9 239.3,123.6 265.7,110.1 292.1,114.9 318.5,114.7 344.9,131.9 371.3,146.9 397.7,141.1 424.1,131.2 450.5,122.9 476.9,95.9 503.3,140.4 529.7,143.9 556.1,153.3 582.5,145.0" fill="none" stroke="#087566" stroke-width="2.2" />
+<circle cx="80.9450000000001" cy="112.10922069417177" r="2.6" fill="#087566"><title>-291.7 ms · mixed z 0.612</title></circle>
+<circle cx="107.3450000000001" cy="110.75302627358234" r="2.6" fill="#087566"><title>-271.7 ms · mixed z 0.664</title></circle>
+<circle cx="133.74500000000012" cy="111.78196220677562" r="2.6" fill="#087566"><title>-251.7 ms · mixed z 0.624</title></circle>
+<circle cx="160.1450000000001" cy="113.8917857465885" r="2.6" fill="#087566"><title>-231.7 ms · mixed z 0.549</title></circle>
+<circle cx="186.5450000000001" cy="113.69214794543443" r="2.6" fill="#087566"><title>-211.7 ms · mixed z 0.556</title></circle>
+<circle cx="212.9450000000001" cy="109.9429228783435" r="2.6" fill="#087566"><title>-191.7 ms · mixed z 0.698</title></circle>
+<circle cx="239.3450000000001" cy="123.56483324655883" r="2.6" fill="#087566"><title>-171.7 ms · mixed z 0.306</title></circle>
+<circle cx="265.7450000000001" cy="110.05120977844933" r="2.6" fill="#087566"><title>-151.7 ms · mixed z 0.693</title></circle>
+<circle cx="292.1450000000001" cy="114.90934701139695" r="2.6" fill="#087566"><title>-131.7 ms · mixed z 0.516</title></circle>
+<circle cx="318.5450000000001" cy="114.73421046063648" r="2.6" fill="#087566"><title>-111.7 ms · mixed z 0.522</title></circle>
+<circle cx="344.9450000000001" cy="131.9364081476213" r="2.6" fill="#087566"><title>-91.7 ms · mixed z 0.184</title></circle>
+<circle cx="371.34500000000014" cy="146.8967484399733" r="2.6" fill="#087566"><title>-71.7 ms · mixed z 0.074</title></circle>
+<circle cx="397.7450000000001" cy="141.11174794882893" r="2.6" fill="#087566"><title>-51.7 ms · mixed z 0.106</title></circle>
+<circle cx="424.1450000000001" cy="131.19382995072314" r="2.6" fill="#087566"><title>-31.7 ms · mixed z 0.192</title></circle>
+<circle cx="450.54500000000013" cy="122.90099864883003" r="2.6" fill="#087566"><title>-11.7 ms · mixed z 0.318</title></circle>
+<circle cx="476.9450000000001" cy="95.91474436566976" r="2.6" fill="#087566"><title>+8.3 ms · mixed z 1.632</title></circle>
+<circle cx="503.34500000000014" cy="140.36757301640841" r="2.6" fill="#087566"><title>+28.3 ms · mixed z 0.110</title></circle>
+<circle cx="529.7450000000001" cy="143.9449920351744" r="2.6" fill="#087566"><title>+48.3 ms · mixed z 0.089</title></circle>
+<path d="M529.7450000000001 137.9449920351744l6 6 -6 6 -6 -6Z" fill="#192838"/>
+<circle cx="556.1450000000001" cy="153.3427236487476" r="2.6" fill="#087566"><title>+68.3 ms · mixed z 0.050</title></circle>
+<circle cx="582.5450000000001" cy="144.9827189630302" r="2.6" fill="#087566"><title>+88.3 ms · mixed z 0.083</title></circle>
+</svg></article>
+<article><small>Late</small><b>Badge 9 · interruption 2</b><svg viewBox="0 0 885 212">
+<path d="M70 180.0H862" stroke="#e0e5ef"/><text x="60" y="184.0" text-anchor="end">0.01</text>
+<path d="M70 142.0H862" stroke="#e0e5ef"/><text x="60" y="146.0" text-anchor="end">0.1</text>
+<path d="M70 104.0H862" stroke="#e0e5ef"/><text x="60" y="108.0" text-anchor="end">1</text>
+<path d="M70 66.0H862" stroke="#e0e5ef"/><text x="60" y="70.0" text-anchor="end">10</text>
+<path d="M70 28.0H862" stroke="#e0e5ef"/><text x="60" y="32.0" text-anchor="end">100</text>
+<path d="M70.0 18V185" stroke="#e0e5ef"/><text x="70.0" y="202" text-anchor="middle">-300 ms</text>
+<path d="M202.0 18V185" stroke="#e0e5ef"/><text x="202.0" y="202" text-anchor="middle">-200 ms</text>
+<path d="M334.0 18V185" stroke="#e0e5ef"/><text x="334.0" y="202" text-anchor="middle">-100 ms</text>
+<path d="M466.0 18V185" stroke="#263549"/><text x="466.0" y="202" text-anchor="middle">Onset</text>
+<path d="M598.0 18V185" stroke="#e0e5ef"/><text x="598.0" y="202" text-anchor="middle">100 ms</text>
+<path d="M730.0 18V185" stroke="#e0e5ef"/><text x="730.0" y="202" text-anchor="middle">200 ms</text>
+<path d="M862.0 18V185" stroke="#e0e5ef"/><text x="862.0" y="202" text-anchor="middle">300 ms</text>
+<polyline points="84.5,134.1 110.9,130.3 137.3,131.2 163.7,129.1 190.1,125.2 216.5,135.8 242.9,157.7 269.3,154.7 295.7,141.2 322.1,138.3 348.5,129.2 374.9,137.5 401.3,146.4 427.7,132.3 454.1,131.3 480.5,132.5 506.9,142.0 533.3,126.1 559.7,137.0 586.1,149.3 612.5,100.6" fill="none" stroke="#5366b4" stroke-width="2.2" />
+<circle cx="84.4649999999996" cy="134.07240084392166" r="2.6" fill="#5366b4"><title>-289.0 ms · control z 0.162</title></circle>
+<circle cx="110.86499999999961" cy="130.2567131193442" r="2.6" fill="#5366b4"><title>-269.0 ms · control z 0.204</title></circle>
+<circle cx="137.2649999999996" cy="131.22788146253563" r="2.6" fill="#5366b4"><title>-249.0 ms · control z 0.192</title></circle>
+<circle cx="163.66499999999962" cy="129.0612655716413" r="2.6" fill="#5366b4"><title>-229.0 ms · control z 0.219</title></circle>
+<circle cx="190.0649999999996" cy="125.19074408112937" r="2.6" fill="#5366b4"><title>-209.0 ms · control z 0.277</title></circle>
+<circle cx="216.4649999999996" cy="135.78265343985942" r="2.6" fill="#5366b4"><title>-189.0 ms · control z 0.146</title></circle>
+<circle cx="242.8649999999996" cy="157.73377020736672" r="2.6" fill="#5366b4"><title>-169.0 ms · control z 0.039</title></circle>
+<circle cx="269.26499999999965" cy="154.66076317409022" r="2.6" fill="#5366b4"><title>-149.0 ms · control z 0.046</title></circle>
+<circle cx="295.6649999999996" cy="141.24832685507806" r="2.6" fill="#5366b4"><title>-129.0 ms · control z 0.105</title></circle>
+<circle cx="322.0649999999996" cy="138.28119739316182" r="2.6" fill="#5366b4"><title>-109.0 ms · control z 0.125</title></circle>
+<circle cx="348.46499999999963" cy="129.24974336176885" r="2.6" fill="#5366b4"><title>-89.0 ms · control z 0.217</title></circle>
+<circle cx="374.8649999999996" cy="137.4922845599455" r="2.6" fill="#5366b4"><title>-69.0 ms · control z 0.131</title></circle>
+<circle cx="401.2649999999996" cy="146.41594174415596" r="2.6" fill="#5366b4"><title>-49.0 ms · control z 0.077</title></circle>
+<circle cx="427.6649999999996" cy="132.33392773345278" r="2.6" fill="#5366b4"><title>-29.0 ms · control z 0.180</title></circle>
+<circle cx="454.0649999999996" cy="131.34233666697682" r="2.6" fill="#5366b4"><title>-9.0 ms · control z 0.191</title></circle>
+<circle cx="480.46499999999963" cy="132.54272451468188" r="2.6" fill="#5366b4"><title>+11.0 ms · control z 0.177</title></circle>
+<circle cx="506.8649999999996" cy="142.03933054641527" r="2.6" fill="#5366b4"><title>+31.0 ms · control z 0.100</title></circle>
+<circle cx="533.2649999999996" cy="126.06656429125327" r="2.6" fill="#5366b4"><title>+51.0 ms · control z 0.263</title></circle>
+<circle cx="559.6649999999996" cy="137.02375593199264" r="2.6" fill="#5366b4"><title>+71.0 ms · control z 0.135</title></circle>
+<circle cx="586.0649999999996" cy="149.2682753991891" r="2.6" fill="#5366b4"><title>+91.0 ms · control z 0.064</title></circle>
+<circle cx="612.4649999999996" cy="100.62035075300398" r="2.6" fill="#5366b4"><title>+111.0 ms · control z 1.227</title></circle>
+<polyline points="84.5,104.0 110.9,104.0 137.3,104.0 163.7,104.0 190.1,104.0 216.5,104.0 242.9,104.0 269.3,104.0 295.7,104.0 322.1,104.0 348.5,104.0 374.9,104.0 401.3,104.0 427.7,104.0 454.1,104.0 480.5,104.0 506.9,104.0 533.3,104.0 559.7,104.0 586.1,104.0 612.5,104.0" fill="none" stroke="#a3481c" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="84.4649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-289.0 ms · mixed fence 1.000</title></circle>
+<circle cx="110.86499999999961" cy="104.0" r="2.6" fill="#a3481c"><title>-269.0 ms · mixed fence 1.000</title></circle>
+<circle cx="137.2649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-249.0 ms · mixed fence 1.000</title></circle>
+<circle cx="163.66499999999962" cy="104.0" r="2.6" fill="#a3481c"><title>-229.0 ms · mixed fence 1.000</title></circle>
+<circle cx="190.0649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-209.0 ms · mixed fence 1.000</title></circle>
+<circle cx="216.4649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-189.0 ms · mixed fence 1.000</title></circle>
+<circle cx="242.8649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-169.0 ms · mixed fence 1.000</title></circle>
+<circle cx="269.26499999999965" cy="104.0" r="2.6" fill="#a3481c"><title>-149.0 ms · mixed fence 1.000</title></circle>
+<circle cx="295.6649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-129.0 ms · mixed fence 1.000</title></circle>
+<circle cx="322.0649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-109.0 ms · mixed fence 1.000</title></circle>
+<circle cx="348.46499999999963" cy="104.0" r="2.6" fill="#a3481c"><title>-89.0 ms · mixed fence 1.000</title></circle>
+<circle cx="374.8649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-69.0 ms · mixed fence 1.000</title></circle>
+<circle cx="401.2649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-49.0 ms · mixed fence 1.000</title></circle>
+<circle cx="427.6649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-29.0 ms · mixed fence 1.000</title></circle>
+<circle cx="454.0649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-9.0 ms · mixed fence 1.000</title></circle>
+<circle cx="480.46499999999963" cy="104.0" r="2.6" fill="#a3481c"><title>+11.0 ms · mixed fence 1.000</title></circle>
+<circle cx="506.8649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>+31.0 ms · mixed fence 1.000</title></circle>
+<circle cx="533.2649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>+51.0 ms · mixed fence 1.000</title></circle>
+<circle cx="559.6649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>+71.0 ms · mixed fence 1.000</title></circle>
+<circle cx="586.0649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>+91.0 ms · mixed fence 1.000</title></circle>
+<circle cx="612.4649999999996" cy="104.0" r="2.6" fill="#a3481c"><title>+111.0 ms · mixed fence 1.000</title></circle>
+<polyline points="84.5,131.3 110.9,128.4 137.3,129.3 163.7,128.5 190.1,124.4 216.5,133.4 242.9,161.8 269.3,168.4 295.7,144.6 322.1,140.1 348.5,133.2 374.9,138.8 401.3,153.5 427.7,138.1 454.1,125.4 480.5,120.9 506.9,124.0 533.3,117.6 559.7,119.9 586.1,124.4 612.5,77.6" fill="none" stroke="#087566" stroke-width="2.2" />
+<circle cx="84.4649999999996" cy="131.3383766932776" r="2.6" fill="#087566"><title>-289.0 ms · mixed z 0.191</title></circle>
+<circle cx="110.86499999999961" cy="128.39428820273486" r="2.6" fill="#087566"><title>-269.0 ms · mixed z 0.228</title></circle>
+<circle cx="137.2649999999996" cy="129.32433944752995" r="2.6" fill="#087566"><title>-249.0 ms · mixed z 0.216</title></circle>
+<circle cx="163.66499999999962" cy="128.4540223169391" r="2.6" fill="#087566"><title>-229.0 ms · mixed z 0.227</title></circle>
+<circle cx="190.0649999999996" cy="124.42925815401391" r="2.6" fill="#087566"><title>-209.0 ms · mixed z 0.290</title></circle>
+<circle cx="216.4649999999996" cy="133.43532166029144" r="2.6" fill="#087566"><title>-189.0 ms · mixed z 0.168</title></circle>
+<circle cx="242.8649999999996" cy="161.84490015045208" r="2.6" fill="#087566"><title>-169.0 ms · mixed z 0.030</title></circle>
+<circle cx="269.26499999999965" cy="168.38203398933314" r="2.6" fill="#087566"><title>-149.0 ms · mixed z 0.020</title></circle>
+<circle cx="295.6649999999996" cy="144.56564863596643" r="2.6" fill="#087566"><title>-129.0 ms · mixed z 0.086</title></circle>
+<circle cx="322.0649999999996" cy="140.10058385677445" r="2.6" fill="#087566"><title>-109.0 ms · mixed z 0.112</title></circle>
+<circle cx="348.46499999999963" cy="133.19283115514955" r="2.6" fill="#087566"><title>-89.0 ms · mixed z 0.171</title></circle>
+<circle cx="374.8649999999996" cy="138.78324981219643" r="2.6" fill="#087566"><title>-69.0 ms · mixed z 0.122</title></circle>
+<circle cx="401.2649999999996" cy="153.54929963334055" r="2.6" fill="#087566"><title>-49.0 ms · mixed z 0.050</title></circle>
+<circle cx="427.6649999999996" cy="138.12116520279017" r="2.6" fill="#087566"><title>-29.0 ms · mixed z 0.126</title></circle>
+<circle cx="454.0649999999996" cy="125.43442592301815" r="2.6" fill="#087566"><title>-9.0 ms · mixed z 0.273</title></circle>
+<circle cx="480.46499999999963" cy="120.93268272615154" r="2.6" fill="#087566"><title>+11.0 ms · mixed z 0.358</title></circle>
+<circle cx="506.8649999999996" cy="123.97617239515571" r="2.6" fill="#087566"><title>+31.0 ms · mixed z 0.298</title></circle>
+<circle cx="533.2649999999996" cy="117.59570316439604" r="2.6" fill="#087566"><title>+51.0 ms · mixed z 0.439</title></circle>
+<circle cx="559.6649999999996" cy="119.93887941929499" r="2.6" fill="#087566"><title>+71.0 ms · mixed z 0.381</title></circle>
+<circle cx="586.0649999999996" cy="124.40582906059059" r="2.6" fill="#087566"><title>+91.0 ms · mixed z 0.290</title></circle>
+<circle cx="612.4649999999996" cy="77.58330434301503" r="2.6" fill="#087566"><title>+111.0 ms · mixed z 4.957</title></circle>
+<path d="M612.4649999999996 71.58330434301503l6 6 -6 6 -6 -6Z" fill="#192838"/>
+</svg></article>
+<article><small>On time</small><b>Badge 14 · interruption 2</b><svg viewBox="0 0 885 212">
+<path d="M70 180.0H862" stroke="#e0e5ef"/><text x="60" y="184.0" text-anchor="end">0.01</text>
+<path d="M70 142.0H862" stroke="#e0e5ef"/><text x="60" y="146.0" text-anchor="end">0.1</text>
+<path d="M70 104.0H862" stroke="#e0e5ef"/><text x="60" y="108.0" text-anchor="end">1</text>
+<path d="M70 66.0H862" stroke="#e0e5ef"/><text x="60" y="70.0" text-anchor="end">10</text>
+<path d="M70 28.0H862" stroke="#e0e5ef"/><text x="60" y="32.0" text-anchor="end">100</text>
+<path d="M70.0 18V185" stroke="#e0e5ef"/><text x="70.0" y="202" text-anchor="middle">-300 ms</text>
+<path d="M202.0 18V185" stroke="#e0e5ef"/><text x="202.0" y="202" text-anchor="middle">-200 ms</text>
+<path d="M334.0 18V185" stroke="#e0e5ef"/><text x="334.0" y="202" text-anchor="middle">-100 ms</text>
+<path d="M466.0 18V185" stroke="#263549"/><text x="466.0" y="202" text-anchor="middle">Onset</text>
+<path d="M598.0 18V185" stroke="#e0e5ef"/><text x="598.0" y="202" text-anchor="middle">100 ms</text>
+<path d="M730.0 18V185" stroke="#e0e5ef"/><text x="730.0" y="202" text-anchor="middle">200 ms</text>
+<path d="M862.0 18V185" stroke="#e0e5ef"/><text x="862.0" y="202" text-anchor="middle">300 ms</text>
+<polyline points="72.1,142.0 98.5,135.3 124.9,142.1 151.3,140.9 177.7,146.0 204.1,143.7 230.5,140.5 256.9,137.1 283.3,128.5 309.7,124.6 336.1,125.6 362.5,127.4 388.9,117.6 415.3,134.1 441.7,148.9 468.1,156.5 494.5,141.5 520.9,122.7 547.3,105.2 573.7,112.3 600.1,132.0 626.5,121.4 652.9,121.2 679.3,151.5 705.7,156.0 732.1,136.0 758.5,138.3 784.9,139.9 811.3,147.0 837.7,125.1" fill="none" stroke="#5366b4" stroke-width="2.2" />
+<circle cx="72.0899999999996" cy="142.03933054641527" r="2.6" fill="#5366b4"><title>-298.4 ms · control z 0.100</title></circle>
+<circle cx="98.4899999999996" cy="135.29745585091752" r="2.6" fill="#5366b4"><title>-278.4 ms · control z 0.150</title></circle>
+<circle cx="124.8899999999996" cy="142.14060849735995" r="2.6" fill="#5366b4"><title>-258.4 ms · control z 0.099</title></circle>
+<circle cx="151.28999999999962" cy="140.91015441292663" r="2.6" fill="#5366b4"><title>-238.4 ms · control z 0.107</title></circle>
+<circle cx="177.6899999999996" cy="145.9775626601353" r="2.6" fill="#5366b4"><title>-218.4 ms · control z 0.079</title></circle>
+<circle cx="204.0899999999996" cy="143.72267610873112" r="2.6" fill="#5366b4"><title>-198.4 ms · control z 0.090</title></circle>
+<circle cx="230.4899999999996" cy="140.49810611180618" r="2.6" fill="#5366b4"><title>-178.4 ms · control z 0.110</title></circle>
+<circle cx="256.88999999999965" cy="137.0554516131255" r="2.6" fill="#5366b4"><title>-158.4 ms · control z 0.135</title></circle>
+<circle cx="283.2899999999996" cy="128.5395744426899" r="2.6" fill="#5366b4"><title>-138.4 ms · control z 0.226</title></circle>
+<circle cx="309.6899999999996" cy="124.55740337045407" r="2.6" fill="#5366b4"><title>-118.4 ms · control z 0.288</title></circle>
+<circle cx="336.08999999999963" cy="125.58368479175773" r="2.6" fill="#5366b4"><title>-98.4 ms · control z 0.270</title></circle>
+<circle cx="362.4899999999996" cy="127.36173328560992" r="2.6" fill="#5366b4"><title>-78.4 ms · control z 0.243</title></circle>
+<circle cx="388.8899999999996" cy="117.61178143041188" r="2.6" fill="#5366b4"><title>-58.4 ms · control z 0.438</title></circle>
+<circle cx="415.2899999999996" cy="134.10046219827584" r="2.6" fill="#5366b4"><title>-38.4 ms · control z 0.161</title></circle>
+<circle cx="441.6899999999996" cy="148.8663984134218" r="2.6" fill="#5366b4"><title>-18.4 ms · control z 0.066</title></circle>
+<circle cx="468.08999999999963" cy="156.4944269927819" r="2.6" fill="#5366b4"><title>+1.6 ms · control z 0.042</title></circle>
+<circle cx="494.4899999999996" cy="141.5371612953584" r="2.6" fill="#5366b4"><title>+21.6 ms · control z 0.103</title></circle>
+<circle cx="520.8899999999996" cy="122.67224801078709" r="2.6" fill="#5366b4"><title>+41.6 ms · control z 0.323</title></circle>
+<circle cx="547.2899999999996" cy="105.20671591896327" r="2.6" fill="#5366b4"><title>+61.6 ms · control z 0.929</title></circle>
+<circle cx="573.6899999999996" cy="112.28883438866778" r="2.6" fill="#5366b4"><title>+81.6 ms · control z 0.605</title></circle>
+<circle cx="600.0899999999996" cy="132.02697968383322" r="2.6" fill="#5366b4"><title>+101.6 ms · control z 0.183</title></circle>
+<circle cx="626.4899999999997" cy="121.35897627964619" r="2.6" fill="#5366b4"><title>+121.6 ms · control z 0.349</title></circle>
+<circle cx="652.8899999999996" cy="121.1640346910844" r="2.6" fill="#5366b4"><title>+141.6 ms · control z 0.353</title></circle>
+<circle cx="679.2899999999996" cy="151.48370846508203" r="2.6" fill="#5366b4"><title>+161.6 ms · control z 0.056</title></circle>
+<circle cx="705.6899999999996" cy="155.95778754142293" r="2.6" fill="#5366b4"><title>+181.6 ms · control z 0.043</title></circle>
+<circle cx="732.0899999999996" cy="136.0298316734648" r="2.6" fill="#5366b4"><title>+201.6 ms · control z 0.144</title></circle>
+<circle cx="758.4899999999997" cy="138.26512416051816" r="2.6" fill="#5366b4"><title>+221.6 ms · control z 0.125</title></circle>
+<circle cx="784.8899999999996" cy="139.94866496332162" r="2.6" fill="#5366b4"><title>+241.6 ms · control z 0.113</title></circle>
+<circle cx="811.2899999999996" cy="146.98166779124404" r="2.6" fill="#5366b4"><title>+261.6 ms · control z 0.074</title></circle>
+<circle cx="837.6899999999996" cy="125.05309595394425" r="2.6" fill="#5366b4"><title>+281.6 ms · control z 0.279</title></circle>
+<polyline points="72.1,104.0 98.5,104.0 124.9,104.0 151.3,104.0 177.7,104.0 204.1,104.0 230.5,104.0 256.9,104.0 283.3,104.0 309.7,104.0 336.1,104.0 362.5,104.0 388.9,104.0 415.3,104.0 441.7,104.0 468.1,104.0 494.5,104.0 520.9,104.0 547.3,104.0 573.7,104.0 600.1,104.0 626.5,104.0 652.9,65.0 679.3,65.0 705.7,65.1 732.1,65.2 758.5,65.2 784.9,65.2 811.3,62.2 837.7,61.9" fill="none" stroke="#a3481c" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="72.0899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-298.4 ms · mixed fence 1.000</title></circle>
+<circle cx="98.4899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-278.4 ms · mixed fence 1.000</title></circle>
+<circle cx="124.8899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-258.4 ms · mixed fence 1.000</title></circle>
+<circle cx="151.28999999999962" cy="104.0" r="2.6" fill="#a3481c"><title>-238.4 ms · mixed fence 1.000</title></circle>
+<circle cx="177.6899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-218.4 ms · mixed fence 1.000</title></circle>
+<circle cx="204.0899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-198.4 ms · mixed fence 1.000</title></circle>
+<circle cx="230.4899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-178.4 ms · mixed fence 1.000</title></circle>
+<circle cx="256.88999999999965" cy="104.0" r="2.6" fill="#a3481c"><title>-158.4 ms · mixed fence 1.000</title></circle>
+<circle cx="283.2899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-138.4 ms · mixed fence 1.000</title></circle>
+<circle cx="309.6899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-118.4 ms · mixed fence 1.000</title></circle>
+<circle cx="336.08999999999963" cy="104.0" r="2.6" fill="#a3481c"><title>-98.4 ms · mixed fence 1.000</title></circle>
+<circle cx="362.4899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-78.4 ms · mixed fence 1.000</title></circle>
+<circle cx="388.8899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-58.4 ms · mixed fence 1.000</title></circle>
+<circle cx="415.2899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-38.4 ms · mixed fence 1.000</title></circle>
+<circle cx="441.6899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>-18.4 ms · mixed fence 1.000</title></circle>
+<circle cx="468.08999999999963" cy="104.0" r="2.6" fill="#a3481c"><title>+1.6 ms · mixed fence 1.000</title></circle>
+<circle cx="494.4899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>+21.6 ms · mixed fence 1.000</title></circle>
+<circle cx="520.8899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>+41.6 ms · mixed fence 1.000</title></circle>
+<circle cx="547.2899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>+61.6 ms · mixed fence 1.000</title></circle>
+<circle cx="573.6899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>+81.6 ms · mixed fence 1.000</title></circle>
+<circle cx="600.0899999999996" cy="104.0" r="2.6" fill="#a3481c"><title>+101.6 ms · mixed fence 1.000</title></circle>
+<circle cx="626.4899999999997" cy="104.0" r="2.6" fill="#a3481c"><title>+121.6 ms · mixed fence 1.000</title></circle>
+<circle cx="652.8899999999996" cy="64.97865698305826" r="2.6" fill="#a3481c"><title>+141.6 ms · mixed fence 10.638</title></circle>
+<circle cx="679.2899999999996" cy="65.03691853645628" r="2.6" fill="#a3481c"><title>+161.6 ms · mixed fence 10.601</title></circle>
+<circle cx="705.6899999999996" cy="65.08123239119216" r="2.6" fill="#a3481c"><title>+181.6 ms · mixed fence 10.573</title></circle>
+<circle cx="732.0899999999996" cy="65.24142289681782" r="2.6" fill="#a3481c"><title>+201.6 ms · mixed fence 10.470</title></circle>
+<circle cx="758.4899999999997" cy="65.24142289681782" r="2.6" fill="#a3481c"><title>+221.6 ms · mixed fence 10.470</title></circle>
+<circle cx="784.8899999999996" cy="65.24142289681782" r="2.6" fill="#a3481c"><title>+241.6 ms · mixed fence 10.470</title></circle>
+<circle cx="811.2899999999996" cy="62.18026632443906" r="2.6" fill="#a3481c"><title>+261.6 ms · mixed fence 12.604</title></circle>
+<circle cx="837.6899999999996" cy="61.86057592692214" r="2.6" fill="#a3481c"><title>+281.6 ms · mixed fence 12.851</title></circle>
+<polyline points="72.1,144.5 98.5,134.9 124.9,139.7 151.3,156.3 177.7,141.9 204.1,139.5 230.5,140.5 256.9,134.2 283.3,125.5 309.7,124.9 336.1,128.4 362.5,124.7 388.9,120.1 415.3,136.3 441.7,157.1 468.1,158.6 494.5,79.8 520.9,76.8 547.3,56.9 573.7,76.3 600.1,90.2 626.5,110.3 652.9,108.4 679.3,106.3 705.7,91.6 732.1,74.6 758.5,68.6 784.9,53.5 811.3,83.6 837.7,41.6" fill="none" stroke="#087566" stroke-width="2.2" />
+<circle cx="72.0899999999996" cy="144.45716142969917" r="2.6" fill="#087566"><title>-298.4 ms · mixed z 0.086</title></circle>
+<circle cx="98.4899999999996" cy="134.85549053690414" r="2.6" fill="#087566"><title>-278.4 ms · mixed z 0.154</title></circle>
+<circle cx="124.8899999999996" cy="139.68612622064916" r="2.6" fill="#087566"><title>-258.4 ms · mixed z 0.115</title></circle>
+<circle cx="151.28999999999962" cy="156.34360168497508" r="2.6" fill="#087566"><title>-238.4 ms · mixed z 0.042</title></circle>
+<circle cx="177.6899999999996" cy="141.86107879262423" r="2.6" fill="#087566"><title>-218.4 ms · mixed z 0.101</title></circle>
+<circle cx="204.0899999999996" cy="139.52278087216223" r="2.6" fill="#087566"><title>-198.4 ms · mixed z 0.116</title></circle>
+<circle cx="230.4899999999996" cy="140.50500495827143" r="2.6" fill="#087566"><title>-178.4 ms · mixed z 0.109</title></circle>
+<circle cx="256.88999999999965" cy="134.22890453280064" r="2.6" fill="#087566"><title>-158.4 ms · mixed z 0.160</title></circle>
+<circle cx="283.2899999999996" cy="125.48989266908862" r="2.6" fill="#087566"><title>-138.4 ms · mixed z 0.272</title></circle>
+<circle cx="309.6899999999996" cy="124.90049533697139" r="2.6" fill="#087566"><title>-118.4 ms · mixed z 0.282</title></circle>
+<circle cx="336.08999999999963" cy="128.38214660479326" r="2.6" fill="#087566"><title>-98.4 ms · mixed z 0.228</title></circle>
+<circle cx="362.4899999999996" cy="124.70155230625994" r="2.6" fill="#087566"><title>-78.4 ms · mixed z 0.285</title></circle>
+<circle cx="388.8899999999996" cy="120.0743808978859" r="2.6" fill="#087566"><title>-58.4 ms · mixed z 0.378</title></circle>
+<circle cx="415.2899999999996" cy="136.30750000133696" r="2.6" fill="#087566"><title>-38.4 ms · mixed z 0.141</title></circle>
+<circle cx="441.6899999999996" cy="157.13708842354174" r="2.6" fill="#087566"><title>-18.4 ms · mixed z 0.040</title></circle>
+<circle cx="468.08999999999963" cy="158.57821017865953" r="2.6" fill="#087566"><title>+1.6 ms · mixed z 0.037</title></circle>
+<circle cx="494.4899999999996" cy="79.83219005595774" r="2.6" fill="#087566"><title>+21.6 ms · mixed z 4.325</title></circle>
+<circle cx="520.8899999999996" cy="76.7510610201488" r="2.6" fill="#087566"><title>+41.6 ms · mixed z 5.213</title></circle>
+<circle cx="547.2899999999996" cy="56.9473034220545" r="2.6" fill="#087566"><title>+61.6 ms · mixed z 17.307</title></circle>
+<circle cx="573.6899999999996" cy="76.27056122874863" r="2.6" fill="#087566"><title>+81.6 ms · mixed z 5.367</title></circle>
+<path d="M573.6899999999996 70.27056122874863l6 6 -6 6 -6 -6Z" fill="#192838"/>
+<circle cx="600.0899999999996" cy="90.2038150488675" r="2.6" fill="#087566"><title>+101.6 ms · mixed z 2.307</title></circle>
+<circle cx="626.4899999999997" cy="110.32193711484486" r="2.6" fill="#087566"><title>+121.6 ms · mixed z 0.682</title></circle>
+<circle cx="652.8899999999996" cy="108.36731013509089" r="2.6" fill="#087566"><title>+141.6 ms · mixed z 0.767</title></circle>
+<circle cx="679.2899999999996" cy="106.27522138124343" r="2.6" fill="#087566"><title>+161.6 ms · mixed z 0.871</title></circle>
+<circle cx="705.6899999999996" cy="91.59001284591682" r="2.6" fill="#087566"><title>+181.6 ms · mixed z 2.121</title></circle>
+<circle cx="732.0899999999996" cy="74.56535914339266" r="2.6" fill="#087566"><title>+201.6 ms · mixed z 5.951</title></circle>
+<circle cx="758.4899999999997" cy="68.57009126906983" r="2.6" fill="#087566"><title>+221.6 ms · mixed z 8.558</title></circle>
+<circle cx="784.8899999999996" cy="53.500294155652654" r="2.6" fill="#087566"><title>+241.6 ms · mixed z 21.327</title></circle>
+<circle cx="811.2899999999996" cy="83.61882177133096" r="2.6" fill="#087566"><title>+261.6 ms · mixed z 3.438</title></circle>
+<circle cx="837.6899999999996" cy="41.600025529891916" r="2.6" fill="#087566"><title>+281.6 ms · mixed z 43.864</title></circle>
+</svg></article>
+<article><small>Late</small><b>Badge 22 · interruption 2</b><svg viewBox="0 0 885 212">
+<path d="M70 180.0H862" stroke="#e0e5ef"/><text x="60" y="184.0" text-anchor="end">0.01</text>
+<path d="M70 142.0H862" stroke="#e0e5ef"/><text x="60" y="146.0" text-anchor="end">0.1</text>
+<path d="M70 104.0H862" stroke="#e0e5ef"/><text x="60" y="108.0" text-anchor="end">1</text>
+<path d="M70 66.0H862" stroke="#e0e5ef"/><text x="60" y="70.0" text-anchor="end">10</text>
+<path d="M70 28.0H862" stroke="#e0e5ef"/><text x="60" y="32.0" text-anchor="end">100</text>
+<path d="M70.0 18V185" stroke="#e0e5ef"/><text x="70.0" y="202" text-anchor="middle">-300 ms</text>
+<path d="M202.0 18V185" stroke="#e0e5ef"/><text x="202.0" y="202" text-anchor="middle">-200 ms</text>
+<path d="M334.0 18V185" stroke="#e0e5ef"/><text x="334.0" y="202" text-anchor="middle">-100 ms</text>
+<path d="M466.0 18V185" stroke="#263549"/><text x="466.0" y="202" text-anchor="middle">Onset</text>
+<path d="M598.0 18V185" stroke="#e0e5ef"/><text x="598.0" y="202" text-anchor="middle">100 ms</text>
+<path d="M730.0 18V185" stroke="#e0e5ef"/><text x="730.0" y="202" text-anchor="middle">200 ms</text>
+<path d="M862.0 18V185" stroke="#e0e5ef"/><text x="862.0" y="202" text-anchor="middle">300 ms</text>
+<polyline points="75.2,136.2 101.6,130.7 128.0,121.2 154.4,108.7 180.8,124.1 207.2,123.9 233.6,111.1 260.0,146.0 286.4,160.1 312.8,163.4 339.2,173.4 365.6,148.4 392.0,153.8 418.4,115.2 444.8,117.3 471.2,123.4 497.6,123.7 524.0,129.5 550.4,124.6 576.8,121.2" fill="none" stroke="#5366b4" stroke-width="2.2" />
+<circle cx="75.1700000000004" cy="136.23808772082904" r="2.6" fill="#5366b4"><title>-296.1 ms · control z 0.142</title></circle>
+<circle cx="101.5700000000004" cy="130.67101996287798" r="2.6" fill="#5366b4"><title>-276.1 ms · control z 0.199</title></circle>
+<circle cx="127.9700000000004" cy="121.15050310694366" r="2.6" fill="#5366b4"><title>-256.1 ms · control z 0.354</title></circle>
+<circle cx="154.3700000000004" cy="108.66828851326258" r="2.6" fill="#5366b4"><title>-236.1 ms · control z 0.754</title></circle>
+<circle cx="180.7700000000004" cy="124.06087382473538" r="2.6" fill="#5366b4"><title>-216.1 ms · control z 0.297</title></circle>
+<circle cx="207.1700000000004" cy="123.87006385084813" r="2.6" fill="#5366b4"><title>-196.1 ms · control z 0.300</title></circle>
+<circle cx="233.57000000000042" cy="111.13852929929146" r="2.6" fill="#5366b4"><title>-176.1 ms · control z 0.649</title></circle>
+<circle cx="259.97000000000037" cy="145.98076747426563" r="2.6" fill="#5366b4"><title>-156.1 ms · control z 0.079</title></circle>
+<circle cx="286.3700000000004" cy="160.12708259405582" r="2.6" fill="#5366b4"><title>-136.1 ms · control z 0.033</title></circle>
+<circle cx="312.77000000000044" cy="163.4178221864646" r="2.6" fill="#5366b4"><title>-116.1 ms · control z 0.027</title></circle>
+<circle cx="339.1700000000004" cy="173.3764950751813" r="2.6" fill="#5366b4"><title>-96.1 ms · control z 0.015</title></circle>
+<circle cx="365.5700000000004" cy="148.37002444553062" r="2.6" fill="#5366b4"><title>-76.1 ms · control z 0.068</title></circle>
+<circle cx="391.9700000000004" cy="153.8047720772168" r="2.6" fill="#5366b4"><title>-56.1 ms · control z 0.049</title></circle>
+<circle cx="418.3700000000004" cy="115.16047614435224" r="2.6" fill="#5366b4"><title>-36.1 ms · control z 0.509</title></circle>
+<circle cx="444.77000000000044" cy="117.26612843309636" r="2.6" fill="#5366b4"><title>-16.1 ms · control z 0.448</title></circle>
+<circle cx="471.1700000000004" cy="123.36253856167605" r="2.6" fill="#5366b4"><title>+3.9 ms · control z 0.309</title></circle>
+<circle cx="497.57000000000045" cy="123.73546602563731" r="2.6" fill="#5366b4"><title>+23.9 ms · control z 0.302</title></circle>
+<circle cx="523.9700000000005" cy="129.51940933417225" r="2.6" fill="#5366b4"><title>+43.9 ms · control z 0.213</title></circle>
+<circle cx="550.3700000000003" cy="124.58981496512621" r="2.6" fill="#5366b4"><title>+63.9 ms · control z 0.287</title></circle>
+<circle cx="576.7700000000004" cy="121.2096965670863" r="2.6" fill="#5366b4"><title>+83.9 ms · control z 0.352</title></circle>
+<polyline points="75.2,101.5 101.6,101.5 128.0,101.3 154.4,101.2 180.8,104.0 207.2,104.0 233.6,104.0 260.0,104.0 286.4,104.0 312.8,104.0 339.2,104.0 365.6,104.0 392.0,104.0 418.4,104.0 444.8,104.0 471.2,104.0 497.6,104.0 524.0,104.0 550.4,104.0 576.8,102.4" fill="none" stroke="#a3481c" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="75.1700000000004" cy="101.4594039059295" r="2.6" fill="#a3481c"><title>-296.1 ms · mixed fence 1.166</title></circle>
+<circle cx="101.5700000000004" cy="101.4594039059295" r="2.6" fill="#a3481c"><title>-276.1 ms · mixed fence 1.166</title></circle>
+<circle cx="127.9700000000004" cy="101.31046702642116" r="2.6" fill="#a3481c"><title>-256.1 ms · mixed fence 1.177</title></circle>
+<circle cx="154.3700000000004" cy="101.15236939659474" r="2.6" fill="#a3481c"><title>-236.1 ms · mixed fence 1.188</title></circle>
+<circle cx="180.7700000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-216.1 ms · mixed fence 1.000</title></circle>
+<circle cx="207.1700000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-196.1 ms · mixed fence 1.000</title></circle>
+<circle cx="233.57000000000042" cy="104.0" r="2.6" fill="#a3481c"><title>-176.1 ms · mixed fence 1.000</title></circle>
+<circle cx="259.97000000000037" cy="104.0" r="2.6" fill="#a3481c"><title>-156.1 ms · mixed fence 1.000</title></circle>
+<circle cx="286.3700000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-136.1 ms · mixed fence 1.000</title></circle>
+<circle cx="312.77000000000044" cy="104.0" r="2.6" fill="#a3481c"><title>-116.1 ms · mixed fence 1.000</title></circle>
+<circle cx="339.1700000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-96.1 ms · mixed fence 1.000</title></circle>
+<circle cx="365.5700000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-76.1 ms · mixed fence 1.000</title></circle>
+<circle cx="391.9700000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-56.1 ms · mixed fence 1.000</title></circle>
+<circle cx="418.3700000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-36.1 ms · mixed fence 1.000</title></circle>
+<circle cx="444.77000000000044" cy="104.0" r="2.6" fill="#a3481c"><title>-16.1 ms · mixed fence 1.000</title></circle>
+<circle cx="471.1700000000004" cy="104.0" r="2.6" fill="#a3481c"><title>+3.9 ms · mixed fence 1.000</title></circle>
+<circle cx="497.57000000000045" cy="104.0" r="2.6" fill="#a3481c"><title>+23.9 ms · mixed fence 1.000</title></circle>
+<circle cx="523.9700000000005" cy="104.0" r="2.6" fill="#a3481c"><title>+43.9 ms · mixed fence 1.000</title></circle>
+<circle cx="550.3700000000003" cy="104.0" r="2.6" fill="#a3481c"><title>+63.9 ms · mixed fence 1.000</title></circle>
+<circle cx="576.7700000000004" cy="102.38548875600105" r="2.6" fill="#a3481c"><title>+83.9 ms · mixed fence 1.103</title></circle>
+<polyline points="75.2,146.2 101.6,121.8 128.0,128.2 154.4,117.8 180.8,128.1 207.2,126.0 233.6,110.6 260.0,141.1 286.4,160.1 312.8,166.4 339.2,175.7 365.6,147.3 392.0,150.7 418.4,114.9 444.8,116.2 471.2,123.3 497.6,114.7 524.0,106.3 550.4,120.6 576.8,119.3" fill="none" stroke="#087566" stroke-width="2.2" />
+<circle cx="75.1700000000004" cy="146.20666527621387" r="2.6" fill="#087566"><title>-296.1 ms · mixed z 0.077</title></circle>
+<circle cx="101.5700000000004" cy="121.81064611521673" r="2.6" fill="#087566"><title>-276.1 ms · mixed z 0.340</title></circle>
+<circle cx="127.9700000000004" cy="128.16293384045966" r="2.6" fill="#087566"><title>-256.1 ms · mixed z 0.231</title></circle>
+<circle cx="154.3700000000004" cy="117.8199096184525" r="2.6" fill="#087566"><title>-236.1 ms · mixed z 0.433</title></circle>
+<circle cx="180.7700000000004" cy="128.0500836543619" r="2.6" fill="#087566"><title>-216.1 ms · mixed z 0.233</title></circle>
+<circle cx="207.1700000000004" cy="126.03207885664519" r="2.6" fill="#087566"><title>-196.1 ms · mixed z 0.263</title></circle>
+<circle cx="233.57000000000042" cy="110.57841165507361" r="2.6" fill="#087566"><title>-176.1 ms · mixed z 0.671</title></circle>
+<circle cx="259.97000000000037" cy="141.0855202335007" r="2.6" fill="#087566"><title>-156.1 ms · mixed z 0.106</title></circle>
+<circle cx="286.3700000000004" cy="160.13463727045797" r="2.6" fill="#087566"><title>-136.1 ms · mixed z 0.033</title></circle>
+<circle cx="312.77000000000044" cy="166.43408691248678" r="2.6" fill="#087566"><title>-116.1 ms · mixed z 0.023</title></circle>
+<circle cx="339.1700000000004" cy="175.66953276256595" r="2.6" fill="#087566"><title>-96.1 ms · mixed z 0.013</title></circle>
+<circle cx="365.5700000000004" cy="147.27024050308384" r="2.6" fill="#087566"><title>-76.1 ms · mixed z 0.073</title></circle>
+<circle cx="391.9700000000004" cy="150.74019577798748" r="2.6" fill="#087566"><title>-56.1 ms · mixed z 0.059</title></circle>
+<circle cx="418.3700000000004" cy="114.86599636923648" r="2.6" fill="#087566"><title>-36.1 ms · mixed z 0.518</title></circle>
+<circle cx="444.77000000000044" cy="116.23567290931926" r="2.6" fill="#087566"><title>-16.1 ms · mixed z 0.476</title></circle>
+<circle cx="471.1700000000004" cy="123.32919795052821" r="2.6" fill="#087566"><title>+3.9 ms · mixed z 0.310</title></circle>
+<circle cx="497.57000000000045" cy="114.72263265929942" r="2.6" fill="#087566"><title>+23.9 ms · mixed z 0.522</title></circle>
+<circle cx="523.9700000000005" cy="106.29141572363582" r="2.6" fill="#087566"><title>+43.9 ms · mixed z 0.870</title></circle>
+<circle cx="550.3700000000003" cy="120.56171523444543" r="2.6" fill="#087566"><title>+63.9 ms · mixed z 0.367</title></circle>
+<circle cx="576.7700000000004" cy="119.34507728354248" r="2.6" fill="#087566"><title>+83.9 ms · mixed z 0.395</title></circle>
+<path d="M576.7700000000004 113.34507728354248l6 6 -6 6 -6 -6Z" fill="#192838"/>
+</svg></article>
+<article><small>On time</small><b>Duplex 14 · interruption 1</b><svg viewBox="0 0 885 212">
+<path d="M70 180.0H862" stroke="#e0e5ef"/><text x="60" y="184.0" text-anchor="end">0.01</text>
+<path d="M70 142.0H862" stroke="#e0e5ef"/><text x="60" y="146.0" text-anchor="end">0.1</text>
+<path d="M70 104.0H862" stroke="#e0e5ef"/><text x="60" y="108.0" text-anchor="end">1</text>
+<path d="M70 66.0H862" stroke="#e0e5ef"/><text x="60" y="70.0" text-anchor="end">10</text>
+<path d="M70 28.0H862" stroke="#e0e5ef"/><text x="60" y="32.0" text-anchor="end">100</text>
+<path d="M70.0 18V185" stroke="#e0e5ef"/><text x="70.0" y="202" text-anchor="middle">-300 ms</text>
+<path d="M202.0 18V185" stroke="#e0e5ef"/><text x="202.0" y="202" text-anchor="middle">-200 ms</text>
+<path d="M334.0 18V185" stroke="#e0e5ef"/><text x="334.0" y="202" text-anchor="middle">-100 ms</text>
+<path d="M466.0 18V185" stroke="#263549"/><text x="466.0" y="202" text-anchor="middle">Onset</text>
+<path d="M598.0 18V185" stroke="#e0e5ef"/><text x="598.0" y="202" text-anchor="middle">100 ms</text>
+<path d="M730.0 18V185" stroke="#e0e5ef"/><text x="730.0" y="202" text-anchor="middle">200 ms</text>
+<path d="M862.0 18V185" stroke="#e0e5ef"/><text x="862.0" y="202" text-anchor="middle">300 ms</text>
+<polyline points="73.6,123.9 100.0,113.0 126.4,143.2 152.8,139.8 179.2,137.1 205.6,129.5 232.0,126.3 258.4,125.3 284.8,127.4 311.2,123.8 337.6,118.2 364.0,130.3 390.4,156.1 416.8,156.1 443.2,153.2 469.6,120.6 496.0,100.5 522.4,87.4 548.8,114.3 575.2,115.6 601.6,115.0 628.0,122.7" fill="none" stroke="#5366b4" stroke-width="2.2" />
+<circle cx="73.5749999999999" cy="123.90956428702454" r="2.6" fill="#5366b4"><title>-297.3 ms · control z 0.299</title></circle>
+<circle cx="99.97499999999991" cy="113.01314592888878" r="2.6" fill="#5366b4"><title>-277.3 ms · control z 0.579</title></circle>
+<circle cx="126.3749999999999" cy="143.16207428509398" r="2.6" fill="#5366b4"><title>-257.3 ms · control z 0.093</title></circle>
+<circle cx="152.77499999999992" cy="139.7893195249727" r="2.6" fill="#5366b4"><title>-237.3 ms · control z 0.114</title></circle>
+<circle cx="179.1749999999999" cy="137.13589582199415" r="2.6" fill="#5366b4"><title>-217.3 ms · control z 0.134</title></circle>
+<circle cx="205.5749999999999" cy="129.53005159533788" r="2.6" fill="#5366b4"><title>-197.3 ms · control z 0.213</title></circle>
+<circle cx="231.9749999999999" cy="126.27597518207479" r="2.6" fill="#5366b4"><title>-177.3 ms · control z 0.259</title></circle>
+<circle cx="258.3749999999999" cy="125.3222152015758" r="2.6" fill="#5366b4"><title>-157.3 ms · control z 0.275</title></circle>
+<circle cx="284.7749999999999" cy="127.41575699745023" r="2.6" fill="#5366b4"><title>-137.3 ms · control z 0.242</title></circle>
+<circle cx="311.1749999999999" cy="123.82228557902272" r="2.6" fill="#5366b4"><title>-117.3 ms · control z 0.301</title></circle>
+<circle cx="337.57499999999993" cy="118.17867596860728" r="2.6" fill="#5366b4"><title>-97.3 ms · control z 0.424</title></circle>
+<circle cx="363.9749999999999" cy="130.29259904950862" r="2.6" fill="#5366b4"><title>-77.3 ms · control z 0.203</title></circle>
+<circle cx="390.37499999999994" cy="156.12880658803664" r="2.6" fill="#5366b4"><title>-57.3 ms · control z 0.042</title></circle>
+<circle cx="416.7749999999999" cy="156.0991938215907" r="2.6" fill="#5366b4"><title>-37.3 ms · control z 0.043</title></circle>
+<circle cx="443.1749999999999" cy="153.2428855323276" r="2.6" fill="#5366b4"><title>-17.3 ms · control z 0.051</title></circle>
+<circle cx="469.57499999999993" cy="120.62089858326019" r="2.6" fill="#5366b4"><title>+2.7 ms · control z 0.365</title></circle>
+<circle cx="495.9749999999999" cy="100.54154222753739" r="2.6" fill="#5366b4"><title>+22.7 ms · control z 1.233</title></circle>
+<circle cx="522.375" cy="87.3642508125759" r="2.6" fill="#5366b4"><title>+42.7 ms · control z 2.740</title></circle>
+<circle cx="548.7749999999999" cy="114.32385543640517" r="2.6" fill="#5366b4"><title>+62.7 ms · control z 0.535</title></circle>
+<circle cx="575.175" cy="115.56502444664301" r="2.6" fill="#5366b4"><title>+82.7 ms · control z 0.496</title></circle>
+<circle cx="601.5749999999999" cy="115.0027666212752" r="2.6" fill="#5366b4"><title>+102.7 ms · control z 0.513</title></circle>
+<circle cx="627.9749999999999" cy="122.69333935100347" r="2.6" fill="#5366b4"><title>+122.7 ms · control z 0.322</title></circle>
+<polyline points="73.6,98.9 100.0,98.9 126.4,97.6 152.8,97.6 179.2,99.2 205.6,97.9 232.0,97.9 258.4,100.6 284.8,104.0 311.2,104.0 337.6,104.0 364.0,104.0 390.4,104.0 416.8,104.0 443.2,104.0 469.6,104.0 496.0,104.0 522.4,104.0 548.8,104.0 575.2,104.0 601.6,104.0 628.0,103.3" fill="none" stroke="#a3481c" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="73.5749999999999" cy="98.93023634956258" r="2.6" fill="#a3481c"><title>-297.3 ms · mixed fence 1.360</title></circle>
+<circle cx="99.97499999999991" cy="98.93023634956258" r="2.6" fill="#a3481c"><title>-277.3 ms · mixed fence 1.360</title></circle>
+<circle cx="126.3749999999999" cy="97.556326112415" r="2.6" fill="#a3481c"><title>-257.3 ms · mixed fence 1.478</title></circle>
+<circle cx="152.77499999999992" cy="97.556326112415" r="2.6" fill="#a3481c"><title>-237.3 ms · mixed fence 1.478</title></circle>
+<circle cx="179.1749999999999" cy="99.20420643218749" r="2.6" fill="#a3481c"><title>-217.3 ms · mixed fence 1.337</title></circle>
+<circle cx="205.5749999999999" cy="97.9307771761984" r="2.6" fill="#a3481c"><title>-197.3 ms · mixed fence 1.444</title></circle>
+<circle cx="231.9749999999999" cy="97.93836226455485" r="2.6" fill="#a3481c"><title>-177.3 ms · mixed fence 1.444</title></circle>
+<circle cx="258.3749999999999" cy="100.5577848728494" r="2.6" fill="#a3481c"><title>-157.3 ms · mixed fence 1.232</title></circle>
+<circle cx="284.7749999999999" cy="104.0" r="2.6" fill="#a3481c"><title>-137.3 ms · mixed fence 1.000</title></circle>
+<circle cx="311.1749999999999" cy="104.0" r="2.6" fill="#a3481c"><title>-117.3 ms · mixed fence 1.000</title></circle>
+<circle cx="337.57499999999993" cy="104.0" r="2.6" fill="#a3481c"><title>-97.3 ms · mixed fence 1.000</title></circle>
+<circle cx="363.9749999999999" cy="104.0" r="2.6" fill="#a3481c"><title>-77.3 ms · mixed fence 1.000</title></circle>
+<circle cx="390.37499999999994" cy="104.0" r="2.6" fill="#a3481c"><title>-57.3 ms · mixed fence 1.000</title></circle>
+<circle cx="416.7749999999999" cy="104.0" r="2.6" fill="#a3481c"><title>-37.3 ms · mixed fence 1.000</title></circle>
+<circle cx="443.1749999999999" cy="104.0" r="2.6" fill="#a3481c"><title>-17.3 ms · mixed fence 1.000</title></circle>
+<circle cx="469.57499999999993" cy="104.0" r="2.6" fill="#a3481c"><title>+2.7 ms · mixed fence 1.000</title></circle>
+<circle cx="495.9749999999999" cy="104.0" r="2.6" fill="#a3481c"><title>+22.7 ms · mixed fence 1.000</title></circle>
+<circle cx="522.375" cy="104.0" r="2.6" fill="#a3481c"><title>+42.7 ms · mixed fence 1.000</title></circle>
+<circle cx="548.7749999999999" cy="104.0" r="2.6" fill="#a3481c"><title>+62.7 ms · mixed fence 1.000</title></circle>
+<circle cx="575.175" cy="104.0" r="2.6" fill="#a3481c"><title>+82.7 ms · mixed fence 1.000</title></circle>
+<circle cx="601.5749999999999" cy="104.0" r="2.6" fill="#a3481c"><title>+102.7 ms · mixed fence 1.000</title></circle>
+<circle cx="627.9749999999999" cy="103.30544930761593" r="2.6" fill="#a3481c"><title>+122.7 ms · mixed fence 1.043</title></circle>
+<polyline points="73.6,124.9 100.0,111.2 126.4,146.3 152.8,141.1 179.2,136.9 205.6,125.9 232.0,125.5 258.4,124.2 284.8,126.9 311.2,119.7 337.6,117.4 364.0,130.1 390.4,150.6 416.8,157.6 443.2,131.7 469.6,114.5 496.0,73.3 522.4,55.4 548.8,71.2 575.2,75.4 601.6,80.4 628.0,65.0" fill="none" stroke="#087566" stroke-width="2.2" />
+<circle cx="73.5749999999999" cy="124.898708407154" r="2.6" fill="#087566"><title>-297.3 ms · mixed z 0.282</title></circle>
+<circle cx="99.97499999999991" cy="111.2346695730036" r="2.6" fill="#087566"><title>-277.3 ms · mixed z 0.645</title></circle>
+<circle cx="126.3749999999999" cy="146.3207844034609" r="2.6" fill="#087566"><title>-257.3 ms · mixed z 0.077</title></circle>
+<circle cx="152.77499999999992" cy="141.14279817494494" r="2.6" fill="#087566"><title>-237.3 ms · mixed z 0.105</title></circle>
+<circle cx="179.1749999999999" cy="136.93458944594454" r="2.6" fill="#087566"><title>-217.3 ms · mixed z 0.136</title></circle>
+<circle cx="205.5749999999999" cy="125.89959895296803" r="2.6" fill="#087566"><title>-197.3 ms · mixed z 0.265</title></circle>
+<circle cx="231.9749999999999" cy="125.47415815482587" r="2.6" fill="#087566"><title>-177.3 ms · mixed z 0.272</title></circle>
+<circle cx="258.3749999999999" cy="124.17163962547285" r="2.6" fill="#087566"><title>-157.3 ms · mixed z 0.295</title></circle>
+<circle cx="284.7749999999999" cy="126.88835549366604" r="2.6" fill="#087566"><title>-137.3 ms · mixed z 0.250</title></circle>
+<circle cx="311.1749999999999" cy="119.71809766078302" r="2.6" fill="#087566"><title>-117.3 ms · mixed z 0.386</title></circle>
+<circle cx="337.57499999999993" cy="117.35752157784407" r="2.6" fill="#087566"><title>-97.3 ms · mixed z 0.445</title></circle>
+<circle cx="363.9749999999999" cy="130.0967972332572" r="2.6" fill="#087566"><title>-77.3 ms · mixed z 0.206</title></circle>
+<circle cx="390.37499999999994" cy="150.59543002241043" r="2.6" fill="#087566"><title>-57.3 ms · mixed z 0.059</title></circle>
+<circle cx="416.7749999999999" cy="157.57123993652854" r="2.6" fill="#087566"><title>-37.3 ms · mixed z 0.039</title></circle>
+<circle cx="443.1749999999999" cy="131.72023277345292" r="2.6" fill="#087566"><title>-17.3 ms · mixed z 0.186</title></circle>
+<circle cx="469.57499999999993" cy="114.50703939262235" r="2.6" fill="#087566"><title>+2.7 ms · mixed z 0.529</title></circle>
+<circle cx="495.9749999999999" cy="73.31022227971692" r="2.6" fill="#087566"><title>+22.7 ms · mixed z 6.421</title></circle>
+<circle cx="522.375" cy="55.4073631637925" r="2.6" fill="#087566"><title>+42.7 ms · mixed z 19.000</title></circle>
+<circle cx="548.7749999999999" cy="71.15093627629588" r="2.6" fill="#087566"><title>+62.7 ms · mixed z 7.319</title></circle>
+<circle cx="575.175" cy="75.4320742580015" r="2.6" fill="#087566"><title>+82.7 ms · mixed z 5.647</title></circle>
+<path d="M575.175 69.4320742580015l6 6 -6 6 -6 -6Z" fill="#192838"/>
+<circle cx="601.5749999999999" cy="80.41504170368756" r="2.6" fill="#087566"><title>+102.7 ms · mixed z 4.175</title></circle>
+<circle cx="627.9749999999999" cy="65.04221661388476" r="2.6" fill="#087566"><title>+122.7 ms · mixed z 10.598</title></circle>
+</svg></article>
+<article><small>On time</small><b>Duplex 14 · interruption 2</b><svg viewBox="0 0 885 212">
+<path d="M70 180.0H862" stroke="#e0e5ef"/><text x="60" y="184.0" text-anchor="end">0.01</text>
+<path d="M70 142.0H862" stroke="#e0e5ef"/><text x="60" y="146.0" text-anchor="end">0.1</text>
+<path d="M70 104.0H862" stroke="#e0e5ef"/><text x="60" y="108.0" text-anchor="end">1</text>
+<path d="M70 66.0H862" stroke="#e0e5ef"/><text x="60" y="70.0" text-anchor="end">10</text>
+<path d="M70 28.0H862" stroke="#e0e5ef"/><text x="60" y="32.0" text-anchor="end">100</text>
+<path d="M70.0 18V185" stroke="#e0e5ef"/><text x="70.0" y="202" text-anchor="middle">-300 ms</text>
+<path d="M202.0 18V185" stroke="#e0e5ef"/><text x="202.0" y="202" text-anchor="middle">-200 ms</text>
+<path d="M334.0 18V185" stroke="#e0e5ef"/><text x="334.0" y="202" text-anchor="middle">-100 ms</text>
+<path d="M466.0 18V185" stroke="#263549"/><text x="466.0" y="202" text-anchor="middle">Onset</text>
+<path d="M598.0 18V185" stroke="#e0e5ef"/><text x="598.0" y="202" text-anchor="middle">100 ms</text>
+<path d="M730.0 18V185" stroke="#e0e5ef"/><text x="730.0" y="202" text-anchor="middle">200 ms</text>
+<path d="M862.0 18V185" stroke="#e0e5ef"/><text x="862.0" y="202" text-anchor="middle">300 ms</text>
+<polyline points="73.5,119.9 99.9,146.3 126.3,136.6 152.7,139.5 179.1,135.0 205.5,131.0 231.9,122.0 258.3,118.5 284.7,121.9 311.1,117.2 337.5,113.6 363.9,136.1 390.3,158.1 416.7,151.5 443.1,125.4 469.5,105.7 495.9,89.9 522.3,102.8 548.7,131.8 575.1,115.0" fill="none" stroke="#5366b4" stroke-width="2.2" />
+<circle cx="73.5200000000004" cy="119.85573974566432" r="2.6" fill="#5366b4"><title>-297.3 ms · control z 0.383</title></circle>
+<circle cx="99.9200000000004" cy="146.31424200880144" r="2.6" fill="#5366b4"><title>-277.3 ms · control z 0.077</title></circle>
+<circle cx="126.3200000000004" cy="136.56453903872665" r="2.6" fill="#5366b4"><title>-257.3 ms · control z 0.139</title></circle>
+<circle cx="152.72000000000043" cy="139.51194845279576" r="2.6" fill="#5366b4"><title>-237.3 ms · control z 0.116</title></circle>
+<circle cx="179.1200000000004" cy="135.0460530838868" r="2.6" fill="#5366b4"><title>-217.3 ms · control z 0.152</title></circle>
+<circle cx="205.5200000000004" cy="131.01943928123615" r="2.6" fill="#5366b4"><title>-197.3 ms · control z 0.195</title></circle>
+<circle cx="231.9200000000004" cy="122.00442648737645" r="2.6" fill="#5366b4"><title>-177.3 ms · control z 0.336</title></circle>
+<circle cx="258.3200000000004" cy="118.47383358640954" r="2.6" fill="#5366b4"><title>-157.3 ms · control z 0.416</title></circle>
+<circle cx="284.72000000000037" cy="121.94680016058604" r="2.6" fill="#5366b4"><title>-137.3 ms · control z 0.337</title></circle>
+<circle cx="311.1200000000004" cy="117.19819433496411" r="2.6" fill="#5366b4"><title>-117.3 ms · control z 0.449</title></circle>
+<circle cx="337.52000000000044" cy="113.59683054761204" r="2.6" fill="#5366b4"><title>-97.3 ms · control z 0.559</title></circle>
+<circle cx="363.9200000000004" cy="136.06318742291205" r="2.6" fill="#5366b4"><title>-77.3 ms · control z 0.143</title></circle>
+<circle cx="390.3200000000004" cy="158.05038788617887" r="2.6" fill="#5366b4"><title>-57.3 ms · control z 0.038</title></circle>
+<circle cx="416.7200000000004" cy="151.46135550174012" r="2.6" fill="#5366b4"><title>-37.3 ms · control z 0.056</title></circle>
+<circle cx="443.1200000000004" cy="125.44273405983526" r="2.6" fill="#5366b4"><title>-17.3 ms · control z 0.273</title></circle>
+<circle cx="469.52000000000044" cy="105.71904267618345" r="2.6" fill="#5366b4"><title>+2.7 ms · control z 0.901</title></circle>
+<circle cx="495.9200000000004" cy="89.88095771742886" r="2.6" fill="#5366b4"><title>+22.7 ms · control z 2.353</title></circle>
+<circle cx="522.3200000000004" cy="102.75390280503774" r="2.6" fill="#5366b4"><title>+42.7 ms · control z 1.078</title></circle>
+<circle cx="548.7200000000005" cy="131.82864630383153" r="2.6" fill="#5366b4"><title>+62.7 ms · control z 0.185</title></circle>
+<circle cx="575.1200000000003" cy="114.99001867958187" r="2.6" fill="#5366b4"><title>+82.7 ms · control z 0.514</title></circle>
+<polyline points="73.5,104.0 99.9,104.0 126.3,103.4 152.7,102.7 179.1,100.5 205.5,100.3 231.9,100.9 258.3,104.0 284.7,104.0 311.1,104.0 337.5,104.0 363.9,104.0 390.3,104.0 416.7,104.0 443.1,104.0 469.5,104.0 495.9,104.0 522.3,104.0 548.7,104.0 575.1,103.1" fill="none" stroke="#a3481c" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="73.5200000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-297.3 ms · mixed fence 1.000</title></circle>
+<circle cx="99.9200000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-277.3 ms · mixed fence 1.000</title></circle>
+<circle cx="126.3200000000004" cy="103.40704572693126" r="2.6" fill="#a3481c"><title>-257.3 ms · mixed fence 1.037</title></circle>
+<circle cx="152.72000000000043" cy="102.6998183946635" r="2.6" fill="#a3481c"><title>-237.3 ms · mixed fence 1.082</title></circle>
+<circle cx="179.1200000000004" cy="100.53235535778965" r="2.6" fill="#a3481c"><title>-217.3 ms · mixed fence 1.234</title></circle>
+<circle cx="205.5200000000004" cy="100.32013937176828" r="2.6" fill="#a3481c"><title>-197.3 ms · mixed fence 1.250</title></circle>
+<circle cx="231.9200000000004" cy="100.89886952118255" r="2.6" fill="#a3481c"><title>-177.3 ms · mixed fence 1.207</title></circle>
+<circle cx="258.3200000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-157.3 ms · mixed fence 1.000</title></circle>
+<circle cx="284.72000000000037" cy="104.0" r="2.6" fill="#a3481c"><title>-137.3 ms · mixed fence 1.000</title></circle>
+<circle cx="311.1200000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-117.3 ms · mixed fence 1.000</title></circle>
+<circle cx="337.52000000000044" cy="104.0" r="2.6" fill="#a3481c"><title>-97.3 ms · mixed fence 1.000</title></circle>
+<circle cx="363.9200000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-77.3 ms · mixed fence 1.000</title></circle>
+<circle cx="390.3200000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-57.3 ms · mixed fence 1.000</title></circle>
+<circle cx="416.7200000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-37.3 ms · mixed fence 1.000</title></circle>
+<circle cx="443.1200000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-17.3 ms · mixed fence 1.000</title></circle>
+<circle cx="469.52000000000044" cy="104.0" r="2.6" fill="#a3481c"><title>+2.7 ms · mixed fence 1.000</title></circle>
+<circle cx="495.9200000000004" cy="104.0" r="2.6" fill="#a3481c"><title>+22.7 ms · mixed fence 1.000</title></circle>
+<circle cx="522.3200000000004" cy="104.0" r="2.6" fill="#a3481c"><title>+42.7 ms · mixed fence 1.000</title></circle>
+<circle cx="548.7200000000005" cy="103.96980938792335" r="2.6" fill="#a3481c"><title>+62.7 ms · mixed fence 1.002</title></circle>
+<circle cx="575.1200000000003" cy="103.06028562862286" r="2.6" fill="#a3481c"><title>+82.7 ms · mixed fence 1.059</title></circle>
+<polyline points="73.5,127.5 99.9,144.1 126.3,142.5 152.7,139.7 179.1,134.8 205.5,130.5 231.9,122.6 258.3,119.8 284.7,116.9 311.1,115.7 337.5,115.3 363.9,130.2 390.3,151.1 416.7,146.8 443.1,137.1 469.5,106.8 495.9,55.6 522.3,40.5 548.7,48.8 575.1,94.1" fill="none" stroke="#087566" stroke-width="2.2" />
+<circle cx="73.5200000000004" cy="127.49503421606136" r="2.6" fill="#087566"><title>-297.3 ms · mixed z 0.241</title></circle>
+<circle cx="99.9200000000004" cy="144.07297950372046" r="2.6" fill="#087566"><title>-277.3 ms · mixed z 0.088</title></circle>
+<circle cx="126.3200000000004" cy="142.51823707961574" r="2.6" fill="#087566"><title>-257.3 ms · mixed z 0.097</title></circle>
+<circle cx="152.72000000000043" cy="139.73874004941803" r="2.6" fill="#087566"><title>-237.3 ms · mixed z 0.115</title></circle>
+<circle cx="179.1200000000004" cy="134.8391652904326" r="2.6" fill="#087566"><title>-217.3 ms · mixed z 0.154</title></circle>
+<circle cx="205.5200000000004" cy="130.54097846821503" r="2.6" fill="#087566"><title>-197.3 ms · mixed z 0.200</title></circle>
+<circle cx="231.9200000000004" cy="122.57572874695161" r="2.6" fill="#087566"><title>-177.3 ms · mixed z 0.324</title></circle>
+<circle cx="258.3200000000004" cy="119.8320622806095" r="2.6" fill="#087566"><title>-157.3 ms · mixed z 0.383</title></circle>
+<circle cx="284.72000000000037" cy="116.85552070075667" r="2.6" fill="#087566"><title>-137.3 ms · mixed z 0.459</title></circle>
+<circle cx="311.1200000000004" cy="115.69699156768874" r="2.6" fill="#087566"><title>-117.3 ms · mixed z 0.492</title></circle>
+<circle cx="337.52000000000044" cy="115.32220755924178" r="2.6" fill="#087566"><title>-97.3 ms · mixed z 0.504</title></circle>
+<circle cx="363.9200000000004" cy="130.23324388774515" r="2.6" fill="#087566"><title>-77.3 ms · mixed z 0.204</title></circle>
+<circle cx="390.3200000000004" cy="151.120889132287" r="2.6" fill="#087566"><title>-57.3 ms · mixed z 0.058</title></circle>
+<circle cx="416.7200000000004" cy="146.8223791648229" r="2.6" fill="#087566"><title>-37.3 ms · mixed z 0.075</title></circle>
+<circle cx="443.1200000000004" cy="137.08159972456818" r="2.6" fill="#087566"><title>-17.3 ms · mixed z 0.135</title></circle>
+<circle cx="469.52000000000044" cy="106.77882521013746" r="2.6" fill="#087566"><title>+2.7 ms · mixed z 0.845</title></circle>
+<circle cx="495.9200000000004" cy="55.60356506063653" r="2.6" fill="#087566"><title>+22.7 ms · mixed z 18.775</title></circle>
+<circle cx="522.3200000000004" cy="40.50279703505568" r="2.6" fill="#087566"><title>+42.7 ms · mixed z 46.879</title></circle>
+<circle cx="548.7200000000005" cy="48.805040911098516" r="2.6" fill="#087566"><title>+62.7 ms · mixed z 28.346</title></circle>
+<path d="M548.7200000000005 42.805040911098516l6 6 -6 6 -6 -6Z" fill="#192838"/>
+<circle cx="575.1200000000003" cy="94.09537421359374" r="2.6" fill="#087566"><title>+82.7 ms · mixed z 1.822</title></circle>
+</svg></article>
+<article><small>After recorded mute</small><b>Duplex 22 · interruption 2</b><svg viewBox="0 0 885 212">
+<path d="M70 180.0H862" stroke="#e0e5ef"/><text x="60" y="184.0" text-anchor="end">0.01</text>
+<path d="M70 142.0H862" stroke="#e0e5ef"/><text x="60" y="146.0" text-anchor="end">0.1</text>
+<path d="M70 104.0H862" stroke="#e0e5ef"/><text x="60" y="108.0" text-anchor="end">1</text>
+<path d="M70 66.0H862" stroke="#e0e5ef"/><text x="60" y="70.0" text-anchor="end">10</text>
+<path d="M70 28.0H862" stroke="#e0e5ef"/><text x="60" y="32.0" text-anchor="end">100</text>
+<path d="M70.0 18V185" stroke="#e0e5ef"/><text x="70.0" y="202" text-anchor="middle">-300 ms</text>
+<path d="M202.0 18V185" stroke="#e0e5ef"/><text x="202.0" y="202" text-anchor="middle">-200 ms</text>
+<path d="M334.0 18V185" stroke="#e0e5ef"/><text x="334.0" y="202" text-anchor="middle">-100 ms</text>
+<path d="M466.0 18V185" stroke="#263549"/><text x="466.0" y="202" text-anchor="middle">Onset</text>
+<path d="M598.0 18V185" stroke="#e0e5ef"/><text x="598.0" y="202" text-anchor="middle">100 ms</text>
+<path d="M730.0 18V185" stroke="#e0e5ef"/><text x="730.0" y="202" text-anchor="middle">200 ms</text>
+<path d="M862.0 18V185" stroke="#e0e5ef"/><text x="862.0" y="202" text-anchor="middle">300 ms</text>
+<polyline points="94.1,121.6 120.5,120.3 146.9,109.3 173.3,123.8 199.7,119.2 226.1,99.0 252.5,140.9 278.9,157.4 305.3,166.7 331.7,167.4 358.1,140.8 384.5,145.9 410.9,114.9 437.3,110.5 463.7,121.3 490.1,122.9 516.5,126.1 542.9,123.9 569.3,119.9 595.7,126.8" fill="none" stroke="#5366b4" stroke-width="2.2" />
+<circle cx="94.14500000000041" cy="121.60374147199724" r="2.6" fill="#5366b4"><title>-281.7 ms · control z 0.344</title></circle>
+<circle cx="120.5450000000004" cy="120.33656589906526" r="2.6" fill="#5366b4"><title>-261.7 ms · control z 0.372</title></circle>
+<circle cx="146.9450000000004" cy="109.31570243198794" r="2.6" fill="#5366b4"><title>-241.7 ms · control z 0.725</title></circle>
+<circle cx="173.34500000000043" cy="123.79468756512637" r="2.6" fill="#5366b4"><title>-221.7 ms · control z 0.301</title></circle>
+<circle cx="199.7450000000004" cy="119.2318801276467" r="2.6" fill="#5366b4"><title>-201.7 ms · control z 0.397</title></circle>
+<circle cx="226.1450000000004" cy="98.97502618699536" r="2.6" fill="#5366b4"><title>-181.7 ms · control z 1.356</title></circle>
+<circle cx="252.5450000000004" cy="140.90072805807242" r="2.6" fill="#5366b4"><title>-161.7 ms · control z 0.107</title></circle>
+<circle cx="278.9450000000004" cy="157.4295254877074" r="2.6" fill="#5366b4"><title>-141.7 ms · control z 0.039</title></circle>
+<circle cx="305.3450000000004" cy="166.74695297093876" r="2.6" fill="#5366b4"><title>-121.7 ms · control z 0.022</title></circle>
+<circle cx="331.7450000000004" cy="167.42628726753668" r="2.6" fill="#5366b4"><title>-101.7 ms · control z 0.021</title></circle>
+<circle cx="358.14500000000044" cy="140.79271020597295" r="2.6" fill="#5366b4"><title>-81.7 ms · control z 0.108</title></circle>
+<circle cx="384.5450000000004" cy="145.91359672613075" r="2.6" fill="#5366b4"><title>-61.7 ms · control z 0.079</title></circle>
+<circle cx="410.9450000000004" cy="114.93423981016377" r="2.6" fill="#5366b4"><title>-41.7 ms · control z 0.516</title></circle>
+<circle cx="437.3450000000004" cy="110.48638201964162" r="2.6" fill="#5366b4"><title>-21.7 ms · control z 0.675</title></circle>
+<circle cx="463.7450000000004" cy="121.26766910605939" r="2.6" fill="#5366b4"><title>-1.7 ms · control z 0.351</title></circle>
+<circle cx="490.14500000000044" cy="122.90416518413255" r="2.6" fill="#5366b4"><title>+18.3 ms · control z 0.318</title></circle>
+<circle cx="516.5450000000004" cy="126.06177033615427" r="2.6" fill="#5366b4"><title>+38.3 ms · control z 0.263</title></circle>
+<circle cx="542.9450000000004" cy="123.92555942261156" r="2.6" fill="#5366b4"><title>+58.3 ms · control z 0.299</title></circle>
+<circle cx="569.3450000000005" cy="119.86232285250192" r="2.6" fill="#5366b4"><title>+78.3 ms · control z 0.382</title></circle>
+<circle cx="595.7450000000005" cy="126.80892365087932" r="2.6" fill="#5366b4"><title>+98.3 ms · control z 0.251</title></circle>
+<polyline points="94.1,94.4 120.5,93.9 146.9,95.0 173.3,95.6 199.7,98.6 226.1,101.2 252.5,101.2 278.9,101.2 305.3,98.6 331.7,100.9 358.1,101.3 384.5,100.1 410.9,99.9 437.3,99.6 463.7,104.0 490.1,101.0 516.5,97.9 542.9,97.9 569.3,97.9 595.7,95.8" fill="none" stroke="#a3481c" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="94.14500000000041" cy="94.44907418055449" r="2.6" fill="#a3481c"><title>-281.7 ms · mixed fence 1.784</title></circle>
+<circle cx="120.5450000000004" cy="93.863489591277" r="2.6" fill="#a3481c"><title>-261.7 ms · mixed fence 1.848</title></circle>
+<circle cx="146.9450000000004" cy="95.03776006892139" r="2.6" fill="#a3481c"><title>-241.7 ms · mixed fence 1.721</title></circle>
+<circle cx="173.34500000000043" cy="95.55791627764255" r="2.6" fill="#a3481c"><title>-221.7 ms · mixed fence 1.668</title></circle>
+<circle cx="199.7450000000004" cy="98.63870713337879" r="2.6" fill="#a3481c"><title>-201.7 ms · mixed fence 1.384</title></circle>
+<circle cx="226.1450000000004" cy="101.21808604242072" r="2.6" fill="#a3481c"><title>-181.7 ms · mixed fence 1.184</title></circle>
+<circle cx="252.5450000000004" cy="101.21808604242072" r="2.6" fill="#a3481c"><title>-161.7 ms · mixed fence 1.184</title></circle>
+<circle cx="278.9450000000004" cy="101.21808604242072" r="2.6" fill="#a3481c"><title>-141.7 ms · mixed fence 1.184</title></circle>
+<circle cx="305.3450000000004" cy="98.63870713337879" r="2.6" fill="#a3481c"><title>-121.7 ms · mixed fence 1.384</title></circle>
+<circle cx="331.7450000000004" cy="100.89699151473444" r="2.6" fill="#a3481c"><title>-101.7 ms · mixed fence 1.207</title></circle>
+<circle cx="358.14500000000044" cy="101.28972698572666" r="2.6" fill="#a3481c"><title>-81.7 ms · mixed fence 1.178</title></circle>
+<circle cx="384.5450000000004" cy="100.05738602154614" r="2.6" fill="#a3481c"><title>-61.7 ms · mixed fence 1.270</title></circle>
+<circle cx="410.9450000000004" cy="99.92170932147724" r="2.6" fill="#a3481c"><title>-41.7 ms · mixed fence 1.280</title></circle>
+<circle cx="437.3450000000004" cy="99.63393049980816" r="2.6" fill="#a3481c"><title>-21.7 ms · mixed fence 1.303</title></circle>
+<circle cx="463.7450000000004" cy="104.0" r="2.6" fill="#a3481c"><title>-1.7 ms · mixed fence 1.000</title></circle>
+<circle cx="490.14500000000044" cy="101.0371757577646" r="2.6" fill="#a3481c"><title>+18.3 ms · mixed fence 1.197</title></circle>
+<circle cx="516.5450000000004" cy="97.93034135749792" r="2.6" fill="#a3481c"><title>+38.3 ms · mixed fence 1.445</title></circle>
+<circle cx="542.9450000000004" cy="97.93034135749792" r="2.6" fill="#a3481c"><title>+58.3 ms · mixed fence 1.445</title></circle>
+<circle cx="569.3450000000005" cy="97.93034135749792" r="2.6" fill="#a3481c"><title>+78.3 ms · mixed fence 1.445</title></circle>
+<circle cx="595.7450000000005" cy="95.77119304393901" r="2.6" fill="#a3481c"><title>+98.3 ms · mixed fence 1.646</title></circle>
+<polyline points="94.1,109.9 120.5,131.5 146.9,111.9 173.3,122.7 199.7,124.5 226.1,101.0 252.5,138.8 278.9,160.1 305.3,165.0 331.7,169.7 358.1,141.0 384.5,147.4 410.9,114.7 437.3,109.8 463.7,121.1 490.1,109.7 516.5,92.7 542.9,99.7 569.3,116.8 595.7,125.2" fill="none" stroke="#087566" stroke-width="2.2" />
+<circle cx="94.14500000000041" cy="109.85579660308316" r="2.6" fill="#087566"><title>-281.7 ms · mixed z 0.701</title></circle>
+<circle cx="120.5450000000004" cy="131.4788753471095" r="2.6" fill="#087566"><title>-261.7 ms · mixed z 0.189</title></circle>
+<circle cx="146.9450000000004" cy="111.85719009407377" r="2.6" fill="#087566"><title>-241.7 ms · mixed z 0.621</title></circle>
+<circle cx="173.34500000000043" cy="122.70585065437442" r="2.6" fill="#087566"><title>-221.7 ms · mixed z 0.322</title></circle>
+<circle cx="199.7450000000004" cy="124.45967878993139" r="2.6" fill="#087566"><title>-201.7 ms · mixed z 0.289</title></circle>
+<circle cx="226.1450000000004" cy="100.9953521427976" r="2.6" fill="#087566"><title>-181.7 ms · mixed z 1.200</title></circle>
+<circle cx="252.5450000000004" cy="138.81643874306502" r="2.6" fill="#087566"><title>-161.7 ms · mixed z 0.121</title></circle>
+<circle cx="278.9450000000004" cy="160.11198360827035" r="2.6" fill="#087566"><title>-141.7 ms · mixed z 0.033</title></circle>
+<circle cx="305.3450000000004" cy="164.99351035209995" r="2.6" fill="#087566"><title>-121.7 ms · mixed z 0.025</title></circle>
+<circle cx="331.7450000000004" cy="169.69054348693794" r="2.6" fill="#087566"><title>-101.7 ms · mixed z 0.019</title></circle>
+<circle cx="358.14500000000044" cy="140.9976043907794" r="2.6" fill="#087566"><title>-81.7 ms · mixed z 0.106</title></circle>
+<circle cx="384.5450000000004" cy="147.35014243312332" r="2.6" fill="#087566"><title>-61.7 ms · mixed z 0.072</title></circle>
+<circle cx="410.9450000000004" cy="114.72697338301293" r="2.6" fill="#087566"><title>-41.7 ms · mixed z 0.522</title></circle>
+<circle cx="437.3450000000004" cy="109.84000476216389" r="2.6" fill="#087566"><title>-21.7 ms · mixed z 0.702</title></circle>
+<circle cx="463.7450000000004" cy="121.09364941084813" r="2.6" fill="#087566"><title>-1.7 ms · mixed z 0.355</title></circle>
+<circle cx="490.14500000000044" cy="109.70709244391739" r="2.6" fill="#087566"><title>+18.3 ms · mixed z 0.708</title></circle>
+<circle cx="516.5450000000004" cy="92.68547609049071" r="2.6" fill="#087566"><title>+38.3 ms · mixed z 1.985</title></circle>
+<circle cx="542.9450000000004" cy="99.67825153901899" r="2.6" fill="#087566"><title>+58.3 ms · mixed z 1.299</title></circle>
+<circle cx="569.3450000000005" cy="116.77668626970666" r="2.6" fill="#087566"><title>+78.3 ms · mixed z 0.461</title></circle>
+<path d="M569.3450000000005 110.77668626970666l6 6 -6 6 -6 -6Z" fill="#192838"/>
+<circle cx="595.7450000000005" cy="125.22169155424439" r="2.6" fill="#087566"><title>+98.3 ms · mixed z 0.276</title></circle>
+</svg></article>
+<p>Values outside 0.01–100 are clipped for display. Timing is from offline replay, not speaker-stop latency.</p>

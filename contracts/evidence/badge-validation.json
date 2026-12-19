@@ -1,0 +1,406 @@
+{
+  "sealed": {
+    "parity": 5.066394805908203e-07,
+    "frames": 6400,
+    "model": "ef99cf68ddec0fe3f1ac0a5511555d21feaefc206c57440478d00f0614119595",
+    "library": "0b52a6aa046fc80547254d378d779f97938d1a5f436755bbd0c1908fd0ba9a37",
+    "source": "f6e59c02dfb78bdbba69b8ac6284968c04d5a3d8d3d5ed0221a5a705716925ef"
+  },
+  "script": "8cff4e9116ee557689513b113de504694e0c0fc7bee294e007cf59fbf9103d6a",
+  "rows": [
+    {
+      "id": 17,
+      "events": [
+        {
+          "start": 36379,
+          "delta": 379,
+          "onset": 1515.7916666666667,
+          "peak": 162.59976244676997,
+          "background": 2.6858869326438968,
+          "drive": 0.14839428806566532
+        },
+        {
+          "start": 122777,
+          "delta": 377,
+          "onset": 5115.708333333333,
+          "peak": 186.78324915185254,
+          "background": 2.6525915099199957,
+          "drive": 0.13946117481412215
+        }
+      ],
+      "valid": true,
+      "hashes": {
+        "control": "c35838f9e60802632d09961ef778132e29522ed7693323d7827a76ec7c0ee702",
+        "mixed": "fd135eec98f0518bd7b39448f48b8b3e897ff19ab4f63af3e41c752ef98c12e9"
+      },
+      "control": {
+        "refLag": 1337,
+        "peak": 504.7439478579551,
+        "micRms": 980.5263070097207,
+        "decisions": [
+          1740
+        ]
+      },
+      "mixed": {
+        "refLag": 1337,
+        "peak": 503.6840994818379,
+        "micRms": 984.9807848788582,
+        "decisions": [
+          1620,
+          5280
+        ]
+      },
+      "refErrorRms": 1.6106350192819778,
+      "skew": 0.08333333333333333,
+      "delays": [
+        104.20833333333326,
+        164.29166666666697
+      ],
+      "extra": [],
+      "strict": false
+    },
+    {
+      "id": 18,
+      "events": [
+        {
+          "start": 36151,
+          "delta": 151,
+          "onset": 1506.2916666666667,
+          "peak": 173.02225402012502,
+          "background": 4.387075133257863,
+          "drive": 0.1613952388237414
+        },
+        {
+          "start": 122552,
+          "delta": 152,
+          "onset": 5106.333333333333,
+          "peak": 216.47034188245223,
+          "background": 3.1181613555783447,
+          "drive": 0.2563658936786499
+        }
+      ],
+      "valid": true,
+      "hashes": {
+        "control": "45358b8ac81369f2f8203f1a4d16d6576aad61d46e56b846958da225b0718206",
+        "mixed": "eed51ce3bbf88c71900923b4fbd8cf72dc3f6bc983530391666b1d070d5b3004"
+      },
+      "control": {
+        "refLag": 1336,
+        "peak": 750.8646409571217,
+        "micRms": 533.5964849120822,
+        "decisions": []
+      },
+      "mixed": {
+        "refLag": 1334,
+        "peak": 753.6476279257969,
+        "micRms": 547.3752168142379,
+        "decisions": [
+          1860,
+          5520
+        ]
+      },
+      "refErrorRms": 1.309247923914702,
+      "skew": 0.041666666666666664,
+      "delays": [
+        353.70833333333326,
+        413.66666666666697
+      ],
+      "extra": [],
+      "strict": false
+    },
+    {
+      "id": 19,
+      "events": [
+        {
+          "start": 36252,
+          "delta": 252,
+          "onset": 1510.5,
+          "peak": 187.86983894236724,
+          "background": 2.0352542170622554,
+          "drive": 0.08372284083554259
+        },
+        {
+          "start": 122653,
+          "delta": 253,
+          "onset": 5110.541666666667,
+          "peak": 190.40157189124895,
+          "background": 2.6385486423646505,
+          "drive": 0.06399790416552951
+        }
+      ],
+      "valid": false,
+      "hashes": {
+        "control": "92dabefe66f7102013ad769565f2c6c7c61de5864893ad6ea9550242bcee42e2",
+        "mixed": "c4e64eec23c36c7de49a28f76526340cc08121ff99540181e9c07a1f12c48f94"
+      },
+      "control": {
+        "refLag": 1333,
+        "peak": 627.4234864943901,
+        "micRms": 524.2058036715462,
+        "decisions": []
+      },
+      "mixed": {
+        "refLag": 1336,
+        "peak": 625.8265431993858,
+        "micRms": 534.2974812592942,
+        "decisions": [
+          1680,
+          5240
+        ]
+      },
+      "refErrorRms": 1.6224053072807254,
+      "skew": 0.041666666666666664,
+      "delays": [
+        169.5,
+        129.45833333333303
+      ],
+      "extra": [],
+      "strict": false
+    },
+    {
+      "id": 20,
+      "events": [
+        {
+          "start": 36083,
+          "delta": 83,
+          "onset": 1503.4583333333333,
+          "peak": 247.9330395787633,
+          "background": 3.166178596834712,
+          "drive": 0.15081866653255396
+        },
+        {
+          "start": 122484,
+          "delta": 84,
+          "onset": 5103.5,
+          "peak": 171.28004652669935,
+          "background": 3.2186763813446437,
+          "drive": 0.1813907584903297
+        }
+      ],
+      "valid": true,
+      "hashes": {
+        "control": "cf64746d771cb8f56c604c46364260988c84dff69f93356a8250f2cae069b273",
+        "mixed": "049d088aa0e26bbdf82bb4a900c7d1a7b25d768d73be9a54c6ab94dd52c17555"
+      },
+      "control": {
+        "refLag": 1331,
+        "peak": 642.9854474055389,
+        "micRms": 1146.3714355459974,
+        "decisions": []
+      },
+      "mixed": {
+        "refLag": 1333,
+        "peak": 642.9417987288384,
+        "micRms": 1150.3797050578917,
+        "decisions": [
+          1780,
+          5260
+        ]
+      },
+      "refErrorRms": 1.4390614321687436,
+      "skew": 0.041666666666666664,
+      "delays": [
+        276.54166666666674,
+        156.5
+      ],
+      "extra": [],
+      "strict": true
+    },
+    {
+      "id": 21,
+      "events": [
+        {
+          "start": 36386,
+          "delta": 386,
+          "onset": 1516.0833333333333,
+          "peak": 163.68439911732804,
+          "background": 4.685795014676985,
+          "drive": 0.05272453669353977
+        },
+        {
+          "start": 122786,
+          "delta": 386,
+          "onset": 5116.083333333333,
+          "peak": 98.58130575450949,
+          "background": 6.819005932103269,
+          "drive": 0.041814534679263285
+        }
+      ],
+      "valid": false,
+      "hashes": {
+        "control": "fcdcea6d6158c73357ab4f1a2cc758ced68a018512b8d949d5b0028b2be7c9d3",
+        "mixed": "31608253ce1d1d1aa38904b5ee4a12906fbb7a75007f7f43f78ce762ac9292ef"
+      },
+      "control": {
+        "refLag": 1332,
+        "peak": 347.11383178802527,
+        "micRms": 335.97114461346456,
+        "decisions": []
+      },
+      "mixed": {
+        "refLag": 1336,
+        "peak": 356.09967719555635,
+        "micRms": 344.3183804305605,
+        "decisions": [
+          1760
+        ]
+      },
+      "refErrorRms": 1.340244451045384,
+      "skew": 0.0,
+      "delays": [
+        243.91666666666674,
+        null
+      ],
+      "extra": [],
+      "strict": false
+    },
+    {
+      "id": 22,
+      "events": [
+        {
+          "start": 36398,
+          "delta": 398,
+          "onset": 1526.5833333333333,
+          "peak": 83.18136401886865,
+          "background": 8.020967707984994,
+          "drive": 0.27149939612512014
+        },
+        {
+          "start": 122786,
+          "delta": 386,
+          "onset": 5116.083333333333,
+          "peak": 223.97627619615415,
+          "background": 3.753726372151214,
+          "drive": 0.3096693904463507
+        }
+      ],
+      "valid": true,
+      "hashes": {
+        "control": "59c7d66ea99f6fbd5483f426046207ef777ae6f61867576968747b0cf593df45",
+        "mixed": "478416bf6395cefc1e4f8aedfce89621ccb256377e9d79432cb379d8fa501eea"
+      },
+      "control": {
+        "refLag": 1336,
+        "peak": 446.48189768337545,
+        "micRms": 196.00864807680895,
+        "decisions": []
+      },
+      "mixed": {
+        "refLag": 1337,
+        "peak": 450.1134488645102,
+        "micRms": 209.26630533491638,
+        "decisions": [
+          1840,
+          6560
+        ]
+      },
+      "refErrorRms": 1.3708902329566623,
+      "skew": 0.5,
+      "delays": [
+        313.41666666666674,
+        1443.916666666667
+      ],
+      "extra": [],
+      "strict": false
+    },
+    {
+      "id": 23,
+      "events": [
+        {
+          "start": 36391,
+          "delta": 391,
+          "onset": 1536.2916666666667,
+          "peak": 271.4795702097999,
+          "background": 6.127944820659688,
+          "drive": 0.16630306565277644
+        },
+        {
+          "start": 122791,
+          "delta": 391,
+          "onset": 5116.291666666667,
+          "peak": 119.29320001947124,
+          "background": 4.034426973545654,
+          "drive": 0.1543104036672158
+        }
+      ],
+      "valid": true,
+      "hashes": {
+        "control": "fe807677064686677dd47e4e238dfbc0769a2f972daba890248dbeb03643573e",
+        "mixed": "0514b3611a9f2593a99eff5071b1d61dbf3d7cc9a095b0b7fdf916be5f1fc1c9"
+      },
+      "control": {
+        "refLag": 1337,
+        "peak": 468.5360207247084,
+        "micRms": 1086.1306459441766,
+        "decisions": []
+      },
+      "mixed": {
+        "refLag": 1337,
+        "peak": 474.87965260665214,
+        "micRms": 1088.2191969502476,
+        "decisions": [
+          1800,
+          5280
+        ]
+      },
+      "refErrorRms": 1.3059618898172967,
+      "skew": 0.0,
+      "delays": [
+        263.70833333333326,
+        163.70833333333303
+      ],
+      "extra": [],
+      "strict": true
+    },
+    {
+      "id": 24,
+      "events": [
+        {
+          "start": 36627,
+          "delta": 627,
+          "onset": 1526.125,
+          "peak": 87.56654870519415,
+          "background": 2.9630838149666547,
+          "drive": 0.14037687589226894
+        },
+        {
+          "start": 123028,
+          "delta": 628,
+          "onset": 5126.166666666667,
+          "peak": 190.81209716261216,
+          "background": 5.489168647553068,
+          "drive": 0.13225422855090319
+        }
+      ],
+      "valid": true,
+      "hashes": {
+        "control": "c887d477dea3556e8a123839674338478a3e2fce37f3bf0e9d7278e59a4f035c",
+        "mixed": "db82dfb39c2d028a30de41fec8a01ba784ab9cc368ab8677149c748d8b6ebbea"
+      },
+      "control": {
+        "refLag": 1332,
+        "peak": 559.2400544799387,
+        "micRms": 470.10418706757287,
+        "decisions": []
+      },
+      "mixed": {
+        "refLag": 1334,
+        "peak": 556.196795904097,
+        "micRms": 482.18087628301873,
+        "decisions": [
+          1640,
+          5220
+        ]
+      },
+      "refErrorRms": 1.3067915374256625,
+      "skew": 0.041666666666666664,
+      "delays": [
+        113.875,
+        93.83333333333303
+      ],
+      "extra": [],
+      "strict": true
+    }
+  ],
+  "passed": false
+}

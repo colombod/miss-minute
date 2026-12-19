@@ -1,0 +1,290 @@
+[
+  {
+    "id": 0,
+    "reference": 26,
+    "mic": 16,
+    "clean": 8,
+    "micReference": 13,
+    "cleanReference": 0,
+    "nonReferenceShared": 0
+  },
+  {
+    "id": 1,
+    "reference": 20,
+    "mic": 21,
+    "clean": 15,
+    "micReference": 11,
+    "cleanReference": 0,
+    "nonReferenceShared": 6
+  },
+  {
+    "id": 2,
+    "reference": 26,
+    "mic": 25,
+    "clean": 26,
+    "micReference": 3,
+    "cleanReference": 3,
+    "nonReferenceShared": 20
+  },
+  {
+    "id": 3,
+    "reference": 23,
+    "mic": 23,
+    "clean": 24,
+    "micReference": 21,
+    "cleanReference": 2,
+    "nonReferenceShared": 1
+  },
+  {
+    "id": 4,
+    "reference": 12,
+    "mic": 31,
+    "clean": 31,
+    "micReference": 4,
+    "cleanReference": 4,
+    "nonReferenceShared": 19
+  },
+  {
+    "id": 5,
+    "reference": 17,
+    "mic": 22,
+    "clean": 22,
+    "micReference": 1,
+    "cleanReference": 1,
+    "nonReferenceShared": 21
+  },
+  {
+    "id": 6,
+    "reference": 28,
+    "mic": 23,
+    "clean": 26,
+    "micReference": 2,
+    "cleanReference": 4,
+    "nonReferenceShared": 14
+  },
+  {
+    "id": 7,
+    "reference": 27,
+    "mic": 28,
+    "clean": 27,
+    "micReference": 6,
+    "cleanReference": 5,
+    "nonReferenceShared": 21
+  },
+  {
+    "id": 8,
+    "reference": 25,
+    "mic": 17,
+    "clean": 20,
+    "micReference": 5,
+    "cleanReference": 5,
+    "nonReferenceShared": 12
+  },
+  {
+    "id": 9,
+    "reference": 28,
+    "mic": 26,
+    "clean": 19,
+    "micReference": 16,
+    "cleanReference": 2,
+    "nonReferenceShared": 2
+  },
+  {
+    "id": 10,
+    "reference": 28,
+    "mic": 62,
+    "clean": 39,
+    "micReference": 0,
+    "cleanReference": 3,
+    "nonReferenceShared": 0
+  },
+  {
+    "id": 11,
+    "reference": 24,
+    "mic": 27,
+    "clean": 15,
+    "micReference": 16,
+    "cleanReference": 2,
+    "nonReferenceShared": 9
+  },
+  {
+    "id": 12,
+    "reference": 30,
+    "mic": 20,
+    "clean": 20,
+    "micReference": 5,
+    "cleanReference": 5,
+    "nonReferenceShared": 10
+  },
+  {
+    "id": 13,
+    "reference": 29,
+    "mic": 22,
+    "clean": 21,
+    "micReference": 5,
+    "cleanReference": 4,
+    "nonReferenceShared": 12
+  },
+  {
+    "id": 14,
+    "reference": 18,
+    "mic": 27,
+    "clean": 27,
+    "micReference": 0,
+    "cleanReference": 1,
+    "nonReferenceShared": 24
+  },
+  {
+    "id": 15,
+    "reference": 23,
+    "mic": 27,
+    "clean": 28,
+    "micReference": 2,
+    "cleanReference": 2,
+    "nonReferenceShared": 23
+  },
+  {
+    "id": 16,
+    "reference": 15,
+    "mic": 28,
+    "clean": 25,
+    "micReference": 1,
+    "cleanReference": 2,
+    "nonReferenceShared": 15
+  },
+  {
+    "id": 17,
+    "reference": 28,
+    "mic": 26,
+    "clean": 20,
+    "micReference": 24,
+    "cleanReference": 2,
+    "nonReferenceShared": 0
+  },
+  {
+    "id": 18,
+    "reference": 24,
+    "mic": 22,
+    "clean": 16,
+    "micReference": 15,
+    "cleanReference": 2,
+    "nonReferenceShared": 0
+  },
+  {
+    "id": 19,
+    "reference": 39,
+    "mic": 28,
+    "clean": 28,
+    "micReference": 2,
+    "cleanReference": 2,
+    "nonReferenceShared": 24
+  },
+  {
+    "id": 20,
+    "reference": 22,
+    "mic": 27,
+    "clean": 1,
+    "micReference": 15,
+    "cleanReference": 0,
+    "nonReferenceShared": 0
+  },
+  {
+    "id": 21,
+    "reference": 28,
+    "mic": 26,
+    "clean": 18,
+    "micReference": 23,
+    "cleanReference": 1,
+    "nonReferenceShared": 1
+  },
+  {
+    "id": 22,
+    "reference": 20,
+    "mic": 19,
+    "clean": 19,
+    "micReference": 1,
+    "cleanReference": 1,
+    "nonReferenceShared": 16
+  },
+  {
+    "id": 23,
+    "reference": 15,
+    "mic": 19,
+    "clean": 19,
+    "micReference": 0,
+    "cleanReference": 0,
+    "nonReferenceShared": 19
+  },
+  {
+    "id": 24,
+    "reference": 23,
+    "mic": 24,
+    "clean": 26,
+    "micReference": 1,
+    "cleanReference": 3,
+    "nonReferenceShared": 18
+  },
+  {
+    "id": 25,
+    "reference": 24,
+    "mic": 24,
+    "clean": 2,
+    "micReference": 24,
+    "cleanReference": 0,
+    "nonReferenceShared": 0
+  },
+  {
+    "id": 26,
+    "reference": 16,
+    "mic": 22,
+    "clean": 26,
+    "micReference": 1,
+    "cleanReference": 2,
+    "nonReferenceShared": 17
+  },
+  {
+    "id": 27,
+    "reference": 21,
+    "mic": 29,
+    "clean": 29,
+    "micReference": 4,
+    "cleanReference": 3,
+    "nonReferenceShared": 19
+  },
+  {
+    "id": 28,
+    "reference": 28,
+    "mic": 25,
+    "clean": 25,
+    "micReference": 2,
+    "cleanReference": 2,
+    "nonReferenceShared": 23
+  },
+  {
+    "id": 29,
+    "reference": 28,
+    "mic": 30,
+    "clean": 30,
+    "micReference": 3,
+    "cleanReference": 3,
+    "nonReferenceShared": 25
+  },
+  {
+    "id": 30,
+    "reference": 22,
+    "mic": 22,
+    "clean": 24,
+    "micReference": 20,
+    "cleanReference": 2,
+    "nonReferenceShared": 1
+  },
+  {
+    "id": 31,
+    "reference": 20,
+    "mic": 20,
+    "clean": 19,
+    "micReference": 5,
+    "cleanReference": 4,
+    "nonReferenceShared": 15
+  }
+]

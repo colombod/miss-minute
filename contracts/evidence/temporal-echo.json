@@ -1,0 +1,4046 @@
+{
+  "seal": {
+    ".private/temporal-echo/compare.dylib": "31c42b3c7f49f2986c1d81eb2f45c6c92d2080133dd7f2a82f127da41c6af9c8",
+    "contracts/evidence/echo-consistency.json": "b335294fc9bfb5a4c2c82672ca206f52eb84b738463d8e9b1bef2bb865fd95db",
+    "contracts/TemporalEcho.lean": "3de11bda51302d64a272c62d097b0243ffd6ab6f6e0cfe0af6b3e2ef4abd9ae4",
+    "experiments/temporal-echo/protocol.md": "0a8f2ffc783e2bb4db375fca3b559e4ac595683c4ca781415275c6fd269080df",
+    "experiments/temporal-echo/temporal.hpp": "54ec053d6561d8b9b55902c437ff52b02fa9559669d8f4dc2dcc67132d29f94a",
+    "experiments/temporal-echo/replay.cpp": "18dc17d1382bb810ffe5cd08e596a4be4d274b17326e729ddd313e8326ea3131",
+    "experiments/temporal-echo/test.cpp": "1c5be5c7e9609ad3d60059527e68d05ec4af342fe770998a065692485de9f9b1",
+    "experiments/temporal-echo/check.sh": "ad6c4af16d32b7a9bf725a8a09bfb0fa525b97781e4c51173cfb53d49761a05b",
+    "experiments/temporal-echo/run.py": "78c95e4fe50d33a4f01ffdd31dcc3e56321d55802b9d5cc94729c290186011ca",
+    "experiments/turn-guard/guard.hpp": "7a50efb3b47d25be6c0376c99d7f999c3dfdb695c229614d64cd911da25a58ec",
+    "experiments/residual/front.cpp": "2c0e9290348b7f619ce0c08f013f3c90a81c97e35428e19258f148fad96aff4c",
+    "firmware/main/spectrum.hpp": "c317d4e19eb1b9aafbba1a330f15d80761d504502e57d86d8a232624e37d2276",
+    ".private/residual/weights.hpp": "7cadfb4b9f83eccc147a9aeac4a28c07c01e1924a45bb0f2df2b2f24c68a7dc1",
+    "experiments/residual/residual.npz": "ef5d1f913535c1f882f1737633da23cf6a5bbd41de21b0596965b360254c439c",
+    "experiments/paired-intent/detector.hpp": "f6e59c02dfb78bdbba69b8ac6284968c04d5a3d8d3d5ed0221a5a705716925ef"
+  },
+  "passed": true,
+  "audit": true,
+  "rows": [
+    {
+      "group": "sync",
+      "source": "badge-fit",
+      "id": 0,
+      "onsets": [
+        1715.1666666666667,
+        5315.166666666667
+      ],
+      "control": {
+        "sha": "57431a590eb39b4bc1abc8dc74299e5f4ad1fbf21e8d490afd0585767b23213b",
+        "lags": [
+          1329,
+          1329
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "054f53c337f3b99f68b03287df6638c60092f72c52ba3f1524e3673d16e214d1",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1780,
+          5380
+        ],
+        "cuts": [
+          1780,
+          5380
+        ],
+        "evidence": [
+          [
+            1780,
+            211,
+            211,
+            1,
+            11664988,
+            131582,
+            50,
+            0,
+            1
+          ],
+          [
+            5380,
+            25190,
+            25190,
+            1,
+            425336,
+            116038,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          64.83333333333326,
+          64.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          64.83333333333326,
+          64.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 1,
+      "onsets": [
+        1519.7083333333333,
+        5119.916666666667
+      ],
+      "control": {
+        "sha": "a7f31b36c6544e2e10c5cdc5be14cf064e03c0c197855bd345a707399e08b9f2",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "c6108aaf246a40aee3dc4eb4d75539e7daeddf874f17f356c4c9478f28ae6686",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1600,
+          5200
+        ],
+        "cuts": [
+          1600,
+          5200
+        ],
+        "evidence": [
+          [
+            1600,
+            28844,
+            28844,
+            1,
+            91814,
+            75016,
+            50,
+            0,
+            1
+          ],
+          [
+            5200,
+            3326,
+            3326,
+            1,
+            923594,
+            63195,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          80.29166666666674,
+          80.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          80.29166666666674,
+          80.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 2,
+      "onsets": [
+        1531.125,
+        5131.041666666667
+      ],
+      "control": {
+        "sha": "4c24232ca63912d3e9bea90b990f52293e240ef8b2dfd2bdf4dde68ee8921836",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "fea80ddea36395ff334829b028b9a7484d11402dcd9ad00302556876a8ae8e98",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1560,
+          5200
+        ],
+        "cuts": [
+          1560,
+          5200
+        ],
+        "evidence": [
+          [
+            1560,
+            11957,
+            11957,
+            1,
+            675606,
+            8553211,
+            50,
+            0,
+            1
+          ],
+          [
+            5200,
+            3357,
+            3357,
+            1,
+            28484874,
+            268393,
+            50,
+            1,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          28.875,
+          68.95833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          28.875,
+          68.95833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 3,
+      "onsets": [
+        1527.0833333333333,
+        5127.125
+      ],
+      "control": {
+        "sha": "543c871eddf399f55206c2f07ae8e8a4659143310928739a0502441f4ca76bb6",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "970a71fdcaf88d94229429f9454516fc5811b03b8feb47de310a4fb862ef8a00",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1600,
+          5220
+        ],
+        "cuts": [
+          1600,
+          5220
+        ],
+        "evidence": [
+          [
+            1600,
+            22368,
+            22368,
+            1,
+            1017194,
+            160388,
+            50,
+            1,
+            1
+          ],
+          [
+            5220,
+            12673,
+            12673,
+            1,
+            9343189,
+            117044,
+            50,
+            1,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          72.91666666666674,
+          92.875
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          72.91666666666674,
+          92.875
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 4,
+      "onsets": [
+        1529.25,
+        5129.25
+      ],
+      "control": {
+        "sha": "abfc37d52652fe37b6dc735831e6f82297229a5f5f0728624984420297211252",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "2cb226cfa6a0914412d61a5afa7f0e1d4b0b43f56f3c72ae08a2d3d09bbe25a8",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1620,
+          5200
+        ],
+        "cuts": [
+          1620,
+          5200
+        ],
+        "evidence": [
+          [
+            1620,
+            2368,
+            2368,
+            1,
+            1467430,
+            77132,
+            50,
+            0,
+            1
+          ],
+          [
+            5200,
+            6213,
+            6213,
+            1,
+            4472398,
+            74898,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          90.75,
+          70.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          90.75,
+          70.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 5,
+      "onsets": [
+        1527.25,
+        5137.291666666667
+      ],
+      "control": {
+        "sha": "e568da4b0d0a619df1bcc983d94d040f510e85a28e88cde9eeda5c670bf7acdb",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "bda3796f9e29d50f5f1c6fdcfa121eb282c2cc210973630ac0c19e387765b87f",
+        "lags": [
+          1332,
+          1332
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1600,
+          5220
+        ],
+        "cuts": [
+          1600,
+          5220
+        ],
+        "evidence": [
+          [
+            1600,
+            8086,
+            8086,
+            1,
+            271786,
+            26592,
+            50,
+            0,
+            1
+          ],
+          [
+            5220,
+            24792,
+            24792,
+            1,
+            48114,
+            23804,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          72.75,
+          82.70833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          72.75,
+          82.70833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 6,
+      "onsets": [
+        1501.5833333333333,
+        5091.583333333333
+      ],
+      "control": {
+        "sha": "b0b13000ddcfde82cccbee6ce0df99f9a5999460ae8bec52cc1cf9c594403694",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "0fc67fed6fac66790b4dd21365867d14aed03e22c3c4087e316d0b3293f33b23",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1560,
+          5160
+        ],
+        "cuts": [
+          1560,
+          5160
+        ],
+        "evidence": [
+          [
+            1560,
+            3052,
+            3052,
+            1,
+            824064,
+            74711,
+            50,
+            0,
+            1
+          ],
+          [
+            5160,
+            15920,
+            15920,
+            1,
+            12510745,
+            67048,
+            50,
+            1,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          58.41666666666674,
+          68.41666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          58.41666666666674,
+          68.41666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 7,
+      "onsets": [
+        1531.7083333333333,
+        5130.208333333333
+      ],
+      "control": {
+        "sha": "82f19bf77a84549c7ebb6c6108c615276376cb7ce4becd7f06f07c7db298a77e",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "2a2169754a68c619c3a10615167a54c74095def999d0fc1dd237a8205e42c235",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1580,
+          5200
+        ],
+        "cuts": [
+          1580,
+          5200
+        ],
+        "evidence": [
+          [
+            1580,
+            22400,
+            22400,
+            1,
+            20994,
+            65980,
+            50,
+            0,
+            1
+          ],
+          [
+            5200,
+            8258,
+            8258,
+            1,
+            4236039,
+            61395,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          48.29166666666674,
+          69.79166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          48.29166666666674,
+          69.79166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 8,
+      "onsets": [
+        1521.6666666666667,
+        5122.125
+      ],
+      "control": {
+        "sha": "140db62f3715db7b7e6e1e89dfb3a7b80d1d59911955589b886882a0e7a072bf",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "c2a293c3e1c16612c3792712d0330584888f4cfded9092077f2371984ceb2ad6",
+        "lags": [
+          1331,
+          1331
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1580,
+          5180
+        ],
+        "cuts": [
+          1580,
+          5180
+        ],
+        "evidence": [
+          [
+            1580,
+            22263,
+            22263,
+            1,
+            39431,
+            158168,
+            50,
+            0,
+            1
+          ],
+          [
+            5180,
+            11821,
+            11821,
+            1,
+            56022,
+            9013720,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          58.33333333333326,
+          57.875
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          58.33333333333326,
+          57.875
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 9,
+      "onsets": [
+        1529.0,
+        5129.041666666667
+      ],
+      "control": {
+        "sha": "41aa058b75162a06b4b6e43d2215a1040f488770eefd0f2f91bc73a5f70f4ba2",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "1f9f493d2e01d62710ee4b5cbe1a3508a2e18884c5a6ca83223d78bcdabb20e6",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1600,
+          5240
+        ],
+        "cuts": [
+          1600,
+          5240
+        ],
+        "evidence": [
+          [
+            1600,
+            14158,
+            14158,
+            1,
+            630840,
+            94168,
+            50,
+            0,
+            1
+          ],
+          [
+            5220,
+            37271,
+            37271,
+            1,
+            26192,
+            128119,
+            50,
+            0,
+            0
+          ],
+          [
+            5240,
+            24751,
+            62022,
+            2,
+            28590,
+            128119,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          71.0,
+          110.95833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          71.0,
+          110.95833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 10,
+      "onsets": [
+        1523.25,
+        5123.25
+      ],
+      "control": {
+        "sha": "97d56ba14f47d459e442e55ef96dd8a0d6a22101aa471ec7afc437b2832d0bdb",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "889a2f2890cd306287283d2dee129c459ee906e128e9ae2fbf6510da3b75462f",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1600,
+          5180
+        ],
+        "cuts": [
+          1600,
+          5180
+        ],
+        "evidence": [
+          [
+            1600,
+            24628,
+            24628,
+            1,
+            1931940,
+            187640,
+            30,
+            0,
+            1
+          ],
+          [
+            5180,
+            4403,
+            4403,
+            1,
+            18564146,
+            73440,
+            29,
+            1,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          76.75,
+          56.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          76.75,
+          56.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 11,
+      "onsets": [
+        1527.2916666666667,
+        5117.333333333333
+      ],
+      "control": {
+        "sha": "d08054275c8f78faecd2a1f523bb35d772252dae5dace3d40e39eb4f1df2a586",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "cca9e241f7be815dda76f6597e45a5fd16704e630752e18d697d39683792fe96",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1580,
+          5200
+        ],
+        "cuts": [
+          1580,
+          5200
+        ],
+        "evidence": [
+          [
+            1580,
+            8992,
+            8992,
+            1,
+            20065365,
+            1518557,
+            50,
+            1,
+            1
+          ],
+          [
+            5200,
+            16029,
+            16029,
+            1,
+            266610,
+            227120,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          52.70833333333326,
+          82.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          52.70833333333326,
+          82.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "fit",
+      "source": "badge-fit",
+      "id": 12,
+      "onsets": [
+        1492.125,
+        5102.166666666667
+      ],
+      "control": {
+        "sha": "20b19bef0532e5a13d332638123eee80f33a8f887140850c9aff913cf0311090",
+        "lags": [
+          1332,
+          1332
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "8cc6a2b8bc1802dc1583bfe10326b6028cacb4dc092597d0d51f36f47bfa3400",
+        "lags": [
+          1332,
+          1332
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [
+          1580,
+          5180
+        ],
+        "cuts": [
+          1580,
+          5180
+        ],
+        "evidence": [
+          [
+            1580,
+            14154,
+            14154,
+            1,
+            164939,
+            71179,
+            33,
+            0,
+            1
+          ],
+          [
+            5180,
+            841,
+            841,
+            1,
+            537136,
+            8905,
+            41,
+            1,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          87.875,
+          77.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          87.875,
+          77.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 13,
+      "onsets": [
+        1533.4583333333333,
+        5133.5
+      ],
+      "control": {
+        "sha": "3a31fea365bd7f2a9364bb09babbd2442f0a34076ba9cf1c465debe72cd19152",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "b483a96cae9d186b7de1b4d16ff9c078cae922647a9ce818384bbbbe11572a7c",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": [
+          1600,
+          5220
+        ],
+        "mutes": [],
+        "baseline": [
+          1600,
+          5220
+        ],
+        "cuts": [
+          1600,
+          5220
+        ],
+        "evidence": [
+          [
+            1600,
+            8838,
+            8838,
+            1,
+            361583,
+            64975,
+            50,
+            0,
+            1
+          ],
+          [
+            5200,
+            33130,
+            33130,
+            1,
+            71287,
+            60196,
+            50,
+            0,
+            0
+          ],
+          [
+            5220,
+            13762,
+            46892,
+            2,
+            78840,
+            60196,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          66.54166666666674,
+          86.5
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          66.54166666666674,
+          86.5
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 14,
+      "onsets": [
+        1518.375,
+        5118.416666666667
+      ],
+      "control": {
+        "sha": "6de7d401ef7c6617559aceda9913ba29bd7c24d8da237a6151024c9861e1c900",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "326b9b64bb44c8b024de5c362b3492fa30b2ac96c0b7b8e77467d69bc03310dd",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1620,
+          5200
+        ],
+        "mutes": [],
+        "baseline": [
+          1620,
+          5200
+        ],
+        "cuts": [
+          1620,
+          5200
+        ],
+        "evidence": [
+          [
+            1620,
+            6207,
+            6207,
+            1,
+            909405,
+            116483,
+            50,
+            0,
+            1
+          ],
+          [
+            5200,
+            5645,
+            5645,
+            1,
+            587884,
+            89522,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          101.625,
+          81.58333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          101.625,
+          81.58333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 15,
+      "onsets": [
+        1517.0833333333333,
+        5117.25
+      ],
+      "control": {
+        "sha": "74e005b017c0482bd9b5dec036c2d141eabc03fb73a63da3515507afaefd7abb",
+        "lags": [
+          1333,
+          1333
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "a4fff5428e60cf8174e6ce56394fd57833bed726c05f5d6f73e11de58bba9558",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1600,
+          5220
+        ],
+        "mutes": [],
+        "baseline": [
+          1600,
+          5220
+        ],
+        "cuts": [
+          1600,
+          5220
+        ],
+        "evidence": [
+          [
+            1600,
+            14418,
+            14418,
+            1,
+            3831737,
+            103147,
+            50,
+            1,
+            1
+          ],
+          [
+            5220,
+            23708,
+            23708,
+            1,
+            531457,
+            97039,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          82.91666666666674,
+          102.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          82.91666666666674,
+          102.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 16,
+      "onsets": [
+        1496.875,
+        5096.916666666667
+      ],
+      "control": {
+        "sha": "224aed917ca0f27ecba5faaa7adeecba2c154cf0e035bc2189d435fa1e17836b",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "a464705330be4a18340118ac7d07b1c42b04b65576858165276dc8922159da5f",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": [
+          1580,
+          5160
+        ],
+        "mutes": [],
+        "baseline": [
+          1580,
+          5160
+        ],
+        "cuts": [
+          1580,
+          5160
+        ],
+        "evidence": [
+          [
+            1580,
+            26390,
+            26390,
+            1,
+            818174,
+            189222,
+            50,
+            0,
+            1
+          ],
+          [
+            5160,
+            4413,
+            4413,
+            1,
+            531906,
+            39614,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          83.125,
+          63.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          83.125,
+          63.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 17,
+      "onsets": [
+        1515.7916666666667,
+        5115.708333333333
+      ],
+      "control": {
+        "sha": "c35838f9e60802632d09961ef778132e29522ed7693323d7827a76ec7c0ee702",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [
+          [
+            4780,
+            48965,
+            48965,
+            1,
+            116530,
+            251789,
+            41,
+            0,
+            0
+          ]
+        ],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "fd135eec98f0518bd7b39448f48b8b3e897ff19ab4f63af3e41c752ef98c12e9",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1600,
+          5200
+        ],
+        "mutes": [],
+        "baseline": [
+          1600,
+          5200
+        ],
+        "cuts": [
+          1600,
+          5200
+        ],
+        "evidence": [
+          [
+            1060,
+            57083,
+            57083,
+            1,
+            110232,
+            87466,
+            35,
+            0,
+            0
+          ],
+          [
+            1080,
+            56788,
+            113871,
+            2,
+            127296,
+            87466,
+            35,
+            0,
+            0
+          ],
+          [
+            1600,
+            16070,
+            16070,
+            1,
+            287214,
+            127511,
+            50,
+            0,
+            1
+          ],
+          [
+            5200,
+            30993,
+            30993,
+            1,
+            118479,
+            105291,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          84.20833333333326,
+          84.29166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          84.20833333333326,
+          84.29166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 18,
+      "onsets": [
+        1506.2916666666667,
+        5106.333333333333
+      ],
+      "control": {
+        "sha": "45358b8ac81369f2f8203f1a4d16d6576aad61d46e56b846958da225b0718206",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "eed51ce3bbf88c71900923b4fbd8cf72dc3f6bc983530391666b1d070d5b3004",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": [
+          1580,
+          5180
+        ],
+        "mutes": [],
+        "baseline": [
+          1580,
+          5180
+        ],
+        "cuts": [
+          1580,
+          5180
+        ],
+        "evidence": [
+          [
+            1580,
+            8629,
+            8629,
+            1,
+            7552310,
+            156235,
+            50,
+            0,
+            1
+          ],
+          [
+            5180,
+            3999,
+            3999,
+            1,
+            879422,
+            255786,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          73.70833333333326,
+          73.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          73.70833333333326,
+          73.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "superseded",
+      "source": "badge-fit",
+      "id": 19,
+      "onsets": [
+        1510.5,
+        5110.541666666667
+      ],
+      "control": {
+        "sha": "92dabefe66f7102013ad769565f2c6c7c61de5864893ad6ea9550242bcee42e2",
+        "lags": [
+          1333,
+          1333
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "c4e64eec23c36c7de49a28f76526340cc08121ff99540181e9c07a1f12c48f94",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1640,
+          5180
+        ],
+        "mutes": [],
+        "baseline": [
+          1640,
+          5180
+        ],
+        "cuts": [
+          1640,
+          5180
+        ],
+        "evidence": [
+          [
+            1640,
+            2977,
+            2977,
+            1,
+            60844507,
+            288358,
+            50,
+            1,
+            1
+          ],
+          [
+            5180,
+            7825,
+            7825,
+            1,
+            494855,
+            120561,
+            50,
+            1,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          129.5,
+          69.45833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          129.5,
+          69.45833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 20,
+      "onsets": [
+        1503.4583333333333,
+        5103.5
+      ],
+      "control": {
+        "sha": "cf64746d771cb8f56c604c46364260988c84dff69f93356a8250f2cae069b273",
+        "lags": [
+          1331,
+          1331
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "049d088aa0e26bbdf82bb4a900c7d1a7b25d768d73be9a54c6ab94dd52c17555",
+        "lags": [
+          1333,
+          1333
+        ],
+        "prior": [
+          1660,
+          5200
+        ],
+        "mutes": [],
+        "baseline": [
+          1660,
+          5200
+        ],
+        "cuts": [
+          1660,
+          5200
+        ],
+        "evidence": [
+          [
+            1660,
+            3388,
+            3388,
+            1,
+            1243117,
+            127606,
+            50,
+            0,
+            1
+          ],
+          [
+            5200,
+            10110,
+            10110,
+            1,
+            856941,
+            117448,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          156.54166666666674,
+          96.5
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          156.54166666666674,
+          96.5
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "superseded",
+      "source": "badge-fit",
+      "id": 21,
+      "onsets": [
+        1516.0833333333333,
+        5116.083333333333
+      ],
+      "control": {
+        "sha": "fcdcea6d6158c73357ab4f1a2cc758ced68a018512b8d949d5b0028b2be7c9d3",
+        "lags": [
+          1332,
+          1332
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "31608253ce1d1d1aa38904b5ee4a12906fbb7a75007f7f43f78ce762ac9292ef",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1740,
+          5180
+        ],
+        "mutes": [],
+        "baseline": [
+          1740,
+          5180
+        ],
+        "cuts": [
+          1760,
+          5180
+        ],
+        "evidence": [
+          [
+            1620,
+            32935,
+            32935,
+            1,
+            526578,
+            267392,
+            50,
+            0,
+            0
+          ],
+          [
+            1640,
+            33222,
+            66157,
+            2,
+            393584,
+            267392,
+            50,
+            0,
+            0
+          ],
+          [
+            1660,
+            34131,
+            100288,
+            3,
+            422131,
+            267392,
+            50,
+            0,
+            0
+          ],
+          [
+            1680,
+            40083,
+            140371,
+            4,
+            495199,
+            267392,
+            50,
+            0,
+            0
+          ],
+          [
+            1700,
+            43143,
+            183514,
+            5,
+            659485,
+            267392,
+            50,
+            0,
+            0
+          ],
+          [
+            1720,
+            45247,
+            228761,
+            6,
+            791772,
+            267392,
+            50,
+            0,
+            0
+          ],
+          [
+            1740,
+            31462,
+            260223,
+            7,
+            1103901,
+            267392,
+            50,
+            0,
+            0
+          ],
+          [
+            1760,
+            18471,
+            278694,
+            8,
+            1780597,
+            267392,
+            50,
+            1,
+            2
+          ],
+          [
+            5180,
+            22429,
+            22429,
+            1,
+            6669019,
+            85411,
+            50,
+            1,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          223.91666666666674,
+          63.91666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          243.91666666666674,
+          63.91666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 22,
+      "onsets": [
+        1526.5833333333333,
+        5116.083333333333
+      ],
+      "control": {
+        "sha": "59c7d66ea99f6fbd5483f426046207ef777ae6f61867576968747b0cf593df45",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "478416bf6395cefc1e4f8aedfce89621ccb256377e9d79432cb379d8fa501eea",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1600,
+          5200
+        ],
+        "mutes": [],
+        "baseline": [
+          1600,
+          5200
+        ],
+        "cuts": [
+          1600,
+          5200
+        ],
+        "evidence": [
+          [
+            1600,
+            28136,
+            28136,
+            1,
+            1264347,
+            63015,
+            50,
+            0,
+            1
+          ],
+          [
+            5200,
+            26501,
+            26501,
+            1,
+            35477,
+            63984,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          73.41666666666674,
+          83.91666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          73.41666666666674,
+          83.91666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 23,
+      "onsets": [
+        1536.2916666666667,
+        5116.291666666667
+      ],
+      "control": {
+        "sha": "fe807677064686677dd47e4e238dfbc0769a2f972daba890248dbeb03643573e",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "0514b3611a9f2593a99eff5071b1d61dbf3d7cc9a095b0b7fdf916be5f1fc1c9",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1760,
+          5300
+        ],
+        "mutes": [],
+        "baseline": [
+          1760,
+          5300
+        ],
+        "cuts": [
+          1760,
+          5300
+        ],
+        "evidence": [
+          [
+            1760,
+            3998,
+            3998,
+            1,
+            499354,
+            2655858,
+            50,
+            0,
+            1
+          ],
+          [
+            5300,
+            7170,
+            7170,
+            1,
+            26987780,
+            6646220,
+            50,
+            1,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          223.70833333333326,
+          183.70833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          223.70833333333326,
+          183.70833333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "badge-fit",
+      "id": 24,
+      "onsets": [
+        1526.125,
+        5126.166666666667
+      ],
+      "control": {
+        "sha": "c887d477dea3556e8a123839674338478a3e2fce37f3bf0e9d7278e59a4f035c",
+        "lags": [
+          1332,
+          1332
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "db82dfb39c2d028a30de41fec8a01ba784ab9cc368ab8677149c748d8b6ebbea",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": [
+          1620,
+          5180
+        ],
+        "mutes": [],
+        "baseline": [
+          1620,
+          5180
+        ],
+        "cuts": [
+          1620,
+          5180
+        ],
+        "evidence": [
+          [
+            1620,
+            12395,
+            12395,
+            1,
+            4468819,
+            182791,
+            50,
+            0,
+            1
+          ],
+          [
+            5180,
+            25767,
+            25767,
+            1,
+            7073815,
+            129330,
+            50,
+            1,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          93.875,
+          53.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          93.875,
+          53.83333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "drive-recapture",
+      "id": 19,
+      "onsets": [
+        1279.1666666666667,
+        4879.208333333333
+      ],
+      "control": {
+        "sha": "3726e1fc92083b3d5d69abb46463cefdb970371f37e01830aa206b9dc038e458",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [
+          [
+            7380,
+            41107,
+            41107,
+            1,
+            11260,
+            1103648,
+            50,
+            0,
+            0
+          ]
+        ],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "bec6febc5839fb282a4e0832d225607f76e48de7cc5b6aacce0b2d493780aab4",
+        "lags": [
+          1333,
+          1333
+        ],
+        "prior": [
+          1380,
+          4940
+        ],
+        "mutes": [],
+        "baseline": [
+          1380,
+          4940
+        ],
+        "cuts": [
+          1380,
+          4940
+        ],
+        "evidence": [
+          [
+            1380,
+            10818,
+            10818,
+            1,
+            1129473,
+            620771,
+            48,
+            0,
+            1
+          ],
+          [
+            4940,
+            6984,
+            6984,
+            1,
+            2342640,
+            522190,
+            46,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          100.83333333333326,
+          60.79166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          100.83333333333326,
+          60.79166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "offline",
+      "source": "drive-recapture",
+      "id": 21,
+      "onsets": [
+        1124.9583333333333,
+        4725.0
+      ],
+      "control": {
+        "sha": "73c33f6fb08b283a71934dd6538ccdf01ff056c46f90f4e4c961c6896651948c",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "fef93a0ce7e2f5ea07ad97f0d31aebc0bb1461bf8f4e3a2151ae56bd68b71411",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1240,
+          4780
+        ],
+        "mutes": [],
+        "baseline": [
+          1240,
+          4780
+        ],
+        "cuts": [
+          1200,
+          4780
+        ],
+        "evidence": [
+          [
+            1200,
+            36018,
+            36018,
+            1,
+            1593081,
+            235158,
+            42,
+            1,
+            2
+          ],
+          [
+            4780,
+            32244,
+            32244,
+            1,
+            20280350,
+            106562,
+            40,
+            1,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          115.04166666666674,
+          55.0
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          75.04166666666674,
+          55.0
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "partial",
+      "source": "duplex-frozen",
+      "id": 13,
+      "onsets": [],
+      "control": {
+        "sha": "bc0446df33a4bc8762bc5e2f3effccd1f60ad3d64cc9ca4a217c6f21008cce70",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": null,
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [
+          [
+            2400,
+            55907,
+            55907,
+            1,
+            59516,
+            183784,
+            50,
+            0,
+            0
+          ],
+          [
+            2420,
+            54513,
+            110420,
+            2,
+            61849,
+            183784,
+            50,
+            0,
+            0
+          ],
+          [
+            5560,
+            49854,
+            49854,
+            1,
+            82971,
+            162975,
+            50,
+            0,
+            0
+          ],
+          [
+            5900,
+            57352,
+            57352,
+            1,
+            80682,
+            162975,
+            50,
+            0,
+            0
+          ],
+          [
+            5920,
+            56386,
+            113738,
+            2,
+            65946,
+            162975,
+            50,
+            0,
+            0
+          ],
+          [
+            5940,
+            55427,
+            169165,
+            3,
+            59753,
+            162975,
+            50,
+            0,
+            0
+          ],
+          [
+            5960,
+            56943,
+            226108,
+            4,
+            56481,
+            162975,
+            50,
+            0,
+            0
+          ],
+          [
+            5980,
+            57540,
+            283648,
+            5,
+            53531,
+            162975,
+            50,
+            0,
+            0
+          ],
+          [
+            6000,
+            56213,
+            339861,
+            6,
+            55810,
+            162975,
+            50,
+            0,
+            0
+          ]
+        ],
+        "verified": true,
+        "responses": []
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 14,
+      "onsets": [
+        1557.2916666666667,
+        5157.333333333333
+      ],
+      "control": {
+        "sha": "9b95a9a8c75a17440007e470f99d589da70d3048d61da08b0180f6b7885a0b8c",
+        "lags": [
+          1330,
+          1330
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "28e14249933aefccdccb0b0031ab7290d7fadfa98ac200437b04ee06111c71d1",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1640,
+          5220
+        ],
+        "mutes": [
+          1690,
+          5240
+        ],
+        "baseline": [
+          1640,
+          5220
+        ],
+        "cuts": [
+          1640,
+          5220
+        ],
+        "evidence": [
+          [
+            1640,
+            24198,
+            24198,
+            1,
+            486006,
+            135882,
+            50,
+            0,
+            1
+          ],
+          [
+            5220,
+            7833,
+            7833,
+            1,
+            1960471,
+            86146,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          82.70833333333326,
+          62.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          82.70833333333326,
+          62.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 15,
+      "onsets": [
+        1522.375,
+        5122.375
+      ],
+      "control": {
+        "sha": "eb4ff4a66117b8cead813dd97696f79cf78db46a43f13b5b6905891e1ebe33eb",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "ed21d4df2aa9c816540468f5d27d216644c53d5d1bc5486f47de4a6f0afd2d47",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1620,
+          5220
+        ],
+        "mutes": [
+          1660,
+          5270
+        ],
+        "baseline": [
+          1620,
+          5220
+        ],
+        "cuts": [
+          1620,
+          5220
+        ],
+        "evidence": [
+          [
+            1620,
+            23011,
+            23011,
+            1,
+            4585119,
+            130668,
+            50,
+            1,
+            1
+          ],
+          [
+            5220,
+            20587,
+            20587,
+            1,
+            1003538,
+            139891,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          97.625,
+          97.625
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          97.625,
+          97.625
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 16,
+      "onsets": [
+        1521.7083333333333,
+        5121.75
+      ],
+      "control": {
+        "sha": "b2ad65ffa33d39f325d9da4273ec7e774bf2b4cc2b0546678fb9fcaa6e87c8fb",
+        "lags": [
+          1337,
+          1334
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "f7c1f98fa5b83bcd1be9482309ea3c047485caaa4797bafc2ed344986e84afc8",
+        "lags": [
+          1336,
+          1333
+        ],
+        "prior": [
+          1600,
+          5200
+        ],
+        "mutes": [
+          1620,
+          5240
+        ],
+        "baseline": [
+          1600,
+          5200
+        ],
+        "cuts": [
+          1600,
+          5200
+        ],
+        "evidence": [
+          [
+            1600,
+            25594,
+            25594,
+            1,
+            2376573,
+            567044,
+            50,
+            0,
+            1
+          ],
+          [
+            5200,
+            12600,
+            12600,
+            1,
+            312487,
+            95378,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          78.29166666666674,
+          78.25
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          78.29166666666674,
+          78.25
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 17,
+      "onsets": [
+        1518.7916666666667,
+        5118.916666666667
+      ],
+      "control": {
+        "sha": "2e862e062adc23774a83abefbfa8510ebc89a56f69d110a781e6afeb3d917d56",
+        "lags": [
+          1337,
+          1334
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [
+          [
+            6120,
+            48799,
+            48799,
+            1,
+            76119,
+            98890,
+            50,
+            0,
+            0
+          ],
+          [
+            6140,
+            50124,
+            98923,
+            2,
+            73543,
+            98890,
+            50,
+            0,
+            0
+          ],
+          [
+            6160,
+            51898,
+            150821,
+            3,
+            62583,
+            98890,
+            50,
+            0,
+            0
+          ]
+        ],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "e8832b0f9533300cd0050591f62ae48f497ef00bc120b85a76f98441da95caaf",
+        "lags": [
+          1336,
+          1335
+        ],
+        "prior": [
+          1600,
+          5200
+        ],
+        "mutes": [
+          1610,
+          5270
+        ],
+        "baseline": [
+          1600,
+          5200
+        ],
+        "cuts": [
+          1600,
+          5200
+        ],
+        "evidence": [
+          [
+            1080,
+            58410,
+            58410,
+            1,
+            224836,
+            166740,
+            36,
+            0,
+            0
+          ],
+          [
+            1600,
+            9291,
+            9291,
+            1,
+            384569,
+            177179,
+            50,
+            0,
+            1
+          ],
+          [
+            4780,
+            47092,
+            47092,
+            1,
+            106163,
+            195011,
+            38,
+            0,
+            0
+          ],
+          [
+            5200,
+            25153,
+            25153,
+            1,
+            311999,
+            195011,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          81.20833333333326,
+          81.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          81.20833333333326,
+          81.08333333333303
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 18,
+      "onsets": [
+        1521.0,
+        5121.0
+      ],
+      "control": {
+        "sha": "8ad18536ae02b9c0f812e8374256e9b47d3b0b4d16527fb5b9f43e028e237aad",
+        "lags": [
+          1333,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "5f8d86692b436301f20200c343679908ca2241b775602ddc29cb66e6a89bba06",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1580,
+          5180
+        ],
+        "mutes": [
+          1590,
+          5210
+        ],
+        "baseline": [
+          1580,
+          5180
+        ],
+        "cuts": [
+          1580,
+          5180
+        ],
+        "evidence": [
+          [
+            1580,
+            14788,
+            14788,
+            1,
+            17884060,
+            144501,
+            50,
+            1,
+            1
+          ],
+          [
+            5180,
+            4933,
+            4933,
+            1,
+            1380978,
+            136547,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          59.0,
+          59.0
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          59.0,
+          59.0
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 19,
+      "onsets": [
+        1234.2916666666667,
+        4834.333333333333
+      ],
+      "control": {
+        "sha": "4193a2ae454b22d54d3c489bb89255d403a737ce318580daee0d67f88f0175e2",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "6810382037f5c0397da0becab80b9f6afa21fb70356d309ee528fd19530568b0",
+        "lags": [
+          1332,
+          1332
+        ],
+        "prior": [
+          1320,
+          4920
+        ],
+        "mutes": [
+          1330,
+          4950
+        ],
+        "baseline": [
+          1320,
+          4920
+        ],
+        "cuts": [
+          1320,
+          4920
+        ],
+        "evidence": [
+          [
+            1320,
+            31749,
+            31749,
+            1,
+            86230,
+            180968,
+            45,
+            0,
+            1
+          ],
+          [
+            4920,
+            14456,
+            14456,
+            1,
+            3931480,
+            94663,
+            45,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          85.70833333333326,
+          85.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          85.70833333333326,
+          85.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 20,
+      "onsets": [
+        1523.2916666666667,
+        5123.333333333333
+      ],
+      "control": {
+        "sha": "95391df9a67e75100fe36d8f3a9081422ebf6fd8343ab4f00756969440efb448",
+        "lags": [
+          1095,
+          1335
+        ],
+        "prior": [
+          1440
+        ],
+        "mutes": [
+          1460
+        ],
+        "baseline": [
+          1440
+        ],
+        "cuts": [],
+        "evidence": [
+          [
+            1400,
+            41598,
+            41598,
+            1,
+            28588,
+            214603,
+            48,
+            0,
+            0
+          ],
+          [
+            1420,
+            34448,
+            76046,
+            2,
+            30126,
+            214603,
+            48,
+            0,
+            0
+          ],
+          [
+            1440,
+            32604,
+            108650,
+            3,
+            34400,
+            214603,
+            48,
+            0,
+            0
+          ],
+          [
+            1460,
+            30667,
+            139317,
+            4,
+            34213,
+            214603,
+            48,
+            0,
+            0
+          ],
+          [
+            4860,
+            41508,
+            41508,
+            1,
+            80625,
+            271607,
+            45,
+            0,
+            0
+          ],
+          [
+            4880,
+            33161,
+            74669,
+            2,
+            43650,
+            271607,
+            45,
+            0,
+            0
+          ],
+          [
+            5040,
+            36386,
+            36386,
+            1,
+            29231,
+            271607,
+            48,
+            0,
+            0
+          ]
+        ],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "577c30b0d0c96567a6829ceda12f2f6110e7bfac40b55c66d1f58cc12a72aa62",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1660,
+          5180
+        ],
+        "mutes": [
+          1690,
+          5210
+        ],
+        "baseline": [
+          1660,
+          5180
+        ],
+        "cuts": [
+          1660,
+          5180
+        ],
+        "evidence": [
+          [
+            1660,
+            10312,
+            10312,
+            1,
+            1319777,
+            208331,
+            50,
+            0,
+            1
+          ],
+          [
+            5020,
+            34772,
+            34772,
+            1,
+            26251,
+            214142,
+            50,
+            0,
+            0
+          ],
+          [
+            5180,
+            14048,
+            14048,
+            1,
+            409736,
+            214142,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          136.70833333333326,
+          56.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": false
+      },
+      "cutsResult": {
+        "delays": [
+          136.70833333333326,
+          56.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 21,
+      "onsets": [
+        1115.3333333333333,
+        4715.375
+      ],
+      "control": {
+        "sha": "0bcf261f60a027875fd8b878dff3f5bb3bff5deef9d30c4fbe8fc5497af7c55e",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "61987da23f2c7bd6844e28890e718d1b09bd556b27d23d3f235f87ad7e65a33a",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [
+          1240
+        ],
+        "mutes": [
+          1270
+        ],
+        "baseline": [
+          1240
+        ],
+        "cuts": [
+          1200,
+          4780
+        ],
+        "evidence": [
+          [
+            1200,
+            39116,
+            39116,
+            1,
+            1588404,
+            67060,
+            42,
+            1,
+            2
+          ],
+          [
+            4780,
+            36119,
+            36119,
+            1,
+            17575619,
+            96347,
+            41,
+            1,
+            2
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          124.66666666666674,
+          null
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": false
+      },
+      "cutsResult": {
+        "delays": [
+          84.66666666666674,
+          64.625
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 22,
+      "onsets": [
+        1531.7083333333333,
+        5121.708333333333
+      ],
+      "control": {
+        "sha": "c562a45eff8c473f24091a135fad366aaa0a59503dfa618538862cbddcb69f59",
+        "lags": [
+          1331,
+          1331
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "fe95ce86449aef76630b0e1bf8b1884abd82c7d0f236132bbff5c01565d5ba36",
+        "lags": [
+          1335,
+          1335
+        ],
+        "prior": [
+          1640,
+          5200
+        ],
+        "mutes": [
+          1690,
+          5270
+        ],
+        "baseline": [
+          1640,
+          5200
+        ],
+        "cuts": [
+          1680,
+          5200
+        ],
+        "evidence": [
+          [
+            1600,
+            37297,
+            37297,
+            1,
+            1589675,
+            55927,
+            50,
+            0,
+            0
+          ],
+          [
+            1620,
+            36477,
+            73774,
+            2,
+            1798171,
+            55927,
+            50,
+            0,
+            0
+          ],
+          [
+            1640,
+            32600,
+            106374,
+            3,
+            1878806,
+            55927,
+            50,
+            0,
+            0
+          ],
+          [
+            1660,
+            26968,
+            133342,
+            4,
+            1761315,
+            55927,
+            50,
+            0,
+            0
+          ],
+          [
+            1680,
+            22060,
+            155402,
+            5,
+            1512660,
+            55927,
+            50,
+            0,
+            1
+          ],
+          [
+            5200,
+            18036,
+            18036,
+            1,
+            83134,
+            69751,
+            50,
+            0,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          108.29166666666674,
+          78.29166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          148.29166666666674,
+          78.29166666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 23,
+      "onsets": [
+        1533.9166666666667,
+        5114.25
+      ],
+      "control": {
+        "sha": "b2f0fa3b5d8ee7f8e30869ad628484547c308d4d923b8b808944535f517593b4",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "12084164fa27b06c0e2dd7ecc7a049e11f8140fbb1753db32888bf235e465bca",
+        "lags": [
+          1337,
+          1337
+        ],
+        "prior": [
+          1680,
+          5260
+        ],
+        "mutes": [
+          1690,
+          5270
+        ],
+        "baseline": [
+          1680,
+          5260
+        ],
+        "cuts": [
+          1680,
+          5260
+        ],
+        "evidence": [
+          [
+            1680,
+            24379,
+            24379,
+            1,
+            8441321,
+            228248,
+            50,
+            1,
+            1
+          ],
+          [
+            5260,
+            31603,
+            31603,
+            1,
+            114749385,
+            435426,
+            50,
+            1,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          146.08333333333326,
+          145.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          146.08333333333326,
+          145.75
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    },
+    {
+      "group": "duplex",
+      "source": "duplex-frozen",
+      "id": 24,
+      "onsets": [
+        1537.3333333333333,
+        5137.333333333333
+      ],
+      "control": {
+        "sha": "14a3d55a0117f5682f19baaaceb4c46213ccbf7e87a71fc50105f58bd037f9f0",
+        "lags": [
+          1336,
+          1336
+        ],
+        "prior": [],
+        "mutes": [],
+        "baseline": [],
+        "cuts": [],
+        "evidence": [],
+        "verified": true,
+        "responses": []
+      },
+      "mixed": {
+        "sha": "30fa62cbdae9c00cd9861e49f47c4e64dac4e71c5f385563aa080ac08fcc7a6c",
+        "lags": [
+          1334,
+          1334
+        ],
+        "prior": [
+          1620,
+          5200
+        ],
+        "mutes": [
+          1650,
+          5210
+        ],
+        "baseline": [
+          1620,
+          5200
+        ],
+        "cuts": [
+          1620,
+          5200
+        ],
+        "evidence": [
+          [
+            1620,
+            8671,
+            8671,
+            1,
+            7958788,
+            142700,
+            50,
+            1,
+            1
+          ],
+          [
+            5200,
+            15335,
+            15335,
+            1,
+            24482742,
+            137459,
+            50,
+            1,
+            1
+          ]
+        ],
+        "verified": true,
+        "responses": [
+          1,
+          2
+        ]
+      },
+      "baselineResult": {
+        "delays": [
+          82.66666666666674,
+          62.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      "cutsResult": {
+        "delays": [
+          82.66666666666674,
+          62.66666666666697
+        ],
+        "censored": [
+          false,
+          false
+        ],
+        "ok": true
+      }
+    }
+  ]
+}

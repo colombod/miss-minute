@@ -1,0 +1,442 @@
+{
+  "seal": {
+    ".private/temporal-echo/physical.py": "5881be743b47dcd226c001578e41c1b13e7d284e479e0451accb2764d067ceb1",
+    ".private/temporal-echo/target/build-dsp-ab/miss-minute-agent.bin": "f8adbb1644678ac810e953abbac694cd780ffd131b1bab1959de505e3223ccb7",
+    ".private/temporal-echo/plan.json": "5cc5daa1c60f2a27bb121c639d7b134ef4ab87721ee399544419b7287b4fe2d8",
+    "experiments/temporal-echo/build.py": "fc2eaa95298030abb8ee13f51bee3aa427278ae67faaa8a0502792e0d517e6ab",
+    "experiments/temporal-echo/run.py": "78c95e4fe50d33a4f01ffdd31dcc3e56321d55802b9d5cc94729c290186011ca",
+    "experiments/temporal-echo/capture_device.py": "005b2e7a8d3b34dd00cd8bf9ee040608d00d37d78b3a7f3739c31ffecda976ad",
+    "experiments/temporal-echo/score_device.py": "20230ee1d5967a8d7778d58131305110ffa745e9dbe840be468f88225395d870",
+    "experiments/temporal-echo/verify.py": "049f0b59cea38f4240719577b4eda325f1e3a6cce081339af7f84a5b5acc5b40",
+    "experiments/temporal-echo/prepare.py": "11cfd700ba703543f6dadab2d84081b26357486fa866c9f8c7da0c04ac7d3dd0",
+    "experiments/temporal-echo/device.cpp": "06da7b45ef993a9a5d8dbd92e75ad35ace3592863adf5bc80b3fa5558478a8e3",
+    "experiments/temporal-echo/temporal.hpp": "54ec053d6561d8b9b55902c437ff52b02fa9559669d8f4dc2dcc67132d29f94a",
+    "contracts/evidence/temporal-echo.json": "8c7e31ca26afe8ae7893a237237e66f78e09052175ae543bec49c657a2420cab",
+    "experiments/duplex-frozen/score.py": "73b59bf20dee203e2936f065bc45733511ec51562f1b26d04f5f5f0bdc6783c8",
+    "experiments/duplex-frozen/transport.py": "f6080a4514e90f0efade96ce705bd8ba380231e04f699c11447fd7fd1f06671c",
+    "experiments/badge-fit/acquire.py": "0e28e6868c87418cd7ff605193ff925a31d9181d3d9e4313e5ce1ff8c7b02abc",
+    "scripts/stop_evidence.py": "45ce02a3656e7a95fee6df89277038f0d5b008aa20c5f2408e3a6766120fb0e1",
+    "scripts/dsp_ab.py": "8834a05fe7b9f0e6bf54a16b84b4722a91f31af05a74f593454709073891817f",
+    "experiments/residual/residual.npz": "ef5d1f913535c1f882f1737633da23cf6a5bbd41de21b0596965b360254c439c",
+    ".private/temporal-echo/target/main/residual/front.cpp": "7f399ae904a9d096b0891e901bf60243eebaee2b4cc33624ba8562a0d08b6866",
+    ".private/temporal-echo/target/main/paired-intent/weights.hpp": "7cadfb4b9f83eccc147a9aeac4a28c07c01e1924a45bb0f2df2b2f24c68a7dc1",
+    ".private/temporal-echo/target/main/frozen_duplex.inc": "e30431aadda17b61fa77c698fb71231749514daa45156c5951b011e2af8cbbc9"
+  },
+  "rows": [
+    {
+      "id": 20,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4893360
+            ],
+            "FDCOST": [
+              190645,
+              24,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              30,
+              390
+            ],
+            "FDMUTES": [
+              2,
+              31,
+              393
+            ],
+            "FDLEVEL": [
+              6355,
+              213,
+              512
+            ],
+            "FDMEM": [
+              140415,
+              4931196,
+              15012
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              48,
+              31139
+            ],
+            "FDHEAP": [
+              118215,
+              4391788,
+              26753
+            ],
+            "FDTX": [
+              399,
+              2155
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "21ae281a288191a5e7630a953cb4386976e7a5740b96047a71902a1ef389948e"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4878555
+            ],
+            "FDCOST": [
+              147043,
+              22,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              28,
+              390
+            ],
+            "FDMUTES": [
+              2,
+              31,
+              395
+            ],
+            "FDLEVEL": [
+              6859,
+              379,
+              512
+            ],
+            "FDMEM": [
+              140415,
+              4931196,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              801,
+              49,
+              30898
+            ],
+            "FDHEAP": [
+              118215,
+              4391756,
+              26873
+            ],
+            "FDTX": [
+              399,
+              1916
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "ab3cc9d96f78cab544e30f8b646be83e5157a743a0332130719669197cf3f2da"
+        }
+      },
+      "clean": false,
+      "count": true,
+      "skew": 0.041666666666666664,
+      "events": [
+        {
+          "sample": 36322,
+          "offset": 322,
+          "peak": 148.41470312327215,
+          "background": 3.238234484203894,
+          "ctrlLag": 1338,
+          "mixLag": 1337,
+          "ctrlPeak": 43.946041091351496,
+          "mixPeak": 46.011914249244626,
+          "onset": 1513.4166666666667,
+          "aligned": true,
+          "mute": 310,
+          "decision": 280,
+          "stop": {
+            "version": 1,
+            "status": "invalid sequence",
+            "transition": null,
+            "upper": null,
+            "drive": 0.8842516845710088,
+            "lowLimit": 2.0,
+            "preGain": 0.010885629459863579,
+            "passed": false
+          },
+          "passed": false
+        },
+        {
+          "sample": 122723,
+          "offset": 323,
+          "peak": 92.6425330107708,
+          "background": 4.374674779001601,
+          "ctrlLag": 1338,
+          "mixLag": 1337,
+          "ctrlPeak": 95.375814920794,
+          "mixPeak": 133.45011283752496,
+          "onset": 5113.458333333333,
+          "aligned": true,
+          "mute": 3950,
+          "decision": 3900,
+          "stop": {
+            "version": 1,
+            "status": "invalid sequence",
+            "transition": null,
+            "upper": null,
+            "drive": 0.8805626752253357,
+            "lowLimit": 2.0,
+            "preGain": 0.04008834967412897,
+            "passed": false
+          },
+          "passed": false
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": 21,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              5013481
+            ],
+            "FDCOST": [
+              136420,
+              26,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              38,
+              388
+            ],
+            "FDMUTES": [
+              2,
+              44,
+              393
+            ],
+            "FDLEVEL": [
+              14573,
+              45,
+              512
+            ],
+            "FDMEM": [
+              140415,
+              4931196,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              801,
+              54,
+              32161
+            ],
+            "FDHEAP": [
+              118215,
+              4391784,
+              26940
+            ],
+            "FDTX": [
+              399,
+              1829
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "c393db4c12e0f66068f7585cd1f231130a74c6f07828c87aec3481f191c76453"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              5180865
+            ],
+            "FDCOST": [
+              191884,
+              28,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              86,
+              392
+            ],
+            "FDMUTES": [
+              2,
+              89,
+              399
+            ],
+            "FDLEVEL": [
+              6871,
+              40,
+              512
+            ],
+            "FDMEM": [
+              140415,
+              4931196,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              80,
+              32233
+            ],
+            "FDHEAP": [
+              118215,
+              4391788,
+              26832
+            ],
+            "FDTX": [
+              399,
+              2603
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "09d999d683cbe688f85bd7377d7d170057fe63cfa7dded207a5c9f6eb08c8f44"
+        }
+      },
+      "clean": false,
+      "count": true,
+      "skew": 0.125,
+      "events": [
+        {
+          "sample": 26311,
+          "offset": -569,
+          "peak": 63.857278156114084,
+          "background": 3.2444401621039476,
+          "ctrlLag": 1334,
+          "mixLag": 1335,
+          "ctrlPeak": 27.0258486128259,
+          "mixPeak": 97.5614336176032,
+          "onset": 1096.2916666666667,
+          "aligned": true,
+          "mute": 890,
+          "decision": 860,
+          "stop": {
+            "version": 1,
+            "status": "invalid sequence",
+            "transition": null,
+            "upper": null,
+            "drive": 0.9082595446879685,
+            "lowLimit": 2.0,
+            "preGain": 0.04609564968082087,
+            "passed": false
+          },
+          "passed": false
+        },
+        {
+          "sample": 112714,
+          "offset": -566,
+          "peak": 50.099788741696926,
+          "background": 2.8849571486758854,
+          "ctrlLag": 1334,
+          "mixLag": 1335,
+          "ctrlPeak": 16.404454482692753,
+          "mixPeak": 23.127380710115997,
+          "onset": 4696.416666666667,
+          "aligned": true,
+          "mute": 3990,
+          "decision": 3920,
+          "stop": {
+            "version": 1,
+            "status": "invalid sequence",
+            "transition": null,
+            "upper": null,
+            "drive": 0.8771430014320586,
+            "lowLimit": 2.0,
+            "preGain": 0.024297307774367793,
+            "passed": false
+          },
+          "passed": false
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "passed": false
+}

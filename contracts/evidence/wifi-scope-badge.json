@@ -1,0 +1,341 @@
+{
+  "transport": "simulated",
+  "rows": [
+    {
+      "pair": 20,
+      "lane": "control",
+      "ackMs": [],
+      "metrics": {
+        "FDPROFILE": [
+          0,
+          4,
+          96
+        ],
+        "FDSCOPE": [
+          400,
+          0,
+          0
+        ],
+        "FDLEVEL": [
+          12150,
+          1060,
+          512
+        ],
+        "FDMEM": [
+          151935,
+          5467552,
+          7684
+        ],
+        "FDAFE": [
+          250,
+          0,
+          832
+        ],
+        "FDCPU": [
+          0,
+          0,
+          1
+        ],
+        "FDLOSS": [
+          0,
+          0,
+          0
+        ],
+        "FDRUN": [
+          800,
+          360,
+          32325
+        ],
+        "FDHEAP": [
+          129731,
+          4928576,
+          26856
+        ],
+        "FDTX": [
+          398,
+          18514
+        ],
+        "FDDUCK": [
+          0,
+          0
+        ],
+        "FDRADIO": [
+          0,
+          0,
+          0
+        ],
+        "FDPOLL": [
+          0,
+          0
+        ],
+        "FDLINK": [
+          399,
+          0,
+          20
+        ]
+      },
+      "sha": "53b1db2ba8a8df9f89cc0c3c9e988fef90fd1a1ba6812f24897f78d01a0aee99",
+      "passed": true
+    },
+    {
+      "pair": 20,
+      "lane": "mixed",
+      "ackMs": [
+        2080,
+        5540
+      ],
+      "metrics": {
+        "FDPROFILE": [
+          0,
+          4,
+          96
+        ],
+        "FDSCOPE": [
+          400,
+          0,
+          2
+        ],
+        "FDLEVEL": [
+          12134,
+          858,
+          512
+        ],
+        "FDMEM": [
+          151935,
+          5467552,
+          7684
+        ],
+        "FDAFE": [
+          250,
+          0,
+          832
+        ],
+        "FDCPU": [
+          0,
+          0,
+          1
+        ],
+        "FDLOSS": [
+          0,
+          0,
+          0
+        ],
+        "FDRUN": [
+          800,
+          181,
+          32798
+        ],
+        "FDHEAP": [
+          129731,
+          4928556,
+          26863
+        ],
+        "FDTX": [
+          399,
+          18465
+        ],
+        "FDDUCK": [
+          0,
+          0
+        ],
+        "FDRADIO": [
+          0,
+          0,
+          0
+        ],
+        "FDPOLL": [
+          0,
+          0
+        ],
+        "FDLINK": [
+          399,
+          2,
+          20
+        ]
+      },
+      "sha": "2ad25f33282d40cd09358ab5df87f05e87818eb2501d0c482ec5dbc25d3350e4",
+      "passed": true
+    },
+    {
+      "pair": 21,
+      "lane": "control",
+      "ackMs": [],
+      "metrics": {
+        "FDPROFILE": [
+          0,
+          4,
+          96
+        ],
+        "FDSCOPE": [
+          400,
+          0,
+          0
+        ],
+        "FDLEVEL": [
+          3125,
+          556,
+          512
+        ],
+        "FDMEM": [
+          151935,
+          5467552,
+          7684
+        ],
+        "FDAFE": [
+          250,
+          0,
+          832
+        ],
+        "FDCPU": [
+          0,
+          0,
+          1
+        ],
+        "FDLOSS": [
+          0,
+          0,
+          0
+        ],
+        "FDRUN": [
+          800,
+          360,
+          31546
+        ],
+        "FDHEAP": [
+          129731,
+          4928572,
+          26867
+        ],
+        "FDTX": [
+          398,
+          18494
+        ],
+        "FDDUCK": [
+          0,
+          0
+        ],
+        "FDRADIO": [
+          0,
+          0,
+          0
+        ],
+        "FDPOLL": [
+          0,
+          0
+        ],
+        "FDLINK": [
+          399,
+          0,
+          20
+        ]
+      },
+      "sha": "0429fdcbd6301c8b5abd3103d1bd330af37b418aaabff07da825b0556f8b22c0",
+      "passed": true
+    },
+    {
+      "pair": 21,
+      "lane": "mixed",
+      "ackMs": [
+        1300,
+        4860
+      ],
+      "metrics": {
+        "FDPROFILE": [
+          0,
+          4,
+          96
+        ],
+        "FDSCOPE": [
+          400,
+          0,
+          2
+        ],
+        "FDLEVEL": [
+          3094,
+          557,
+          512
+        ],
+        "FDMEM": [
+          151935,
+          5467552,
+          7684
+        ],
+        "FDAFE": [
+          250,
+          0,
+          832
+        ],
+        "FDCPU": [
+          0,
+          0,
+          1
+        ],
+        "FDLOSS": [
+          0,
+          0,
+          0
+        ],
+        "FDRUN": [
+          800,
+          108,
+          32313
+        ],
+        "FDHEAP": [
+          129731,
+          4928536,
+          26851
+        ],
+        "FDTX": [
+          398,
+          18466
+        ],
+        "FDDUCK": [
+          0,
+          0
+        ],
+        "FDRADIO": [
+          0,
+          0,
+          0
+        ],
+        "FDPOLL": [
+          0,
+          0
+        ],
+        "FDLINK": [
+          399,
+          2,
+          20
+        ]
+      },
+      "sha": "b24796de77e79525fb93a91164eb77d60b3069cfc457c190a49a04d777f2e855",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "seal": {
+    ".private/wifi-scope/physical.py": "d6740a650c4630611ac88f97ffe15aeb2db1fef18a5242b1138252322b376dfe",
+    ".private/wifi-scope/usb/build-dsp-ab/miss-minute-agent.bin": "7fe1b2064bc1ed47fa5fe6ae9c41490e451a0d65f61480d4d8901d52becd979e",
+    ".private/wifi-scope/wifi/build/miss-minute-agent.bin": "728c16c7e96249f18ebe430fdfbbd1e1de8b7cab02c54554821e76eb8a48504e",
+    ".private/wifi-scope/final.log": "5967d18bdef9c7f2d1e1c1ca5aa50f94e3ad57ec6df73f67b57ca5e0971828af",
+    "contracts/WifiScope.lean": "9b3777f5cb9482e9ca3c48ecb19414135f7852cd3eb1aa9a0fba30a239e9510c",
+    "contracts/evidence/response-scope.json": "76eb83df8358c631d1a87b6df61b16a5e899b3bd8a090024aa3c91fc04293f2f",
+    "contracts/evidence/temporal-quiet.json": "8269c33bb1255fe41be4c8b2eff1b3dd3e266814058df83d02ff7ed6ca177c6e",
+    "scripts/build_scoped.py": "d039f8c8904107c51f731b83f886989f2b03969d52c0cd3106a34e45009af35f",
+    "scripts/check_scoped.py": "7d2d64d2ff1bac0dc7e0dc1a0084b4dd8f1e9b55373ca2bc94405e1d71a95c6d",
+    "scripts/check_wifi_scope.sh": "343ac931c07415f8bcc3bef0c2ebe75190d827db6c80130186bc1abf03d576bd",
+    "scripts/scoped_badge.py": "4c60384c2c021fab0f7ac590c4c96d4e9e895d937aecabcfff02e9d2cf748097",
+    "backend/lib/live.mjs": "a6143f9045d29a1a7129fd9f6322e737beeef1f24388d748f10f1e74967a41ba",
+    "backend/lib/reply-scope.mjs": "3ff44aabc8842be04e3bee24c91bec39dbe17d2e7934b9ca3882c8fdcb793f9e",
+    "backend/api/voice.ts": "b9e53b43e6ccf5158b150ffb24e3a30d6e50415286421904a424fe87ce65ec5f",
+    "backend/test/reply-scope.test.mjs": "1032d3d968a67701b53c985b317d4803292225d01861a856a3ed1325a8467417",
+    "firmware/main/scoped_worker.inc": "e885e65d039739a288a67c871bc419f843045658f8c4f46c4993085fda8ca13e",
+    "firmware/main/duplex.inc": "108eac391818896aab2c278b5a2065533484d62bbcf1bcc6dbf5e53b9173de54",
+    "firmware/main/duplex.hpp": "833b8968a2f4ce2741b8f2cd9be2e56a82bb37f9d1a11ed2b2abd12476ab0cf5",
+    "firmware/main/gateway.hpp": "10ef77efab6463c64efb2c47bd175d6dcce448e113c958d67072beff2e6e571e",
+    "firmware/main/reply_scope.hpp": "8f38872500abbdea822972c6bb3ee89b1bb0edc4e29c00d6338d145e31225bdf",
+    "firmware/main/main.cpp": "a6797cdd4cb3d21daf238cde4a129f5be2e29a16622fc876d39fc8fede013165",
+    "firmware/main/CMakeLists.txt": "b436c64289a3c47d5147cf12b6b56ac08f95e368ff3f328ffcb70a3a598fefe2",
+    "firmware/main/dsp_ab.inc": "26b9482372b780a982844269ed0c75fecf98f4d2c4f0add76601797490e95f47"
+  }
+}

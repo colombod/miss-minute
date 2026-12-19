@@ -1,0 +1,162 @@
+[
+  {
+    "id": 20,
+    "lane": "control",
+    "current": [
+      {
+        "ms": 300,
+        "similarity": 0.0025,
+        "run": 8,
+        "residual": 537.35,
+        "vadAtOrBefore": 0.983,
+        "vadFollowing160": 0.972
+      },
+      {
+        "ms": 3900,
+        "similarity": 0.1487,
+        "run": 3,
+        "residual": 203.94,
+        "vadAtOrBefore": 0.99,
+        "vadFollowing160": 0.997
+      }
+    ],
+    "prior": [
+      {
+        "ms": 300,
+        "similarity": 0.5941,
+        "run": 0,
+        "residual": 14.27,
+        "vadAtOrBefore": 0.0,
+        "vadFollowing160": 0.001
+      },
+      {
+        "ms": 3900,
+        "similarity": 0.5626,
+        "run": 0,
+        "residual": 14.14,
+        "vadAtOrBefore": 0.002,
+        "vadFollowing160": 0.007
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "lane": "mixed",
+    "current": [
+      {
+        "ms": 280,
+        "similarity": 0.1167,
+        "run": 4,
+        "residual": 135.12,
+        "vadAtOrBefore": 0.971,
+        "vadFollowing160": 0.978
+      },
+      {
+        "ms": 3900,
+        "similarity": 0.1188,
+        "run": 115,
+        "residual": 95.41,
+        "vadAtOrBefore": 0.992,
+        "vadFollowing160": 0.992
+      }
+    ],
+    "prior": [
+      {
+        "ms": 280,
+        "similarity": 0.4383,
+        "run": 0,
+        "residual": 12.04,
+        "vadAtOrBefore": 0.001,
+        "vadFollowing160": 0.004
+      },
+      {
+        "ms": 3900,
+        "similarity": 0.6203,
+        "run": 0,
+        "residual": 14.46,
+        "vadAtOrBefore": 0.019,
+        "vadFollowing160": 0.016
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "lane": "control",
+    "current": [
+      {
+        "ms": 380,
+        "similarity": 0.0437,
+        "run": 3,
+        "residual": 485.63,
+        "vadAtOrBefore": 0.856,
+        "vadFollowing160": 0.913
+      },
+      {
+        "ms": 3880,
+        "similarity": 0.0096,
+        "run": 7,
+        "residual": 379.45,
+        "vadAtOrBefore": 0.988,
+        "vadFollowing160": 0.988
+      }
+    ],
+    "prior": [
+      {
+        "ms": 380,
+        "similarity": 0.5395,
+        "run": 0,
+        "residual": 8.96,
+        "vadAtOrBefore": 0.0,
+        "vadFollowing160": 0.001
+      },
+      {
+        "ms": 3880,
+        "similarity": 0.225,
+        "run": 0,
+        "residual": 9.54,
+        "vadAtOrBefore": 0.0,
+        "vadFollowing160": 0.0
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "lane": "mixed",
+    "current": [
+      {
+        "ms": 860,
+        "similarity": 0.1152,
+        "run": 3,
+        "residual": 1497.36,
+        "vadAtOrBefore": 0.981,
+        "vadFollowing160": 0.994
+      },
+      {
+        "ms": 3920,
+        "similarity": 0.0155,
+        "run": 3,
+        "residual": 543.69,
+        "vadAtOrBefore": 0.978,
+        "vadFollowing160": 0.984
+      }
+    ],
+    "prior": [
+      {
+        "ms": 860,
+        "similarity": 0.5126,
+        "run": 0,
+        "residual": 8.58,
+        "vadAtOrBefore": 0.001,
+        "vadFollowing160": 0.0
+      },
+      {
+        "ms": 3920,
+        "similarity": 0.4443,
+        "run": 0,
+        "residual": 8.38,
+        "vadAtOrBefore": 0.011,
+        "vadFollowing160": 0.012
+      }
+    ]
+  }
+]

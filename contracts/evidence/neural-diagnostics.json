@@ -1,0 +1,391 @@
+{
+  "primary": [
+    {
+      "id": 0,
+      "lagMs": 90.5625,
+      "medianPeak": 0.5166,
+      "windows": 23,
+      "starts": []
+    },
+    {
+      "id": 1,
+      "lagMs": 449.1875,
+      "medianPeak": 0.2835,
+      "windows": 23,
+      "starts": [
+        928,
+        5312,
+        11904,
+        17248
+      ]
+    },
+    {
+      "id": 2,
+      "lagMs": -82.375,
+      "medianPeak": 0.0508,
+      "windows": 22,
+      "starts": []
+    },
+    {
+      "id": 3,
+      "lagMs": 29.25,
+      "medianPeak": 0.2831,
+      "windows": 23,
+      "starts": []
+    },
+    {
+      "id": 4,
+      "lagMs": 79.125,
+      "medianPeak": 0.5852,
+      "windows": 23,
+      "starts": []
+    },
+    {
+      "id": 5,
+      "lagMs": 227.6875,
+      "medianPeak": 0.6164,
+      "windows": 22,
+      "starts": [
+        1920,
+        22560
+      ]
+    },
+    {
+      "id": 6,
+      "lagMs": 97.875,
+      "medianPeak": 0.2898,
+      "windows": 23,
+      "starts": []
+    },
+    {
+      "id": 7,
+      "lagMs": 27.4375,
+      "medianPeak": 0.3652,
+      "windows": 22,
+      "starts": []
+    },
+    {
+      "id": 8,
+      "lagMs": 51.5625,
+      "medianPeak": 0.1636,
+      "windows": 22,
+      "starts": []
+    },
+    {
+      "id": 9,
+      "lagMs": 63.0625,
+      "medianPeak": 0.2897,
+      "windows": 23,
+      "starts": []
+    },
+    {
+      "id": 10,
+      "lagMs": 8.375,
+      "medianPeak": 0.4403,
+      "windows": 23,
+      "starts": []
+    },
+    {
+      "id": 11,
+      "lagMs": 33.8125,
+      "medianPeak": 0.3057,
+      "windows": 22,
+      "starts": []
+    },
+    {
+      "id": 12,
+      "lagMs": 36.875,
+      "medianPeak": 0.481,
+      "windows": 22,
+      "starts": []
+    },
+    {
+      "id": 13,
+      "lagMs": 220.4375,
+      "medianPeak": 0.6057,
+      "windows": 22,
+      "starts": [
+        1632
+      ]
+    },
+    {
+      "id": 14,
+      "lagMs": 33.3125,
+      "medianPeak": 0.2974,
+      "windows": 20,
+      "starts": []
+    },
+    {
+      "id": 15,
+      "lagMs": 46.3125,
+      "medianPeak": 0.562,
+      "windows": 22,
+      "starts": []
+    },
+    {
+      "id": 16,
+      "lagMs": 32.375,
+      "medianPeak": 0.2707,
+      "windows": 22,
+      "starts": []
+    },
+    {
+      "id": 17,
+      "lagMs": 18.3125,
+      "medianPeak": 0.3446,
+      "windows": 23,
+      "starts": [
+        2784
+      ]
+    },
+    {
+      "id": 18,
+      "lagMs": 23.0625,
+      "medianPeak": 0.3067,
+      "windows": 23,
+      "starts": []
+    },
+    {
+      "id": 19,
+      "lagMs": 32.3125,
+      "medianPeak": 0.2132,
+      "windows": 22,
+      "starts": []
+    },
+    {
+      "id": 20,
+      "lagMs": 441.125,
+      "medianPeak": 0.4552,
+      "windows": 23,
+      "starts": [
+        2016,
+        9312,
+        14016,
+        21344
+      ]
+    },
+    {
+      "id": 21,
+      "lagMs": 71.25,
+      "medianPeak": 0.394,
+      "windows": 23,
+      "starts": []
+    },
+    {
+      "id": 22,
+      "lagMs": 32.875,
+      "medianPeak": 0.6807,
+      "windows": 21,
+      "starts": [
+        3680
+      ]
+    },
+    {
+      "id": 23,
+      "lagMs": 218.0625,
+      "medianPeak": 0.3526,
+      "windows": 19,
+      "starts": [
+        928,
+        2336,
+        5120,
+        15136
+      ]
+    },
+    {
+      "id": 24,
+      "lagMs": 252.0625,
+      "medianPeak": 0.4164,
+      "windows": 23,
+      "starts": [
+        1408
+      ]
+    },
+    {
+      "id": 25,
+      "lagMs": 11.25,
+      "medianPeak": 0.2366,
+      "windows": 23,
+      "starts": []
+    },
+    {
+      "id": 26,
+      "lagMs": 38.6875,
+      "medianPeak": 0.0379,
+      "windows": 22,
+      "starts": []
+    },
+    {
+      "id": 27,
+      "lagMs": 55.1875,
+      "medianPeak": 0.4799,
+      "windows": 23,
+      "starts": []
+    },
+    {
+      "id": 28,
+      "lagMs": 27.375,
+      "medianPeak": 0.0192,
+      "windows": 22,
+      "starts": []
+    },
+    {
+      "id": 29,
+      "lagMs": 66.0625,
+      "medianPeak": 0.5485,
+      "windows": 22,
+      "starts": []
+    },
+    {
+      "id": 30,
+      "lagMs": 40.0,
+      "medianPeak": 0.3404,
+      "windows": 23,
+      "starts": []
+    },
+    {
+      "id": 31,
+      "lagMs": 47.1875,
+      "medianPeak": 0.6937,
+      "windows": 22,
+      "starts": [
+        3328,
+        8608
+      ]
+    }
+  ],
+  "transfer": [
+    {
+      "id": 0,
+      "lagMs": 16.1875,
+      "medianPeak": 0.296,
+      "windows": 23,
+      "starts": [],
+      "delays": [
+        240,
+        260
+      ],
+      "extra": 0
+    },
+    {
+      "id": 1,
+      "lagMs": 69.4375,
+      "medianPeak": 0.473,
+      "windows": 23,
+      "starts": [],
+      "delays": [
+        300,
+        240
+      ],
+      "extra": 0
+    },
+    {
+      "id": 2,
+      "lagMs": 82.9375,
+      "medianPeak": 0.1982,
+      "windows": 23,
+      "starts": [
+        580
+      ],
+      "delays": [
+        null,
+        null
+      ],
+      "extra": 1
+    },
+    {
+      "id": 3,
+      "lagMs": 305.375,
+      "medianPeak": 0.3716,
+      "windows": 23,
+      "starts": [],
+      "delays": [
+        180,
+        1100
+      ],
+      "extra": 0
+    },
+    {
+      "id": 4,
+      "lagMs": 133.25,
+      "medianPeak": 0.6034,
+      "windows": 23,
+      "starts": [],
+      "delays": [
+        120,
+        160
+      ],
+      "extra": 0
+    },
+    {
+      "id": 5,
+      "lagMs": 465.875,
+      "medianPeak": 0.5136,
+      "windows": 23,
+      "starts": [],
+      "delays": [
+        140,
+        140
+      ],
+      "extra": 0
+    },
+    {
+      "id": 6,
+      "lagMs": 26.625,
+      "medianPeak": 0.5151,
+      "windows": 22,
+      "starts": [],
+      "delays": [
+        140,
+        390
+      ],
+      "extra": 0
+    },
+    {
+      "id": 7,
+      "lagMs": 50.0625,
+      "medianPeak": 0.5296,
+      "windows": 22,
+      "starts": [
+        3840
+      ],
+      "delays": [
+        120,
+        130
+      ],
+      "extra": 1
+    }
+  ],
+  "previousRttMs": [
+    [
+      76,
+      124,
+      141,
+      400
+    ],
+    [
+      76,
+      122,
+      138,
+      275
+    ]
+  ],
+  "hypotheticalAddedMs": {
+    "0": {
+      "events": 9,
+      "both": 3
+    },
+    "76": {
+      "events": 6,
+      "both": 2
+    },
+    "122": {
+      "events": 5,
+      "both": 2
+    },
+    "124": {
+      "events": 5,
+      "both": 2
+    }
+  }
+}

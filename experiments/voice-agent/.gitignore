@@ -1,0 +1,8 @@
+.eve/
+.vercel/
+.env*
+node_modules/
+*.log
+.output/
+dist/
+.nitro/

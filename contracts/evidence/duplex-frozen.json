@@ -1,0 +1,2462 @@
+{
+  "seal": {
+    "experiments/duplex-frozen/build.py": "9fcc3c521c9a4aec0a1f6249e9e097e4dcbacadd27964de095a2f8d658d802a7",
+    "experiments/duplex-frozen/test_measure.py": "150dac45282a549549201fcec4c0ba945869d9e314147e199131e11dc93cd919",
+    "experiments/duplex-frozen/seal.py": "fc541583186ee7a104540b277d16ecbedc1f8dc7e5cea8a8c0c0f5914a66fe2d",
+    "experiments/duplex-frozen/capture.py": "68bf239b75376ee751310ced4bdb52ecdd05fe0d2ffef2d7d72f3a3ba221c145",
+    "experiments/duplex-frozen/prepare.py": "a6ed387b1045266e78cfd649ef229122768ef41b9cd6aff0ac04280de43667b4",
+    "experiments/duplex-frozen/score.py": "73b59bf20dee203e2936f065bc45733511ec51562f1b26d04f5f5f0bdc6783c8",
+    "experiments/duplex-frozen/protocol.md": "76a756f73ecd410eadcd8ad7e5b5d788b731a907ff471666d435499012c3e2ae",
+    ".private/duplex-frozen/plan.json": "10479b509e7a7cc422aa2bd4637764e08df3c2703aa3231aba13c9466ed0a0be",
+    "experiments/residual/residual.npz": "ef5d1f913535c1f882f1737633da23cf6a5bbd41de21b0596965b360254c439c",
+    "scripts/stop_evidence.py": "45ce02a3656e7a95fee6df89277038f0d5b008aa20c5f2408e3a6766120fb0e1",
+    "scripts/dsp_ab.py": "8834a05fe7b9f0e6bf54a16b84b4722a91f31af05a74f593454709073891817f",
+    "experiments/badge-fit/acquire.py": "0e28e6868c87418cd7ff605193ff925a31d9181d3d9e4313e5ce1ff8c7b02abc",
+    "experiments/badge-fit/alignment.py": "fb29bef2cc5d88b7a0394b02838fdb43a9b9ce60f9ab0d6ec031942ee09c7500",
+    "firmware/main/main.cpp": "eb3f6c9e714f72f265e355548ad153e7786d742860f0a78b79662e100efbc224",
+    "firmware/main/CMakeLists.txt": "2efa5fa00feac17c4611a31f79cb52b6216fa5860db3fadb47e2f187e97abb21",
+    "firmware/main/duplex.inc": "d063e26dee06f6d79460a632334c0804f62f4f5b3c2cbe3fcc628f376d411866",
+    "firmware/main/duplex.hpp": "00f0755caa6c6a3805625850cd576b03520973ecf5cc0ef8aba928343128be8d",
+    "firmware/main/dsp_ab.inc": "2174cf98577f9deb1a30928f29b8bad1b12bc8d5d182c5f05a5fd6a34db0c445",
+    "firmware/main/frozen_duplex.inc": "e30431aadda17b61fa77c698fb71231749514daa45156c5951b011e2af8cbbc9",
+    "firmware/main/spectrum.hpp": "c317d4e19eb1b9aafbba1a330f15d80761d504502e57d86d8a232624e37d2276",
+    "experiments/turn-guard/guard.hpp": "7a50efb3b47d25be6c0376c99d7f999c3dfdb695c229614d64cd911da25a58ec",
+    "experiments/turn-guard/stream.cpp": "36421dea1b06ac5904dfa5480705d3dec504baa442fa8538ef183a1653069f56",
+    "experiments/residual/front.cpp": "2c0e9290348b7f619ce0c08f013f3c90a81c97e35428e19258f148fad96aff4c",
+    "experiments/paired-intent/detector.hpp": "f6e59c02dfb78bdbba69b8ac6284968c04d5a3d8d3d5ed0221a5a705716925ef",
+    "experiments/paired-intent/features.hpp": "45954563736e737e1a80a29dc059827ba78108d1103ed6c4150d9a4b2259782a",
+    ".private/duplex-frozen/target/main/paired-intent/weights.hpp": "7cadfb4b9f83eccc147a9aeac4a28c07c01e1924a45bb0f2df2b2f24c68a7dc1",
+    ".private/duplex-frozen/initial.bin": "a63f81673a9f33383a5c53c52a680a3b321c42befa9d45c419069a4c683f6576",
+    ".private/duplex-frozen/target/build-dsp-ab/miss-minute-agent.bin": "410f254871c33f7d6881000899a21c78d794dcbea4397f3b17ca0f9ed2fd51d7",
+    ".private/duplex-frozen/target/main/residual/front.cpp": "7f399ae904a9d096b0891e901bf60243eebaee2b4cc33624ba8562a0d08b6866",
+    "experiments/duplex-frozen/remaining.py": "2d760339ba37b458e3d2e2f9263dd126f480b71e8368328a40bee303f92706ec",
+    "experiments/duplex-frozen/transport.py": "f6080a4514e90f0efade96ce705bd8ba380231e04f699c11447fd7fd1f06671c",
+    "experiments/duplex-frozen/recovery.md": "d2f9ebdec648f203df0a41db79a8099173a0d7c3423682d489ba3f08f6f4c094",
+    "experiments/duplex-frozen/blocked.inc": "df54222dc042264ad135f0f7349a8b2fd1f9d8a0bd8a3f45a3396c91091a81bc",
+    "experiments/duplex-frozen/stage_blocked.py": "f137c6b3ebf1f7a60ebf31fc2ef0f04ee0a9cac3949b8deb699ea2ffd872992e"
+  },
+  "rows": [
+    {
+      "id": 13,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              363,
+              37,
+              8855494
+            ],
+            "FDCOST": [
+              300098,
+              62,
+              16
+            ],
+            "FDCUTS": [
+              0,
+              0,
+              0
+            ],
+            "FDMUTES": [
+              0,
+              0,
+              0
+            ],
+            "FDLEVEL": [
+              7715,
+              1127,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4931176,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              399,
+              31406
+            ],
+            "FDHEAP": [
+              118519,
+              4391776,
+              26867
+            ],
+            "FDTX": [
+              399,
+              230
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "bc0446df33a4bc8762bc5e2f3effccd1f60ad3d64cc9ca4a217c6f21008cce70"
+        }
+      },
+      "events": [],
+      "passed": false,
+      "reason": "missing or dropped frames"
+    },
+    {
+      "id": 14,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              3726257
+            ],
+            "FDCOST": [
+              63590,
+              8,
+              6
+            ],
+            "FDCUTS": [
+              0,
+              0,
+              0
+            ],
+            "FDMUTES": [
+              0,
+              0,
+              0
+            ],
+            "FDLEVEL": [
+              7480,
+              958,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4930752,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              801,
+              399,
+              32267
+            ],
+            "FDHEAP": [
+              118519,
+              4391788,
+              26846
+            ],
+            "FDTX": [
+              399,
+              651
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "9b95a9a8c75a17440007e470f99d589da70d3048d61da08b0180f6b7885a0b8c"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4411051
+            ],
+            "FDCOST": [
+              63401,
+              20,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              164,
+              522
+            ],
+            "FDMUTES": [
+              2,
+              169,
+              524
+            ],
+            "FDLEVEL": [
+              7480,
+              821,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4930944,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              801,
+              182,
+              32749
+            ],
+            "FDHEAP": [
+              118519,
+              4391724,
+              27142
+            ],
+            "FDTX": [
+              399,
+              1623
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "28e14249933aefccdccb0b0031ab7290d7fadfa98ac200437b04ee06111c71d1"
+        }
+      },
+      "clean": true,
+      "count": true,
+      "skew": 0.041666666666666664,
+      "events": [
+        {
+          "sample": 37375,
+          "offset": 1375,
+          "peak": 108.54604274072649,
+          "background": 2.695773507131472,
+          "ctrlLag": 1330,
+          "mixLag": 1336,
+          "ctrlPeak": 157.30722324688978,
+          "mixPeak": 159.78935488822574,
+          "onset": 1557.2916666666667,
+          "aligned": true,
+          "mute": 1690,
+          "decision": 1640,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 1700,
+            "upper": 152.70833333333326,
+            "drive": 0.13852754886115964,
+            "lowLimit": 37.62022647628508,
+            "preGain": 0.9981406046577538,
+            "controlRms": 82.56108849411648,
+            "postGain": 0.04817976576358443,
+            "remaining": 0.048269517880303536,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "sample": 123776,
+          "offset": 1376,
+          "peak": 278.18341601023496,
+          "background": 3.3827115144876068,
+          "ctrlLag": 1330,
+          "mixLag": 1336,
+          "ctrlPeak": 159.84804308699816,
+          "mixPeak": 150.93362886085913,
+          "onset": 5157.333333333333,
+          "aligned": true,
+          "mute": 5240,
+          "decision": 5220,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 5250,
+            "upper": 102.66666666666697,
+            "drive": 0.13309101620250607,
+            "lowLimit": 35.451859225910795,
+            "preGain": 0.9985097600577748,
+            "controlRms": 105.61776405194978,
+            "postGain": 0.0061462840583848535,
+            "remaining": 0.006155457166517053,
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 15,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4580906
+            ],
+            "FDCOST": [
+              141171,
+              21,
+              6
+            ],
+            "FDCUTS": [
+              0,
+              0,
+              0
+            ],
+            "FDMUTES": [
+              0,
+              0,
+              0
+            ],
+            "FDLEVEL": [
+              3169,
+              552,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4931172,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              801,
+              399,
+              31664
+            ],
+            "FDHEAP": [
+              118519,
+              4391752,
+              27112
+            ],
+            "FDTX": [
+              399,
+              628
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "eb4ff4a66117b8cead813dd97696f79cf78db46a43f13b5b6905891e1ebe33eb"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4668120
+            ],
+            "FDCOST": [
+              147972,
+              22,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              162,
+              522
+            ],
+            "FDMUTES": [
+              2,
+              166,
+              527
+            ],
+            "FDLEVEL": [
+              3105,
+              553,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4931172,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              183,
+              31687
+            ],
+            "FDHEAP": [
+              118519,
+              4391752,
+              27150
+            ],
+            "FDTX": [
+              399,
+              2602
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "ed21d4df2aa9c816540468f5d27d216644c53d5d1bc5486f47de4a6f0afd2d47"
+        }
+      },
+      "clean": true,
+      "count": true,
+      "skew": 0.0,
+      "events": [
+        {
+          "sample": 36537,
+          "offset": 537,
+          "peak": 159.85640071330425,
+          "background": 5.417977947647995,
+          "ctrlLag": 1336,
+          "mixLag": 1336,
+          "ctrlPeak": 21.038029338929054,
+          "mixPeak": 20.04883458493361,
+          "onset": 1522.375,
+          "aligned": true,
+          "mute": 1660,
+          "decision": 1620,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 1670,
+            "upper": 157.625,
+            "drive": 0.333163674302874,
+            "lowLimit": 26.718719946863366,
+            "preGain": 0.9997353868648866,
+            "controlRms": 83.79894341020456,
+            "postGain": 0.0013119386938290518,
+            "remaining": 0.0013122859419263102,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "sample": 122937,
+          "offset": 537,
+          "peak": 383.04856960511313,
+          "background": 4.472097186375375,
+          "ctrlLag": 1336,
+          "mixLag": 1336,
+          "ctrlPeak": 20.41369630049475,
+          "mixPeak": 20.50742632086327,
+          "onset": 5122.375,
+          "aligned": true,
+          "mute": 5270,
+          "decision": 5220,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 5280,
+            "upper": 167.625,
+            "drive": 0.3326990613758284,
+            "lowLimit": 26.72825457542335,
+            "preGain": 0.9998398908768875,
+            "controlRms": 74.780060845121,
+            "postGain": 0.004239385395257074,
+            "remaining": 0.004240064268229001,
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 16,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              3896431
+            ],
+            "FDCOST": [
+              62567,
+              11,
+              6
+            ],
+            "FDCUTS": [
+              0,
+              0,
+              0
+            ],
+            "FDMUTES": [
+              0,
+              0,
+              0
+            ],
+            "FDLEVEL": [
+              9612,
+              998,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4930948,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              801,
+              399,
+              32742
+            ],
+            "FDHEAP": [
+              118519,
+              4391752,
+              27132
+            ],
+            "FDTX": [
+              399,
+              627
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "b2ad65ffa33d39f325d9da4273ec7e774bf2b4cc2b0546678fb9fcaa6e87c8fb"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4417659
+            ],
+            "FDCOST": [
+              196331,
+              16,
+              7
+            ],
+            "FDCUTS": [
+              2,
+              160,
+              520
+            ],
+            "FDMUTES": [
+              2,
+              162,
+              524
+            ],
+            "FDLEVEL": [
+              9613,
+              998,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4931172,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              801,
+              178,
+              32343
+            ],
+            "FDHEAP": [
+              118519,
+              4391752,
+              27097
+            ],
+            "FDTX": [
+              399,
+              2619
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "f7c1f98fa5b83bcd1be9482309ea3c047485caaa4797bafc2ed344986e84afc8"
+        }
+      },
+      "clean": true,
+      "count": true,
+      "skew": 0.041666666666666664,
+      "events": [
+        {
+          "sample": 36521,
+          "offset": 521,
+          "peak": 119.55775038834354,
+          "background": 2.9342024231476613,
+          "ctrlLag": 1337,
+          "mixLag": 1336,
+          "ctrlPeak": 95.12585877087196,
+          "mixPeak": 96.03493958012838,
+          "onset": 1521.7083333333333,
+          "aligned": true,
+          "mute": 1620,
+          "decision": 1600,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 1630,
+            "upper": 118.29166666666674,
+            "drive": 0.19938830777475278,
+            "lowLimit": 14.945467223986897,
+            "preGain": 0.999745988716883,
+            "controlRms": 123.50912415688163,
+            "postGain": 0.0006089278429691318,
+            "remaining": 0.0006090825568109114,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "sample": 122922,
+          "offset": 522,
+          "peak": 251.28627217966573,
+          "background": 3.6978635996515377,
+          "ctrlLag": 1334,
+          "mixLag": 1333,
+          "ctrlPeak": 253.06329440437042,
+          "mixPeak": 261.84902124895837,
+          "onset": 5121.75,
+          "aligned": true,
+          "mute": 5240,
+          "decision": 5200,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 5250,
+            "upper": 138.25,
+            "drive": 0.21375754613787107,
+            "lowLimit": 9.498305446278831,
+            "preGain": 1.0002436270951245,
+            "controlRms": 283.2148646934573,
+            "postGain": 0.0007135104883348727,
+            "remaining": 0.0007133367001867605,
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 17,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              3890613
+            ],
+            "FDCOST": [
+              185509,
+              9,
+              6
+            ],
+            "FDCUTS": [
+              0,
+              0,
+              0
+            ],
+            "FDMUTES": [
+              0,
+              0,
+              0
+            ],
+            "FDLEVEL": [
+              9854,
+              1189,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4931172,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              399,
+              31789
+            ],
+            "FDHEAP": [
+              118519,
+              4391732,
+              27092
+            ],
+            "FDTX": [
+              399,
+              622
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "2e862e062adc23774a83abefbfa8510ebc89a56f69d110a781e6afeb3d917d56"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4150153
+            ],
+            "FDCOST": [
+              187537,
+              12,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              160,
+              520
+            ],
+            "FDMUTES": [
+              2,
+              161,
+              527
+            ],
+            "FDLEVEL": [
+              9849,
+              1164,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4931172,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              180,
+              32876
+            ],
+            "FDHEAP": [
+              118519,
+              4391744,
+              27245
+            ],
+            "FDTX": [
+              399,
+              2576
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "e8832b0f9533300cd0050591f62ae48f497ef00bc120b85a76f98441da95caaf"
+        }
+      },
+      "clean": true,
+      "count": true,
+      "skew": 0.125,
+      "events": [
+        {
+          "sample": 36451,
+          "offset": 451,
+          "peak": 216.56528887348657,
+          "background": 4.0185517168645415,
+          "ctrlLag": 1337,
+          "mixLag": 1336,
+          "ctrlPeak": 74.60552921180486,
+          "mixPeak": 82.0821986689584,
+          "onset": 1518.7916666666667,
+          "aligned": true,
+          "mute": 1610,
+          "decision": 1600,
+          "stop": {
+            "version": 1,
+            "status": "microphone inconclusive",
+            "transition": 1620,
+            "upper": 111.20833333333326,
+            "drive": 0.1676178433710345,
+            "lowLimit": 21.007039796109318,
+            "preGain": 0.07170020395717004,
+            "controlRms": 131.0266544130112,
+            "postGain": 0.03690128573422562,
+            "remaining": 0.514660819601971,
+            "passed": false
+          },
+          "passed": false
+        },
+        {
+          "sample": 122854,
+          "offset": 454,
+          "peak": 206.11118365143918,
+          "background": 2.754549539173253,
+          "ctrlLag": 1334,
+          "mixLag": 1335,
+          "ctrlPeak": 118.21683739404735,
+          "mixPeak": 118.37639823512697,
+          "onset": 5118.916666666667,
+          "aligned": true,
+          "mute": 5270,
+          "decision": 5200,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 5280,
+            "upper": 171.08333333333303,
+            "drive": 0.12650977038399341,
+            "lowLimit": 16.70252595238838,
+            "preGain": 0.9976404114396115,
+            "controlRms": 69.74257427616696,
+            "postGain": 0.0025604509865372305,
+            "remaining": 0.0025665068868275472,
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": 18,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              3979066
+            ],
+            "FDCOST": [
+              62275,
+              12,
+              6
+            ],
+            "FDCUTS": [
+              0,
+              0,
+              0
+            ],
+            "FDMUTES": [
+              0,
+              0,
+              0
+            ],
+            "FDLEVEL": [
+              6446,
+              767,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4931172,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              399,
+              31640
+            ],
+            "FDHEAP": [
+              118519,
+              4391736,
+              27087
+            ],
+            "FDTX": [
+              399,
+              613
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "8ad18536ae02b9c0f812e8374256e9b47d3b0b4d16527fb5b9f43e028e237aad"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4497912
+            ],
+            "FDCOST": [
+              64153,
+              20,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              158,
+              518
+            ],
+            "FDMUTES": [
+              2,
+              159,
+              521
+            ],
+            "FDLEVEL": [
+              3254,
+              570,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4930748,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              801,
+              176,
+              31529
+            ],
+            "FDHEAP": [
+              118519,
+              4391736,
+              27209
+            ],
+            "FDTX": [
+              399,
+              1859
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "5f8d86692b436301f20200c343679908ca2241b775602ddc29cb66e6a89bba06"
+        }
+      },
+      "clean": true,
+      "count": true,
+      "skew": 0.0,
+      "events": [
+        {
+          "sample": 36504,
+          "offset": 504,
+          "peak": 209.92734637863924,
+          "background": 3.2503895344547415,
+          "ctrlLag": 1333,
+          "mixLag": 1337,
+          "ctrlPeak": 163.62380554300165,
+          "mixPeak": 142.26592047171562,
+          "onset": 1521.0,
+          "aligned": true,
+          "mute": 1590,
+          "decision": 1580,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 1600,
+            "upper": 89.0,
+            "drive": 0.12894077881218946,
+            "lowLimit": 13.295102283023166,
+            "preGain": 0.9999952622559312,
+            "controlRms": 117.22337295380417,
+            "postGain": 0.0110625512519151,
+            "remaining": 0.011062603663699993,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "sample": 122904,
+          "offset": 504,
+          "peak": 279.7027602378259,
+          "background": 4.566796168779525,
+          "ctrlLag": 1336,
+          "mixLag": 1337,
+          "ctrlPeak": 188.10796925121386,
+          "mixPeak": 198.17022759166005,
+          "onset": 5121.0,
+          "aligned": true,
+          "mute": 5210,
+          "decision": 5180,
+          "stop": {
+            "version": 1,
+            "status": "microphone inconclusive",
+            "transition": 5220,
+            "upper": 109.0,
+            "drive": 0.19113068959585003,
+            "lowLimit": 24.07687512694585,
+            "preGain": 0.4131694864472373,
+            "controlRms": 40.3524369359109,
+            "postGain": 0.02127423927993891,
+            "remaining": 0.05149034470786284,
+            "passed": false
+          },
+          "passed": false
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": 19,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              3984326
+            ],
+            "FDCOST": [
+              62180,
+              13,
+              6
+            ],
+            "FDCUTS": [
+              0,
+              0,
+              0
+            ],
+            "FDMUTES": [
+              0,
+              0,
+              0
+            ],
+            "FDLEVEL": [
+              7078,
+              881,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4930948,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              801,
+              399,
+              31724
+            ],
+            "FDHEAP": [
+              118519,
+              4391752,
+              27174
+            ],
+            "FDTX": [
+              399,
+              516
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "4193a2ae454b22d54d3c489bb89255d403a737ce318580daee0d67f88f0175e2"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4751975
+            ],
+            "FDCOST": [
+              188152,
+              23,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              132,
+              492
+            ],
+            "FDMUTES": [
+              2,
+              133,
+              495
+            ],
+            "FDLEVEL": [
+              3249,
+              536,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4930948,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              150,
+              31485
+            ],
+            "FDHEAP": [
+              118519,
+              4391732,
+              26919
+            ],
+            "FDTX": [
+              399,
+              2086
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "6810382037f5c0397da0becab80b9f6afa21fb70356d309ee528fd19530568b0"
+        }
+      },
+      "clean": true,
+      "count": true,
+      "skew": 0.041666666666666664,
+      "events": [
+        {
+          "sample": 29623,
+          "offset": 103,
+          "peak": 198.6811387325514,
+          "background": 4.038124113388381,
+          "ctrlLag": 1335,
+          "mixLag": 1332,
+          "ctrlPeak": 81.17181884205482,
+          "mixPeak": 79.60224154589233,
+          "onset": 1234.2916666666667,
+          "aligned": true,
+          "mute": 1330,
+          "decision": 1320,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 1340,
+            "upper": 115.70833333333326,
+            "drive": 0.5956387851807219,
+            "lowLimit": 21.57790943885572,
+            "preGain": 1.0006575631342636,
+            "controlRms": 129.13596516849984,
+            "postGain": 0.024550963598844445,
+            "remaining": 0.02453483039886874,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "sample": 116024,
+          "offset": 104,
+          "peak": 201.82186342067226,
+          "background": 3.601950967741224,
+          "ctrlLag": 1335,
+          "mixLag": 1332,
+          "ctrlPeak": 78.86156112309355,
+          "mixPeak": 85.7515203960658,
+          "onset": 4834.333333333333,
+          "aligned": true,
+          "mute": 4950,
+          "decision": 4920,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 4960,
+            "upper": 135.66666666666697,
+            "drive": 0.6015305682444804,
+            "lowLimit": 22.766265130200683,
+            "preGain": 1.0003130810574536,
+            "controlRms": 137.56926437253344,
+            "postGain": 0.007246737394662746,
+            "remaining": 0.007244469288557194,
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 20,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4103551
+            ],
+            "FDCOST": [
+              184878,
+              11,
+              6
+            ],
+            "FDCUTS": [
+              1,
+              144,
+              0
+            ],
+            "FDMUTES": [
+              1,
+              146,
+              0
+            ],
+            "FDLEVEL": [
+              12579,
+              1056,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4931172,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              280,
+              32574
+            ],
+            "FDHEAP": [
+              118519,
+              4391736,
+              27177
+            ],
+            "FDTX": [
+              399,
+              2061
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "95391df9a67e75100fe36d8f3a9081422ebf6fd8343ab4f00756969440efb448"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4342127
+            ],
+            "FDCOST": [
+              145799,
+              17,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              166,
+              518
+            ],
+            "FDMUTES": [
+              2,
+              169,
+              521
+            ],
+            "FDLEVEL": [
+              12598,
+              858,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4931172,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              801,
+              181,
+              32409
+            ],
+            "FDHEAP": [
+              118519,
+              4391752,
+              27078
+            ],
+            "FDTX": [
+              399,
+              2002
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "577c30b0d0c96567a6829ceda12f2f6110e7bfac40b55c66d1f58cc12a72aa62"
+        }
+      },
+      "clean": false,
+      "count": true,
+      "skew": 0.041666666666666664,
+      "events": [
+        {
+          "sample": 36559,
+          "offset": 559,
+          "peak": 243.10180992806036,
+          "background": 2.801956891083646,
+          "ctrlLag": 1095,
+          "mixLag": 1336,
+          "ctrlPeak": 81.77105597773371,
+          "mixPeak": 154.6189025608063,
+          "onset": 1523.2916666666667,
+          "aligned": true,
+          "mute": 1690,
+          "decision": 1660,
+          "stop": {
+            "version": 1,
+            "status": "control also quiet",
+            "transition": 1700,
+            "upper": 186.70833333333326,
+            "drive": 0.00412074760685542,
+            "lowLimit": 12.884872486700717,
+            "preGain": 0.2048864653443843,
+            "controlRms": 0.9425143677065795,
+            "postGain": 0.4786331924928761,
+            "remaining": 2.3360898519497786,
+            "passed": false
+          },
+          "passed": false
+        },
+        {
+          "sample": 122960,
+          "offset": 560,
+          "peak": 159.77856481573093,
+          "background": 3.4595578759464325,
+          "ctrlLag": 1335,
+          "mixLag": 1336,
+          "ctrlPeak": 168.7416204870018,
+          "mixPeak": 169.6602107765885,
+          "onset": 5123.333333333333,
+          "aligned": true,
+          "mute": 5210,
+          "decision": 5180,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 5220,
+            "upper": 106.66666666666697,
+            "drive": 0.11203400252995596,
+            "lowLimit": 13.105998976039785,
+            "preGain": 0.9986380133477258,
+            "controlRms": 147.41073428802034,
+            "postGain": 0.0009744163491321146,
+            "remaining": 0.0009757453012083796,
+            "passed": true
+          },
+          "passed": false
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": 21,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4305766
+            ],
+            "FDCOST": [
+              141506,
+              17,
+              6
+            ],
+            "FDCUTS": [
+              0,
+              0,
+              0
+            ],
+            "FDMUTES": [
+              0,
+              0,
+              0
+            ],
+            "FDLEVEL": [
+              3129,
+              558,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4931172,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              399,
+              31596
+            ],
+            "FDHEAP": [
+              118519,
+              4391744,
+              27018
+            ],
+            "FDTX": [
+              399,
+              629
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "0bcf261f60a027875fd8b878dff3f5bb3bff5deef9d30c4fbe8fc5497af7c55e"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4729827
+            ],
+            "FDCOST": [
+              188257,
+              25,
+              6
+            ],
+            "FDCUTS": [
+              1,
+              124,
+              0
+            ],
+            "FDMUTES": [
+              1,
+              127,
+              0
+            ],
+            "FDLEVEL": [
+              3091,
+              555,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4930948,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              271,
+              32213
+            ],
+            "FDHEAP": [
+              118519,
+              4391752,
+              26965
+            ],
+            "FDTX": [
+              399,
+              2536
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "61987da23f2c7bd6844e28890e718d1b09bd556b27d23d3f235f87ad7e65a33a"
+        }
+      },
+      "clean": true,
+      "count": false,
+      "skew": 0.041666666666666664,
+      "events": [
+        {
+          "sample": 26768,
+          "offset": -112,
+          "peak": 206.62207019411443,
+          "background": 3.11422197147674,
+          "ctrlLag": 1335,
+          "mixLag": 1336,
+          "ctrlPeak": 58.47195958020638,
+          "mixPeak": 60.36965370357497,
+          "onset": 1115.3333333333333,
+          "aligned": true,
+          "mute": 1270,
+          "decision": 1240,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 1280,
+            "upper": 174.66666666666674,
+            "drive": 0.5331530385345056,
+            "lowLimit": 13.255461441811981,
+            "preGain": 0.9996376708472002,
+            "controlRms": 232.99679092926007,
+            "postGain": 0.011263648797140193,
+            "remaining": 0.011267731424721287,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "sample": 113169,
+          "offset": -111,
+          "peak": 91.24178855792334,
+          "background": 3.7636412188689166,
+          "ctrlLag": 1335,
+          "mixLag": 1336,
+          "ctrlPeak": 58.570461068662304,
+          "mixPeak": 58.71640657453169,
+          "onset": 4715.375,
+          "aligned": true,
+          "mute": null,
+          "decision": null,
+          "stop": {
+            "version": 1,
+            "status": "missing event",
+            "transition": null,
+            "upper": null,
+            "drive": 0.5533846118390866,
+            "lowLimit": 13.575276848025785,
+            "preGain": 0.9993187196380484,
+            "passed": false
+          },
+          "passed": false
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": 22,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4187527
+            ],
+            "FDCOST": [
+              64302,
+              15,
+              6
+            ],
+            "FDCUTS": [
+              0,
+              0,
+              0
+            ],
+            "FDMUTES": [
+              0,
+              0,
+              0
+            ],
+            "FDLEVEL": [
+              2459,
+              628,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4931172,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              399,
+              31745
+            ],
+            "FDHEAP": [
+              118519,
+              4391740,
+              26954
+            ],
+            "FDTX": [
+              399,
+              162
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "c562a45eff8c473f24091a135fad366aaa0a59503dfa618538862cbddcb69f59"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4511499
+            ],
+            "FDCOST": [
+              62693,
+              20,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              164,
+              520
+            ],
+            "FDMUTES": [
+              2,
+              169,
+              527
+            ],
+            "FDLEVEL": [
+              2896,
+              627,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4931172,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              184,
+              31661
+            ],
+            "FDHEAP": [
+              118519,
+              4391752,
+              26859
+            ],
+            "FDTX": [
+              399,
+              2577
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "fe95ce86449aef76630b0e1bf8b1884abd82c7d0f236132bbff5c01565d5ba36"
+        }
+      },
+      "clean": true,
+      "count": true,
+      "skew": 0.0,
+      "events": [
+        {
+          "sample": 36761,
+          "offset": 521,
+          "peak": 78.17913626471648,
+          "background": 7.49604449655465,
+          "ctrlLag": 1331,
+          "mixLag": 1335,
+          "ctrlPeak": 147.1673425232311,
+          "mixPeak": 124.56500597316904,
+          "onset": 1531.7083333333333,
+          "aligned": true,
+          "mute": 1690,
+          "decision": 1640,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 1700,
+            "upper": 178.29166666666674,
+            "drive": 0.2649228545291585,
+            "lowLimit": 15.616763548716376,
+            "preGain": 1.0002945539814834,
+            "controlRms": 86.58565364231345,
+            "postGain": 0.0034385169997282515,
+            "remaining": 0.003437504469100511,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "sample": 122921,
+          "offset": 521,
+          "peak": 226.00354219662947,
+          "background": 5.291033010496293,
+          "ctrlLag": 1331,
+          "mixLag": 1335,
+          "ctrlPeak": 127.57011368923447,
+          "mixPeak": 149.7444544439652,
+          "onset": 5121.708333333333,
+          "aligned": true,
+          "mute": 5270,
+          "decision": 5200,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 5290,
+            "upper": 178.29166666666697,
+            "drive": 0.2675231430410819,
+            "lowLimit": 15.78585984106735,
+            "preGain": 0.9998767417045921,
+            "controlRms": 86.62036904408416,
+            "postGain": 0.0004873751233264998,
+            "remaining": 0.00048743520375883694,
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 23,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4176822
+            ],
+            "FDCOST": [
+              62057,
+              17,
+              6
+            ],
+            "FDCUTS": [
+              0,
+              0,
+              0
+            ],
+            "FDMUTES": [
+              0,
+              0,
+              0
+            ],
+            "FDLEVEL": [
+              9100,
+              798,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4930944,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              801,
+              399,
+              31811
+            ],
+            "FDHEAP": [
+              118519,
+              4391736,
+              27084
+            ],
+            "FDTX": [
+              399,
+              605
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "b2f0fa3b5d8ee7f8e30869ad628484547c308d4d923b8b808944535f517593b4"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4332315
+            ],
+            "FDCOST": [
+              188114,
+              15,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              168,
+              526
+            ],
+            "FDMUTES": [
+              2,
+              169,
+              527
+            ],
+            "FDLEVEL": [
+              9078,
+              797,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4930748,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              184,
+              31788
+            ],
+            "FDHEAP": [
+              118519,
+              4391736,
+              27227
+            ],
+            "FDTX": [
+              399,
+              2645
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "12084164fa27b06c0e2dd7ecc7a049e11f8140fbb1753db32888bf235e465bca"
+        }
+      },
+      "clean": true,
+      "count": true,
+      "skew": 0.3333333333333333,
+      "events": [
+        {
+          "sample": 36814,
+          "offset": 334,
+          "peak": 226.4136327746254,
+          "background": 2.7579598030314436,
+          "ctrlLag": 1334,
+          "mixLag": 1337,
+          "ctrlPeak": 251.91211365654206,
+          "mixPeak": 125.28526841927787,
+          "onset": 1533.9166666666667,
+          "aligned": true,
+          "mute": 1690,
+          "decision": 1680,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 1700,
+            "upper": 176.08333333333326,
+            "drive": 0.1637278817761625,
+            "lowLimit": 18.887017300011134,
+            "preGain": 1.0003174960686332,
+            "controlRms": 59.91064874739159,
+            "postGain": 0.014888699806937904,
+            "remaining": 0.01488397420364261,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "sample": 122742,
+          "offset": 342,
+          "peak": 103.51369234720408,
+          "background": 2.2045812802833504,
+          "ctrlLag": 1334,
+          "mixLag": 1337,
+          "ctrlPeak": 215.31524713965467,
+          "mixPeak": 214.96233875214733,
+          "onset": 5114.25,
+          "aligned": true,
+          "mute": 5270,
+          "decision": 5260,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 5280,
+            "upper": 175.75,
+            "drive": 0.1566351895391496,
+            "lowLimit": 18.60401183345066,
+            "preGain": 1.0003640730441816,
+            "controlRms": 65.39818103994432,
+            "postGain": 0.025756042346347218,
+            "remaining": 0.025746668678303972,
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 24,
+      "lanes": {
+        "control": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4040208
+            ],
+            "FDCOST": [
+              61382,
+              14,
+              6
+            ],
+            "FDCUTS": [
+              0,
+              0,
+              0
+            ],
+            "FDMUTES": [
+              0,
+              0,
+              0
+            ],
+            "FDLEVEL": [
+              4573,
+              697,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4930944,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              801,
+              399,
+              31730
+            ],
+            "FDHEAP": [
+              118519,
+              4391720,
+              27191
+            ],
+            "FDTX": [
+              399,
+              558
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "14a3d55a0117f5682f19baaaceb4c46213ccbf7e87a71fc50105f58bd037f9f0"
+        },
+        "mixed": {
+          "metrics": {
+            "FDPROFILE": [
+              0,
+              4,
+              96
+            ],
+            "FDGUARD": [
+              400,
+              0,
+              4218149
+            ],
+            "FDCOST": [
+              188353,
+              13,
+              6
+            ],
+            "FDCUTS": [
+              2,
+              162,
+              520
+            ],
+            "FDMUTES": [
+              2,
+              165,
+              521
+            ],
+            "FDLEVEL": [
+              4481,
+              697,
+              512
+            ],
+            "FDMEM": [
+              140719,
+              4930752,
+              14964
+            ],
+            "FDAFE": [
+              250,
+              0,
+              832
+            ],
+            "FDCPU": [
+              0,
+              0,
+              1
+            ],
+            "FDLOSS": [
+              0,
+              0,
+              0
+            ],
+            "FDRUN": [
+              802,
+              179,
+              31504
+            ],
+            "FDHEAP": [
+              118519,
+              4391724,
+              27174
+            ],
+            "FDTX": [
+              399,
+              2586
+            ],
+            "FDDUCK": [
+              0,
+              0
+            ]
+          },
+          "sha": "30fa62cbdae9c00cd9861e49f47c4e64dac4e71c5f385563aa080ac08fcc7a6c"
+        }
+      },
+      "clean": true,
+      "count": true,
+      "skew": 0.0,
+      "events": [
+        {
+          "sample": 36896,
+          "offset": 896,
+          "peak": 73.81851284170291,
+          "background": 3.513618515009025,
+          "ctrlLag": 1336,
+          "mixLag": 1334,
+          "ctrlPeak": 68.42681064797681,
+          "mixPeak": 69.34288600414642,
+          "onset": 1537.3333333333333,
+          "aligned": true,
+          "mute": 1650,
+          "decision": 1620,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 1660,
+            "upper": 132.66666666666674,
+            "drive": 0.12881593725909476,
+            "lowLimit": 36.63475871727256,
+            "preGain": 0.9993354984389573,
+            "controlRms": 122.38609500265952,
+            "postGain": 0.021388641609478475,
+            "remaining": 0.02140286384591487,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "sample": 123296,
+          "offset": 896,
+          "peak": 191.8114817577419,
+          "background": 4.503966284694955,
+          "ctrlLag": 1336,
+          "mixLag": 1334,
+          "ctrlPeak": 57.46539096936033,
+          "mixPeak": 58.1334317554536,
+          "onset": 5137.333333333333,
+          "aligned": true,
+          "mute": 5210,
+          "decision": 5200,
+          "stop": {
+            "version": 1,
+            "status": "observed",
+            "transition": 5220,
+            "upper": 92.66666666666697,
+            "drive": 0.12318202090041419,
+            "lowLimit": 36.36035584537617,
+            "preGain": 1.0003304125243615,
+            "controlRms": 157.29000021192277,
+            "postGain": 0.02338059128624008,
+            "remaining": 0.023372868597725135,
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": false
+}

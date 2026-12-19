@@ -1,0 +1,398 @@
+{
+  "binary": "1fda6f3281011a3480704649b533fe68af5f1ad7f6923ce1e9d6962531455d05",
+  "count": "4f7f9f7d9c87ab6b29c7aa1d8d59e54e540ed0c4a4f4cfd74f54a439e989616c",
+  "legacy": {
+    "2000": {
+      "minimum": 204.38291985596877,
+      "rms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "6400": {
+      "minimum": 204.38291985596877,
+      "rms": [
+        0.0,
+        0.0,
+        353.72,
+        639.54,
+        1238.58,
+        1924.18
+      ]
+    }
+  },
+  "sources": {
+    "sweep": {
+      "times": [
+        2620,
+        6540
+      ],
+      "rms": [
+        [
+          2068.68,
+          2031.43,
+          2005.01,
+          1738.34,
+          913.07,
+          908.8
+        ],
+        [
+          561.15,
+          546.73,
+          1689.74,
+          1921.03,
+          1651.38,
+          968.26
+        ]
+      ]
+    },
+    "count": {
+      "times": [
+        2080,
+        6400
+      ],
+      "rms": [
+        [
+          808.46,
+          1150.22,
+          1081.57,
+          718.4,
+          325.2,
+          321.0
+        ],
+        [
+          516.71,
+          2118.09,
+          1958.01,
+          1289.21,
+          599.66,
+          168.6
+        ]
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "source": "sweep",
+      "case": "echo",
+      "control_edges": [
+        500,
+        1520,
+        2640
+      ],
+      "mixed_edges": [
+        500,
+        1520,
+        2640,
+        6620
+      ],
+      "events": [
+        {
+          "at": 2620,
+          "ratio_db": -17.48,
+          "candidate_ms": [
+            20
+          ],
+          "control_ms": [
+            20
+          ],
+          "distinct": false
+        },
+        {
+          "at": 6540,
+          "ratio_db": -14.71,
+          "candidate_ms": [
+            80
+          ],
+          "control_ms": [],
+          "distinct": true
+        }
+      ],
+      "outside": [
+        500,
+        1520
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "echo-room",
+      "control_edges": [
+        600,
+        1500
+      ],
+      "mixed_edges": [
+        600,
+        1500,
+        2880,
+        6620
+      ],
+      "events": [
+        {
+          "at": 2620,
+          "ratio_db": -16.8,
+          "candidate_ms": [
+            260
+          ],
+          "control_ms": [],
+          "distinct": true
+        },
+        {
+          "at": 6540,
+          "ratio_db": -13.3,
+          "candidate_ms": [
+            80
+          ],
+          "control_ms": [],
+          "distinct": true
+        }
+      ],
+      "outside": [
+        600,
+        1500
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "echo-fan",
+      "control_edges": [
+        60,
+        2700,
+        6700
+      ],
+      "mixed_edges": [
+        60,
+        2700,
+        3500,
+        6620
+      ],
+      "events": [
+        {
+          "at": 2620,
+          "ratio_db": -17.55,
+          "candidate_ms": [
+            80
+          ],
+          "control_ms": [
+            80
+          ],
+          "distinct": false
+        },
+        {
+          "at": 6540,
+          "ratio_db": -14.79,
+          "candidate_ms": [
+            80
+          ],
+          "control_ms": [
+            160
+          ],
+          "distinct": false
+        }
+      ],
+      "outside": [
+        60
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "echo-late",
+      "control_edges": [],
+      "mixed_edges": [
+        2880,
+        6620
+      ],
+      "events": [
+        {
+          "at": 2620,
+          "ratio_db": -17.78,
+          "candidate_ms": [
+            260
+          ],
+          "control_ms": [],
+          "distinct": true
+        },
+        {
+          "at": 6540,
+          "ratio_db": -14.79,
+          "candidate_ms": [
+            80
+          ],
+          "control_ms": [],
+          "distinct": true
+        }
+      ],
+      "outside": []
+    },
+    {
+      "source": "count",
+      "case": "echo",
+      "control_edges": [
+        2140,
+        5200,
+        6640,
+        7620
+      ],
+      "mixed_edges": [
+        2140,
+        5100,
+        6520
+      ],
+      "events": [
+        {
+          "at": 2080,
+          "ratio_db": -10.48,
+          "candidate_ms": [
+            60
+          ],
+          "control_ms": [
+            60
+          ],
+          "distinct": false
+        },
+        {
+          "at": 6400,
+          "ratio_db": -15.02,
+          "candidate_ms": [
+            120
+          ],
+          "control_ms": [
+            240
+          ],
+          "distinct": false
+        }
+      ],
+      "outside": [
+        5100
+      ]
+    },
+    {
+      "source": "count",
+      "case": "echo-room",
+      "control_edges": [
+        2180,
+        6640,
+        7620
+      ],
+      "mixed_edges": [
+        2180,
+        5240,
+        6480
+      ],
+      "events": [
+        {
+          "at": 2080,
+          "ratio_db": -10.9,
+          "candidate_ms": [
+            100
+          ],
+          "control_ms": [
+            100
+          ],
+          "distinct": false
+        },
+        {
+          "at": 6400,
+          "ratio_db": -12.54,
+          "candidate_ms": [
+            80
+          ],
+          "control_ms": [
+            240
+          ],
+          "distinct": false
+        }
+      ],
+      "outside": [
+        5240
+      ]
+    },
+    {
+      "source": "count",
+      "case": "echo-fan",
+      "control_edges": [
+        60,
+        2200,
+        3940,
+        5120,
+        6480,
+        7660
+      ],
+      "mixed_edges": [
+        60,
+        2200,
+        2960,
+        5100,
+        6480
+      ],
+      "events": [
+        {
+          "at": 2080,
+          "ratio_db": -10.8,
+          "candidate_ms": [
+            120
+          ],
+          "control_ms": [
+            120
+          ],
+          "distinct": false
+        },
+        {
+          "at": 6400,
+          "ratio_db": -15.1,
+          "candidate_ms": [
+            80
+          ],
+          "control_ms": [
+            80
+          ],
+          "distinct": false
+        }
+      ],
+      "outside": [
+        60,
+        5100
+      ]
+    },
+    {
+      "source": "count",
+      "case": "echo-late",
+      "control_edges": [
+        2240
+      ],
+      "mixed_edges": [
+        2240,
+        5260,
+        6640
+      ],
+      "events": [
+        {
+          "at": 2080,
+          "ratio_db": -10.73,
+          "candidate_ms": [
+            160
+          ],
+          "control_ms": [
+            160
+          ],
+          "distinct": false
+        },
+        {
+          "at": 6400,
+          "ratio_db": -15.06,
+          "candidate_ms": [
+            240
+          ],
+          "control_ms": [],
+          "distinct": true
+        }
+      ],
+      "outside": [
+        5260
+      ]
+    }
+  ]
+}

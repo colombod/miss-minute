@@ -1,0 +1,167 @@
+{
+  "diagnostics": [],
+  "telemetry": {
+    "DSTART": [
+      690,
+      4072102096,
+      13762
+    ],
+    "FDLEVEL": [
+      19753,
+      2172,
+      512
+    ],
+    "FDMEM": [
+      49855,
+      4063692,
+      4536
+    ],
+    "FDAFE": [
+      431,
+      0,
+      832
+    ],
+    "FDCPU": [
+      0,
+      0,
+      1
+    ],
+    "FDLOSS": [
+      0,
+      0,
+      0
+    ],
+    "FDRUN": [
+      1382,
+      137,
+      27531
+    ],
+    "FDDUCK": [
+      2,
+      164
+    ],
+    "ROOMTIME": [
+      13878,
+      0,
+      0
+    ],
+    "ROOMCLIP": [
+      0,
+      0,
+      0
+    ],
+    "ROOMELF": "869f757e",
+    "FDRADIO": [
+      60,
+      6,
+      1
+    ],
+    "ROOMCAUSE": [
+      2,
+      0,
+      0
+    ],
+    "DLINK": [
+      41,
+      49,
+      44
+    ],
+    "DQOS": [
+      1
+    ],
+    "DCOUNTS": [
+      690,
+      2,
+      0
+    ],
+    "CLOCK": [
+      690,
+      13878,
+      0
+    ],
+    "GAPS": [
+      0,
+      0,
+      2
+    ],
+    "ROOMVOL": [
+      80,
+      80
+    ],
+    "DEND": [
+      1,
+      4072102096
+    ],
+    "ROOM": [
+      690
+    ],
+    "ROOMEND": [
+      690,
+      1,
+      2
+    ]
+  },
+  "played": 229,
+  "span": 610,
+  "time": 13801,
+  "ducks": [
+    3260,
+    8660
+  ],
+  "cuts": [
+    4140,
+    9600
+  ],
+  "vad": 149,
+  "mic_rms": 820.99,
+  "ref_mean": 52.65,
+  "min_mic": 215.7,
+  "min_ref": 2,
+  "windows": [
+    {
+      "rebound": false,
+      "at": 3000,
+      "onset": 3201.125,
+      "confidence": 31.973487042537982,
+      "before": 98.0,
+      "duck": 58.875,
+      "cut": 938.875,
+      "low": 98.875
+    },
+    {
+      "rebound": false,
+      "at": 8400,
+      "onset": 8598.375,
+      "confidence": 30.214576595496005,
+      "before": 68.0,
+      "duck": 61.625,
+      "cut": 1001.625,
+      "low": 101.625
+    }
+  ],
+  "noise": false,
+  "replayed": [],
+  "rttGroups": [
+    136,
+    271,
+    126,
+    145,
+    606
+  ],
+  "run": "speech-8b0e655a",
+  "mode": "control",
+  "seed": 151219,
+  "boot": "00000052",
+  "volume": 80,
+  "image": "b67b975c08ad320bcd617814ea941af53c1a4ad42e953f6c0f26f7f6d06d22de",
+  "rtt": [
+    79,
+    145,
+    482,
+    606
+  ],
+  "batches": 229,
+  "recoveryFrames": 0,
+  "deployment": "5a6b60e7b6a9b8df2eb84e2630f5f0d1b84df2ff95ed73e1e20c2ad978513d5b",
+  "source": null
+}

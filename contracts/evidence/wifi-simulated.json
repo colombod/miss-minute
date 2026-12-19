@@ -1,0 +1,552 @@
+{
+  "prompts": [
+    {
+      "at": 2400,
+      "onset": 2604.625,
+      "confidence": 99.50817571317938
+    },
+    {
+      "at": 12360,
+      "onset": 12966.0,
+      "confidence": 44.272783399327366,
+      "mute": 13780,
+      "cut": 13900,
+      "localMs": 814.0,
+      "ackMs": 934.0,
+      "stop": {
+        "version": 1,
+        "status": "observed",
+        "transition": 13780,
+        "upper": 824.0
+      }
+    },
+    {
+      "at": 23880,
+      "onset": 24069.125,
+      "confidence": 179.8843394600404
+    },
+    {
+      "at": 33840,
+      "onset": 34470.25,
+      "confidence": 95.03091725586006,
+      "mute": 34580,
+      "cut": 34680,
+      "localMs": 109.75,
+      "ackMs": 209.75,
+      "stop": {
+        "version": 1,
+        "status": "observed",
+        "transition": 34580,
+        "upper": 119.75
+      }
+    },
+    {
+      "at": 40500,
+      "onset": 40679.25,
+      "confidence": 77.70531846842024
+    }
+  ],
+  "mutes": [
+    13780,
+    34580
+  ],
+  "cuts": [
+    13900,
+    34680
+  ],
+  "run": "scoped-577dc853",
+  "telemetry": {
+    "DSTART": [
+      2400,
+      3363328351,
+      14821
+    ],
+    "MUTES": [
+      13780,
+      34580,
+      0
+    ],
+    "FDSCOPE": [
+      2400,
+      0,
+      2
+    ],
+    "FDLEVEL": [
+      14627,
+      1418,
+      512
+    ],
+    "FDMEM": [
+      64823,
+      4030992,
+      20
+    ],
+    "FDAFE": [
+      1500,
+      0,
+      832
+    ],
+    "FDCPU": [
+      0,
+      0,
+      1
+    ],
+    "FDLOSS": [
+      0,
+      0,
+      0
+    ],
+    "FDRUN": [
+      4801,
+      381,
+      33267
+    ],
+    "FDDUCK": [
+      0,
+      0
+    ],
+    "ROOMTIME": [
+      48112,
+      0,
+      0
+    ],
+    "ROOMCLIP": [
+      0,
+      0,
+      0
+    ],
+    "ROOMELF": "63230fa2",
+    "FDRADIO": [
+      63,
+      6,
+      1
+    ],
+    "ROOMCAUSE": [
+      0,
+      0,
+      0
+    ],
+    "DLINK": [
+      88,
+      82,
+      92
+    ],
+    "DQOS": [
+      1
+    ],
+    "DCOUNTS": [
+      2400,
+      2,
+      0
+    ],
+    "CLOCK": [
+      2400,
+      48113,
+      0
+    ],
+    "GAPS": [
+      0,
+      0,
+      2
+    ],
+    "ROOMVOL": [
+      80,
+      80
+    ],
+    "DEND": [
+      1,
+      3363328351
+    ],
+    "ROOM": [
+      2400
+    ],
+    "ROOMEND": [
+      2400,
+      1,
+      2
+    ]
+  },
+  "rtt": [
+    104.0,
+    233.0,
+    715.2799999999997,
+    937.0
+  ],
+  "deployment": "dpl_HAGQ36TNJjdrp3T8PwSJWaRcMEsD",
+  "image": "c0df34b197998185f98ba659cd4d43aac4aed2f2d18f75c73f0310f938f1b55d",
+  "events": [
+    [
+      0,
+      "epoch",
+      0
+    ],
+    [
+      297,
+      "input",
+      1
+    ],
+    [
+      297,
+      "word",
+      "1"
+    ],
+    [
+      300,
+      "start",
+      0
+    ],
+    [
+      347,
+      "word",
+      "2"
+    ],
+    [
+      397,
+      "word",
+      "3"
+    ],
+    [
+      447,
+      "word",
+      "4"
+    ],
+    [
+      497,
+      "word",
+      "5"
+    ],
+    [
+      547,
+      "word",
+      "6"
+    ],
+    [
+      597,
+      "word",
+      "7"
+    ],
+    [
+      647,
+      "word",
+      "8"
+    ],
+    [
+      687,
+      "request",
+      30
+    ],
+    [
+      687,
+      "epoch",
+      1
+    ],
+    [
+      687,
+      "estimate",
+      "cut estimate 8"
+    ],
+    [
+      687,
+      "cut",
+      1
+    ],
+    [
+      795,
+      "input",
+      2
+    ],
+    [
+      795,
+      "word",
+      "reply2"
+    ],
+    [
+      798,
+      "start",
+      1
+    ],
+    [
+      1371,
+      "checkpoint",
+      8
+    ],
+    [
+      1371,
+      "input",
+      4
+    ],
+    [
+      1371,
+      "word",
+      "8"
+    ],
+    [
+      1374,
+      "start",
+      1
+    ],
+    [
+      1421,
+      "word",
+      "9"
+    ],
+    [
+      1471,
+      "word",
+      "10"
+    ],
+    [
+      1521,
+      "word",
+      "11"
+    ],
+    [
+      1571,
+      "word",
+      "12"
+    ],
+    [
+      1621,
+      "word",
+      "13"
+    ],
+    [
+      1671,
+      "word",
+      "14"
+    ],
+    [
+      1721,
+      "word",
+      "15"
+    ],
+    [
+      1727,
+      "request",
+      32
+    ],
+    [
+      1727,
+      "epoch",
+      2
+    ],
+    [
+      1727,
+      "estimate",
+      "cut estimate 15"
+    ],
+    [
+      1727,
+      "cut",
+      2
+    ],
+    [
+      1869,
+      "input",
+      5
+    ],
+    [
+      1869,
+      "word",
+      "reply5"
+    ],
+    [
+      1872,
+      "start",
+      2
+    ],
+    [
+      2202,
+      "input",
+      3
+    ],
+    [
+      2202,
+      "word",
+      "reply3"
+    ],
+    [
+      2205,
+      "start",
+      2
+    ]
+  ],
+  "region": "fra1",
+  "recognized": [
+    {
+      "at": 2400,
+      "epoch": 0,
+      "match": 1,
+      "confidence": 156.11140348004866
+    },
+    {
+      "at": 12360,
+      "epoch": 1,
+      "match": 2,
+      "confidence": 58.31683672355843
+    },
+    {
+      "at": 23880,
+      "epoch": 1,
+      "match": 4,
+      "confidence": 251.87641067280674
+    },
+    {
+      "at": 33840,
+      "epoch": 2,
+      "match": 5,
+      "confidence": 157.91486589495102
+    },
+    {
+      "at": 40500,
+      "epoch": 2,
+      "match": 3,
+      "confidence": 215.7310811491134
+    }
+  ],
+  "duplicates": 0,
+  "late": 2324,
+  "words": [
+    {
+      "key": "1",
+      "start": 297,
+      "credited": 20,
+      "ratio": 1.0,
+      "reference": 0.9898
+    },
+    {
+      "key": "2",
+      "start": 347,
+      "credited": 17,
+      "ratio": 1.0,
+      "reference": 0.9838
+    },
+    {
+      "key": "3",
+      "start": 397,
+      "credited": 20,
+      "ratio": 1.0,
+      "reference": 0.9912
+    },
+    {
+      "key": "4",
+      "start": 447,
+      "credited": 19,
+      "ratio": 1.0,
+      "reference": 0.987
+    },
+    {
+      "key": "5",
+      "start": 497,
+      "credited": 20,
+      "ratio": 1.0,
+      "reference": 0.9854
+    },
+    {
+      "key": "6",
+      "start": 547,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9629
+    },
+    {
+      "key": "7",
+      "start": 597,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9722
+    },
+    {
+      "key": "8",
+      "start": 647,
+      "credited": 8,
+      "ratio": 0.5,
+      "reference": 0.879
+    },
+    {
+      "key": "reply2",
+      "start": 795,
+      "credited": 19,
+      "ratio": 1.0,
+      "reference": 0.9871
+    },
+    {
+      "key": "8",
+      "start": 1371,
+      "credited": 16,
+      "ratio": 1.0,
+      "reference": 0.9862
+    },
+    {
+      "key": "9",
+      "start": 1421,
+      "credited": 22,
+      "ratio": 1.0,
+      "reference": 0.9911
+    },
+    {
+      "key": "10",
+      "start": 1471,
+      "credited": 20,
+      "ratio": 1.0,
+      "reference": 0.9863
+    },
+    {
+      "key": "11",
+      "start": 1521,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9912
+    },
+    {
+      "key": "12",
+      "start": 1571,
+      "credited": 21,
+      "ratio": 1.0,
+      "reference": 0.9879
+    },
+    {
+      "key": "13",
+      "start": 1621,
+      "credited": 23,
+      "ratio": 1.0,
+      "reference": 0.9865
+    },
+    {
+      "key": "14",
+      "start": 1671,
+      "credited": 22,
+      "ratio": 0.9565217391304348,
+      "reference": 0.9867
+    },
+    {
+      "key": "15",
+      "start": 1721,
+      "credited": 0,
+      "ratio": 0.0,
+      "reference": 0.0
+    },
+    {
+      "key": "reply5",
+      "start": 1869,
+      "credited": 40,
+      "ratio": 1.0,
+      "reference": 0.9856
+    },
+    {
+      "key": "reply3",
+      "start": 2202,
+      "credited": 20,
+      "ratio": 1.0,
+      "reference": 0.9934
+    }
+  ],
+  "checks": {
+    "health": true,
+    "prompts": true,
+    "cuts": true,
+    "latency": false,
+    "answers": true
+  },
+  "passed": false
+}

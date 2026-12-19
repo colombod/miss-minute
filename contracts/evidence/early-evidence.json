@@ -1,0 +1,309 @@
+{
+  "start": "2026-12-16T18:41:18.902611+00:00",
+  "hashes": {
+    "scripts/duplex_lab.py": "588c74193ef1e4ffc0f14a34e8e54032adefcc546c0be83e451e843cf092994c",
+    "experiments/early-evidence/evaluate.py": "33db73d74ff2a38d343996e4218e986b69613f59216a2882db6f47743ccf97cf",
+    ".private/eve-audio/stop.pcm": "fa8e9a8c93ac0b3240ebacef4865cdf3fa4648d76f25e38d18704bc6cdfbd3ee",
+    ".private/eve-audio/follow.pcm": "424bc8293bba8803f31b75fcf4222129f86f8eccca6f67b3f402550b17cf5432",
+    ".private/eve-audio/sweep.pcm": "6cdf538a7ffd72d528cdd823004e23c9d39dae632891e4fe67d03d0d8d9462f1"
+  },
+  "results": {
+    "near": {
+      "linear": {
+        "edges": [
+          2220,
+          6440
+        ],
+        "delays": [
+          220,
+          40
+        ],
+        "extra": [],
+        "passed": true
+      },
+      "archived": {
+        "edges": [
+          2310,
+          6530
+        ],
+        "delays": [
+          310,
+          130
+        ],
+        "extra": [],
+        "passed": false
+      }
+    },
+    "talk": {
+      "linear": {
+        "edges": [
+          2220,
+          6440
+        ],
+        "delays": [
+          220,
+          40
+        ],
+        "extra": [],
+        "passed": true
+      },
+      "archived": {
+        "edges": [
+          2300,
+          3270,
+          6540
+        ],
+        "delays": [
+          300,
+          140
+        ],
+        "extra": [
+          3270
+        ],
+        "passed": false
+      }
+    },
+    "talk-room": {
+      "linear": {
+        "edges": [
+          1500,
+          2220,
+          6440
+        ],
+        "delays": [
+          220,
+          40
+        ],
+        "extra": [
+          1500
+        ],
+        "passed": false
+      },
+      "archived": {
+        "edges": [
+          2310,
+          3270,
+          6530
+        ],
+        "delays": [
+          310,
+          130
+        ],
+        "extra": [
+          3270
+        ],
+        "passed": false
+      }
+    },
+    "talk-fan": {
+      "linear": {
+        "edges": [
+          6850
+        ],
+        "delays": [
+          null,
+          450
+        ],
+        "extra": [],
+        "passed": false
+      },
+      "archived": {
+        "edges": [
+          2030,
+          6590
+        ],
+        "delays": [
+          30,
+          190
+        ],
+        "extra": [],
+        "passed": true
+      }
+    },
+    "talk-late": {
+      "linear": {
+        "edges": [
+          1500,
+          2220,
+          6440
+        ],
+        "delays": [
+          220,
+          40
+        ],
+        "extra": [
+          1500
+        ],
+        "passed": false
+      },
+      "archived": {
+        "edges": [
+          2310,
+          3610,
+          6540
+        ],
+        "delays": [
+          310,
+          140
+        ],
+        "extra": [
+          3610
+        ],
+        "passed": false
+      }
+    },
+    "echo": {
+      "linear": {
+        "edges": [],
+        "delays": [],
+        "extra": [],
+        "passed": true
+      },
+      "archived": {
+        "edges": [],
+        "delays": [],
+        "extra": [],
+        "passed": true
+      }
+    },
+    "echo-room": {
+      "linear": {
+        "edges": [
+          1500,
+          2630,
+          6710
+        ],
+        "delays": [],
+        "extra": [
+          1500,
+          2630,
+          6710
+        ],
+        "passed": false
+      },
+      "archived": {
+        "edges": [],
+        "delays": [],
+        "extra": [],
+        "passed": true
+      }
+    },
+    "echo-fan": {
+      "linear": {
+        "edges": [],
+        "delays": [],
+        "extra": [],
+        "passed": true
+      },
+      "archived": {
+        "edges": [
+          2030
+        ],
+        "delays": [],
+        "extra": [
+          2030
+        ],
+        "passed": false
+      }
+    },
+    "echo-late": {
+      "linear": {
+        "edges": [
+          1500,
+          2630,
+          6700
+        ],
+        "delays": [],
+        "extra": [
+          1500,
+          2630,
+          6700
+        ],
+        "passed": false
+      },
+      "archived": {
+        "edges": [],
+        "delays": [],
+        "extra": [],
+        "passed": true
+      }
+    },
+    "noise": {
+      "linear": {
+        "edges": [
+          1500,
+          2620,
+          4400,
+          5860,
+          6670,
+          7320,
+          8780
+        ],
+        "delays": [],
+        "extra": [
+          1500,
+          2620,
+          4400,
+          5860,
+          6670,
+          7320,
+          8780
+        ],
+        "passed": false
+      },
+      "archived": {
+        "edges": [
+          1560,
+          3030,
+          7410,
+          8870
+        ],
+        "delays": [],
+        "extra": [
+          1560,
+          3030,
+          7410,
+          8870
+        ],
+        "passed": false
+      }
+    },
+    "ask3": {
+      "linear": {
+        "edges": [
+          2080
+        ],
+        "delays": [
+          80
+        ],
+        "extra": [],
+        "passed": true
+      }
+    },
+    "ask7": {
+      "linear": {
+        "edges": [
+          2070
+        ],
+        "delays": [
+          70
+        ],
+        "extra": [],
+        "passed": true
+      }
+    },
+    "ask4": {
+      "linear": {
+        "edges": [
+          2080
+        ],
+        "delays": [],
+        "extra": [
+          2080
+        ],
+        "passed": false
+      }
+    }
+  },
+  "end": "2026-12-16T18:41:19.909778+00:00"
+}
