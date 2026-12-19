@@ -10,6 +10,8 @@ The route accepts session creation and read-only event streams for a specific se
 
 Use Node 26, npm, Lean 4.36 and Go as pinned in the repository. Install with `npm ci` in both `eve` and `backend`. Run `npm run build` in this directory and `sh contracts/check.sh` from the repository root. Run `go test ./api` in the gateway directory. The gateway postinstall step bundles the eve client to include its transitive dependencies.
 
+Run `node qualification/profile-restart.mjs` from the repository root after installing the locked Eve dependencies. This check launches eight fresh processes with no inherited service credentials. It runs the gateway signer, channel authentication callback, principal scope, file memory tools and Vercel backend adapter. A local file fixture replaces Blob I/O and a test hook exposes the registered authentication function. The check covers recall, replacement, removal and isolation between two synthetic callers. The test uses Eve 1.9.0 internals and must be rechecked on SDK upgrades. The ordinary development backend is in memory. Persisted recall on Vercel requires a private store and a stable project, environment and caller identity.
+
 The remaining checks create test data and consume provider resources. Keep validation files under the ignored `.private/` directory, readable only by the owner. The scripts use `eve-signing.token` for direct synthetic-principal tests and a dedicated signed `test-a.token` for gateway probes. Never copy a real wearer's token into that test file.
 
 1. From `backend/`, run `node test/eve-remote.mjs create` once. The test saves a random preference and checks another workspace and stream access. Run `node test/eve-remote.mjs` after a new deployment against the same private store.

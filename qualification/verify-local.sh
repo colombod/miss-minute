@@ -9,6 +9,7 @@ export ONNXRUNTIME_NODE_INSTALL=skip
 npm ci --prefix backend --no-audit --no-fund
 npm ci --prefix eve --no-audit --no-fund
 npm run build --prefix eve
+node qualification/profile-restart.mjs
 npm ci --prefix live --ignore-scripts --no-audit --no-fund
 npm test --prefix live
 sh qualification/check.sh
