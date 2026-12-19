@@ -41,11 +41,12 @@ if(process.argv[2]==='dream'){
   assert.equal(r.headers.get('x-minute-item'),key)
  }
  await receive(keys[0])
- await ack(keys[1])
+ assert.equal((await ack(keys[1])).status,409)
  await receive(keys[0])
- await ack(keys[0])
+ assert.equal((await ack(keys[0])).status,204)
+ assert.equal((await ack(keys[0])).status,204)
  await receive(keys[1])
- await ack(keys[1])
+ assert.equal((await ack(keys[1])).status,204)
  assert.equal((await get()).status,204)
 }
 console.log('PASS')

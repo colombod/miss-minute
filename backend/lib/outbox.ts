@@ -23,7 +23,9 @@ export function change(q:Queue,key:string,action:'begin'|'finish'|'ack'|'superse
 export async function update(id:string,...args:Parameters<typeof change> extends [Queue,...infer A]?A:never){
   for(let n=0;;n++){
     const store=outbox(id),q=await store.load()
-    if(!change(q,...args))return false
+    // A lost ACK response can be replayed after another client closed this item.
+    // Only the same terminal key is idempotent. Never consume a different item.
+    if(!change(q,...args))return args[1]==='ack'&&q.closed.includes(args[0])
     try{await store.save(q);return true}
     catch(e){if(n>=4)throw e;await delay(80*(1+n))}
   }

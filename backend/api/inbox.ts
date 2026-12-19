@@ -42,9 +42,9 @@ export async function POST(req:Request){
   const id=workspace(req.headers.get('authorization'),publicKey)
   if(!id)return status(401)
   const ack=req.headers.get('x-minute-ack')
-  if(ack&&valid(ack)){
-    await update(id,ack,'ack')
-    return status(204)
+  if(ack!==null){
+    if(!valid(ack))return status(400)
+    return status(await update(id,ack,'ack')?204:409)
   }
   if(req.headers.get('content-type')!=='application/json'||Number(req.headers.get('content-length'))>20000)return status(400)
   const {key,user}=await req.json()

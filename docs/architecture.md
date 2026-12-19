@@ -10,11 +10,13 @@ In Wi-Fi Live mode the badge only needs internet access and its paired Vercel ad
 
 ## December 19 delivery changes
 
-The diagram shows the main Wi-Fi route. On the candidate gateway, signed workspace verification precedes admission. [Budget control](costs.md) reserves in private Blob before opening the first provider socket, prices each connection independently and retains uncertain usage. A profile lookup uses a second admission at the configured production inbox endpoint. Staged lab calls disable external actions and profile delegation. The isolated test route supplies fixed computer speech to the provider while the badge evaluates acoustic interruptions locally. Normal firmware sends microphone-derived frames.
+The diagram shows the main Wi-Fi route. On the candidate gateway, signed workspace verification precedes admission. [Budget control](costs.md) reserves in private Blob before opening the first provider socket, prices each connection independently and retains uncertain usage. A profile lookup uses a second admission at the configured production inbox endpoint. Staged lab calls disable external actions and profile delegation. The fixed-input fixture supplies computer speech directly. The separate acoustic diagnostic transmits the live badge microphone only during five prompt windows and sends silence between them. Both evaluate interruptions locally. Normal firmware sends microphone-derived frames.
 
 For [paced counts](paced-counting.md), an English command selects a server-side vocabulary. A confirmed cut discards the old audio and starts a fresh Live socket with buffered input. Speaker receipts determine the last completed word. On a replacement turn, four seconds of silence after recognition, handoff drain and turn sealing can produce one request to repeat. The microphone stays available. A repeat prompt is never an answer.
 
 One-turn voice streams through Realtime Mini with separate Whisper transcription. [Spoken notifications](../backend/api/inbox.ts) send text to Realtime Mini and retain the queued item until the badge acknowledges playback. Earlier binary synthesis omitted token counts. The optional [USB bridge](live.md) uses the same metered voice socket with fixed buffering. The gateway rejects client-secret creation. The normal Wi-Fi badge requires no Mac.
+
+For an inbox acknowledgement, POST the key returned by GET in `X-Minute-Ack`. The gateway returns 204 when the earliest ready item closes or a retained closed key is replayed. A malformed key returns 400. A valid unknown or out-of-order key returns 409 and leaves the queue intact. The gateway retains the last 128 closed keys. A rejected acknowledgement never starts a profile request. An interrupted or incomplete playback leaves the reply pending.
 
 ## What survives a reconnect
 
