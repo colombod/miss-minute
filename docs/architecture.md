@@ -2,7 +2,7 @@
 
 ![Wi-Fi Live architecture showing the badge, Vercel, OpenAI and the separate Wrath session](architecture.svg)
 
-[Editable vector diagram](architecture.svg) · [Agent framework comparison](agent-options.md)
+[Editable vector diagram](architecture.svg) · [PNG](architecture.png) · [Voice detection and interruption](voice-interruption.md) · [Agent framework comparison](agent-options.md)
 
 In Wi-Fi Live mode the badge only needs internet access and its paired Vercel address and token. It handles touch, animation, microphones and speaker playback. The Mac can be off. If the home server goes offline, ordinary voice chat can continue.
 
@@ -10,7 +10,7 @@ In Wi-Fi Live mode the badge only needs internet access and its paired Vercel ad
 
 ## December 19 delivery changes
 
-The diagram shows the main Wi-Fi route. On the candidate gateway, signed workspace verification precedes admission. [Budget control](costs.md) reserves in private Blob before opening the first provider socket, prices each connection independently and retains uncertain usage. A profile lookup uses a second admission at the configured production inbox endpoint. Staged lab calls disable external actions and profile delegation. The fixed-input fixture supplies computer speech directly. The separate acoustic diagnostic transmits the live badge microphone only during five prompt windows and sends silence between them. Both evaluate interruptions locally. Normal firmware sends microphone-derived frames.
+The diagram shows the main Wi-Fi route. On the 0.7.13 gateway, signed workspace verification precedes admission. [Budget control](costs.md) reserves in private Blob before opening the first provider socket, prices each connection independently and retains uncertain usage. A profile lookup uses a second admission at the configured production inbox endpoint. Staged lab calls disable external actions and profile delegation. The fixed-input fixture supplies computer speech directly. The separate acoustic diagnostic transmits the live badge microphone only during five prompt windows and sends silence between them. Both evaluate interruptions locally. Normal firmware sends microphone-derived frames.
 
 For [paced counts](paced-counting.md), an English command selects a server-side vocabulary. A confirmed cut discards the old audio and starts a fresh Live socket with buffered input. Speaker receipts determine the last completed word. The capture worker uses the speaker reference to distinguish the start of physical output from an earlier TX selection. A fresh reply ID cannot own a silent pre-roll frame. Subsequent pauses retain their owner.
 

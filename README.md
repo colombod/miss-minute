@@ -1,10 +1,38 @@
-# Miss Minute Agent
+# Miss Minute
 
-**Miss Minute 0.7.13 is installed on the paired badge.** See the [delivery report](docs/delivery.md) and [installation guide](docs/installation.md). The source is on `codex/miss-minute-delivery`.
+A voice assistant for the **Waveshare ESP32-S3-Touch-LCD-1.85B**. Hold the clock face, release and speak. You can interrupt a spoken answer, ask a new question and pick up where you left off. The paired badge connects over Wi-Fi and works with the Mac switched off.
 
-[Engineering handoff](docs/handoff.md) · [System diagram](docs/architecture.md) · [Paced counting](docs/paced-counting.md) · [Earlier qualification](qualification/Acceptance.md)
+[Release 0.7.13](https://github.com/colombod/miss-minute/releases/tag/v0.7.13) · [Install and configure](docs/installation.md) · [Test results](docs/delivery.md) · [Source and hardware guide](docs/firmware.md)
 
-[Usage and spending](docs/costs.md) · [Streaming voice](docs/live.md) · [Setup and recovery](docs/prototype.md) · [Wrath voice handoff](docs/constellation.md)
+![Clock face states](preview/expressions.png)
+
+## Try it on a paired badge
+
+1. Say “Count from one to fifty, one number per second.”
+2. While the badge is speaking, ask “Stop. What is two plus two?” Listen for “four”.
+3. Say “Resume counting where you left off.” If the last complete number was six, the next one should be seven.
+
+## How it listens while speaking
+
+The badge compares the microphones with an electrical copy of its own speaker output. It can mute the current reply locally while the gateway checks for speech. If the pause was caused by echo, playback can continue from the last confirmed speaker write.
+
+[Follow a question from microphone to answer](docs/voice-interruption.md) · [See the measured interruption trace](docs/voice-interruption.md#4-resume-at-the-next-number) · [How counting resumes](docs/paced-counting.md)
+
+![Local voice detection, echo control and interruption confirmation](docs/voice-path.svg)
+
+## How the parts fit together
+
+![Badge, gateway, OpenAI, profile storage and optional Wrath worker](docs/architecture.svg)
+
+| Explore | Where to start |
+| --- | --- |
+| Badge, display, touch, audio codecs and power | [Hardware and pins](docs/firmware.md) · [Board drivers](firmware/components/) · [Power and wake](docs/power.md) |
+| Wi-Fi, speaker output and microphone processing | [Firmware](firmware/main/) · [Full-duplex design](docs/duplex.md) · [Voice and interruption guide](docs/voice-interruption.md) |
+| Authentication, voice sessions and metering | [Gateway](backend/) · [Service architecture](docs/architecture.md) · [Usage and budget](docs/costs.md) |
+| Saved preferences and delegated work | [Eve](eve/) · [Wrath and its worker](docs/constellation.md) · [Service boundaries](docs/handoff.md) |
+| Validation and earlier experiments | [Release evidence](qualification/results/) · [Lean contracts](contracts/) · [Interactive reports](contracts/evidence/README.md) · [Development history](qualification/Acceptance.md) |
+
+## Controls and setup
 
 Swipe the face and tap **Phone setup**. Scan the Wi-Fi QR, tap once and scan the setup page QR. Pick a 2.4 GHz network and keep the existing assistant pairing. The badge remembers up to six networks. Use **Save for later** for a hotspot you plan to turn on after setup. Tap a saved network to connect, change its password or forget it.
 
@@ -12,9 +40,23 @@ The small dark Wi-Fi icon at the top means the badge has an IP address. A slash 
 
 Hold the face until the cream bars appear below the mouth, then release and speak. Interrupt by talking over a reply or tapping while the badge is speaking. Tap while listening to close the microphone. Tap the top row of Settings to switch between live and one-turn modes.
 
-![Clock face states](preview/expressions.png)
-
 **Try a handoff.** Say “Ask my agent to reply with clock ready.” Check the readback, then say “Confirm send.” Ask “Agent status” for the answer. Only Wrath is connected. Say “Who can I hand off to?” to hear the commands. The [home worker](docs/constellation.md) must be running for delivery.
+
+Normal Live mode sends microphone-derived frames to the paired gateway while the session is active. The five timed microphone windows described in the [physical test](docs/delivery.md) belong to the diagnostic build. Model use incurs charges. [Inspect usage](docs/costs.md) before running paid tests.
+
+## Build and verify
+
+Start with the [installation guide](docs/installation.md) for the toolchain, credentials, paired device backup and app-only upgrade procedure. With the dependencies installed, these commands run the local checks and build the normal image without flashing a device.
+
+```sh
+sh qualification/verify-local.sh
+sh scripts/build.sh
+python3 -B qualification/resumed.py
+```
+
+The [0.7.13 delivery report](docs/delivery.md) distinguishes the recorded conversation, the hosted service checks and the installed firmware checks. The [USB voice bridge](docs/live.md) is optional.
+
+## Hardware reference
 
 This project uses the **Waveshare ESP32-S3-Touch-LCD-1.85B** round badge. The ESP32-S3R8 has two CPU cores, 8 MiB of PSRAM and 16 MiB of external flash. The round 360 × 360 LCD has its own backlight. Touch, motion, dual microphones, a speaker connection, a clock, a battery gauge and microSD give us ways to interact with it without adding a dial.
 

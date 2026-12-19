@@ -55,7 +55,7 @@ The second boot had a different identifier, joined the saved Wi-Fi and required 
 
 ## Production and recovery
 
-The clean local branch is `codex/miss-minute-delivery`, based on `5d46457`. The package manifest supplies the final commit. This work preserves the original development tree. No Git push or merge was performed during this delivery.
+The [0.7.13 release](https://github.com/colombod/miss-minute/releases/tag/v0.7.13) identifies the installed source at `8993bf78ff65eb07acc0a24d5554657ebe970720` on the delivery line based on `5d46457`. The repository also contains [voice diagrams](voice-interruption.md) and [historical reports](../contracts/evidence/README.md) added for GitHub publication. The release archive preserves the original tested source.
 
 | Component | Released | Previous rollback target |
 | --- | --- | --- |

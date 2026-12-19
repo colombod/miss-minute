@@ -1,12 +1,12 @@
 # Programming the Waveshare ESP32-S3-Touch-LCD-1.85B
 
-[Miss Minute Agent](../README.md) · [Power and wake](power.md)
+[Miss Minute](../README.md) · [How speech interrupts playback](voice-interruption.md) · [Power and wake](power.md)
 
 Use the **1.85B** board support package (BSP) for this badge. The similarly named 1.85, 1.85C, AMOLED and rotary knob boards have different wiring. The [Waveshare overview][board] and the [pinned BSP header][header] identify the connections below.
 
 ## Start a build without touching USB
 
-For the existing Miss Minute firmware, follow the [prototype build and app-only installation guide](prototype.md). The starter instructions below are for a fresh, empty project.
+For the existing Miss Minute firmware, follow the [release build and app-only installation guide](installation.md). The starter instructions below are for a fresh, empty project.
 
 The local [1.85B skill][skill] and [ESP32-S3 fundamentals][core] are in the `esp32-skills` checkout. The board starter pins Waveshare revision `5a98b8da1948340c07032a408ac0d93c47ca558f`. It copies the LVGL example, components, license and dependency lock into a **new** directory. Run from the Miss Minute Agent root with Python 3, Git, network access and ESP-IDF **5.5.4** activated.
 

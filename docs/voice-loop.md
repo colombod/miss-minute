@@ -128,7 +128,7 @@ across playback checkpoints, model output and segmented audio checks.
 Four gaps cost 1.02 seconds. Both scripted corrections began during
 pauses between numbers, so audible barge-in latency remains unmeasured.
 
-The [extended diagnostics](live.md#067-extended-diagnostics) support one
+The [extended diagnostics](live.md#extended-diagnostics) support one
 deliberately activated long call with limited in-memory timing windows.
 Production calls still use the original activation deadline and bounded
 link recovery. The actual room and physical link-loss checks remain open.

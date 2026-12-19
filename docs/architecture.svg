@@ -18,8 +18,8 @@
 <rect width="1440" height="910" fill="#f7f7f2"/>
 <g transform="translate(46 32)">
  <circle cx="15" cy="12" r="15" fill="#ff892b"/><path d="M15 3V12L22 15" stroke="#1b303a" stroke-width="3" stroke-linecap="round" fill="none"/>
- <text x="43" y="18" class="tag">MISS MINUTE AGENT</text>
- <text x="1348" y="18" text-anchor="end" class="tag">WI-FI LIVE   /   FIRMWARE 0.7.3</text>
+ <text x="43" y="18" class="tag">MISS MINUTE</text>
+ <text x="1348" y="18" text-anchor="end" class="tag">WI-FI LIVE   /   FIRMWARE 0.7.13</text>
 </g>
 <text x="44" y="114" class="title">Where the conversation lives</text>
 <path d="M816 99h44" stroke="#00776f" stroke-width="4"/><text x="876" y="105" class="sm">Live voice</text>
@@ -29,7 +29,7 @@
 <text x="70" y="195" class="tag t">01  /  DEVICE</text>
 <text x="70" y="239" class="head">ESP32-S3 badge</text>
 <text x="70" y="279">Mic, speaker and touch</text>
-<text x="70" y="310">Local echo cancellation</text>
+<text x="70" y="310">Echo control and local mute</text>
 <path d="M70 337H364" class="line"/>
 <text x="70" y="373" class="sub">Saved on the badge</text>
 <text x="70" y="405" class="sm">Wi-Fi, Vercel URL, badge token</text>
@@ -40,14 +40,14 @@
 <text x="574" y="239" class="head w">Voice gateway</text>
 <text x="574" y="274" class="mono dim">/api/voice</text>
 <text x="574" y="312" class="w">Verifies the badge token</text>
-<text x="574" y="343" class="w">Detects speech in audio</text>
-<text x="574" y="374" class="w">Retires interrupted sessions</text>
+<text x="574" y="343" class="w">Checks speech after mute</text>
+<text x="574" y="374" class="w">Replaces interrupted calls</text>
 <rect x="564" y="406" width="312" height="184" rx="14" fill="#d9f3eb"/>
 <text x="584" y="440" class="tag t">PRIVATE BLOB STORES</text>
-<text x="584" y="476" class="sub">eve + GPT-6 Luna</text>
+<text x="584" y="476" class="sub">Eve + GPT-6 Luna</text>
 <text x="584" y="510" class="sm">Profile per signed workspace</text>
 <text x="584" y="536" class="sm">Recent text kept separately</text>
-<text x="584" y="562" class="sm">for up to 24 h of inactivity.</text>
+<text x="584" y="562" class="sm">Replay expires after 24 h.</text>
 <rect x="564" y="606" width="312" height="202" rx="14" fill="#ffebd8"/>
 <text x="584" y="641" class="tag o">WRATH HANDOFF</text>
 <text x="584" y="679" class="sub">Separate Blob mailbox</text>
@@ -70,7 +70,7 @@
 <path fill="#00776f" d="M398 288l14 -8v16z M540 288l-14 -8v16z M900 288l14 -8v16z M1042 288l-14 -8v16z"/>
 <g class="t">
 <text x="469" y="262" class="link t">WSS</text>
-<text x="469" y="323" class="link t">20 ms audio</text><text x="469" y="348" class="link t">+ tap events</text>
+<text x="469" y="323" class="link t">20 ms audio</text><text x="469" y="348" class="link t">+ votes / taps</text>
 <text x="971" y="262" class="link t">WebSocket</text>
 <text x="971" y="323" class="link t">Audio +</text><text x="971" y="348" class="link t">session events</text>
 </g>

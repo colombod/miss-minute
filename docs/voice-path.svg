@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="924" viewBox="0 0 1440 924" role="img" aria-labelledby="title description">
+<title id="title">How Miss Minute detects an interruption</title>
+<desc id="description">Two microphones and a speaker reference feed separate speech and overlap paths. The ESP32 mutes the current reply locally. The gateway checks new microphone frames to decide between replacing the upstream voice session or replaying only the unconfirmed audio.</desc>
+<defs>
+ <style>
+ text{font-family:Arial,sans-serif;fill:#173542;font-size:23px}
+ .title{font-family:'Avenir Next',Arial,sans-serif;font-weight:700;font-size:44px;letter-spacing:-1px}
+ .label{font-weight:bold;font-size:17px;letter-spacing:1.55px}
+ .head{font-weight:bold;font-size:29px;letter-spacing:-.4px}
+ .body{font-size:22px}
+ .note{fill:#43616b;font-size:20px}
+ .teal{fill:#006f69}.rust{fill:#a8470b}.white{fill:white}.pale{fill:#b8e4de}
+ .box{fill:white;stroke:#ceddd9;stroke-width:2}
+ .flow{stroke:#00766e;stroke-width:4;stroke-linejoin:round;fill:none;marker-end:url(#a)}
+ .vote{stroke:#ba500c;stroke-width:4;stroke-linejoin:round;fill:none;marker-end:url(#b)}
+ </style>
+ <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5 0 10Z" fill="#00766e"/></marker>
+ <marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5 0 10Z" fill="#ba500c"/></marker>
+</defs>
+<rect width="1440" height="924" fill="#f7f7f2"/>
+<circle cx="60" cy="45" r="15" fill="#ff892b"/><path d="M60 36V45L67 49" stroke="#1b303a" stroke-width="3" stroke-linecap="round" fill="none"/>
+<text x="88" y="51" class="label">MISS MINUTE</text>
+<text x="1394" y="51" text-anchor="end" class="label">WI-FI LIVE   /   FIRMWARE 0.7.13</text>
+<text x="44" y="114" class="title">How the badge knows when to stop speaking</text>
+<text x="46" y="167" class="label teal">01  /  ON THE BADGE</text>
+<path d="M275 161H1394" stroke="#c5d5d0" stroke-width="2"/>
+<!-- Capture fans out to parallel paths. -->
+<rect x="44" y="198" width="329" height="333" rx="20" class="box"/>
+<text x="72" y="239" class="label teal">ES7210  /  24 kHz</text>
+<text x="72" y="286" class="head">Capture together</text>
+<text x="72" y="328">Two microphones</text>
+<path d="M74 355H112L119 346L126 364L133 336L140 371L147 349L154 355H179L188 343L196 366L204 350L211 355H328" stroke="#00766e" stroke-width="4" fill="none"/>
+<text x="72" y="404">Speaker reference</text>
+<path d="M74 432H118L125 427L132 438L139 420L146 441L153 429L160 432H328" stroke="#ba500c" stroke-width="4" fill="none"/>
+<text x="72" y="491" class="note">Two 10 ms reads per frame</text>
+<path class="flow" d="M373 362H402V268H430"/>
+<path class="vote" d="M402 362V437H430"/>
+<rect x="436" y="198" width="478" height="142" rx="20" fill="#d9f3eb"/>
+<text x="462" y="234" class="label teal">SPEECH PATH</text>
+<text x="462" y="274" class="head">Reduce speaker echo</text>
+<text x="462" y="311" class="body">ESP-SR cleans the microphone mix.</text>
+<rect x="436" y="365" width="478" height="166" rx="20" fill="#ffebd8"/>
+<text x="462" y="401" class="label rust">INTERRUPTION PATH</text>
+<text x="462" y="441" class="head">Detect overlapping speech</text>
+<text x="462" y="478" class="body">Estimate echo, score the residual,</text>
+<text x="462" y="506" class="body">then reject likely echoes and clicks.</text>
+<path class="flow" d="M914 268H966"/>
+<path class="vote" d="M914 437H966"/>
+<rect x="972" y="198" width="422" height="142" rx="20" class="box"/>
+<text x="998" y="241" class="head">Keep listening</text>
+<text x="998" y="279" class="body">Send audio every three frames</text>
+<text x="998" y="307" class="body">over the same Wi-Fi connection.</text>
+<rect x="972" y="365" width="422" height="166" rx="20" class="box"/>
+<text x="998" y="411" class="head">Mute this reply locally</text>
+<text x="998" y="453" class="body">Silence matching speaker writes.</text>
+<text x="998" y="487" class="body">Send one vote with the frame age.</text>
+<text x="46" y="590" class="label teal">02  /  AT THE GATEWAY</text>
+<path d="M296 584H1394" stroke="#c5d5d0" stroke-width="2"/>
+<rect x="44" y="620" width="507" height="228" rx="20" fill="#163642"/>
+<text x="72" y="664" class="label pale">VALID VOTE  /  CURRENT REPLY</text>
+<text x="72" y="712" class="head white">Check fresh microphone audio</text>
+<text x="72" y="754" class="body white">Silero checks speech after the mute.</text>
+<text x="72" y="787" class="body white">Hold pending playback for at most</text>
+<text x="72" y="818" class="body white">40 frames (800 ms of audio).</text>
+<path d="M551 732H601V674H646" class="vote"/>
+<path d="M601 732V794H646" class="flow"/>
+<rect x="652" y="620" width="742" height="108" rx="16" fill="#ffebd8"/>
+<text x="681" y="658" class="label rust">SPEECH CONFIRMED OR DETECTOR UNAVAILABLE</text>
+<text x="681" y="698">Replace the Live session and send the buffered question.</text>
+<rect x="652" y="744" width="742" height="104" rx="16" fill="#d9f3eb"/>
+<text x="681" y="780" class="label teal">NO SPEECH CONFIRMED BEFORE TIMEOUT</text>
+<text x="681" y="819">Keep the session. Replay only the unconfirmed suffix.</text>
+<text x="46" y="892" class="note">The badge mutes before the network decision. A stale vote cannot interrupt a newer reply.</text>
+</svg>
