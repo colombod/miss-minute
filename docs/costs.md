@@ -2,6 +2,10 @@
 
 The delivery uses a **$20 ceiling** with two independent $10 limits. Neither ledger is an OpenAI balance. A staged call can consume allowance in both ledgers. Add distinct provider charges once. The limit assumes exclusive use of the provisioned credit through these paths. Unrelated applications, pre-existing deployments, direct SDK experiments, external worker compute and hosting are outside the gateway's control.
 
+## Audit the delivery offline
+
+Run `python3 -B qualification/reconcile.py` from the extracted source directory. The [auditor](../qualification/reconcile.py) prices the historical requests independently from the recorded units, using exact fractions before rounding. It checks request order, the five summary dimensions, each execution against its hold, the rounded gateway settlements and both spending limits. The campaign estimate and nominal remainder are rounded once to nine USD decimal places. Earlier export rounding differed by one billionth of a dollar. Individual entries are unchanged. The auditor can detect an internally inconsistent snapshot. It cannot detect a missing call that was never logged or verify an invoice.
+
 ## Inspect or reserve
 
 Run `python3 scripts/usage.py --token-file .private/badge.token` after deploying this gateway to the configured production domain. Use `--json` for line items. The client sends a bearer token only to that fixed HTTPS host and does not follow redirects. An older production alias cannot report this staged deployment's new interface. On a protected stage use the authenticated `GET /api/usage` route on the verified deployment itself. Keep both authentication values out of logs and command lines.

@@ -2,8 +2,8 @@
   "date": "2026-12-19",
   "currency": "USD",
   "ceiling": 20,
-  "estimate": 0.439936445,
-  "nominalRemainder": 19.560063555,
+  "estimate": 0.439936446,
+  "nominalRemainder": 19.560063554,
   "gatewayAvailableAfterHolds": 9.610306,
   "qualificationAvailableAfterHolds": 0.0,
   "qualificationHoldsCents": {
