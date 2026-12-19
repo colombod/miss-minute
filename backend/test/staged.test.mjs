@@ -317,3 +317,35 @@ test('failure leaves microphone connected and gives a single repeat signal',asyn
   voice(10)
   assert.ok(tick()&1)
 })
+
+test('a fragmented resume cannot leak the first consonant from the other voice',t=>{
+  const reader=new Numerals()
+  reader.target=50
+  const {tick,emit,voice,logs,count}=staged(t,undefined,reader)
+  count.target=50
+  count.last=6
+  emit('input_transcript.delta','Resume counting where')
+  emit('output_transcript.delta','Seven')
+  voice(4)
+  for(let i=0;i<4;i++)assert.equal(tick()&1,0,'early model frame')
+  emit('input_transcript.delta',' you left off.')
+  for(let i=0;i<85;i++)assert.equal(tick()&1,0)
+  for(let i=0;i<20;i++)tick()
+  assert.equal(logs.filter(l=>l==='paced readout').length,1)
+  assert.equal(count.transcript.trim(),'7')
+})
+
+test('an unrelated continuation releases buffered speech after disambiguation',t=>{
+  const reader=new Numerals()
+  reader.target=50
+  const {tick,emit,voice,logs,count}=staged(t,undefined,reader)
+  count.target=50
+  count.last=6
+  emit('input_transcript.delta','Continue')
+  voice(4)
+  emit('input_transcript.delta',' the story about the ocean.')
+  let audio=0
+  for(let i=0;i<110;i++)audio+=tick()&1
+  assert.equal(audio,4)
+  assert.ok(!logs.includes('paced readout'))
+})

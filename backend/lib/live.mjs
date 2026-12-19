@@ -24,15 +24,16 @@ export function liveConversation({recover=/** @type {((question:string)=>Promise
     const t=turns.turn
     if(!scope||!numerals||!t)return false
     if(reading)return true
+    if(!t.sealed)return false
     const plan=numerals.plan(t.text,count)
     if(!plan)return false
-    if(t.sealed){
-      flushOutput()
-      reading=numerals.begin(plan,count)
-      log('paced readout')
-      active.send({type:'session.instructions.append',delegation_id:null,
-        content:'The device is reading the paced count aloud. Stay silent during the count. Respond normally to the next user request.'})
-    }
+    flushOutput()
+    t.spoken=''
+    t.lastOutput=undefined
+    reading=numerals.begin(plan,count)
+    log('paced readout')
+    active.send({type:'session.instructions.append',delegation_id:null,
+      content:'The device is reading the paced count aloud. Stay silent during the count. Respond normally to the next user request.'})
     return true
   }
   let pending=null,replay=[],resent,extra=0
@@ -468,6 +469,12 @@ export function liveConversation({recover=/** @type {((question:string)=>Promise
       last=now
       return [3,resent.pcm]
     }
+    // During "resume counting where ...", a partial transcript may stop
+    // matching the grammar while the provider has already begun to speak.
+    // Keep its audio in the bounded queue until the whole request decides
+    // which voice owns playback. A non-count continuation keeps its audio.
+    if(scope&&numerals&&turns.turn&&!turns.turn.sealed&&count.running&&!count.provisional)
+      return [2,silence]
     if(adaptive&&count.boundary(render.seq)){
       if(lab&&queue.length)log('count endpoint '+count.target)
       flushOutput()

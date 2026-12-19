@@ -21,3 +21,9 @@ shasum -a 256 numerals.pcm
 ```
 
 All slots passed the one-voiced-region and sequential receipt tests. Offline speech recognition in ten-word groups identified the ordered sequence except for a spelling ambiguity at eighty. Direct playback of 79–81 confirmed eighty. Review any different render before updating the checksum. For regression tests run `cd backend && node --test test/staged.test.mjs` after installing the locked dependencies.
+
+### Selecting one voice for a fragmented request
+
+A partial transcript such as “resume counting where” falls between two complete grammar matches. In the second physical microphone run the provider began speaking during this gap. It produced 80 ms of audio before the complete counted word. There was no additional detector cut. A regression with four early PCM frames reproduced the leak. Dropping every fragment would also lose the start of an unrelated request such as “continue the story”.
+
+A scoped, active count now keeps early provider speech in the existing bounded queue until the transcript seals. A matching plan replaces that queue and the provisional response transcript together. A nonmatching request releases buffered speech. Ordinary questions without an active count retain streaming playback. The tradeoff is waiting for the end of the command before speaking a possible continuation.
