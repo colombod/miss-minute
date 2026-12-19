@@ -2,11 +2,11 @@ import {workspace} from '../lib/access.ts'
 import {publicKey} from '../lib/paired.ts'
 import {next,outbox,update} from '../lib/outbox.ts'
 import {reserve} from '../lib/budget.ts'
-import {luna} from '../lib/meter.mjs'
+import {luna,mini} from '../lib/meter.mjs'
 import {begin} from '../lib/eve.mjs'
 import {waitUntil} from '@vercel/functions'
 import {mailbox} from './wrath.ts'
-import OpenAI from 'openai'
+import {reply} from '../lib/realtime.ts'
 
 const headers={'Cache-Control':'private, no-store'}
 const status=(status:number)=>new Response(null,{status,headers})
@@ -24,15 +24,19 @@ export async function GET(req:Request){
   const input=item.text.length>220?item.text.slice(0,195)+'... More is available.':item.text
   const finish=await reserve(id,'tts').catch(()=>null)
   if(!finish)return status(429)
-  const speech=await new OpenAI({timeout:18000,maxRetries:0}).audio.speech.create({
-    model:'gpt-4o-mini-tts',voice:'marin',input,response_format:'pcm'
-  })
-  const pcm=await speech.arrayBuffer()
-  if(!pcm.byteLength||pcm.byteLength%2||pcm.byteLength>24*48000)return status(502)
-  // The binary speech endpoint does not expose a token breakdown.
-  await finish([{model:'gpt-4o-mini-tts',seconds:pcm.byteLength/48000,usd:pcm.byteLength/48000*.015/60,final:false}])
-  return new Response(pcm,{headers:{...headers,'Content-Type':'application/octet-stream',
-    'Content-Length':String(pcm.byteLength),'X-Minute-Item':item.key}})
+  const rows:Parameters<typeof finish>[0]=[]
+  try {
+    const {pcm}=await reply(input,[],process.env.OPENAI_API_KEY||'',undefined,undefined,undefined,u=>{
+      if(u)rows.push(mini(u))
+    })
+    await finish(rows,rows.length===1)
+    return new Response(new Uint8Array(pcm),{headers:{...headers,'Content-Type':'application/octet-stream',
+      'Content-Length':String(pcm.byteLength),'X-Minute-Item':item.key}})
+  } catch {
+    // No acknowledgement on failed audio. A later poll can deliver the item.
+    await finish(rows,false).catch(()=>{})
+    return status(502)
+  }
 }
 export async function POST(req:Request){
   const id=workspace(req.headers.get('authorization'),publicKey)

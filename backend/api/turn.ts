@@ -1,8 +1,6 @@
-import {reserve} from '../lib/budget.ts'
-import {mini} from '../lib/meter.mjs'
+import {meteredTurn} from '../lib/metered-turn.ts'
 import {mailbox} from './wrath.ts'
 import {route} from '../lib/wrath.ts'
-import {reply} from '../lib/realtime.ts'
 import {session} from '../lib/store.ts'
 import {collect,respond,command,style} from '../lib/review.mjs'
 import {publicKey} from '../lib/paired.ts'
@@ -58,16 +56,7 @@ async function run(request:Request){
     }catch{return json({},502)}
   }
   return handler(store,publicKey,process.env.OPENAI_API_KEY||'',
-    async (pcm,history,key)=>{
-      const settle=await reserve(id,'turn')
-      const seconds=pcm.length/48000
-      const rows:Parameters<typeof settle>[0]=[]
-      const result=await reply(pcm,history,key,undefined,undefined,text=>route(text,mailbox(id)),u=>{
-        if(u)rows.push(mini(u))
-      })
-      await settle([...rows,{model:'gpt-realtime-whisper',seconds,usd:seconds*.017/60}],!!rows.length)
-      return result
-    })(request)
+    meteredTurn(id,text=>route(text,mailbox(id))))(request)
 }
 export const GET=run
 export const POST=run

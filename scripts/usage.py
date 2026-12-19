@@ -24,8 +24,8 @@ def describe(budget):
         if not name.startswith('session/'):
             print(f'  {name} {value:.6f}')
     for entry in budget['entries']:
-        if 'charge' not in entry or any(x.get('final') is False for x in entry.get('lines', [])):
-            print('  conservative hold', entry['id'], entry['feature'], entry['reserved']/1e6)
+        if entry.get('status')=='held' or 'charge' not in entry or any(x.get('final') is False for x in entry.get('lines', [])):
+            print('  conservative hold', entry['id'], entry['feature'], entry.get('charge',entry['reserved'])/1e6)
     print("Use --json for individual sessions and provider units. Account credit is separate.")
 
 

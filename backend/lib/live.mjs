@@ -119,6 +119,7 @@ export function liveConversation({onUsage=(_row)=>{},count=new CountProgress(),a
     }catch{}
     setTimeout(()=>{try{ws.close()}catch{}},1800).unref()
   }
+  const outstanding=new Set()
   let connections=0
   function connect(){
     if(++connections>12){log('connection budget');ended=true;turns.close();return}
@@ -127,10 +128,15 @@ export function liveConversation({onUsage=(_row)=>{},count=new CountProgress(),a
     let inputSeen=false,firstReply=true,awaitingFirst=false,earlyAudio=false
     opened=Date.now()
     const ws=active=create()
-    const usage=liveMeter(onUsage)
+    const index=connections
+    const usage=liveMeter(row=>{
+      outstanding.delete(usage)
+      onUsage({...row,connection:index})
+    })
     ws.socket.on('close',()=>usage.finish())
     ws.socket.on('open',()=>{
       if(active!==ws||ended)return shut(ws)
+      outstanding.add(usage)
       usage.start()
       ws.send({type:'session.start',session:{model:'gpt-live-1.1',instructions,
         audio:{format:{type:'audio/pcm',rate:24000},output:{voice:'marin'}},
@@ -502,6 +508,10 @@ export function liveConversation({onUsage=(_row)=>{},count=new CountProgress(),a
       render.offer(packet[0])
     }
     return packet
+  },finishUsage(){
+    // A close handshake can outlive the downstream WebSocket. Finalize every
+    // started connection, including retired ones, before releasing the hold.
+    for(const usage of outstanding)usage.finish()
   },async close(){
     abandon()
     closing=ended=true

@@ -11,12 +11,13 @@ const error=(status:number)=>new Response(null,{status,headers})
 // Do not return or log upstream messages, credentials, or transcripts.
 function failure(stage:string,err:unknown){
   const reason=err instanceof Error ? err.message : ''
+  if(stage==='voice'&&reason==='budget_unavailable')return error(429)
   const code=stage==='save'&&err instanceof Error&&/^(?:Blob[A-Za-z]+Error|TypeError|Error)$/.test(err.constructor.name)
     ?'save_'+err.constructor.name:stage==='voice' && /^(?:empty_transcription|transcription|too_long|incomplete|timeout|transport|protocol|disconnected|realtime_[a-z0-9_]{1,60})$/.test(reason)?reason:stage
   console.warn('turn_failed',code)
   return new Response(null,{status:502,headers:{...headers,'X-Minute-Error':code}})
 }
-export function handler(store:Store, publicKey:string, key:string, voice=reply){
+export function handler(store:Store, publicKey:string, key:string, voice:(pcm:Buffer,history:Turn[],key:string)=>ReturnType<typeof reply>=reply){
   return async (request:Request)=>{
     if(!publicKey || !key) return error(503)
     if(!workspace(request.headers.get('authorization'),publicKey))return error(401)

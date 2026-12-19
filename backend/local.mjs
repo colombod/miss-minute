@@ -1,3 +1,4 @@
+import {meteredTurn} from './lib/metered-turn.ts'
 import {publicKey} from './lib/paired.ts'
 import {createServer} from 'node:http'
 import {readFile,writeFile,rename,unlink,mkdir} from 'node:fs/promises'
@@ -19,7 +20,7 @@ const store={
   },
   async reset(){await unlink(file).catch(e=>{if(e.code!=='ENOENT')throw e})}
 }
-return handler(store,publicKey,process.env.OPENAI_API_KEY)
+return handler(store,publicKey,process.env.OPENAI_API_KEY,meteredTurn(id))
 }
 let busy=false
 createServer(async(req,res)=>{

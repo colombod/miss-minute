@@ -52,3 +52,90 @@ test('per-request prices, totals and invalid usage',async()=>{
  assert.throws(()=>luna({inputTokens:1,outputTokens:-1}))
  assert.equal(mini({input_token_details:{text_tokens:100,audio_tokens:0},output_token_details:{text_tokens:0,audio_tokens:0}}).usd,.00006)
 })
+
+test('Responses cache writes are split by retention, including long-context calls',()=>{
+ const u={input_tokens:1000,output_tokens:100,input_tokens_details:{cached_tokens:200,cache_write_tokens:400,
+   cache_write_tokens_details:{ttl_30m_tokens:300,ttl_12h_tokens:100}},output_tokens_details:{reasoning_tokens:70}}
+ const line=luna(u)
+ assert.equal(line.write,400)
+ assert.equal(line.write30m,300)
+ assert.equal(line.write12h,100)
+ assert.equal(line.reasoning,70)
+ assert.ok(Math.abs(line.usd-0.0001545)<1e-12)
+ assert.ok(Math.abs(luna({...u,input_tokens:273000}).usd-0.054684)<1e-12)
+ u.input_tokens_details.cache_write_tokens=401
+ assert.throws(()=>luna(u))
+})
+test('mixed audio and text input retains the two cached tariffs and rejects inconsistent totals',()=>{
+ const u={input_tokens:150,output_tokens:30,input_token_details:{text_tokens:100,audio_tokens:50,
+   cached_tokens:30,cached_tokens_details:{text_tokens:10,audio_tokens:20}},output_token_details:{text_tokens:10,audio_tokens:20}}
+ const row=mini(u)
+ assert.equal(row.cachedText,10)
+ assert.equal(row.cachedAudio,20)
+ assert.equal(row.usd,0.0007846)
+ assert.throws(()=>mini({...u,input_tokens:151}))
+ assert.throws(()=>mini({...u,input_token_details:{...u.input_token_details,cached_tokens:31}}))
+})
+test('a malformed last snapshot cannot discount an open voice request',()=>{
+ const lines=[],m=liveMeter(line=>lines.push(line),()=>0)
+ m.start()
+ m.observe({type:'session.closed',usage:{seconds:15,paused_seconds:16}})
+ assert.equal(lines[0].final,false)
+ assert.equal(lines[0].usd,.0125)
+})
+
+import {meteredTurn} from '../lib/metered-turn.ts'
+test('one-turn admission blocks provider work and accounts partial usage on failure',async()=>{
+ const store=memory(),pcm=Buffer.alloc(48000)
+ let calls=0
+ const provider=async(...args)=>{
+   calls++
+   args[6]({input_token_details:{text_tokens:100,audio_tokens:0},output_token_details:{text_tokens:0,audio_tokens:1}})
+   throw Error('disconnected')
+ }
+ const closed=meteredTurn('a',undefined,async()=>{throw Error('conflict')},provider)
+ await assert.rejects(closed(pcm,[],'test'),/budget_unavailable/)
+ assert.equal(calls,0)
+ const turn=meteredTurn('a',undefined,(id,feature)=>reserve(id,feature,store),provider)
+ await assert.rejects(turn(pcm,[],'test'),/disconnected/)
+ const [row]=(await store.load()).entries
+ assert.equal(row.charge,row.reserved)
+ assert.deepEqual(row.lines.map(x=>x.model),['gpt-realtime-2.1-mini','gpt-realtime-whisper'])
+ assert.equal(row.lines[1].final,false)
+ assert.equal(calls,1)
+})
+
+import {EventEmitter} from 'node:events'
+import {liveConversation} from '../lib/live.mjs'
+test('a late close on a retired socket cannot release the voice reservation',async()=>{
+ const rows=[],sockets=[]
+ const live=liveConversation({onUsage:row=>rows.push(row),create:()=>{
+   const ws=Object.assign(new EventEmitter(),{socket:Object.assign(new EventEmitter(),{readyState:1}),send(){},close(){}})
+   sockets.push(ws)
+   return ws
+ },send:async()=>({}),log:()=>{},box:{},lab:true})
+ sockets[0].socket.emit('open')
+ sockets[0].emit('event',{type:'session.started'})
+ live.step(Buffer.concat([Buffer.of(1),Buffer.alloc(960)]))
+ sockets[1].socket.emit('open')
+ sockets[1].emit('event',{type:'session.closed',usage:{seconds:20}})
+ await live.close()
+ live.finishUsage()
+ sockets[0].socket.emit('close')
+ assert.deepEqual(rows.map(x=>[x.connection,x.final]),[[2,true],[1,false]])
+ const store=memory(),finish=await reserve('a','live',store)
+ await finish(rows)
+ assert.equal((await store.load()).entries[0].charge,600000)
+})
+test('partial settlements retain a visible hold, survive reload and cannot leak another workspace',async()=>{
+ const store=memory(),finish=await reserve('a','turn',store)
+ await finish([{model:'x',usd:.04},{model:'x',usd:.02}],false)
+ const s=summary(await store.load(),'a'),row=s.entries[0]
+ assert.equal(row.status,'held')
+ assert.equal(s.remainingUSD,9.5)
+ assert.equal(new Set(row.lines.map(x=>x.requestId)).size,2)
+ assert.equal(s.estimatedUSD['execution/'+row.execution],.06)
+ assert.deepEqual(summary(await store.load(),'b').estimatedUSD,{})
+ const bad={load:async()=>({entries:[{charge:-1}]}),save:async()=>assert.fail()}
+ await assert.rejects(reserve('a','turn',bad),/Invalid budget record/)
+})

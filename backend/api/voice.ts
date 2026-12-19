@@ -80,6 +80,7 @@ server.on('upgrade',(req,socket,head)=>{
         waitUntil((async()=>{
           await closing
           await new Promise(resolve=>setTimeout(resolve,2100))
+          if(agent&&'finishUsage' in agent)agent.finishUsage()
           await finish(charges)
         })().catch(()=>console.warn('Usage reservation held')))
       }
