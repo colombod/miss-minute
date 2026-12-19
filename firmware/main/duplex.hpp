@@ -196,6 +196,11 @@ inline void mix(int16_t *mmr,int count){
 // Match the approximate 100 ms AFE latency. The selected frame must
 // already have 40 ms of quiet reference before it, and quiet since.
 struct Near {
+    // A reply-scoped cut can retire the TX owner before eight quiet frames.
+    // Track the relay confirmation interval independently of codec state.
+    unsigned confirming=0;
+    void vote(){confirming=40;quiet=0;}
+    void cancel(){confirming=quiet=0;}
     int16_t history[6][480]{};
     unsigned slot=0,quiet=0,reference=0;
     void add(const Capture &in,int half){
@@ -208,7 +213,9 @@ struct Near {
     }
     bool select(bool mute,bool overlap,bool echo,int16_t *mono){
         slot=(slot+1)%6;
-        quiet=mute&&overlap&&!echo&&reference<=480*3?std::min(quiet+1,8u):0;
+        const bool scoped=confirming!=0;
+        if(scoped)--confirming;
+        quiet=(scoped||(mute&&overlap))&&!echo&&reference<=480*3?std::min(quiet+1,8u):0;
         if(quiet<8)return false;
         std::copy_n(history[slot],480,mono);
         return true;

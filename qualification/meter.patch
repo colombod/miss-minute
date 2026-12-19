@@ -70,9 +70,10 @@
              front->spectrum.add(in.tdm,i);
              if(wireless)front->near.add(in,i);
              startup.add(in,i);
-@@ -589,7 +602,7 @@
+@@ -592,8 +605,8 @@
              uint8_t packet[961]{};
              if(g->repairError||!g->frame(stop,mono,packet)){
+                 d.front->near.cancel();
                  d.cut();
 -                unsigned wait=policy.backoff(!fixture&&!timing.frames,g->transient,endLive,now()-start);
 +                unsigned wait=policy.backoff(!metering&&!fixture&&!timing.frames,g->transient,endLive,now()-start);

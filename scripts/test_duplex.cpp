@@ -254,6 +254,19 @@ int main(){
         assert(room.onset()==25);
     }
     {
+        fd::Near scoped;
+        fd::Capture voice{};
+        int16_t selected[480]{};
+        scoped.vote();
+        for(int i=0;i<41;i++){
+            voice.tdm[1]=voice.tdm[3]=200+i;
+            scoped.add(voice,0);scoped.add(voice,1);
+            // Real badge mute drops after 5-8 ticks, and duck is false.
+            assert(scoped.select(i<5,false,false,selected)==(i>=7&&i<40));
+        }
+        scoped.vote();
+        scoped.cancel();
+        assert(!scoped.select(false,false,false,selected));
         fd::Near near;
         fd::Capture in{};
         int16_t out[480]{};

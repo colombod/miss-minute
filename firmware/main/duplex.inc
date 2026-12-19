@@ -269,7 +269,7 @@ struct Duplex {
         front->residual.resetVotes();
         local={};guard={};
         tail={};selected=false;
-        front->near.quiet=0;
+        if(!front->near.confirming)front->near.quiet=0;
         xQueueReset(tx);
         xQueueReset(receipts);
     }
@@ -575,7 +575,10 @@ bool duplexCall(Gateway *g,unsigned fixture=0,int profile=-1){
             fd::Receipt receipt;
             auto &p=g->playout;
 #ifdef MINUTE_RESPONSE_SCOPE
-            if(d.useScope&&!stop)g->speechAge=d.scope.request(g->offered);
+            if(d.useScope&&!stop){
+                g->speechAge=d.scope.request(g->offered);
+                if(g->speechAge)d.front->near.vote();
+            }else d.front->near.cancel();
 #endif
             p.previous=!g->speechAge&&xQueueReceive(d.receipts,&receipt,0)==pdTRUE?
                 fd::previous(receipt,d.epoch,g->offered):0;
@@ -589,6 +592,7 @@ bool duplexCall(Gateway *g,unsigned fixture=0,int profile=-1){
             const auto before=p.cuts;
             uint8_t packet[961]{};
             if(g->repairError||!g->frame(stop,mono,packet)){
+                d.front->near.cancel();
                 d.cut();
                 unsigned wait=policy.backoff(!fixture&&!timing.frames,g->transient,endLive,now()-start);
                 if(!wait||!g->repair(wait)){good=false;break;}
@@ -608,6 +612,9 @@ bool duplexCall(Gateway *g,unsigned fixture=0,int profile=-1){
                 if(d.useScope)out.response=d.scope.replies.tick(out.seq?packet[0]:0);
 #endif
                 p.previous=0;
+#ifdef MINUTE_RESPONSE_SCOPE
+                if(d.useScope&&out.seq&&out.response&&out.response!=d.scope.blocked)d.front->near.cancel();
+#endif
                 if(out.seq)memcpy(out.mono,packet+1,sizeof(out.mono));
                 if(auto trace=timing.record(seq,p.cuts)){
                     trace->tick=now()-start;trace->cuts=p.cuts;
