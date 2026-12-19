@@ -83,3 +83,15 @@ In the 108-second physical run, the simulator injected one scoped interruption r
 The first stop upper bound was 123.75 ms. The second mute command occurred after 95.25 ms but the electrical reference was below the pre-mute threshold. The strict stop check failed. The original qualification result is retained. No retest or tuning followed.
 
 For offline reproduction, use qualification/recover in ignored private staging with the same dependencies as qualification/combo. Run check.mjs, then preflight.py with a mocked serial port. After a controlled capture, score.py uses deployment.txt and the private measurement files. audit.py independently checks the order and uniqueness of voiced receipts. Keep the fixture recordings, credential material and flash backups private.
+
+## Staged GPT Live trial, December 19
+
+**Failed, no promotion.** [Measurements and sanitized relay events](contracts/evidence/staged-live.json) cover one badge Wi-Fi session on staged deployment dpl_vDGoMrSxAJKpwKCjFtnbgjfY8DSi with the recovery code from 718431f. The production alias stayed on dpl_CW73DqAjcx3Xfzu58rF4Ry9ZL9rE. A temporary deployment-specific credential enabled a check-only upgrade before the paid session and was revoked afterward. No retry. The measured firmware differed from the prior metered app only in the staging connection, its authorization handshake and the WebSocket buffer size. No classifier, echo policy or threshold changes.
+
+Both questions passed the sustained drive check at launch and at acoustic onset. The first mute command followed onset by 261.25 ms, the second by 397.375 ms. In both cases the electrical signal was already quiet before the mute. Neither stop qualifies. The firmware reported exactly two local requests and no additional interruption. The automatic recovery path was not exercised. No new conclusion about its 800 ms confirmation interval or the audible gap can be drawn.
+
+The speaker reference contained 1–5, no answer to the first question, then 6–11, the answer seven, then 6–27. The reference was zero throughout 14.500–28.960 seconds. Both logged resume checkpoints and both generated starts were 6. The session ended abnormally after 83.223 seconds with METEREND 0 and relay close code 1006. That code alone does not establish which side failed. Microphone evidence covered all 4,156 capture frames with no all-zero frame or AFE gap. This does not establish successful interpretation of the first question or continuous delivery to the provider. No recorded audio frame loss or playout gaps preceded the disconnect.
+
+The offline scorer initially indexed the NPZ archive as a structured array. Reading each named array before slicing fixed this error. The same saved measurement was then scored without changing acceptance criteria or replaying audio.
+
+The original app b95be51134ab passed readback after restoration with all other regions unchanged. The badge responded at its saved volume of 100. Mac output returned to 50% muted.

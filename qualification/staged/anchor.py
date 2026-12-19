@@ -2,7 +2,7 @@ def sustained(frames,n,first):
     # Both questions need five consecutive 20 ms frames, each with
     # two driven electrical bins. A quiet bin restarts acquisition.
     if n-first<5:return False
-    recent=frames[n-5:n]
+    recent={key:frames[key][n-5:n] for key in ('ref','low','cuts','ms')}
     return (not recent['low'].any() and recent['ref'].min()>20 and
             recent['cuts'].min()==recent['cuts'].max() and
             int(recent['ms'][-1])-int(recent['ms'][0]) in range(60,101))
