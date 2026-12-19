@@ -23,6 +23,12 @@ python3 qualification/allowance.py .private/campaign.sqlite --reserve dialogue-0
 
 A single immediate transaction rejects duplicate names, invalid amounts and overdrafts. A failed trial retains its hold. Stop the launcher if reservation fails. Serialize hardware and paid trials, use one output directory per trial, and budget the full combination of calls before a multi-step scenario. The campaign database holds cents by trial. The gateway stores provider usage separately. Preserve both records.
 
+## Resumed work on the same gateway
+
+The original direct qualification allocation remains fully held. A resumed gateway-only Live trial uses the existing gateway balance. The gateway already reserves $0.60 atomically before opening its upstream connection. This avoids reserving that same incremental request twice. Both original $10 caps remain unchanged. No direct SDK trial is permitted by this route.
+
+[Trial accounting](../qualification/gateway_trial.py) records a unique launch in the original owner-only database, compares the prior and current authenticated global balance and workspace entries, and refuses an unresolved earlier launch. Run only against the pinned, metered deployment. A successful readback must add exactly one settled Live entry on that deployment with matching connection IDs, durations, rates, charge and balance movement. Preserve a discrepancy for investigation. A preflight without a launch requires identical balances and entries. The original delivery export remains a dated snapshot.
+
 ## Gateway admission and recovery
 
 [The gateway](../backend/lib/budget.ts) reserves integer microdollars in private Blob before calling the provider. Conditional writes serialize competing admissions. A conflict fails closed. It refuses admission after 3,000 entries, with four outstanding requests younger than 210 seconds, or when the next hold exceeds the remainder. Live limits include 185 seconds per client, 12 upstream starts, one startup retry and two recovery attempts. Each upstream socket has a separate meter. Check-only sockets do not start a provider. The legacy and direct live entry points are disabled.
