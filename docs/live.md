@@ -2,6 +2,20 @@
 
 See the [current conversation loop](handoff.md) and [acceptance record](../qualification/Acceptance.md). Hold the face until the listening bars appear, release and speak. Tap during playback to interrupt or while listening to close the mic. The scoped relay uses a 60-second inactivity policy and the device call limit is three minutes. The supervised test has a separate 40-second capture limit.
 
+## Optional metered USB voice
+
+Use the paired host described in [setup](prototype.md). After the metered gateway has been promoted, install the locked client and check the link before starting.
+
+```sh
+npm ci --prefix live --ignore-scripts
+.private/tools/bin/python scripts/live.py --check
+sh scripts/start.sh
+```
+
+The check uses silent loopback with the microphone off. A physical hold starts a USB voice stream. The Mac authenticates a single WebSocket to the fixed gateway using the paired token. It sends full 961-byte frames and uses a 16-frame lead. The gateway applies echo cancellation and meters the Live connection. A tap discards queued and in-flight audio up to that sequence. Responses missing their slot play as silence. A malformed packet, disconnect or backlog of 90 frames ends the stream. There is no automatic paid retry. A cold handshake exceeding 1.75 seconds can require a new hold. The scoped Wi-Fi path owns hands-free suppression and the [paced reader](paced-counting.md).
+
+The USB helper no longer requests a direct client secret. The older SDK flow below is historical and its client-secret endpoint now rejects requests. The current USB helper has simulated transport coverage. No physical USB voice result is claimed.
+
 ## Historical firmware 0.5.2
 
 The following wire format, limits and USB instructions describe the earlier implementation.

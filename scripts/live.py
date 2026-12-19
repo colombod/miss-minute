@@ -57,7 +57,8 @@ def stream(uart,diagnostic,fixture=None):
             if not m or int(m[1],16)!=count:raise RuntimeError('Frame sequence at '+str(count))
             data=uart.read(BLOCK)
             if len(data)!=BLOCK or zlib.crc32(data)!=int(m[3],16):raise RuntimeError('Frame CRC')
-            mic=echo.frame(data,reference)
+            # The metered gateway owns echo cancellation and its fixed lead.
+            mic=echo.frame(data,reference) if diagnostic else data
             if diagnostic and data!=reference:raise RuntimeError('DAC loopback mismatch')
             if proc:
                 if fixture:mic=fixture(count,reference)

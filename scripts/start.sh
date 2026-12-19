@@ -14,6 +14,7 @@ if [ "$1" != "--local" ]; then
   exit 2
 fi
 : "${OPENAI_API_KEY:?Set OPENAI_API_KEY in this shell for local mode}"
+: "${BLOB_READ_WRITE_TOKEN:?Set the private gateway Blob credential for metered local mode}"
 node backend/local.mjs &
 server=$!
 trap 'kill "$server" 2>/dev/null || true' EXIT

@@ -56,7 +56,7 @@ The pairing Mac holds an Ed25519 issuer key at `.private/relay.pem`. Only its pu
 
 Use `.private/tools/bin/python scripts/relay.py --pair --check` to install the initial badge credential from `.private/badge.token` by USB. Pairing is refused when a token already exists. The phone form can replace it. A bearer token grants access to the corresponding workspace. Keep it private. Tokens in this prototype have no expiry or individual revocation service yet.
 
-Start the per-turn USB relay with `./scripts/start.sh --batch`. Stop it before running another serial command. For a local-only backend use `./scripts/start.sh --local` with OPENAI_API_KEY set in the shell. Use `scripts/relay.py --check` for a handshake, or supply `--speaker-test PATH --check` for an existing 24 kHz mono signed little-endian 16-bit PCM file. This last test uses USB and the speaker without recording. I²S completion alone cannot prove audibility.
+Start the per-turn USB relay with `./scripts/start.sh --batch`. Stop it before running another serial command. For a loopback backend use `sh scripts/start.sh --local` with OPENAI_API_KEY and the matching private BLOB_READ_WRITE_TOKEN available through the local secret manager. This mode still needs OpenAI and the shared spending ledger. Use `scripts/relay.py --check` for a handshake, or supply `--speaker-test PATH --check` for an existing 24 kHz mono signed little-endian 16-bit PCM file. This last test uses USB and the speaker without recording. I²S completion alone cannot prove audibility.
 
 ## Backend
 
