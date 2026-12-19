@@ -2,7 +2,13 @@
 
 **Hold the quantified stop claim. The scripted dialogue passes for a supervised pilot.** The December 19 Wi-Fi dialogue passed on 95fd6fa with the one-shot test overlay. Two attributable local stops are still unverified. Keep the existing production routing and firmware. Do not repeat the paid dialogue to measure stops.
 
-## Supervised single-badge pilot · ready offline, live outcome NOT TESTED
+## Supervised single-badge pilot · December 19 · FAIL, ended early
+
+One paid session on 3c89f2c, no retry. Paired check passed and GPT Live reported ready. The host received 553 consecutive 20 ms samples (11.06 s) and rejected a 21-byte status 12.295 s after capture setup, before the planned 40 s stop. The relay counted 393 input frames and logged an idle timeout after 6.587 s of inactivity, then close 1006. No first recognition was logged. These counters measure different points in the pipeline.
+
+The status length fits an early firmware FDSCOPE footer, but the tag and subsequent LINK counters were not retained. The reason for the early end remains unknown. No valid answer, continuation, interruption, false-stop or speech-end timing score is available. Preserve early terminal counters before rejecting an incomplete run. The older scripted dialogue result below is separate.
+
+Rollback verified both app receipts, original firmware, settings, protected ranges and badge volume 100. Mac settings matched at 50% muted. Temporary access revoked and both production aliases verified unchanged.
 
 Use the already exercised 95fd6fa overlay on the protected GPT Live deployment with one real person. At the microphone-open cue, say “Count from one to ten, one number per second.” While she speaks after five, say “Stop. What is two plus two?” After “four,” say “Resume counting.” No touch or computer operation.
 
