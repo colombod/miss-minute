@@ -14,4 +14,4 @@ git apply --check qualification/meter.patch
 cd backend
 node lib/build-client.mjs
 node_modules/.bin/tsc --noEmit
-node --test test/reply-scope.test.mjs test/duplex.test.mjs test/live.test.mjs test/ima.test.mjs test/call-loop.test.mjs
+node --test test/*.test.mjs

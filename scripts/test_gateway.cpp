@@ -132,6 +132,9 @@ int main(){
         assert(fd.tick(false,mic,out));
     }
     fd.transfer();
+    assert(fd.firstFailure.load()==Gateway::PollFailed);
+    fd.fail(Gateway::ReadFailed);
+    assert(fd.firstFailure.load()==Gateway::PollFailed);
     for(int i=0;i<3;i++)assert(sent[(i+1)*244-1]>>4==8+i);
     fd.finished=true;
     Gateway scoped;
@@ -148,6 +151,13 @@ int main(){
     assert(sent[244]==1 && (sent[487]>>4)==1);
     assert(sent[488]==255 && (sent[731]>>4)==8);
     scoped.finished=true;
+    Gateway repeat;
+    assert(!repeat.open());
+    assert(repeat.tick(false,mic,out));
+    repeat.slots[0].audio[0]=130;
+    repeat.returned=1;
+    assert(repeat.tick(false,mic,out)&&repeat.repeatPrompt);
+    repeat.finished=true;
     Gateway idle;
     assert(!idle.open());
     assert(idle.tick(false,mic,out));

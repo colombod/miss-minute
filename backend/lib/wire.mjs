@@ -34,3 +34,13 @@ export class BatchOrder {
 export function downlink(blocks,sparse){
   return Buffer.concat(sparse?blocks.map(b=>b[0]&1?b:b.subarray(0,1)):blocks)
 }
+
+// One observer per badge socket. Record only what this endpoint saw.
+export function voiceFailure(report){
+  let recorded=false
+  return (event,frames,quietMs)=>{
+    if(recorded)return
+    recorded=true
+    report(event,frames,quietMs)
+  }
+}

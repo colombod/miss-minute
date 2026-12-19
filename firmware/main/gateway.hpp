@@ -29,6 +29,13 @@ public:
     Slot *slots=nullptr;
     uint8_t evidence=0;
     unsigned speechAge=0;
+    bool repeatPrompt=false;
+    enum Failure : unsigned { None, WriteFailed, PollFailed, ReadFailed, InvalidAudio, Backlog };
+    std::atomic<unsigned> firstFailure{None};
+    void fail(Failure code){
+        unsigned expected=None;
+        if(!closing)firstFailure.compare_exchange_strong(expected,code);
+    }
 #if defined(MINUTE_DSP_AB) && defined(MINUTE_RESPONSE_SCOPE)
     // Only the USB test image has the local reply source. No socket.
     bool simulated=false,retired=false;
@@ -198,7 +205,7 @@ public:
                 const unsigned t0=esp_timer_get_time()/1000;
                 maxQueue=std::max(maxQueue,t0-slots[(tx+batch-1)%capacity].at);
 #endif
-                if(esp_transport_write(ws,reinterpret_cast<char*>(wire),sizeof(wire),1800)!=int(sizeof(wire)))return;
+                if(esp_transport_write(ws,reinterpret_cast<char*>(wire),sizeof(wire),1800)!=int(sizeof(wire)))return fail(WriteFailed);
 #ifdef MINUTE_GATE_D
                 maxSend=std::max(maxSend,unsigned(esp_timer_get_time()/1000)-t0);
 #endif
@@ -214,19 +221,19 @@ public:
                         readable=std::max(readable.load(),unsigned(bytes));
                 }
             }
-            if(pending<0)return;
+            if(pending<0)return fail(PollFailed);
             if(!pending)continue;
 #ifdef MINUTE_GATE_D
             const unsigned readStart=esp_timer_get_time()/1000;
 #endif
-            if(!receive(wire,sizeof(wire)))return;
+            if(!receive(wire,sizeof(wire)))return fail(ReadFailed);
 #ifdef MINUTE_GATE_D
             maxRead=std::max(maxRead,unsigned(esp_timer_get_time()/1000)-readStart);
 #endif
             for(unsigned j=0;j<batch;j++){
                 auto &slot=slots[rx%capacity];
                 auto data=wire+j*ima::bytes;
-                if(data[3]>88)return;
+                if(data[3]>88)return fail(InvalidAudio);
                 ima::convert<false>(data,slot.audio);
                 slot.delay=unsigned(esp_timer_get_time()/1000)-slot.at;
                 ++rx;
@@ -244,6 +251,7 @@ public:
             playout.observe(s.delay);
             maxDelay=std::max(maxDelay,s.delay);
             delays[std::min(100u,(s.delay+9)/10)]++;
+            if(s.audio[0]==130)repeatPrompt=true;
             if(s.audio[0]&4){
                 reason=(s.audio[0]&16)?"Idle timeout":"Upstream ended";
                 return false;
@@ -253,7 +261,7 @@ public:
         }
         // Observe terminal controls before deciding whether a loss is retryable.
         if(finished){reason="Wi-Fi link lost";transient=true;return false;}
-        if(seq-std::min(ready,playout.cursor)>=capacity){reason="Audio backlog";transient=true;return false;}
+        if(seq-std::min(ready,playout.cursor)>=capacity){fail(Backlog);reason="Audio backlog";transient=true;return false;}
         auto &slot=slots[seq%capacity];
         slot.at=unsigned(esp_timer_get_time()/1000);
         slot.audio[0]=stop?255:playout.previous?uint8_t(seq+1-playout.previous):0;

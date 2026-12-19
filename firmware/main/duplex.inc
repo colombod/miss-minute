@@ -517,6 +517,7 @@ bool duplexCall(Gateway *g,unsigned fixture=0,int profile=-1){
 #endif
 #endif
     bool good=d.start(fixture);
+    repeatAt=0;
     inLive=good&&!fixture;
     if(inLive)show(Mood::Listen);
     const unsigned start=now();
@@ -593,6 +594,7 @@ bool duplexCall(Gateway *g,unsigned fixture=0,int profile=-1){
                 if(!wait||!g->repair(wait)){good=false;break;}
                 recovering=true;gatewayState="Reconnecting";
             }else{
+                if(g->repeatPrompt){repeatAt=now();g->repeatPrompt=false;}
                 if(p.cuts!=before){
 #ifdef MINUTE_GATE_D
                     cut=true;cuts++;
@@ -674,6 +676,7 @@ bool duplexCall(Gateway *g,unsigned fixture=0,int profile=-1){
         }
 #endif
         if(fixture)message("MMA1 FDLINK %u %u %u\n",unsigned(g->returned),g->playout.cuts,g->percentile());
+        message("MMA1 LINK %u %u %u\n",g->firstFailure.load(),g->offered.load(),g->returned.load());
         message("MMA1 CLOCK %u %u %u\n",seq,now()-start,d.rxLost);
         message("MMA1 GAPS %u %u %u\n",g->playout.gaps,g->playout.lostTicks,g->playout.cuts);
     }

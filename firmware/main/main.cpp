@@ -54,6 +54,7 @@ enum class Action { None, Talk, Measure, Phone, Close, Test, Check, Quieter, Lou
 std::atomic<Page> page{Page::Voice};
 std::atomic<Action> action{Action::None};
 std::atomic<bool> interrupt{false},inLive{false},endLive{false};
+std::atomic<unsigned> repeatAt{0};
 std::atomic<const char*> gatewayState{"Voice idle"};
 std::atomic<bool> liveArmed{false},wifiLive{true};
 bool useGateway(){return wifiLive && net::configured() && net::token() && !liveArmed;}
@@ -156,6 +157,11 @@ void redraw(lv_timer_t*){
     }
     for(auto *w:rows)lv_obj_add_flag(w,LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(panel,LV_OBJ_FLAG_HIDDEN);
+    const unsigned repeat=repeatAt.load();
+    if(inLive&&repeat&&now()-repeat<2500&&mood.load()==Mood::Listen){
+        set(rows[4],"Please repeat");
+        lv_obj_remove_flag(rows[4],LV_OBJ_FLAG_HIDDEN);
+    }
     minute::draw(pixels,{mood.load(),now(),level.load(),progress.load(),net::joined()});
     lv_obj_invalidate(canvas);
 }

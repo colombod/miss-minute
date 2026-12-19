@@ -24,7 +24,13 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
   let active,ready=false,ended=false,closing=false,attempt=0
   let buffering=true,waiting=0,queue=[],initial=[],nextInput=0,queued=0,playing=false,quiet=20,last=Date.now(),opened=last
   const playback=new Playback(),limiter=new SpeakerLimit()
-  let handoff=false
+  // Drain is a local send milestone. Recognition needs a transcript
+  // from this replacement, and must not be inferred from a later turn.
+  let handoff=false,awaitingSpeech=false,recognitionBy=0
+  function resetHandoff(){
+    handoff=awaitingSpeech=false
+    recognitionBy=0
+  }
   let cutQueued=false,recoveries=0
   let gating=false,replyTail=0,paused=0,quietMic=0,recognized=false
   function resetOverlap(){
@@ -56,7 +62,8 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
     if(readBack)turns.draft=readBack
     const tail=gate.release?.()??[]
     if(!gate.release)gate.reset()
-    handoff=true
+    resetHandoff()
+    handoff=awaitingSpeech=true
     initial=(retained??[head,...tail]).map(frame=>({audio:frame.toString('base64'),silent:!frame.some(x=>x)}))
     ready=gating=false
     attempt=0
@@ -122,8 +129,11 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
         log('upstream recovery')
         turns.close()
         ready=playing=false;resetOverlap();gate?.reset()
-        handoff=false
-        quiet=20;buffering=true;waiting=0;queue=[];queued=0;initial=[]
+        // Preserve only unsent mic frames. Never replay a sent request.
+        if(!awaitingSpeech)initial=[]
+        recognitionBy=0
+        handoff=awaitingSpeech
+        quiet=20;buffering=true;waiting=0;queue=[];queued=0
         cutQueued=adaptive
         // Never replay the old request or confer its confirmation on a new one.
         turns.open=true
@@ -157,11 +167,24 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
         case 'session.delegation.created':if(inputSeen)turns.delegate(event.delegation.id);break
         case 'session.input_transcript.delta':
           last=Date.now()
-          if(!inputSeen&&/[\p{L}\p{N}]/u.test(event.delta)){inputSeen=true;log('first speech recognized')}
+          if(!inputSeen&&/[\p{L}\p{N}]/u.test(event.delta)){
+            inputSeen=true
+            if(awaitingSpeech){
+              awaitingSpeech=false
+              recognitionBy=0
+              log('handoff recognized')
+            }
+            log('first speech recognized')
+          }
           // A delayed transcript may belong to the initial request. It cannot
           // cut an answer on its own. Only independent microphone audio can.
           if(paused&&/[\p{L}\p{N}]/u.test(event.delta))recognized=true
           const resume=adaptive&&count.input(event.delta)
+          if(resume===null){
+            log('resume checkpoint uncertain')
+            ws.send({type:'session.instructions.append',delegation_id:null,
+              content:'Playback is uncertain for this resume. Ask what number was last heard. Do not guess or repeat the count.'})
+          }
           if(resume){
             awaitingFirst=true
             if(lab)log('resume checkpoint '+resume)
@@ -224,7 +247,7 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
       abandon()
       cutQueued=false;resetOverlap();gate?.reset()
       unfinished.length=0
-      handoff=false
+      resetHandoff()
       tapped=true
       recent=''
       turns.cut()
@@ -345,7 +368,14 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
     }
     if(handoff&&!initial.length){
       handoff=false
+      if(awaitingSpeech)recognitionBy=now+4000
       if(lab)log('handoff drained')
+    }
+    if(recognitionBy&&now>=recognitionBy){
+      resetHandoff()
+      log('handoff unrecognized')
+      // Nonterminal quiet packet. Keep the mic and the same session open.
+      return [scope?130:2,silence]
     }
     if(paused){paused++;flushOutput();return [2,silence]}
     if(replay.length){

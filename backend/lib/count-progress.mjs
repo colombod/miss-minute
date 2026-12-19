@@ -12,7 +12,9 @@ export class CountProgress {
   request=''
   provisional=false
   rendered=new Map()
+  uncertain=false
   resetSegment(){
+    this.uncertain=false
     this.provisional=false
     this.settling=false
     this.rendered.clear()
@@ -39,7 +41,11 @@ export class CountProgress {
     }
     if(this.running)return
     const request=this.request.toLowerCase().replace(/[^a-z0-9]+/g,' ')
-    if(this.last&&(!this.target||this.last<this.target)&&/\b(resume|continue|pick up|where (you|we) left off)\b/.test(request)){
+    if((this.last||this.uncertain)&&(!this.target||this.last<this.target)&&/\b(resume|continue|pick up|where (you|we) left off)\b/.test(request)){
+      if(this.uncertain){
+        this.request=''
+        return null // Explicit ambiguity, distinct from an unrelated input.
+      }
       this.running=true
       this.resetSegment()
       return this.last+1
@@ -128,7 +134,7 @@ export class CountProgress {
     // after a syllable but before the last queued frames reach the DAC.
     if(seq-this.offeredEnd>9){
       if(this.words.length>=99)return
-      this.offering={frames:0,heard:0,energy:0,played:0}
+      this.offering={frames:0,heard:0,energy:0,played:0,waiting:new Map()}
       this.words.push(this.offering)
     }
     this.offeredEnd=seq
@@ -143,11 +149,16 @@ export class CountProgress {
     if(receipt){
       this.rendered.delete(seq-age)
       const {region,index,energy}=receipt
-      // Receipts come from one ordered DAC queue. A gap cannot be
-      // repaired by later syllables or the next spoken number.
-      if(index===region.heard){
-        region.played+=energy
-        this.frames=++region.heard
+      // A late prefix can unlock an already acknowledged suffix. Never
+      // credit a hole, or count a replay of the same region index twice.
+      if(index>=region.heard)region.waiting.set(index,energy)
+      const before=region.heard
+      while(region.waiting.has(region.heard)){
+        region.played+=region.waiting.get(region.heard)
+        region.waiting.delete(region.heard++)
+      }
+      if(before!==region.heard){
+        this.frames=region.heard
         if(this.settling)this.checkpoint()
       }
     }
@@ -164,19 +175,24 @@ export class CountProgress {
   checkpoint(){
     const text=' '+this.transcript.toLowerCase().replace(/[^a-z0-9]+/g,' ')+' '
     let offset=0,n=this.start
-    for(const {frames,heard,energy,played} of this.words){
+    this.uncertain=false
+    for(const {frames,heard,energy,played,waiting} of this.words){
       // A very short isolated sound cannot represent a paced number.
       if(frames<5)continue
       // Estimate the resume point only. Never change delivery receipts.
       // Permit a missing quiet tail only after most of the word AND
       // at least 90% of its energy were submitted to the speaker.
       if(n>=100||heard<7||(10*heard<9*frames&&
-          (4*heard<3*frames||10*played<9*energy)))break
+          (4*heard<3*frames||10*played<9*energy))){
+        // Later receipts inside this word prove a hole, not a clean cut.
+        this.uncertain=waiting.size>0
+        break
+      }
       const index=text.slice(offset).search(new RegExp(' (?:'+word(n)+'|'+n+') '))
-      if(index<0)break
+      if(index<0){this.uncertain=true;break}
       offset+=index+1
       this.last=n++
     }
-    if(this.last&&this.last<(this.target||99))return this.last+1
+    if(!this.uncertain&&this.last&&this.last<(this.target||99))return this.last+1
   }
 }

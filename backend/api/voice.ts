@@ -1,4 +1,4 @@
-import {unpack,BatchOrder,downlink} from '../lib/wire.mjs'
+import {unpack,BatchOrder,downlink,voiceFailure} from '../lib/wire.mjs'
 import {convert} from '../lib/ima.mjs'
 import {Playout} from '../lib/playout.mjs'
 import {update} from '../lib/outbox.ts'
@@ -50,11 +50,21 @@ server.on('upgrade',(req,socket,head)=>{
     let processed=0,cuts=0,longest=0,slowest=0,previous=start
     const order=new BatchOrder()
     const refs=new Playout(adaptive?0:lead,silence)
+    const first=voiceFailure((event:string,frames:number,quietMs:number)=>
+      console.info('voice first observation',event,frames,quietMs))
+    const observe=(event:string)=>first(event,count,Date.now()-last)
+    const stop=(event:string,code?:number)=>{
+      observe(event)
+      if(code)ws.close(code)
+      else ws.terminate()
+    }
     const timer=setInterval(()=>{
-      if(Date.now()-last>6500||Date.now()-start>185000)ws.terminate()
+      if(Date.now()-last>6500)stop('idle timeout')
+      else if(Date.now()-start>185000)stop('duration limit')
     },1000)
-    ws.on('error',()=>ws.terminate())
+    ws.on('error',()=>stop('socket error'))
     ws.once('close',code=>{
+      if(code===1006)observe('abnormal close')
       if(!check)console.info('voice ended',code,count)
       if(replay)console.info('fd replay closed',code,count,processed,cuts,longest,slowest)
       clearInterval(timer)
@@ -66,7 +76,7 @@ server.on('upgrade',(req,socket,head)=>{
       if(replay){longest=Math.max(longest,last-previous);previous=last}
       if(!binary||!Buffer.isBuffer(packet)||packet.length!==(ping?961:batched?732:compact?244:961)||(!adaptive&&packet[0]>1)||(count+=batched?3:1)>60+(last-start)/17||
          ws.bufferedAmount>(batched?65536:32000)||ping&&(count>150||!packet.equals(empty))||replay&&count>600){
-        ws.close(1008)
+        stop('packet policy',1008)
         return
       }
       if(ping){ws.send(empty);return}
@@ -93,7 +103,7 @@ server.on('upgrade',(req,socket,head)=>{
           responses.push(wire)
           terminal=!!(Number(flags)&4)
         }
-        ws.send(downlink(responses,sparse))
+        ws.send(downlink(responses,sparse),err=>{if(err)stop('write error')})
         if(terminal)ws.close(1000)
         else if(adaptive&&'classified' in agent)await agent.classified()
         if(replay){
@@ -102,7 +112,7 @@ server.on('upgrade',(req,socket,head)=>{
           if(processed===3||processed%150===0)console.info('fd replay processed',processed,slowest)
         }
       }
-      if(!order.submit(batched?3:1,processBatch,()=>ws.close(1011)))ws.close(1013)
+      if(!order.submit(batched?3:1,processBatch,()=>stop('batch error',1011)))stop('queue full',1013)
     })
   })
 })
