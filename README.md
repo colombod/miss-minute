@@ -1,5 +1,7 @@
 # Miss Minute Agent
 
+**Wi-Fi prototype.** [Current engineering handoff](docs/handoff.md) · [System diagram](docs/architecture.md) · [Test results and unresolved live answer](qualification/Acceptance.md)
+
 [Streaming voice](docs/live.md) · [Setup and recovery](docs/prototype.md) · [Wrath voice handoff](docs/constellation.md)
 
 Swipe the face and tap **Phone setup**. Scan the Wi-Fi QR, tap once and scan the setup page QR. Pick a 2.4 GHz network and keep the existing assistant pairing. The badge remembers up to six networks. Use **Save for later** for a hotspot you plan to turn on after setup. Tap a saved network to connect, change its password or forget it.

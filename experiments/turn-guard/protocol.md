@@ -1,0 +1,11 @@
+# Frozen playback guard
+
+One local replay of pairs 13–24. No fitting, threshold search, calibration, control subtraction or new data. Bind the existing residual weights, source hashes and capture manifest. Reproduce the baseline starts in the same pass, including the original 55-frame behavior. Score the new controller separately on the same features. The classifier, 0.85 boundary and three successive frames stay fixed.
+
+Use the 32 residual and predicted echo magnitude bands already calculated at each frame. Over the same three frames, project the residual magnitude vector onto the echo magnitude vector with a single least-squares gain. Veto a candidate if the energy in that projection equals or exceeds the remaining energy. This is a new fixed geometric decision rule. No estimated parameter from these recordings. A veto consumes no permission. Reconsider on the next qualifying rolling window. A zero residual cannot trigger. No predicted echo means no echo veto. This measures spectral resemblance and cannot prove acoustic origin.
+
+Allow at most one cut per monotonically numbered assistant response. Require three fresh eligible frames. Repeated, missing or stale IDs cannot rearm. A paused or closed response cannot yield another cut. Rearm only on playout of a newer response, never on a timer. The model continues observing the complete input. No threshold or timer adjustment inside the frozen classifier.
+
+The captures have no response IDs. Simulate two responses using the original speaker segments [200,3800) and [3800,7400) ms in badge-fit/prepare.py plus the recorded electrical lag. Use the first 20 ms frame starting at or after each boundary. Never derive boundaries from near speech. Replay both lanes with the same rule. Separately test continuous, paused, canceled, duplicate and stale playout. Preserve every raw baseline decision and guard rejection reason. No matched control enters the guard.
+
+Require 12/12 strict pairs including verified sustained drive, exactly two mixture decisions each in [0,300) ms of the corresponding onset, no extra or control starts. Report the valid subset separately. Pairs 19 and 21 already lack sufficient drive, so this corpus alone cannot authorize device testing. No device or paid calls on failure.

@@ -1,0 +1,7 @@
+# Independent overlap audit
+
+Follow up only on measurement validity using the already sealed executable. No second candidate, setting changes, new hardware, new scoring of the frozen suite, paid inference or qualification claims. The input pair is synthetic. No external files leave the workspace.
+
+A valid interruption must have independently measured speaker reference energy before the injection and for the next 300 ms. Require each 60 ms window starting at −60, 0, 60, 120, 180 and 240 ms to exceed one tenth of the 90th percentile active frame RMS, with minimum 20 PCM units. Report the level in each window and the near-to-echo energy ratio. This is a fixture criterion, not a detector parameter. Reject clipped, silent, short or unpaired input. Select a single maximum-minimum speaker interval in each of two disjoint ranges using the reference alone. Freeze the timing before invoking the unchanged detector.
+
+Use the historical sweep and an independent count track. Keep the four prior simulated paths. One control and one injected twin per path and track. Compare the first 300 ms after each injection. A response present on the same negative timeline cannot be credited as a clean hit. Also measure false edges outside the injection windows and compare matched pairs before the first injection. The diagnostic only observes local evidence before the ESP-SR veto. It cannot certify the full loop. No changed timing parameters or second attempt.

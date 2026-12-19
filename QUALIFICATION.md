@@ -1,3 +1,5 @@
+> Historical snapshot. See the [current handoff](docs/handoff.md) and [acceptance record](qualification/Acceptance.md) before using any deployment or command below.
+
 # Miss Minute · December 18, 2026
 
 This branch reconstructs the qualification milestones after the fact. The commit dates reflect recovery. The base is 634151f. The working directory used for deployment had uncommitted changes.

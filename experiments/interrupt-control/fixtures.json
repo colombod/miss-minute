@@ -1,0 +1,122 @@
+[
+  {
+    "name": "near",
+    "files": {
+      "duplex-research/fd-near.pcm": "f01412a1d696e7042ce06249b6bb84932745f2f53edb628a0c58c3f9a09618ff",
+      "duplex-research/fd-near.events": "2af74609c4a8797fd67a949c196f70064d355c68f08bb1ae59471e898c46b0dc"
+    },
+    "onsets": [
+      2000,
+      6400
+    ]
+  },
+  {
+    "name": "talk",
+    "files": {
+      "duplex-research/fd-talk.pcm": "65a3405c0adea9acabd411735b9ea7bf73beaa449c927b00eb23f18f111201f8",
+      "duplex-research/fd-talk.events": "48023f34089993a885a3fe4a5a4c21aa4128fe4089e1ceed1c2913188a6bc90d"
+    },
+    "onsets": [
+      2000,
+      6400
+    ]
+  },
+  {
+    "name": "talk-room",
+    "files": {
+      "duplex-research/fd-talk-room.pcm": "de8edbe9ef0bc12ee289a6f506a5858657b75da4613ca2305476e89c320420c0",
+      "duplex-research/fd-talk-room.events": "693b39adfef749307924b6b4e6caa9f5e0d68038ad94c7045f769ff3d7b1a60e"
+    },
+    "onsets": [
+      2000,
+      6400
+    ]
+  },
+  {
+    "name": "talk-fan",
+    "files": {
+      "duplex-research/fd-talk-fan.pcm": "0db3af90021c10e14c659859f2f117990f39b6cc1fb3c026d330fc742b4a2543",
+      "duplex-research/fd-talk-fan.events": "339a795410700c388f4903620a9e638699ca75ccc958bda71fff2280e99ed67a"
+    },
+    "onsets": [
+      2000,
+      6400
+    ]
+  },
+  {
+    "name": "talk-late",
+    "files": {
+      "duplex-research/fd-talk-late.pcm": "50d2204374638ffc3ff721330a68e00afa94f55804b5335bd4965d2aae7cf85b",
+      "duplex-research/fd-talk-late.events": "e402b3d4a23e789d07debedf4804d1da59ed63c54f4f2684f88b7f8f5fea42bc"
+    },
+    "onsets": [
+      2000,
+      6400
+    ]
+  },
+  {
+    "name": "echo",
+    "files": {
+      "duplex-research/fd-echo.pcm": "9a8ee7371d06e8a0e5da8cb87dde21e3eb580fec0e7f6e2bcb9f194457e0a845",
+      "duplex-research/fd-echo.events": "70925cb486a1c244a51491da549da3d74b63fa605a49d3ca8fd185a290f1a6c6"
+    },
+    "onsets": []
+  },
+  {
+    "name": "echo-room",
+    "files": {
+      "duplex-research/fd-echo-room.pcm": "a1048a8a653731e591b6639c7cb13c3c72ff67587fe1988d8624acc6b2a2cf7c",
+      "duplex-research/fd-echo-room.events": "7f7631e175b2745ce25e985c55dcf413992cbaa4073b51d7c77b4d0e2c5b8831"
+    },
+    "onsets": []
+  },
+  {
+    "name": "echo-fan",
+    "files": {
+      "duplex-research/fd-echo-fan.pcm": "5c515a1049427a6c447ab0ecdf8810c9a8138c759e8b149e151a23aecd90e2d1",
+      "duplex-research/fd-echo-fan.events": "9832445f6f79e815692b2f184faadf81ea1410e7c010116b89e94fc8e88e7546"
+    },
+    "onsets": []
+  },
+  {
+    "name": "echo-late",
+    "files": {
+      "duplex-research/fd-echo-late.pcm": "5e652b8a3e085de884c93939df7c1eaf1b02578403a3e986d40d728d55540b16",
+      "duplex-research/fd-echo-late.events": "c959ea25ba1882660739c0f9386ced9fcec4245cc51c8d1d6b5f8ff022132c40"
+    },
+    "onsets": []
+  },
+  {
+    "name": "noise",
+    "files": {
+      "duplex-research/fd-noise.pcm": "118bd0187591cccfde83c2fa96f1529c29d0f16935dd95824952f3c8d1745f0f",
+      "duplex-research/fd-noise.events": "33aa91cf4bc0f079a069cf51e9821996027e85ff70de1ee83615d6b1ada2e36b"
+    },
+    "onsets": []
+  },
+  {
+    "name": "ask3",
+    "files": {
+      "gate-c-voice/ask3.pcm": "a7263f0d7c289f0c6d928844e56128bb499deda13dbf6bbfa35fbe60a5972e83"
+    },
+    "onsets": [
+      0
+    ]
+  },
+  {
+    "name": "ask7",
+    "files": {
+      "gate-c-voice/ask7.pcm": "8fc1b72ef05930987817a534a867e6d8a92e6004abb461f39103e0131028bf6d"
+    },
+    "onsets": [
+      0
+    ]
+  },
+  {
+    "name": "ask4",
+    "files": {
+      "gate-c-voice/ask4.pcm": "45c92ca9487750f63b93af14381fe97e7310d50231f2493c13a3cc7be9184b3c"
+    },
+    "onsets": []
+  }
+]

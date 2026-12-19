@@ -1,0 +1,11 @@
+# Playback guard — offline result
+
+**10/12 strict pairs. Device testing remains blocked.** All ten pairs with verified continuous speaker drive passed. Pairs 19 and 21 failed the original drive requirement before scoring and remain in the denominator. One replay of the archived badge captures produced 20/20 timely decisions on the valid pairs, median 84.1 ms, maximum 223.7 ms. No speaker-only starts or excess mixture starts occurred across the twelve pairs.
+
+[Protocol](protocol.md) · [Decision ledger](../../contracts/evidence/turn-guard.json) · [Controller](guard.hpp)
+
+The original regression subset improved from 11/12 to 12/12 timely verified decisions. The new echo check vetoed the early mixture candidate at 1060–1080 ms and control candidate at 4780 ms on pair 17. Real decisions arrived after 84.2 and 84.3 ms. Pair 22's 6480 ms candidate was suppressed because the second playback had already been interrupted. Pair 13's second decision took one additional 20 ms frame. The frozen classifier reproduced every prior raw start. These are development recordings in one room, at one badge volume. No new acoustic generalization or physical stop latency is established.
+
+The controller needs a session reset, a monotonically increasing response ID at actual playout, zero during inactivity and a close event for cancellations or completion. Reusing the same ID through pauses and stream retries is essential. The replay simulates these IDs from the two original speaker segments. No live firmware wiring or device tests were performed. The stored 55-frame rule still runs for baseline comparison only. New decisions use the frozen classifier's qualifying run length and playback state.
+
+Run `python3 experiments/residual/verify.py` and `python3 experiments/turn-guard/verify.py` at repository root for offline evidence checks. Synthetic C++ state tests passed under ASan and UBSan. IDF 5.5.4 cross-compiled the stream object with 89,005 bytes text and constants, 4 bytes initialized data and 12,552 bytes BSS. A GCC portability correction made the guard reset type explicit after replay. The corrected host binary with identical install name matched the replay binary byte for byte. Compute latency on ESP32-S3 remains unknown.

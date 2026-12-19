@@ -1,0 +1,6 @@
+numpy==2.5.5
+scipy==1.18.1
+onnxruntime==1.32.0
+# Optional word-retention checks need a local Whisper small model.
+faster-whisper==1.2.1
+ctranslate2==4.8.3

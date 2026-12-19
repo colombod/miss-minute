@@ -1,0 +1,12 @@
+# One frozen echo consistency check
+
+Use the 384-tap FIR, 32 gains, feature extractor, 48-state GRU, 0.85 boundary, three consecutive 20 ms frames, and response IDs from the existing experiments. Change only the echo veto. No new fit, adjustment from results, or fitted noise threshold. Use the same three frames of already computed Hann spectra. Denote the residual and predicted magnitude vectors by r and p. Let
+
+- R = sum of r squared, using the existing quantized bands.
+- B = sum of (1 + floor_gain[k] times p[k]) squared. This is the existing feature scale, an empirical error budget, not a physical upper bound.
+- S = squared cosine of r and p, the old spectral resemblance.
+- W = squared normalized signed inner product of the residual and prediction in the matching complex Fourier bins, retaining relative phase. Use zero for a zero denominator. Clamp both to [0,1].
+
+Allow a qualified cut exactly when R (1 − W) > B (1 + S). This heuristic discounts residual power aligned with the predicted waveform. Spectral resemblance can at most double the required evidence. Even identical magnitude shapes cannot veto arbitrarily strong orthogonal speech. A phase-inverted copy is still a copy. B includes a unit per band so digital silence cannot fire. The two sides use the same band units. For the decision, round B upward to whole energy units and truncate S and W to multiples of 2⁻¹⁶. Compare in unsigned 64-bit arithmetic. No new time window. A rejected candidate does not consume an interruption.
+
+Replay once, keeping old outcomes. All 77 original paired-channel recordings from badge-fit (50), drive-recapture (4), duplex-frozen (23). Keep sync, fitting, insufficient drive and partial-control records visible. Keep previously superseded 19 and 21 out of the primary test denominator. Verify no speaker-only starts on any captured control. Require the complete 12-pair corrected offline set to retain 24/24 below 300 ms with no extra starts. Require the same on the 11 complete duplex pairs, including the missed interruption. In the latter, each start must be no later than its original hardware mute where present. Report post-mute results as censored. Do not treat silence after an old cut as proof of new performance. Require zero unmatched starts, no misses and no late starts in the other verified training mixtures as a regression check. No hardware unless all checks pass. Even a replay pass would require fresh physical verification.

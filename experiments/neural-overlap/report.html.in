@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Miss Minute · Interruption report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#202b36;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:min(1060px,94%);margin:0 auto 6em}header,section{padding:25px 0;border-bottom:1px solid #d5d4cb}header{border-top:5px solid #e96824}h1,h2,p{margin:0 0 .6em}h1{font-size:clamp(32px,5vw,54px);line-height:1.04;letter-spacing:-.049em;margin:.48em 0 .34em}h2{font-size:24px;letter-spacing:-.025em}p{max-width:83ch}small,.hint{color:#4a5863;font-size:14px}.eyebrow{font:700 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}b.bad{color:#972d1f;background:#ffe4d7;padding:4px 9px;border-radius:4px}.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.choice{display:flex;gap:6px;flex-wrap:wrap}select,button{font:inherit;color:inherit;background:white;border:1px solid #abb2b4;padding:7px 10px;border-radius:7px;max-width:100%;cursor:pointer}button[aria-pressed=true]{background:#233441;color:white;border-color:#233441}button:focus-visible,select:focus-visible{outline:3px solid #d85d13}#timeline{margin:14px 0;border-radius:12px;background:#1f303e;color:#f8f6f1;padding:20px}.time{position:relative;margin:7px 0 0;height:32px}.time span{position:absolute;height:23px;background:#89cfc4;top:3px;border-radius:2px}.time .marker{width:2px;height:32px;background:#fa833b;top:0}.time .limit{background:white;border-left:1px dashed white;width:0}.labels{display:flex;position:relative;height:20px;font:12px ui-monospace,monospace;color:#dce7ed}.labels span{position:absolute;transform:translateX(-50%)}.labels span:first-child{transform:none}.labels span:last-child{transform:translateX(-100%)}.choice{margin-bottom:10px}.caption{font-size:14px;display:flex;gap:14px;flex-wrap:wrap}.accent{color:#ff994e}.spoken{color:#89cfc4}#count{display:flex;gap:4px;flex-wrap:wrap;margin:15px 0}#count span{display:inline-flex;font:13px/1.4 ui-monospace,monospace;padding:4px 5px;background:#dfebe6;border-radius:3px;min-width:27px;justify-content:center}#count .partial{background:#ffcf9f;color:#5a3109}#count .reply{background:#d9e3ed}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:8px 11px;border-bottom:1px solid #d9dcd9}td:first-child,th:first-child{text-align:left}th{font-size:13px;background:#e8ebe7;position:sticky;top:0}tr:last-child td{border-bottom:0}.scroll{border:1px solid #d9dcd9;border-radius:8px;overflow:auto;background:white;margin:10px 0 14px;max-height:405px}tr:hover td{background:#fbf0df}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0}.metrics div{background:white;border-radius:9px;padding:13px;border:1px solid #d9dcd9}.metrics b{display:block;font-size:27px;letter-spacing:-1px}.metrics span{font-size:13px;color:#465664}.ok{color:#166553}.no{color:#943018}.bar{height:13px;overflow:hidden;display:flex;gap:1px;border-radius:3px}.bar span{display:block}.legend{margin-top:7px;display:flex;flex-wrap:wrap;gap:16px;font-size:14px}.legend span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--color)}details{padding:10px 0}summary{cursor:pointer;font-weight:600}footer{font-size:13px;padding:15px 0;color:#52606b}strong{font-weight:650}
+@media(max-width:680px){.metrics{grid-template-columns:1fr 1fr}.metrics b{font-size:23px}header,section{padding:17px 0}.line{gap:10px}#timeline{padding:13px}body{font-size:15px}select{font-size:14px}h2{font-size:21px}}
+</style></head>
+<body><main><header><div class="line"><span class="eyebrow">Miss Minute · 17 Dec 2026</span><b class="bad">Offline gate failed</b></div>
+<h1>When does the voice stop?</h1>
+<p>Both scripted interruptions reached the local detector in <strong>220 ms</strong>. The simulated playback queue cleared at <strong>300 ms</strong>. The target was strictly below 300 ms, with no false stops. Both detectors fired on recordings of the speaker alone.</p>
+<small>Offline research only · no badge flash · no paid inference · no microphone or speaker use</small></header>
+<section><div class="line"><h2>Counting with two interruptions</h2><div class="choice" id="cases"><button aria-pressed="true" data-index="0">Seven</button><button aria-pressed="false" data-index="1">Fourteen</button></div></div>
+<p class="hint">A virtual speaker plays a count. The test introduces a recorded question during a voiced packet. A local provider replies only to audio it recognizes in the forwarded stream.</p>
+<div id="timeline" aria-live="polite"></div><p id="receipt"></p><div id="count" aria-label="Rendered words in chronological order"></div>
+<p class="hint">Orange marks interrupted numbers. Blue marks separate answers. The last answer responds to a question about what follows fifty. The provider’s unsolicited fifty-one during counting was blocked.</p>
+<details><summary>What happened with the host detector?</summary><p>The first queue flush landed in a natural gap after 900 ms. That run answered two questions and started eight, then stopped. Two cuts occurred without a question. The matched playback control also produced speech events.</p></details></section>
+<section><h2>Inspect the timed trials</h2>
+<p class="hint">Select a recording set. Each session contains two planned speech events. A pass requires two timely decisions, zero extra decisions and a quiet playback control when present. Invalid placements count against session completion.</p>
+<div class="line"><select id="group" aria-label="Recording set"></select><select id="filter" aria-label="Filter sessions"><option value="all">All sessions</option><option value="failed">Failed or invalid</option><option value="control">Control fired</option><option value="passed">Passed</option></select></div>
+<div class="metrics" id="metrics"></div><div class="bar" id="bar"></div><div class="legend" id="legend"></div>
+<p id="note" class="hint"></p><p id="items" class="eyebrow"></p>
+<div class="scroll"><table><thead><tr><th>Session</th><th>First (ms)</th><th>Second (ms)</th><th>Extra starts</th><th>Control starts</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="hint">Each delay uses the first event in the attribution window. A fast event can still be echo. A dash means no valid placement. A miss means no event within one second for “stop” or two seconds for a longer utterance. The filter only changes the rows.</p><p id="asr"></p></section>
+<section><h2>Real simultaneous speech</h2>
+<p>In these 267 Microsoft recordings, people spoke during actual loudspeaker playback. They lack precise human onset labels. The delay charts above instead use isolated voices placed over playback at known times.</p>
+<div id="audit"></div>
+<p class="hint">The independent word check uses the last ten seconds of the original microphone and speaker tracks. A coincidence means an event fell within a recognized microphone word absent from the speaker vocabulary while playback was active. Control coincidences expose mistakes in that proxy. No identity or onset latency can be inferred.</p></section>
+<footer>Local report generated from the saved evidence. The badge and cloud services are unchanged. Timings exclude unmeasured hardware drain. Detector comparisons across different rooms and voices are descriptive.</footer></main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id)
+const labels={mixed:'Host · “stop” during recorded playback',isolated:'Host · isolated “stop”',physical:'Local · recorded rooms',simulated:'Local · simulated rooms',handoff:'Host · conversation handoff',neural:'Host · longer speech with separation',raw:'Baseline · longer speech without separation'}
+for(const [k,v] of Object.entries(labels))el('group').add(new Option(v,k))
+function timeline(i){
+ const d=data.dialogue,s=d.starts.filter(v=>v.flushDelay!==undefined)[i],r=data.receipts.output.filter(v=>v.prediction)[i]
+ const t=d.voicedPackets[r.key].filter(k=>k>=r.at&&k<r.at+50)
+ const pos=n=>100*(n+100)/500
+ el('timeline').innerHTML='<div class="caption"><strong class="spoken">Speaker active</strong><span>User starts at 0</span><strong class="accent">Detected at '+s.localDelay+' ms</strong><span>Queue clears at '+s.flushDelay+' ms</span></div><div class="time">'+t.map(n=>'<span style="left:'+pos(n*20-s.at)+'%;width:4%"></span>').join('')+'<span class="marker limit" style="left:20%"></span><span class="marker" style="left:'+pos(s.localDelay)+'%"></span><span class="marker limit" style="left:'+pos(s.flushDelay)+'%"></span></div><div class="labels"><span style="left:0">−100</span><span style="left:20%">0</span><span style="left:40%">100</span><span style="left:60%">200</span><span style="left:80%">300</span><span style="left:100%">400</span></div>'
+ el('receipt').textContent='The virtual speaker played '+(100*r.energyFraction).toFixed(1)+'% of the measured energy for '+r.key+'. The checkpoint rule '+(i?'restarted fourteen.':'credited seven and resumed at eight.')
+ for(const b of el('cases').children)b.setAttribute('aria-pressed',String(+b.dataset.index===i))
+}
+for(const b of el('cases').children)b.onclick=()=>timeline(+b.dataset.index)
+timeline(0)
+const answers={reply2:'Four',reply3:'Green',reply5:'Seven days',reply7:'Fifty-one'}
+for(const r of data.receipts.output){const tag=document.createElement('span');tag.textContent=answers[r.key]||r.key;tag.className=r.prediction?'partial':answers[r.key]?'reply':'';el('count').append(tag)}
+function redraw(){
+ const key=el('group').value, filter=el('filter').value,s=data.summary[key], rows=data.groups[key]
+ const values=[['Sessions passed',s.passed+' / '+s.pairs],['Control triggered',key==='isolated'?'N/A':s.falseSessions+' / '+s.pairs],['Median decision',s.median+' ms'],['P95 decision',s.p95+' ms']]
+ el('metrics').innerHTML=values.map(([k,v])=>'<div><b>'+v+'</b><span>'+k+'</span></div>').join('')
+ const colors=[['Under 300 ms',s.fast,'#167565'],['Late',s.late,'#d98727'],['Missed',s.missing,'#ac4232']]
+ el('bar').innerHTML=colors.map(([k,v,c])=>'<span style="background:'+c+';flex:'+v+'"></span>').join('')
+ el('legend').innerHTML=colors.map(([k,v,c])=>'<span style="--color:'+c+'">'+k+' · '+v+'</span>').join('')
+ el('note').textContent=s.cleanFast+' of '+s.scored+' scored events were fast in sessions without control or extra triggers. Median and P95 exclude misses. '+s.invalid+' invalid sessions.'
+ const visible=rows.filter(v=>filter==='all'||filter==='passed'&&v.passed||filter==='failed'&&!v.passed||filter==='control'&&v.control.length)
+ el('items').textContent=visible.length+' sessions shown'
+ const delta=t=>t===null?'Miss':t===undefined?'—':t
+ el('rows').innerHTML=visible.map(v=>'<tr><td>#'+v.id+'</td><td>'+delta(v.latency[0])+'</td><td>'+delta(v.latency[1])+'</td><td>'+v.extra.length+'</td><td>'+(key==='isolated'?'—':v.control.length)+'</td><td class="'+(v.passed?'ok':'no')+'">'+(!v.starts.length?'Invalid':v.passed?'Pass':'Fail')+'</td></tr>').join('')
+}
+el('group').onchange=el('filter').onchange=redraw;redraw()
+if(data.words.usable)el('asr').textContent='Offline Whisper recognized “stop” in '+data.words.original+' of '+data.words.usable+' original clips and '+data.words.mixed.recognized+' of 310 separated attempts. It found the word in '+data.words.mixed.noEvent+' attempts with no detector event. Only '+data.words.mixed.strictAndRecognized+' sessions met the timing and control checks and retained the word both times. This uses the known word window and cannot establish live recognition speed.'
+if(data.native.host32Native){
+ el('audit').innerHTML='<div class="scroll"><table><thead><tr><th>Set</th><th>Clips</th><th>2+ unmatched words</th><th>Any decision</th><th>Coincidence</th></tr></thead><tbody>'+Object.entries(data.native).map(([k,v])=>'<tr><td>'+k.replace('host32','Host A · ').replace('host143','Host B · ').replace('adc92','Local · ').replace('Native','overlap').replace('Control','speaker only')+'</td><td>'+v.n+'</td><td>'+v.two+'</td><td>'+v.event+'</td><td>'+v.coincidence+'</td></tr>').join('')+'</tbody></table></div>'
+}
+</script></body></html>

@@ -15,9 +15,9 @@ for test in history pause duplex; do
     "${CXX:-c++}" -std=c++17 -O2 -ffp-contract=off -Ifirmware/main "scripts/test_$test.cpp" -o "$tmp/$test"
     "$tmp/$test"
 done
+(cd backend && node lib/build-client.mjs)
 sh scripts/check_gateway.sh
 git apply --check qualification/meter.patch
 cd backend
-node lib/build-client.mjs
 node_modules/.bin/tsc --noEmit
 node --test test/*.test.mjs

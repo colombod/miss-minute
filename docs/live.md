@@ -1,4 +1,11 @@
-# Live conversations on firmware 0.5.2
+# Wi-Fi Live conversations
+
+See the [current conversation loop](handoff.md) and [acceptance record](../qualification/Acceptance.md). Hold the face until the listening bars appear, release and speak. Tap during playback to interrupt or while listening to close the mic. The scoped relay uses a 60-second inactivity policy and the device call limit is three minutes. The supervised test has a separate 40-second capture limit.
+
+## Historical firmware 0.5.2
+
+The following wire format, limits and USB instructions describe the earlier implementation.
+
 
 Hold until cream bars appear below the mouth, then release and speak. The badge continues listening between replies and during playback. Say a correction over the current answer. You can also tap during playback to cut the answer, then speak. Tap while listening to close the microphone. The relay ends an idle session after 30 seconds. The firmware limits a session to three minutes.
 

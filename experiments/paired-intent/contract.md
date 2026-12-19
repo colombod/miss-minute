@@ -1,0 +1,22 @@
+# Local speech attribution for a synchronized ADC
+
+**Frozen before fitting.** Deadline 05:20:25 UTC 17 December. This is the badge-side component. Its only decision is whether new near speech is present during rendering. The host can still use the separate speech waveform processor. No dependence on host/Vercel timing for the local decision, no playback pause on loudness, no automatic upstream replacement in this experiment.
+
+The [Microsoft double-talk discriminator](https://jay-stokes.github.io/files/doubletalkIwaenc2007.pdf) uses the per-frequency relationship between microphone and playback power to distinguish near speech from echo. Learn that task directly with the firmware's existing synchronous ADC spectrum. Preserve temporal information with a small recurrent network. Distinct from detecting any voice on an estimated clean channel. This cannot tell a bystander from the intended user. No claims of intent recognition.
+
+## One training run
+
+* Use only the [Speech Commands v2](https://arxiv.org/abs/1804.03209) training partition. Exclude validation and test speakers by ID. Include every word class, with 8,192 deterministic training clips. No meeting, badge, Microsoft or private conversation recording in training.
+* Synthesize 24,576 independent 3 s examples from human words, a changing echo gain, random short causal room responses, nonlinear playback, noisy fans, transient knocks and ringing. Use a sample-aligned electrical reference. No file-specific thresholds. Positive frames derive from activity in the isolated near channel. The training goal is a calibrated frame estimate. Use unweighted binary cross-entropy, one 48-unit GRU, a scalar output and the final weights after 16 fixed epochs. Seed 4117. No validation-based stopping or checkpoint selection. No parameter sweep. Export the final weights to a deterministic C++ implementation. Verify output agreement separately on synthetic input. No tuning using test files.
+* Reuse the existing 0.85 probability and three-window rule on the badge's 20 ms clock, with the original 1.1 s rearm. This takes 60 ms of consecutive support. Score the actual portable C++ output from the end of the last required input block. No unmeasured DMA, inference or network time credited. Compile for ESP32-S3 with no hardware access.
+
+## Independent qualification
+
+Use only previously unused ICASSP 2022 recording identities. Reserve 90 far-only files and 90 separate near-only files, paired in deterministic order. Two distinct human speech excerpts per room during sustained active playback at nominal 0 dB. Use the original relative energy requirements from the paired worker. Count every invalid case. The test arms below are specified together. They represent different signal sources and cannot substitute for each other.
+
+1. Synchronized electrical-reference simulation. Drive three fixed rooms including reflections, fan and impulse with the real loudspeaker signal. Measure matching echo-only controls and the two real speech insertions. Use the same physical placements and 300 ms nominal level rule for each matched control and mixture. No manual offsets.
+2. Actual recorded far-only microphones. Their digital reference has unknown OS buffering. Approximate a synchronous ADC reference by a single causal delay estimate using the initial four seconds of each file only. Exclude this calibration from scoring. Do not shift the microphone, gate, test labels or output. Keep every recording even when correlation is poor. These are physical room echoes with inserted human speech, not badge measurements.
+3. Separately report 92 untouched real double-talk microphone recordings. Use the same delay procedure and final-third playback region. These recordings lack per-sample talker labels. Coincidence alone cannot establish latency or prove speaker identity.
+4. Existing pure noise, echo, synthesized true-overlap regressions, and the previous scripted dialogue scenario. No gate credit for background speakers. Report a missed second interruption or any premature or extra local decision. Do not infer cloud receipt or a physical stop.
+
+A deployment qualification requires every mandatory interruption strictly before 300 ms, zero extra decisions, zero noise/echo decisions, all planned sessions complete and available hardware margin. Either architecture's failure is retained. The host qualification has already failed. No hardware promotion, deployment, paid calls or additional training.

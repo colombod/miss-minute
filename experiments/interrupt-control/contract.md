@@ -1,0 +1,11 @@
+# Offline interruption controller · frozen before scoring
+
+Start 2026-12-16 18:25:14 UTC. Final deadline 19:10:14 UTC. One candidate and one locked score. No hardware or service changes.
+
+Capture runs every 20 ms regardless of output. A 480-sample packet has two 240-sample submissions. A synchronous sink acknowledges each accepted sample prefix including partial writes. Only the remaining suffix can resume. Actual speaker drain and asynchronous DMA require separate measurement. An unknown write result is terminal. A confirmed cut fences old output by epoch. Only the current ticket can settle and only before ten capture frames elapse. A continuing observation cannot extend a hold. Input keeps its own sequence across cuts.
+
+240 frame slots. Admit a reversible hold only with space for its entire life at one input frame per tick. No time compression. Refuse and count a missed opportunity otherwise. Stop explicitly on source overrun. Require exact recovery on four 4-second-spaced suspicions, then stress to refusal. No reliance on provider flow control.
+
+During playback propose on a rising local speech edge without veto or the first clear Silero window at the existing onset threshold. Re-arm after the existing rearm interval and a falling edge. Use sustained SpeechGate confirmation with independent local support. For missing local evidence allow sustained remote evidence only with zero echo flags in the entire pre-roll. Never use historical mute as evidence. Only a matching live ticket may release speech. Count every unintended pause or release as failure. A missed or expired ticket fails. Require a pause strictly before 300 ms and a confirmed cut before expiry. Measure fixture clock from injection, excluding transport and drain. Report confirmation timing separately.
+
+Archived synthetic badge outputs have injected words at 2000 and 6400 ms, no historical mute supplied. Extra clean ask3 and ask7 have no device vote and start at file origin. Competing speech uses ask4 as a background voice with a simulated active local speech flag and no veto. Report this adversary separately. No claim of speaker identity. Negative archived fixtures must produce zero pauses and cuts. All cases must pass for promotion.

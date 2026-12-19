@@ -1,0 +1,9 @@
+# Completion of the offline playback guard evaluation
+
+Replace only the insufficient-drive measurements 19 and 21 in a supplemental ledger. Preserve the prior verdict. One speaker-only run and one acoustic mixture per ID. Same original speaker files, external clips, amplitudes, device, capture image, 24 kHz clock and volume settings. Select one time shift per pair before capture from the old speaker-only electrical channel, without microphone data, inference or decision labels. In 10 ms increments maximize the weakest 60 ms RMS across both passages from 100 ms before to 350 ms after scheduled onset. Keep a second of alignment search margin, and both excerpts within their passages. Use unchanged badge-fit alignment with the two scheduled start samples as parameters.
+
+Verify the raw recording checksums, loss, synchronization, clipping and continuous drive criteria before scoring. Use the sealed turn-guard host library, same two playback IDs and same lag rule. Keep the ten earlier valid results and require both new pairs to pass the same strict criteria. No capture repeats, threshold changes, paid calls or detector execution on the badge before offline qualification. The recorder is temporary. Restore and verify normal application after recording.
+
+## Instrumentation exception before any recording
+
+The first recorder preflight observed the saved volume mismatch and stopped before the first capture. The normal application was restored and reported 100. To preserve the baseline acoustic volume of 80 without changing NVS, the temporary DSP recorder was rebuilt from the local firmware with a single RAM-only override after load_volume(). This supersedes the same-image assumption. The recording image has SHA-256 cb39c8f4ef688b5e6a5c1defdc71c6d99a00fb2a89922a64b7d8f4b91a61005e. Restore the original app and verify its volume is still 100. No change to the host detector, thresholds, sources, timing plan or acceptance criteria.
