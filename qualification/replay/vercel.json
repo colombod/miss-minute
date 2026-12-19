@@ -1,0 +1,1 @@
+{"functions":{"api/voice.mjs":{"maxDuration":60,"includeFiles":"{lib/*.pcm,lib/*.wire,lib/expect.json,node_modules/@ricky0123/vad-node/dist/silero_vad.onnx,node_modules/onnxruntime-node/bin/napi-v6/linux/x64/**}"}}}

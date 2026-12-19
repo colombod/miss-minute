@@ -1,13 +1,35 @@
 # Miss Minute release gate mm-duy
 
-Run `LEAN=/absolute/path/to/lean sh qualification/check.sh` with Lean 4.36, Node 26, installed backend dependencies and a C++17 compiler. The production relay handlers use synthetic provider events in [staged.test.mjs](../backend/test/staged.test.mjs).
+**NO SHIP for the hands-free qualification claim.** The December 19 Wi-Fi dialogue passed on 95fd6fa with the one-shot test overlay. Two attributable local stops are still unverified. Keep the existing production routing and firmware. Do not repeat the paid dialogue to measure stops.
 
-- **Repeated six.** Verify that delayed and duplicate receipts plus a partial tail after 6–11 resume at 12. A permanent interior hole must request clarification. The two-interruption fixture supplies four and seven, resumes at 6 and 12 and rejects audio after 50.
-- **Missing first answer.** Verify that a drained but unrecognized handoff signals failure once after four seconds and keeps sending mic frames. A disconnect must preserve unsent frames exactly once and ignore retired transcripts.
-- **Abnormal closure.** Verify that subsequent timeout and 1006 cannot overwrite the first observed transport event. The [gateway mock](../scripts/test_gateway.cpp) checks badge failure ordering and the nonterminal repeat prompt.
+## Evidence by requirement
 
-## One authorized physical run
+The gate comes from the requested two-question run and the [voice and setup instructions](../README.md). Status applies to the evidence named in each row. The test build disabled paid retries, external actions and persistence. It used the real badge and Wi-Fi with USB measurement and scripted sound.
 
-Confirm the staged revision and rollback image before flashing. Require sustained electrical drive at both question onsets and observed onset-to-stop upper bounds strictly below 300 ms. A quiet word ending or mute command earns no credit. Require continuous mic capture, correct spoken answers, no self-stops, and ordered playback through 50 with no gaps or repeats. Review actual speaker audio separately. Verify restoration of firmware, settings, both volumes and production routing. Stop after one run.
+| Requirement and source | Status | Evidence and limits |
+|---|---|---|
+| Signed workspace and direct Wi-Fi to Vercel, [setup](../docs/prototype.md) | PASS | Unpaired 401 and paired WebSocket 101. Badge verified the protected endpoint. [Workspace isolation tests](../backend/test/turn.test.mjs). |
+| Continuous microphone and zero self-interruptions, requested dialogue | PASS | 104.8 s, 5,236 mic frames, zero all-zero frames, zero reported losses and gaps. Exactly two intended cuts. No general noise or all-volume claim. |
+| Correct answers and resume through 50, requested dialogue | PASS | Offline speaker transcription confirmed 1–6, four, 7–12, seven, 13–50. No missing or repeated count. [Checkpoint regressions](../backend/test/staged.test.mjs). |
+| Recovery after a false vote, requested at 44 | PASS | [Simulator evidence](../contracts/evidence/recover-wifi.json) and [suffix replay tests](../backend/test/reply-scope.test.mjs). No false vote in this live run. |
+| Local attenuation strictly under 300 ms twice, user engineering target | INCONCLUSIVE | TX commands at +297.625 and +235.625 ms. Speaker drive already quiet 10 and 180 ms earlier. Neither command establishes a forced stop. The old 100 ms lookback also admitted two earlier natural endings. |
+| End-to-end responsiveness | INCONCLUSIVE | Badge mic onset to first electrical answer drive about 4.98 and 5.72 s, including prompt speech. Resume requests to numbers 7 and 13 took about 4.18 and 4.07 s. No agreed end-to-end limit. |
+| Rollback and restricted staging, requested safeguards | PASS | Original app read back, protected ranges unchanged, settings matched, badge volume 100, Mac muted at 50%, access revoked and both aliases unchanged. Production never moved. |
+| Local face rendering, saved profile parsing, provisioning and tap handling, [user guide](../README.md) | PASS | [Face rendering](../scripts/test_face.cpp), [profile parser](../scripts/test_profiles.cpp), [tap handling](../backend/test/reply-scope.test.mjs) and provisioning tests passed locally. |
+| Physical swipe, phone setup, edit/forget, touch and untethered battery operation on this candidate | NOT TESTED | USB instrumentation bypassed the normal hold. No new hotspot or battery requirement. |
+| Conversation history, tasks, preference review and pending replies, [voice guide](../docs/live.md) and user requests | PASS | [History](../backend/test/turn.test.mjs), [task, approval and FIFO reload](../backend/test/release.test.mjs) tests passed locally. Earlier user observation confirmed two queued replies in order. |
+| Cloud memory after restart, scheduled learning and offline notification playback on this revision | NOT TESTED | The measurement session did not exercise private Blob, scheduled reflection or wake delivery. |
+| Wrath routing, read-only status and confirmation only for outbound work, [handoff](../docs/constellation.md) | PASS | [Routing and claim tests](../backend/test/wrath.test.mjs), [status follow-up](../backend/test/live.test.mjs), Go authorization and simulated worker tests passed. Earlier production smoke evidence is historical. |
+| Spoken badge → private Tailscale → Wrath → badge on this revision | NOT TESTED | No external agent in the arithmetic run. Dispatch, queue wait, execution, result return and spoken delivery are separate unmeasured intervals. |
 
-These fixtures establish behavior under the supplied conditions. The original run did not record individual receipt order or prove the origin of the disconnect.
+**Regression checks — PASS.** Run `LEAN=/absolute/path/to/lean sh qualification/check.sh` with Lean 4.36, Node 26, backend dependencies and C++17. [Synthetic relay events](../backend/test/staged.test.mjs) cover resuming at 12 after delayed, partial and duplicate receipts for 6–11, clarification on a permanent hole, failure after four seconds without recognition, continued mic delivery and unsent frames forwarded once. The [gateway mock](../scripts/test_gateway.cpp) checks first failure ordering and the nonterminal repeat prompt. These checks cannot identify the original disconnect cause.
+
+**Timing interpretation.** Within the same relay request, confirmed cut to replacement readiness took 865 and 810 ms. Cut to first recognized transcript took 2.490 and 2.372 s. First accepted audio deltas followed recognition by 68 and 30 ms and could contain silence. Resume checkpoint to generated number took 1.432 and 1.161 s. First mic/control ingress and provider commit were not timestamped. No synchronized RTT, transport split or percentile can be derived. The relay closed 1006 after 7.027 s of inactivity following successful badge completion.
+
+**Decision notes.** The 300 ms value applies only to actual local attenuation. The 800 ms confirmation window is separate. Neither defines a product SLA. No threshold for agent duration, new agent routes or population reliability was agreed. The older [failed staging record](../contracts/evidence/staged-live.json) predates the repair. Keep its failure distinct from the December 19 result.
+
+## Single remaining measurement
+
+1. Run the [offline checks](replay/README.md). Require a separately authorized, protected replay endpoint with no provider credentials or fallback. Verify pinned binaries, badge identity and current rollback, both production aliases, initial settings and volumes. Require check-only 401 without pairing and 101 with pairing, plus the badge check handshake.
+2. Run the identical two uninterrupted controls first. Require all 450 receipts per clip and matched electrical drive. Only then allow one prompt per matched passage. Abort on missing control, uncertainty, timeout or extra cut. Stop at 51 seconds with a 60-second hard limit. No repeated windows.
+3. Require both independently scored bounds below 300 ms, zero false stops, continuous mic and no lost playback. On any outcome revoke access, restore and read back the exact original app, verify protected ranges, saved settings, volumes and both aliases. A passing replay qualifies local stops only. No promotion is implied.
