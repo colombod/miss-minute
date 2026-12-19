@@ -1,27 +1,43 @@
 # Miss Minute usage and spending
 
-Run `python3 scripts/usage.py` from the directory containing the private badge token, or pass `--token-file` with its local path. Use `--json` for line items. The client sends a bearer token only to the fixed gateway over HTTPS and does not follow redirects. Keep the token out of command arguments, screenshots and Git.
+The delivery uses a **$20 ceiling** with two independent $10 limits. Neither ledger is an OpenAI balance. A staged call can consume allowance in both ledgers. Add distinct provider charges once. The limit assumes exclusive use of the provisioned credit through these paths. Unrelated applications, pre-existing deployments, direct SDK experiments, external worker compute and hosting are outside the gateway's control.
 
-The authenticated `GET /api/usage` response includes a budget object. Its entries belong to this workspace. The remaining allowance is shared across the deployment. Session, feature and model totals are **different views of the same charges**. Adding these views would count a charge three times. One session ID represents an admitted request, including replacement voice sockets. The separate day and cursor fields cover legacy measurement records only.
+## Inspect or reserve
 
-The gateway reserves against a persistent $10 allowance in private Blob. A separate $10 ceiling covers qualification. For staged requests going through this gateway both ledgers can hold funds against the same call. The $20 total assumes no other consumers of the provisioned credit. Neither number is the provider's account balance. The gateway cannot police unrelated applications using the same account.
+Run `python3 scripts/usage.py --token-file .private/badge.token` after deploying this gateway to the configured production domain. Use `--json` for line items. The client sends a bearer token only to that fixed HTTPS host and does not follow redirects. An older production alias cannot report this staged deployment's new interface. On a protected stage use the authenticated `GET /api/usage` route on the verified deployment itself. Keep both authentication values out of logs and command lines.
 
-## How admission works
+The response's `budget` contains global `limitUSD` and `remainingUSD`, workspace-specific `entries`, and `estimatedUSD` by model, feature, session and execution. Each session is one admitted gateway operation. Each line has an ordinal request ID, a model, applicable units and an unrounded USD estimate. Replacement voice connections are separate lines. Execution identifies a Vercel deployment or local run. These groupings overlap. The outer day and cursor fields cover legacy measurements only. Earlier records can lack execution IDs, status or token breakdowns. See the [campaign reconciliation](../qualification/results/usage.json).
 
-The gateway reads the global record, checks the sum of settled charges and pending reservations, then conditionally writes its reservation before a provider call. An overlapping write that loses the race cannot spend. Four concurrent recent holds or 3,000 entries stop admission. The gateway also limits a live socket to 185 seconds and twelve upstream starts. These are safety bounds. Interrupted or rejected sessions do not automatically start an unlimited retry loop.
+Use one protected SQLite database for the entire qualification campaign, across all worktrees and restarts. The following example initializes a **new** campaign once. For an existing campaign skip initialization and use its original absolute path. Status is read without a reservation. The last command is a real 60-cent hold, required before starting the named trial. Do not execute it as a status check.
 
-| Operation | Reservation in USD | Reconciliation |
+```sh
+umask 077
+python3 qualification/allowance.py .private/campaign.sqlite --initialize
+python3 qualification/allowance.py .private/campaign.sqlite
+python3 qualification/allowance.py .private/campaign.sqlite --reserve dialogue-01 60
+```
+
+A single immediate transaction rejects duplicate names, invalid amounts and overdrafts. A failed trial retains its hold. Stop the launcher if reservation fails. Serialize hardware and paid trials, use one output directory per trial, and budget the full combination of calls before a multi-step scenario. The campaign database holds cents by trial. The gateway stores provider usage separately. Preserve both records.
+
+## Gateway admission and recovery
+
+[The gateway](../backend/lib/budget.ts) reserves integer microdollars in private Blob before calling the provider. Conditional writes serialize competing admissions. A conflict fails closed. It refuses admission after 3,000 entries, with four outstanding requests younger than 210 seconds, or when the next hold exceeds the remainder. Live limits include 185 seconds per client, 12 upstream starts, one startup retry and two recovery attempts. Each upstream socket has a separate meter. Check-only sockets do not start a provider. The legacy and direct live entry points are disabled.
+
+| Operation | USD held | Settlement |
 | --- | ---: | --- |
-| Live voice | 0.60 | One final duration per upstream connection. Missing final retains at least the reservation. |
+| Live | 0.60 | Active and paused seconds per connection, including retired connections |
 | Profile | 1.00 | Eve usage events including tool follow-ups |
 | Review | 0.10 | Responses usage for each reviewed workspace |
-| One-turn audio | 0.50 | Text and audio token categories plus transcription duration |
-| Spoken inbox item | 0.05 | Estimate from PCM duration. Retain the full hold because PCM has no token details. |
+| One-turn audio | 0.50 | Realtime Mini categories and estimated Whisper audio duration |
+| Spoken inbox item | 0.05 | Realtime Mini text input, text output and speech output per read |
 
-An outstanding entry with no charge still consumes its reservation. Interrupted persistence cannot silently free credit. Consult the provider's usage and costs before reconciling any outstanding hold. Do not delete the ledger on deployment. The record stores units and costs without prompts or audio. A budget rejection on voice closes the socket with code 1013. Inbox requests receive 429. Unacknowledged items remain eligible for delivery.
+Pending entries consume the reservation. Complete usage rounds **up** once per admitted request. Partial usage retains at least the reservation. Failed persistence leaves the original hold intact. Settlement retries only the conditional storage operation, at most three times. If usage is missing, reconcile against provider records before any administrative correction. Never reset the store to work around a limit. Voice closes with 1013 and HTTP audio admission returns 429 when unavailable. A failed or unacknowledged inbox read leaves the same item eligible. Only acknowledge after playback. Check the private store, available allowance and credential scope before another attempt.
 
-## Rate assumptions
+## Pricing checked December 19, 2026
 
-The rate functions live in `backend/lib/meter.mjs`. [GPT Live](https://developers.openai.com/api/docs/models/gpt-live-1.1) uses seconds rather than token counts. Active minutes cost $0.05 and paused minutes $0.02. An incomplete report uses at least 15 seconds. [Luna](https://developers.openai.com/api/docs/pricing) uses $0.10 input, $0.01 cached read, up to $0.25 cache write and $0.50 output per million short-context tokens. Eve's input total already includes reads and writes. The implementation uses the higher write tariff and applies the long-context rates separately.
+[Meter implementation](../backend/lib/meter.mjs). Prices are USD per million tokens unless specified. Recheck the linked sources before changing models or limits.
 
-[Realtime Mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) separates text and audio inputs, cached components and outputs. [Whisper](https://developers.openai.com/api/docs/models/gpt-realtime-whisper) uses duration. Speech synthesis uses an approximate $0.015 per generated minute. The worker on the private network has its own provider and accounting. Gateway estimates exclude external agent compute and infrastructure. Recheck rates before changing models or increasing the allowance.
+* [GPT Live 1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1) costs $0.05 per active minute and $0.02 per paused minute. Final seconds supersede interim snapshots. A missing final uses the highest of elapsed, reported and 15 seconds and keeps the hold. There are no billable token counts for these calls.
+* [GPT-6 Luna](https://developers.openai.com/api/docs/pricing) costs $0.10 for ordinary input, $0.01 for cached reads, $0.125 for 30-minute writes, $0.25 for 12-hour writes and $0.50 for output. Deduct reads and writes from ordinary input. Unknown retention uses the higher write rate. Beyond 272,000 input tokens double the input rates and use $0.75 for output. Reported reasoning is a subset of output.
+* [GPT Realtime 2.1 Mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) costs $0.60, $0.06 and $2.40 for input, cached input and output text. Audio costs $10, $0.30 and $20 respectively. Invalid splits fail reconciliation. New inbox reads use a text-only instruction and return PCM with usage. Historical binary speech reads used an approximate $0.015 per generated minute and retain full holds.
+* [Realtime Whisper](https://developers.openai.com/api/docs/models/gpt-realtime-whisper) is estimated at $0.017 per minute of submitted audio. Use signed 16-bit mono at 24 kHz, or 48,000 bytes per second. A duration estimate is separate from the provider's final invoice.
