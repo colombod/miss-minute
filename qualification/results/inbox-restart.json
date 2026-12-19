@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-19",
+  "scope": "Isolated Gate D, prerecorded clips only, no microphone, no provider. First interrupt deliberately injected. Second job queued while app offline. Playback completion measured by codec writes.",
+  "firmwareSource": "b905498",
+  "fixture": "dcab6d6",
+  "fixtureSHA256": "49aee9323c35059ec9f17a6fb8d841b10f448eaeb7c4471e12b9fc53e75dacd3",
+  "inboxSHA256": "2cab88bf30d7d666e1bafa967e452607bd3a5f721723486c4c0896fe625c5414",
+  "boot_changed": true,
+  "stable_within_each_boot": true,
+  "volume": 80,
+  "queue_depths": [
+    0,
+    1,
+    2,
+    0
+  ],
+  "playback": [
+    {
+      "samples": 9010,
+      "completed": false
+    },
+    {
+      "samples": 9010,
+      "completed": true
+    },
+    {
+      "samples": 18471,
+      "completed": true
+    }
+  ],
+  "duplicate_enqueues": [
+    409,
+    409
+  ],
+  "out_of_order_ack": 409,
+  "ordered_closures": 2,
+  "final_device_get": 204,
+  "fixture_sha256": [
+    "0bcda789b8d1f531400828f704d0d8910a594f7680aef91d0a30f1d9c0371e41",
+    "09ae43cda4d12b240349f74dd8bad9df162648c2f8a0c795f43d44a9fe75e685"
+  ],
+  "restoration": {
+    "appSHA256": "b95be51134ab70d568966fab726da70654dcf713f65eb88b2b09bf1fcc3c2152",
+    "protectedRegionsMatched": true,
+    "originalVolume": 100,
+    "restoredVolume": 100,
+    "authenticatedSilentExchanges": 100,
+    "sameBootWithinCheck": true
+  }
+}

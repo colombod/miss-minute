@@ -8,7 +8,7 @@
 
 The candidate lives on local branch `codex/miss-minute-delivery`, based on `5d46457`. The unaliased Vercel deployment `dpl_HPnndDLDsCYcyAiEmVdEQWQmqSCK` used gateway revision `e7022cf`. The optional USB client followed in `df0800d` and the firmware inbox test in `03506ed`. The separate Eve project built locally. The live profile checks used its existing hosted service. The new Eve usage ceiling is in source and has not been promoted. The package manifest identifies the exact final documentation and evidence commit.
 
-The normal 0.7.13 image built with ESP-IDF 5.5.4. SHA-256 is `92dbb2abb598c1f6e73270de9353e76eb53fda47bb4228e7caf7d8f009726d6b`. The offline upgrade check validated the original backup and prior image receipt for the range 0x20000 to 0x23a000 exclusive. Only a separate, temporary diagnostic build was used on the badge. No classifier weights or thresholds changed.
+The normal 0.7.13 image built with ESP-IDF 5.5.4. SHA-256 is `92dbb2abb598c1f6e73270de9353e76eb53fda47bb4228e7caf7d8f009726d6b`. The offline upgrade check validated the original backup and prior image receipt for the range 0x20000 to 0x23a000 exclusive. The badge ran two separate diagnostics for the final dialogue and the reboot test. Neither was a release installation. No classifier weights or thresholds changed.
 
 ## Acceptance
 
@@ -18,14 +18,20 @@ The normal 0.7.13 image built with ESP-IDF 5.5.4. SHA-256 is `92dbb2abb598c1f6e7
 | Two physical interruptions, correct answers, continuation to 50 | Passed with fixed synthetic uplink | [Final hardware evidence](../qualification/results/physical-after.json). Physical microphone and unmodified local interruption detector, badge speaker and hardware reference, two local mutes, two cuts, no extra cuts. The provider received the five fixed synthetic prompts. |
 | Ordinary mic-to-provider recognition, full playback and normal UI | Blocked | Automatic approval review rejected the combined temporary flash, live microphone export to OpenAI and paid request because authorization for that audio payload was missing. No such attempt ran on this revision. The approved alternative cannot establish acoustic transcription, wake gesture or ordinary untethered behavior. |
 | Continuous listening and stop timing | Partial | 4,519 frames, no all-zero microphone indicator, zero reported capture or playback losses, longest frame interval 41 ms. At shutdown the network reported 4,519 offered and 4,515 returned. Four offers lacked a return at close, after the last word. Two mute commands at 14.740 and 30.390 seconds on the TX clock. No acoustic onset waveform left the badge. A sub-300 ms acoustic bound remains unmeasured and separate from the functional decision. |
-| Saved preferences | Passed across two Eve sessions | The same synthetic preference was saved and recalled using one principal and two session IDs. No full service restart or new badge power-cycle recall test. |
+| Saved preferences | Passed across two hosted Eve sessions and local process restarts | A synthetic preference persisted for the same principal across hosted sessions. [Eight fresh processes](../qualification/profile-restart.mjs) verified save, recall, isolation, replacement and removal through the Eve storage adapter with a local Blob substitute. Hosted restart and spoken recall after badge power loss remain unverified. |
 | Delegation and completion | Passed via real gateway and worker | A prior binding mismatch stopped dispatch. Preserved that binding and used the separate verified badge session. Wrath accepted the confirmed draft over Tailscale, reported claimed at 5.8 s and returned “clock ready” at 11.1 s. No repeat message sent. No new physical spoken delegation. |
-| Offline delivery | Service and firmware logic passed separately | Two independent reads returned the same queued ID with 36,000 and 38,400 bytes. Acknowledgement returned 204 and the next read returned 204. [Firmware test](../scripts/test_inbox.cpp) covered disconnection, damaged data, a changed pairing, an interrupted playback and failed ACK. No physical Wi-Fi outage was induced. |
+| Offline delivery | Passed on the physical badge with isolated prerecorded clips | [Reboot evidence](../qualification/results/inbox-restart.json). Interrupted playback stayed queued. A second job arrived while the device was in download mode. After Wi-Fi rejoined, both completed in order. Separate paid reads of one queued ID returned 36,000 and 38,400 bytes before acknowledgement and an empty 204 read. |
 | One-turn audio | Passed on staging | One isolated 1.964 s question produced a 96,000-byte reply, “Two plus two is four.” Turn count went from zero to one. Realtime Mini and Whisper were recorded separately. |
 | Cost control and failures | Passed for covered paths | Admission, conflicts, concurrency, partial results, exact exhaustion, duplicate settlement, late closure, cached token splits and failed acknowledgement tested. See [accounting](costs.md). |
 | Build, install and rollback | Candidate built, app-only rollback verified | Identity and protected-region checks preceded temporary installation. The public aliases were held back. The normal candidate was never installed as a release. |
 
 The last rollback restored the prior app with SHA-256 `b95be51134ab70d568966fab726da70654dcf713f65eb88b2b09bf1fcc3c2152`. Readback matched the app, boot, partition table, protected prefix, OTA and tail. The restored app completed 100 authenticated silent exchanges with an unchanged boot ID within that check. The badge returned to volume 100 and the Mac to muted at 50 percent. Temporary deployment access was revoked. Both production aliases remained on `dpl_CW73DqAjcx3Xfzu58rF4Ry9ZL9rE`. Diagnostic installs necessarily rebooted the device.
+
+## What the notification test proves
+
+The [speaker-only fixture](../qualification/staged/README.md#speaker-only-notification-recovery) used the candidate inbox controller unchanged. The isolated service shared the gateway's credential verification, store and outbox logic. It served two pinned synthetic clips with no model access. After four codec blocks the diagnostic deliberately paused the first clip. The job remained pending. While the app was offline, the service accepted the second job and rejected premature acknowledgement and both duplicate submissions with HTTP 409.
+
+The second boot had a different identifier, joined the saved Wi-Fi and required a fresh test credential in RAM. The codec completed 9,010 then 18,471 samples. The service closed both jobs in that order and the device read returned 204. No network settings changed. This measures codec completion and server acknowledgement. It does not test a human listener, a router outage, or a spoken Wrath request continuing through a reboot. The [firmware regressions](../scripts/test_inbox.cpp) separately cover damaged audio, changed pairing and failed acknowledgements.
 
 ## Listen to the result
 
@@ -49,7 +55,7 @@ Offline Whisper small transcribed the sequence. Listening confirmed both answers
 
 ## Verification
 
-A fresh source archive passed locked dependency installation, Eve build, 28 Lean files with vector checks, TypeScript, 102 gateway tests, five USB client tests and Go. The final worktree passed the same core checks plus firmware inbox coverage. The extended Python suite passed 38 tests, including simulated install, Wi-Fi, host framing, historical Gate C rejection, pilot and score tests. Two campaign allowance tests included 16 concurrent attempts for ten available slots. Face rendering passed address and undefined-behavior sanitizers. The profile parser, C++ gateway, TX and 492 fixed uplink frames passed. The isolated host replay separately exercised readiness, failure cleanup, reset, invalid frames and control rejection. These tests are scoped to their fixtures.
+A fresh source archive passed locked dependency installation, Eve build, 28 Lean files with vector checks, TypeScript, 102 gateway tests, five USB client tests and Go. The final worktree passed the same core checks plus firmware inbox coverage. The extended Python suite passed 38 tests, including simulated install, Wi-Fi, host framing, historical Gate C rejection, pilot and score tests. Three reconciliation tests cover request pricing, inconsistent exports and duplicate keys. Two campaign allowance tests included 16 concurrent attempts for ten available slots. Face rendering passed address and undefined-behavior sanitizers. The profile parser, C++ gateway, TX and 492 fixed uplink frames passed. The isolated host replay separately exercised readiness, failure cleanup, reset, invalid frames and control rejection. These tests are scoped to their fixtures.
 
 ## Required before release
 
@@ -59,7 +65,7 @@ Independent improvements include reducing playback jitter, measuring acoustic ti
 
 ## OpenAI reconciliation
 
-The entire December 19 campaign is estimated at **$0.439936** against $20, leaving **$19.560064 nominally**. This includes earlier work in the same execution window. The final physical session contributed $0.082500 for 13, 16 and 70 active seconds. The [sanitized ledger](../qualification/results/usage.json) records individual request units, session aliases, execution groups, sources, cached reads and writes. Treat this as a rate-based estimate. No provider invoice or account balance was retrieved.
+The entire December 19 campaign is estimated at **$0.439936** against $20, leaving **$19.560064 nominally**. This includes earlier work in the same execution window. The final physical session contributed $0.082500 for 13, 16 and 70 active seconds. Run `python3 -B qualification/reconcile.py` from the extracted source tree to recompute 23 request lines across 15 sessions. The [sanitized ledger](../qualification/results/usage.json) records individual request units, session aliases, execution groups, sources, cached reads and writes. Treat this as a rate-based estimate. No provider invoice or account balance was retrieved.
 
 | Model | Measured or estimated units | Estimated USD |
 | --- | --- | ---: |
@@ -73,6 +79,6 @@ The gateway had **$9.610306 available** after settlement and holds against its $
 
 ## Tracking and release decision
 
-The completed Beads work covers preflight and host recovery (mm-vn0), metering and inbox voice (mm-hod, mm-hs7, mm-n8z), profile and delegation (mm-7gg), synthetic hosted dialogue (mm-b47), one-turn speech (mm-q85), historical fixtures (mm-cm9), optional USB (mm-i0l), inbox regressions (mm-3ov), ordered counting (mm-vkc), synthetic-input hardware qualification (mm-xxs) and packaging (mm-de6).
+The completed Beads work covers preflight and host recovery (mm-vn0), metering and inbox voice (mm-hod, mm-hs7, mm-n8z), profile and delegation (mm-7gg), synthetic hosted dialogue (mm-b47), one-turn speech (mm-q85), historical fixtures (mm-cm9), optional USB (mm-i0l), inbox regressions (mm-3ov), ordered counting (mm-vkc), synthetic-input hardware qualification (mm-xxs), packaging (mm-de6), cold profile persistence (mm-rjb), notification replay (mm-tmr) and independent cost reconciliation (mm-opn).
 
 The release gate remains open under mm-duy. Ordinary spoken interruption and resume (mm-7ew) and standalone release installation (mm-bv7) remain blocked. The new stage has no public alias. No push or merge was performed. The original development directory and earlier checkpoint were kept separate.
