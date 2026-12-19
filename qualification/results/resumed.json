@@ -81,25 +81,66 @@
           "connection": 3
         }
       ]
+    },
+    {
+      "name": "mic3",
+      "execution": "dpl_9MvKY64asc4AsntM9PNmSrqVEVEW",
+      "beforeMicroUSD": 9441138,
+      "feature": "live",
+      "reservedMicroUSD": 600000,
+      "charge": 80001,
+      "remainingMicroUSD": 9361137,
+      "lines": [
+        {
+          "request": "mic3/1",
+          "model": "gpt-live-1.1",
+          "seconds": 14,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 14,
+          "usd": 0.011666666666666667,
+          "connection": 1
+        },
+        {
+          "request": "mic3/2",
+          "model": "gpt-live-1.1",
+          "seconds": 19,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 19,
+          "usd": 0.015833333333333335,
+          "connection": 2
+        },
+        {
+          "request": "mic3/3",
+          "model": "gpt-live-1.1",
+          "seconds": 63,
+          "paused": 0,
+          "final": true,
+          "reportedSeconds": 63,
+          "usd": 0.052500000000000005,
+          "connection": 3
+        }
+      ]
     }
   ],
   "cumulative": {
-    "requests": 29,
-    "sessions": 17,
-    "estimate": 0.609103112222,
-    "nominalRemainder": 19.390896887778,
-    "gatewayAvailableAfterHolds": 9.441138,
+    "requests": 32,
+    "sessions": 18,
+    "estimate": 0.689103112222,
+    "nominalRemainder": 19.310896887778,
+    "gatewayAvailableAfterHolds": 9.361137,
     "qualificationAvailableAfterHolds": 0.0,
     "estimatedUSD": {
       "model": {
-        "gpt-live-1.1": 0.6,
+        "gpt-live-1.1": 0.68,
         "gpt-6-luna": 0.00597564,
         "gpt-4o-mini-tts": 0.0005375,
         "gpt-realtime-2.1-mini": 0.0020336,
         "gpt-realtime-whisper": 0.000556372222
       },
       "feature": {
-        "live": 0.6,
+        "live": 0.68,
         "profile": 0.00597564,
         "tts": 0.0013891,
         "turn": 0.001738372222
@@ -121,12 +162,13 @@
         "synthetic-badge": 0.0975,
         "ordered-badge": 0.0825,
         "mic1": 0.0875,
-        "mic2": 0.081666666667
+        "mic2": 0.081666666667,
+        "mic3": 0.08
       },
       "source": {
         "legacy": 0.146666666667,
         "direct": 0.00304054,
-        "gateway": 0.459395905556
+        "gateway": 0.539395905556
       },
       "execution": {
         "badge1": 0.13,
@@ -140,7 +182,8 @@
         "synth2-fixture": 0.0975,
         "synth3-fixture": 0.0825,
         "dpl_HPnndDLDsCYcyAiEmVdEQWQmqSCK": 0.0875,
-        "dpl_J63aQRd5GkP8mLmP4JCjPKWVoyeq": 0.081666666667
+        "dpl_J63aQRd5GkP8mLmP4JCjPKWVoyeq": 0.081666666667,
+        "dpl_9MvKY64asc4AsntM9PNmSrqVEVEW": 0.08
       }
     }
   }

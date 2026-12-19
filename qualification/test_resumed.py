@@ -26,6 +26,15 @@ class Resumed(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     audit(data)
 
+    def test_sequential_binary64_rounding(self):
+        data = deepcopy(self.trials)
+        row = next(s for s in data if s['name']=='mic3')
+        self.assertEqual(row['charge'],80001)
+        row['charge'] = 80000
+        row['remainingMicroUSD'] += 1
+        with self.assertRaisesRegex(ValueError, 'settlement'):
+            audit(data)
+
     def test_no_repeat(self):
         with self.assertRaises(ValueError):
             audit(self.trials+self.trials)

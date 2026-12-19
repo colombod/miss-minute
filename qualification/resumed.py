@@ -86,7 +86,12 @@ def audit(trials):
                               and len(lines)-len(live)<=2),'connection counts')
         # Mirror Math.ceil on the original binary64 values as a second check.
         # E.g. 0.08750000000000001 USD debits 87501 microdollars.
-        charge = ceil(sum(float(x['usd']) for x in lines)*10**6)
+        # Python 3.12+ sum compensates floating point errors. The gateway
+        # uses JS Array.reduce and rounds after each addition.
+        estimate = 0.0
+        for line in lines:
+            estimate += float(line['usd'])
+        charge = ceil(estimate*10**6)
         require(charge == s['charge'] and ceil(cost)<=charge<=ceil(cost)+1 and
                 charge<=s['reservedMicroUSD'],'settlement')
         remaining -= charge
