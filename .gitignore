@@ -28,3 +28,6 @@ firmware/build-acoustic/
 *.db
 .beads-credential-key
 .beads/proxieddb/
+
+# Reviewed, locally synthesized English number vocabulary.
+!backend/lib/numerals.pcm

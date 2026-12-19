@@ -1,3 +1,4 @@
+import {Numerals} from '../lib/numerals.mjs'
 import {reserve} from '../lib/budget.ts'
 import {waitUntil} from '@vercel/functions'
 import {unpack,BatchOrder,downlink,voiceFailure} from '../lib/wire.mjs'
@@ -103,7 +104,7 @@ server.on('upgrade',(req,socket,head)=>{
           if(ws.readyState!==1){await settle([{model:'gpt-live-1.1',usd:0}]);return}
           if(!duplex)echo=new Echo(adaptive,adaptive)
           const log=(event:string)=>console.info(event)
-          agent=useLive?liveConversation({onUsage:row=>charges.push(row),adaptive,duplex,scoped,lab,route:lab?async()=>undefined:route,id,authorization:lab?'':authorization,settle:(key:string)=>{update(id,key,'supersede').catch(()=>log('receipt unavailable'))},box:mailbox(id),send:lab?async()=>({}):send,log}):conversation(sdk,send,log,false,lead)
+          agent=useLive?liveConversation({numerals:new Numerals(),onUsage:row=>charges.push(row),adaptive,duplex,scoped,lab,route:lab?async()=>undefined:route,id,authorization:lab?'':authorization,settle:(key:string)=>{update(id,key,'supersede').catch(()=>log('receipt unavailable'))},box:mailbox(id),send:lab?async()=>({}):send,log}):conversation(sdk,send,log,false,lead)
         }
         const responses:Buffer[]=[]
         let terminal=false

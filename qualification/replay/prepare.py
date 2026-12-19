@@ -85,7 +85,7 @@ LIB={
   "guard.mjs": "3bae65101bca5a2d46696d923143805082c0fe1e069e8610bc109ffc0c0dd66c",
   "ima.mjs": "78d3566b957d6d3ec602738b6fc6a806d9bf1d2d1d3ca2a250e84e45915c111b",
   "live-turn.mjs": "c8a9eec8fc957d008e9ef6eed3a6a3c8ec74e41ce27f6bdfd7bebd81737f3bcf",
-  "live.mjs": "1ae78881f2cb696baff64d8054624e556298bf263b91303c68635f5267b7fe83",
+  "live.mjs": "fb25a0aca42356659fb666eefabe0888ee8616abdbca87cb504eb0e22d5b162d",
   "meter.mjs": "04cf2736fcae1daf0d87133b5908e76d93d9f8c6d9b711ec6801a824e5e19d3f",
   "paired.ts": "d66c2e01aec3a23c072b7a7180ec1dad2105aa88f1180d5a6bb233aef9f13394",
   "provisional.mjs": "69a41e1a1a5e4c0b65fe33a11466040d86c761d594239e676096d4de9fe32ff2",

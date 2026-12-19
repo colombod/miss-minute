@@ -1,10 +1,11 @@
+import {Numerals,pacedTarget} from '../lib/numerals.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {EventEmitter} from 'node:events'
 import {liveConversation} from '../lib/live.mjs'
 import {CountProgress} from '../lib/count-progress.mjs'
 
-function staged(t,send=async()=>({})){
+function staged(t,send=async()=>({}),numerals=undefined){
   t.mock.timers.enable({apis:['Date'],now:100000})
   const sockets=[],logs=[],count=new CountProgress()
   function create(){
@@ -13,7 +14,7 @@ function staged(t,send=async()=>({})){
     sockets.push(s)
     return s
   }
-  const live=liveConversation({adaptive:true,duplex:true,scoped:true,lab:true,count,create,
+  const live=liveConversation({numerals,adaptive:true,duplex:true,scoped:true,lab:true,count,create,
     gate:{reset(){},push:pcm=>({pcm,onset:true})},box:{},id:'test',route:async()=>undefined,send,log:x=>logs.push(x)})
   t.after(()=>live.close())
   const emit=(...args)=>sockets.at(-1).emitDelta(...args)
@@ -181,4 +182,79 @@ test('recognized interruption with silence gets one repeat signal and keeps the 
   emit('input_transcript.delta','What is two plus two?')
   voice(10)
   assert.ok(tick()&1)
+})
+
+test('paced English numerals cover alternate targets without capturing unrelated instructions',()=>{
+  assert.equal(pacedTarget('Count from one to fifty, one number per second.'),50)
+  assert.equal(pacedTarget('Please count to ninety-nine. One number every second.'),99)
+  assert.equal(pacedTarget('Count from 1 through 31, 1 number a second.'),31)
+  for(const sentence of ['Count to nine','Count from 3 to 5 one number per second',
+    'Count to 123 one number per second','Never count to three one number a second',
+    'Count to -5 one number per second','Count to 9, one number per second, then sing'])
+    assert.equal(pacedTarget(sentence),undefined,sentence)
+})
+
+test('clocked speech replaces mistaken model words, supports two cuts, and ends without restarting',t=>{
+  const {tick,emit,voice,sockets,logs,count}=staged(t,undefined,new Numerals())
+  const input=text=>emit('input_transcript.delta',text)
+  input('Count from one to fifty, ')
+  input('one number per second.')
+  let age=0
+  function frame(){
+    const flags=tick(age)
+    age=flags&1?1:0
+    return flags
+  }
+  for(const stop of [6,12,50]){
+    for(let i=0;i<3200&&!count.stopped;i++){
+      if(i%30===0){emit('output_transcript.delta','twenty-nine ');voice(12)}
+      frame()
+      if(count.words?.length===stop-count.start+1&&count.words.at(-1).heard>=12&&stop!==50)break
+    }
+    assert.equal(count.words.length,stop-count.start+1)
+    assert.equal(count.transcript.trim().split(' ').at(-1),String(stop))
+    if(stop===50)break
+    assert.ok(tick(2,1)&8)
+    age=0
+    frame()
+    assert.equal(count.last,stop)
+    emit('started')
+    input(stop===6?'What is two plus two?':'How many days in a week?')
+    emit('output_transcript.delta',stop===6?'Four.':'Seven.')
+    voice(12)
+    assert.ok(frame()&1)
+    for(let i=0;i<110;i++)frame()
+    input(stop===6?'Resume counting where you left off.':'Continue the count through fifty.')
+  }
+  assert.equal(sockets.length,3)
+  assert.equal(logs.filter(l=>l==='paced readout').length,3)
+  assert.ok(count.stopped)
+  for(let i=0;i<100;i++)assert.equal(frame()&1,0)
+  input('Is anybody there?')
+  emit('output_transcript.delta','Yes.')
+  voice(12)
+  assert.ok(frame()&1)
+})
+
+test('all 99 paced tokens have one voiced region and receipt-derived checkpoints',()=>{
+  const count=new CountProgress(), reader=new Numerals()
+  const next=reader.begin({first:1,target:99},count)
+  const ids=new Set()
+  let seq=0
+  for(let i=1;i<=99;++i){
+    const token=next()
+    assert.equal(token.text,String(i)+' ')
+    assert.equal(token.pcm.length,48000)
+    ids.add(token.pcm.toString('base64'))
+    count.output(token.text)
+    for(let j=0;j<50;j++){
+      count.offer(seq,3,token.pcm.subarray(960*j,960*(j+1)))
+      count.observe(++seq,2)
+    }
+    assert.equal(count.words.length,i)
+    assert.equal(count.checkpoint(),i===99?undefined:i+1)
+    assert.equal(count.last,i)
+  }
+  assert.equal(next(),undefined)
+  assert.equal(ids.size,99)
 })
