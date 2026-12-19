@@ -1,6 +1,6 @@
 from launch import Meter,record,need,b,np
 import json,subprocess
-def simulate(delay=20,fault=None):
+def simulate(delay=20,fault=None,trace=None):
     meter=Meter();runner=meter.runner
     tx=[(0,0.,0.)]*72
     mic=np.ones(2700*160);r=np.ones(2700*2);mutes=[];cuts=0;owner=0;muted=False
@@ -31,6 +31,7 @@ def simulate(delay=20,fault=None):
                 if fault=='deadline' and n==500:sample['ms']=60000
                 if fault=='frame' and n==750:sample['selected']=3
                 if fault=='mic' and n==150:sample['mic']=0
+                if trace is not None:trace.append(sample.tobytes())
                 event=meter.accept(n+1,sample.tobytes())
                 if event:
                     need(event==[2,5][len(events)],'wrong launch')
@@ -54,6 +55,7 @@ def simulate(delay=20,fault=None):
              FDLOSS=[0,0,0],GAPS=[0,0,2],LINK=[0,2550,2547],LIVELOW=[2,*mutes]))
         print('simulated controls',len(runner.controls),'launches',events,'bounds',bounds,'duration',len(runner.ms)*20)
         need(bounds==[240,240],'score mismatch')
+        return mutes
     except ValueError as exc:
         if fault is None:raise
         need(len(events)<= (2 if fault in ('third','lag') else 0),'unsafe launch')

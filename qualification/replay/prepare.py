@@ -43,7 +43,7 @@ def build(private,work):
     out.mkdir(parents=True)
     (work/'bench/api').mkdir()
     (work/'node_modules').symlink_to(root/'backend/node_modules',target_is_directory=True)
-    for name in ['prepare.py','launch.py','score.py','generate.mjs','virtual.mjs','negative.py','dry.py']:
+    for name in ['prepare.py','launch.py','score.py','generate.mjs','virtual.mjs','negative.py','dry.py','transport.py','test_transport.py']:
         shutil.copyfile(b/name,work/name)
     for name in ['access.ts','paired.ts','ima.mjs','wire.mjs','live.mjs','live-turn.mjs','voice-policy.mjs',
                  'review.mjs','guard.mjs','speech.mjs','provisional.mjs','count-progress.mjs','reply-scope.mjs','vad.mjs']:
@@ -94,5 +94,5 @@ if __name__=='__main__':
     with tempfile.TemporaryDirectory() as tmp:
         work=Path(tmp)
         build(Path(sys.argv[1]).resolve(),work)
-        for script in ('dry.py','negative.py'):
+        for script in ('test_transport.py','negative.py'):
             subprocess.run([sys.executable,'-B',script],cwd=work,check=True,timeout=60)

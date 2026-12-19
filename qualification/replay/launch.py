@@ -136,8 +136,18 @@ class Meter:
             return self.runner.feed(int(x['selected']),int(x['receipt']),x['ref'],x['mic'],int(x['cuts']),
                                     int(x['flags']),int(x['ms']),self.low)
         except BaseException:self.stopped=True;raise
+    def tail(self,index,raw):
+        # Firmware polls for ! after sending a full sample. Count in-flight
+        # idle frames in every counter, never permit another trigger.
+        try:
+            need(not self.stopped and 2550<=len(self.runner.ms)<2553 and
+                 index==len(self.runner.ms)+1 and len(raw)==824,'stop drain')
+            x=np.frombuffer(raw,record)[0]
+            need(not any(int(x[k]) for k in ('low','selected','receipt')) and int(x['cuts'])==2,'active tail')
+            need(self.runner.feed(0,0,x['ref'],x['mic'],2,int(x['flags']),int(x['ms']),False) is None,'tail prompt')
+        except BaseException:self.stopped=True;raise
     def end(self,meta):
-        need(not self.stopped and len(self.runner.ms)==2550,'aborted')
+        need(not self.stopped and 2550<=len(self.runner.ms)<=2553,'aborted')
         self.stopped=True
         n=len(self.runner.ms)
         need(meta['METEREND']==[1] and meta['FDSCOPE']==[n,0,2] and meta['FDAFE'][1]==0,'scope')
