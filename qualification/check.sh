@@ -3,8 +3,14 @@
 set -eu
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
-trap 'rm -f "$tmp/history" "$tmp/pause" "$tmp/duplex"; rmdir "$tmp"' EXIT
-for spec in contracts/*.lean; do "${LEAN:-lean}" "$spec"; done
+trap 'rm -f "$tmp"/TemporalEcho.* "$tmp/history" "$tmp/pause" "$tmp/duplex"; rmdir "$tmp"' EXIT
+export LEAN_PATH="$tmp${LEAN_PATH:+:$LEAN_PATH}"
+"${LEAN:-lean}" -o "$tmp/TemporalEcho.olean" contracts/TemporalEcho.lean
+for spec in contracts/*.lean; do
+    if [ "$spec" != contracts/TemporalEcho.lean ]; then "${LEAN:-lean}" "$spec"; fi
+done
+test "$("${LEAN:-lean}" --run contracts/Duplex.lean)" = "$(cat contracts/duplex-vectors.txt)"
+test "$("${LEAN:-lean}" --run contracts/Minute.lean)" = "$(cat contracts/allow.txt)"
 for test in history pause duplex; do
     "${CXX:-c++}" -std=c++17 -O2 -ffp-contract=off -Ifirmware/main "scripts/test_$test.cpp" -o "$tmp/$test"
     "$tmp/$test"

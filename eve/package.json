@@ -1,0 +1,1 @@
+{"name":"miss-minute-eve","private":true,"type":"module","engines":{"node":"26.x"},"scripts":{"build":"eve build","prebuild":"node compose.mjs"},"dependencies":{"@ai-sdk/openai":"4.0.130","@vercel/connect":"2.9.2","ai":"7.0.172","eve":"1.9.0","zod":"4.6.7"}}
