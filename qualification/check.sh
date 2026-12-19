@@ -3,7 +3,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
-trap 'rm -f "$tmp"/TemporalEcho.* "$tmp/history" "$tmp/pause" "$tmp/duplex"; rmdir "$tmp"' EXIT
+trap 'rm -f "$tmp"/TemporalEcho.* "$tmp/windows" "$tmp/history" "$tmp/pause" "$tmp/duplex"; rmdir "$tmp"' EXIT
 export LEAN_PATH="$tmp${LEAN_PATH:+:$LEAN_PATH}"
 "${LEAN:-lean}" -o "$tmp/TemporalEcho.olean" contracts/TemporalEcho.lean
 for spec in contracts/*.lean; do
@@ -19,7 +19,10 @@ done
 sh scripts/check_gateway.sh
 git apply --check qualification/meter.patch
 python3 -B qualification/staged/check_fixture.py
+"${CXX:-c++}" -std=c++17 -Wall -Wextra -Werror qualification/staged/test_mic_windows.cpp -o "$tmp/windows"
+"$tmp/windows"
 python3 -B qualification/test_allowance.py
+python3 -B qualification/test_gateway_trial.py
 python3 -B qualification/test_reconcile.py
 python3 -B qualification/reconcile.py
 cd backend
