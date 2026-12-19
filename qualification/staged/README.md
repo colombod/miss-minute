@@ -1,0 +1,9 @@
+# Staged GPT Live measurement
+
+Run from the private workspace. Copy this directory into ignored private staging beside the historical live-qualified and live-history captures. Never commit the working copy, credentials, binaries or raw recordings. The relay candidate has payload SHA-256 42f9ed8c363a3f311c13af80f70f0ead67328687df6f6415508eb6d56d33b7f4. The normal firmware to restore is b95be51134ab70d568966fab726da70654dcf713f65eb88b2b09bf1fcc3c2152.
+
+The staged firmware starts from the metered build of the normal app. Use configure.py with the verified immutable deployment host, build using ESP-IDF 5.5.4 with MINUTE_RESPONSE_SCOPE=1 and CONFIG_WS_BUFFER_SIZE=4096. The staging.invalid parameter is for compile checks only. Never flash the placeholder build. The metered app sends staging credentials only to the pinned TLS host. It accepts a temporary authorization header over local USB and requires a successful check-only WebSocket handshake before the one-shot command. Tokens stay out of firmware and NVS.
+
+Build player.swift with swiftc as player. The offline.py check uses archived electrical envelopes without opening the audio device. The two questions each require five consecutive driven 20 ms frames without a mute or a cut. Quiet restarts the window. The separate scorer checks continuity through measured microphone onset. A word ending naturally before mute remains unverified. Only a measured transition with a strict upper bound under 300 ms passes. Confirm actual answers and count order from the speaker capture separately. A natural run without a false vote cannot demonstrate automatic recovery by itself.
+
+The launcher requires a separate private staging wrapper to verify deployment, authorization, firmware and backup hashes, save settings, arm the badge once and restore in a finally block. The production alias must stay unchanged. A failed gate does not authorize another paid run.
