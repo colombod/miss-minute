@@ -3,7 +3,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
-trap 'rm -f "$tmp"/TemporalEcho.* "$tmp/windows" "$tmp/history" "$tmp/pause" "$tmp/duplex"; rmdir "$tmp"' EXIT
+trap 'rm -f "$tmp"/TemporalEcho.* "$tmp/windows" "$tmp/question" "$tmp/history" "$tmp/pause" "$tmp/duplex"; rmdir "$tmp"' EXIT
 export LEAN_PATH="$tmp${LEAN_PATH:+:$LEAN_PATH}"
 "${LEAN:-lean}" -o "$tmp/TemporalEcho.olean" contracts/TemporalEcho.lean
 for spec in contracts/*.lean; do
@@ -17,6 +17,10 @@ for test in history pause duplex; do
 done
 (cd backend && node lib/build-client.mjs)
 sh scripts/check_gateway.sh
+"${CXX:-c++}" -std=c++17 -Wall -Wextra -Werror constellation/test_question.cpp -o "$tmp/question"
+"$tmp/question"
+python3 -B -m unittest discover -s constellation
+PYTHONPATH=scripts python3 -B -m unittest test_wrath
 git apply --check qualification/meter.patch
 python3 -B qualification/staged/check_fixture.py
 "${CXX:-c++}" -std=c++17 -Wall -Wextra -Werror qualification/staged/test_mic_windows.cpp -o "$tmp/windows"

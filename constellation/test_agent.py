@@ -1,0 +1,125 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import threading
+import unittest
+from unittest.mock import patch
+import sys
+
+from agent import Agent, Gateway
+
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'scripts'))
+import wrath
+
+
+class GatewayFixture:
+    principal = '1' * 32
+
+    def __init__(self):
+        self.asked = []
+        self.acked = []
+        self.wait = threading.Event()
+        self.wait.set()
+
+    def ask(self, key, message):
+        self.asked.append((key, message))
+        if message == 'offline':
+            raise TimeoutError
+        self.wait.wait(3)
+        return 'assistant answer'
+
+    def acknowledge(self, key):
+        self.acked.append(key)
+
+
+class Protocol(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.home = Path(tmp.name)
+        self.gateway = GatewayFixture()
+        self.attach()
+        self.session = self.create()
+
+    def attach(self):
+        self.frames = []
+        self.agent = Agent(self.home, self.gateway, self.frames.append)
+        self.send('initialize', protocolVersion=1)
+        self.assertTrue(self.frames[-1]['result']['agentCapabilities']['loadSession'])
+
+    def tearDown(self):
+        self.agent.close()
+
+    def send(self, method, **kwargs):
+        self.agent.handle(dict(jsonrpc='2.0', id=len(self.frames), method=method, params=kwargs))
+
+    def create(self):
+        self.workspace = str(self.home / 'workspace')
+        self.send('session/new', cwd=self.workspace, mcpServers=[])
+        return self.frames[-1]['result']['sessionId']
+
+    def ask(self, message):
+        self.send('session/prompt', sessionId=self.session, prompt=[dict(type='text', text=message)])
+
+    def test_restart_and_isolation(self):
+        self.ask('first message')
+        self.agent.close()
+        self.assertEqual(self.frames[-1]['result']['stopReason'], 'end_turn')
+        self.assertEqual(self.gateway.acked, [self.gateway.asked[0][0]])
+        self.attach()
+        self.send('session/load', cwd=self.workspace, sessionId=self.session)
+        self.assertEqual([x['params']['update']['content']['text'] for x in self.frames[1:-1]],
+                         ['first message', 'assistant answer'])
+        self.ask('second')
+        self.agent.close()
+        self.assertIn('first message', self.gateway.asked[-1][1])
+        self.gateway.principal = '2' * 32
+        self.attach()
+        self.send('session/load', cwd=self.workspace, sessionId=self.session)
+        self.assertIn('error', self.frames[-1])
+        self.assertEqual(len(self.frames), 2)
+
+    def test_cancel_does_not_replay_or_resend(self):
+        self.gateway.wait.clear()
+        self.ask('test')
+        self.agent.handle(dict(jsonrpc='2.0', method='session/cancel', params=dict(sessionId=self.session)))
+        self.gateway.wait.set()
+        self.agent.close()
+        self.assertEqual(self.frames[-1]['result']['stopReason'], 'cancelled')
+        self.attach()
+        self.assertEqual(self.agent.history(self.session), [])
+        self.assertEqual(len(self.gateway.asked), 1)
+
+    def test_offline(self):
+        self.ask('offline')
+        self.agent.close()
+        self.assertIn('error', self.frames[-1])
+        self.attach()
+        self.assertEqual(self.agent.history(self.session), [])
+        self.assertEqual(len(self.gateway.asked), 1)
+        self.assertEqual(self.gateway.acked, [])
+
+    def test_bad_inputs(self):
+        for cwd, tools in [('/tmp', []), (self.workspace, [{}])]:
+            self.send('session/new', cwd=cwd, mcpServers=tools)
+            self.assertIn('error', self.frames[-1])
+        self.ask('a' * 3001)
+        self.assertIn('error', self.frames[-1])
+        self.assertEqual(self.gateway.asked, [])
+
+    def test_profile_only_never_acks_a_badge(self):
+        gw = Gateway('mma1.profile.' + 'a'*32 + '.2000000000.' + 'b'*86)
+        with patch.object(gw, 'request') as request:
+            gw.acknowledge('key')
+            request.assert_not_called()
+
+    def test_worker_trusts_only_claimed_recipient(self):
+        import time
+        import uuid
+        job = dict(id=str(uuid.uuid4()), message='test', at=time.time(), recipient='Flask')
+        with patch.dict('os.environ', MINUTE_RECIPIENTS='Envy'), patch.object(wrath, 'api') as claim:
+            claim.return_value = dict(id=job['id'], recipient='Envy')
+            self.assertEqual(wrath.receive(json.dumps(job))['recipient'], 'Envy')
+            claim.return_value = dict(id=job['id'], recipient='Flask')
+            with self.assertRaises(ValueError):
+                wrath.receive(json.dumps(job))

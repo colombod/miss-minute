@@ -8,7 +8,7 @@
      auto code=lv_event_get_code(e);
      if(code!=LV_EVENT_PRESSED && code!=LV_EVENT_PRESSING && code!=LV_EVENT_RELEASED && code!=LV_EVENT_PRESS_LOST)return;
      static lv_point_t first;
-@@ -363,247 +364,41 @@
+@@ -363,251 +364,41 @@
      return count;
  }
  void voice(void*){
@@ -240,7 +240,9 @@
 -            continue;
 -        }
 -        bool measure=cmd==Action::Measure;
--        if(!measure&&cmd!=Action::Talk)continue;
+-        const bool answering=cmd==Action::Answer;
+-        if(!measure&&cmd!=Action::Talk&&!answering)continue;
+-        if(answering&&(!useGateway()||!autoMic||page!=Page::Voice||!net::ready()))continue;
 -        if(measure){
 -            timingHold=false;
 -            if(!useGateway()||!net::ready()||!timing.begin())continue;
@@ -256,7 +258,9 @@
 -            gatewayState="Contacting server";
 -            const char *problem=gateway.open(false,measure);
 -            if(!problem)gatewayState="Voice connected";
--            if(!problem && !duplexCall(&gateway))problem="Live link lost";
+-            if(!problem&&answering&&(touches.load()!=inbox.window.generation||!autoMic||now()-inbox.window.played>=12000))
+-                problem="Question ended";
+-            if(!problem && !duplexCall(&gateway,0,-1,answering?30000:CallPolicy::limitMs))problem="Live link lost";
 -            lastEnd=gateway.reason?gateway.reason:problem?problem:endLive?"Ended by tap":measure?"Test complete":"Time limit";
 -            if(measure){show(Mood::Think);timing.finish();message("MMA1 TIMED %08x\n",boot);}
 -            inbox.next=now()+2200;
@@ -417,12 +421,11 @@
              front->spectrum.add(in.tdm,i);
              if(wireless)front->near.add(in,i);
              startup.add(in,i);
-@@ -524,7 +538,7 @@
+@@ -524,6 +538,7 @@
      unsigned seq=0;
      CallPolicy policy;
      bool recovering=false;
--    unsigned deadline=CallPolicy::limitMs;
-+    unsigned deadline=metering?150000u:CallPolicy::limitMs;
++    if(metering)deadline=150000u;
  #ifdef MINUTE_GATE_D
      const unsigned trial=g?g->trialTicks:0;
      if(trial){

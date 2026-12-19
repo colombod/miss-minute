@@ -50,13 +50,15 @@ TaskHandle_t worker;
 lv_obj_t *canvas,*panel,*qr,*stepTitle,*stepHelp,*rows[6];
 std::atomic<int> setupStep{0};
 enum class Page { Voice, Settings, Phone, Debug };
-enum class Action { None, Talk, Measure, Phone, Close, Test, Check, Quieter, Louder };
+enum class Action { None, Talk, Answer, Measure, Phone, Close, Test, Check, Quieter, Louder };
 std::atomic<Page> page{Page::Voice};
 std::atomic<Action> action{Action::None};
 std::atomic<bool> interrupt{false},inLive{false},endLive{false};
 std::atomic<unsigned> repeatAt{0};
 std::atomic<const char*> gatewayState{"Voice idle"};
 std::atomic<bool> liveArmed{false},wifiLive{true};
+std::atomic<bool> autoMic{false};
+std::atomic<unsigned> touches{0};
 bool useGateway(){return wifiLive && net::configured() && net::token() && !liveArmed;}
 char instructions[180];
 std::atomic<int> volume{80};
@@ -135,7 +137,7 @@ void redraw(lv_timer_t*){
             set(rows[0],liveArmed?"USB LIVE":!net::configured()?"SETTINGS":wifiLive?"WI-FI LIVE":"PUSH TO TALK");
             char vol[32];
             snprintf(vol,sizeof(vol),"-    Volume %d    +",volume.load());
-            set(rows[1],vol);set(rows[2],"Test speaker");set(rows[3],"Phone setup");
+            set(rows[1],vol);set(rows[2],autoMic?"Speaker    Auto mic ON":"Speaker    Auto mic OFF");set(rows[3],"Phone setup");
             set(rows[4],"Debug");
         }else{
             for(int i=1;i<=3;++i)lv_obj_add_flag(rows[i],LV_OBJ_FLAG_HIDDEN);
@@ -179,6 +181,7 @@ void touch(lv_event_t *e){
         return;
     }
     if(code==LV_EVENT_PRESSED){
+        ++touches;
         if(inLive){
             tracking=false;
             if(mood.load()==Mood::Speak)interrupt=true;
@@ -197,7 +200,10 @@ void touch(lv_event_t *e){
             if(pt.y<80){
                 if(!liveArmed&&net::configured()&&net::token())wifiLive=!wifiLive.load();
             }else if(pt.y<130)trigger(pt.x<180?Action::Quieter:Action::Louder);
-            else if(pt.y<180)trigger(Action::Test);
+            else if(pt.y<180){
+                if(pt.x<160)trigger(Action::Test);
+                else autoMic=!autoMic.load();
+            }
             else if(pt.y<230)trigger(Action::Phone);
             else if(pt.y<280)page=Page::Debug;
             else page=Page::Voice;
@@ -559,7 +565,9 @@ void voice(void*){
             continue;
         }
         bool measure=cmd==Action::Measure;
-        if(!measure&&cmd!=Action::Talk)continue;
+        const bool answering=cmd==Action::Answer;
+        if(!measure&&cmd!=Action::Talk&&!answering)continue;
+        if(answering&&(!useGateway()||!autoMic||page!=Page::Voice||!net::ready()))continue;
         if(measure){
             timingHold=false;
             if(!useGateway()||!net::ready()||!timing.begin())continue;
@@ -575,7 +583,9 @@ void voice(void*){
             gatewayState="Contacting server";
             const char *problem=gateway.open(false,measure);
             if(!problem)gatewayState="Voice connected";
-            if(!problem && !duplexCall(&gateway))problem="Live link lost";
+            if(!problem&&answering&&(touches.load()!=inbox.window.generation||!autoMic||now()-inbox.window.played>=12000))
+                problem="Question ended";
+            if(!problem && !duplexCall(&gateway,0,-1,answering?30000:CallPolicy::limitMs))problem="Live link lost";
             lastEnd=gateway.reason?gateway.reason:problem?problem:endLive?"Ended by tap":measure?"Test complete":"Time limit";
             if(measure){show(Mood::Think);timing.finish();message("MMA1 TIMED %08x\n",boot);}
             inbox.next=now()+2200;

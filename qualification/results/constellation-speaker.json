@@ -1,0 +1,39 @@
+{
+  "scope": "Isolated speaker-only fixture, existing Wi-Fi, fixed clips, no microphone or model",
+  "fixtureSHA256": "a2d8f499274ffbad6febe5b37d358c9e1c60f67c06ab8d4d2cc991eb83d9329b",
+  "inboxSHA256": "1a85ad3fa5fd738ba363fab9a565c36473c6974343704256b1eaa5969ee6d7ca",
+  "boot_changed": true,
+  "stable_within_each_boot": true,
+  "volume": 80,
+  "queue_depths": [
+    0,
+    1,
+    2,
+    0
+  ],
+  "playback": [
+    {
+      "samples": 9010,
+      "completed": false
+    },
+    {
+      "samples": 9010,
+      "completed": true
+    },
+    {
+      "samples": 18471,
+      "completed": true
+    }
+  ],
+  "duplicate_enqueues": [
+    409,
+    409
+  ],
+  "out_of_order_ack": 409,
+  "ordered_closures": 2,
+  "final_device_get": 204,
+  "fixture_sha256": [
+    "0bcda789b8d1f531400828f704d0d8910a594f7680aef91d0a30f1d9c0371e41",
+    "09ae43cda4d12b240349f74dd8bad9df162648c2f8a0c795f43d44a9fe75e685"
+  ]
+}

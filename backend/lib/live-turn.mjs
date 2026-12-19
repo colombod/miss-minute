@@ -59,8 +59,11 @@ export class LiveTurns {
     if(t.sealed&&!t.pending&&drained&&t.lastOutput&&at-t.lastOutput>policy.quietMs){
       if(this.draft&&!this.draft.heard){
         const words=normalize(this.draft.words)
-        this.draft.heard=words.includes(normalize(this.draft.message)) &&
-          /confirmsend|confermainvio/.test(words)
+        const body=normalize(this.draft.message)
+        const offset=words.indexOf(body)
+        const suffix=words.slice(offset+body.length)
+        this.draft.heard=offset>=0 &&
+          (this.draft.response?suffix.includes('confirmreply'):/confirmsend|confermainvio/.test(suffix))
       }
       if(!t.saved&&t.spoken.trim()){
         t.saved=true
@@ -76,7 +79,9 @@ export class LiveTurns {
     const text=t.text.trim()
     if(!text)return
     const mic={source:'mic',current,heardId:this.draft?.heard?this.draft.id:undefined,
-      draft:(id,message)=>{if(current())this.draft={id,message,words:'',heard:false}}}
+      response:this.draft?.response,
+      clear:()=>{if(current())this.draft=undefined},
+      draft:(id,message,response)=>{if(current())this.draft={id,message,response,words:'',heard:false}}}
     let line
     try{
       const follow=Date.now()-this.lastWork<60000&&/^(?:anything back yet|any word back|any updates|did (?:he|they) (?:reply|get back to us|finish)|what did (?:he|they) say)[.?!]*$/i.test(text)

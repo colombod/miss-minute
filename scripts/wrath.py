@@ -39,7 +39,7 @@ def api(body):
     finally:
         client.close()
 
-def run_agent(proc,message,binding):
+def run_agent(proc,message,binding,title='Wrath',home=HOME):
     def send(frame):
         proc.stdin.write(json.dumps({'jsonrpc':'2.0',**frame})+'\n')
         proc.stdin.flush()
@@ -67,8 +67,8 @@ def run_agent(proc,message,binding):
         raise RuntimeError('Agent disconnected')
 
     hello=rpc(1,'initialize',dict(protocolVersion=1,clientCapabilities={}))
-    if hello.get('agentInfo',{}).get('title')!='Wrath':raise RuntimeError('unexpected agent')
-    params=dict(cwd=HOME+'/workspace',mcpServers=[])
+    if hello.get('agentInfo',{}).get('title')!=title:raise RuntimeError('unexpected agent')
+    params=dict(cwd=home+'/workspace',mcpServers=[])
     if binding.exists():
         session=binding.read_text().strip()
         rpc(2,'session/load',dict(**params,sessionId=session))
@@ -84,12 +84,21 @@ def run_agent(proc,message,binding):
         raise RuntimeError('No verified terminal answer')
     return ' '.join(''.join(chunks).split())[:320]
 
-def dispatch(message):
+TITLES={'Wrath':'Wrath','Envy':'Envy','Winry':'Winry Rockbell','Flask':'Flask'}
+
+def targets():
+    # Keep the original Wrath binding. Other names require double opt-in.
+    enabled=os.environ.get('MINUTE_RECIPIENTS','').split(',')
+    return {name:str(Path(HOME).parent/name.lower()) for name in TITLES
+            if name=='Wrath' or name in enabled}
+
+def dispatch(message,recipient='Wrath'):
+    home=targets()[recipient]
     workspace=TOKEN.read_text().split('.')[2]
     if not re.fullmatch('[a-f0-9]{32}',workspace):raise ValueError('invalid workspace')
-    command=['timeout','85',HOME+'/bin/agent-instance','acp','--home',HOME]
-    with subprocess.Popen(command,cwd=HOME,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,stderr=subprocess.DEVNULL) as p:
-        try:return run_agent(p,message,ROOT/('wrath-'+workspace+'.session'))
+    command=['timeout','85',home+'/bin/agent-instance','acp','--home',home]
+    with subprocess.Popen(command,cwd=home,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,stderr=subprocess.DEVNULL) as p:
+        try:return run_agent(p,message,ROOT/(recipient.lower()+'-'+workspace+'.session'),TITLES[recipient],home)
         finally:
             p.stdin.close()
             try:p.wait(timeout=3)
@@ -102,9 +111,12 @@ def receive(data):
         not re.fullmatch('[a-f0-9-]{36}',job['id']) or abs(time.time()-job['at'])>90):
         raise ValueError('Invalid dispatch')
     digest=hashlib.sha256(message.encode()).hexdigest()
-    proof=api(dict(op='claim',id=job['id'],digest=digest))
+    proof=api(dict(op='claim',id=job['id'],digest=digest,agents=list(targets())))
     if not proof or proof.get('id')!=job['id']:raise ValueError('No matching queued job')
-    return job
+    # Trust only the authenticated mailbox's claim response for routing.
+    recipient=proof.get('recipient','Wrath')
+    if recipient not in targets():raise ValueError('Recipient unavailable')
+    return dict(job,recipient=recipient)
 
 def trusted(ip,port):
     peer=json.loads(subprocess.check_output(['tailscale','whois','--json',f'{ip}:{port}'],timeout=4))
@@ -125,7 +137,7 @@ class Bridge(socketserver.StreamRequestHandler):
         except OSError:pass # claim is authoritative even when the acknowledgment was lost
         answer=''
         try:
-            answer=dispatch(job['message'])
+            answer=dispatch(job['message'],job['recipient'])
         except Exception as exc:
             print('Unverified delivery',type(exc).__name__,flush=True)
         try:

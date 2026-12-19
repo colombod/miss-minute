@@ -6,7 +6,7 @@ import {test} from 'node:test'
 // Exercise the real HTTP handler, conditional update loop and queue reducer.
 // Replace only identity and private storage. A profile reservation would fail.
 const fixtures={
-  'access.ts':'export const workspace=h=>h==="fixture"?"test":null',
+  'access.ts':'export const profilePrincipal=()=>null, workspace=h=>h==="fixture"?"test":null',
   'store.ts':`export function blob(path){
     if(path!=='minute/outbox/test.json')throw Error('Unexpected storage access')
     return {load:async()=>structuredClone(globalThis.queue),save:async q=>{

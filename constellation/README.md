@@ -1,0 +1,130 @@
+# Miss Minute in Constellation
+
+**Review build 0.8.0-rc1.** The wearable talks to Vercel over ordinary Wi-Fi. An installed Constellation Instance exposes Miss Minute in Observatory. Both can use the same Eve profile when the owner explicitly pairs them. Private agent work goes through the home worker. The badge can still talk to Eve while that worker is offline.
+
+[What was tested](../docs/constellation-results.md) · [Existing 0.7.13 behavior](../docs/constellation.md) · [Firmware and recovery](../docs/installation.md)
+
+```mermaid
+flowchart LR
+  subgraph Cloud[Vercel]
+    G[Metered voice gateway]
+    E[Eve profile]
+    Q[Event queue]
+    G <-->|Signed request and stream| E
+    G <--> Q
+  end
+  B((Badge)) <-->|Wi-Fi and TLS| G
+  subgraph Home[Private server]
+    O[Observatory] -->|Inspect and ACP| I[Miss Minute Instance]
+    I --> A[Python ACP engine]
+    W[Private worker] -->|Bound ACP sessions| P[Approved agents]
+  end
+  A -->|Profile grant| G
+  G -->|Confirmed jobs via Tailscale| W
+  P -->|Authorized HTTP MCP| Q
+```
+
+## Wearing the badge
+
+Swipe to Settings and select **Wi-Fi Live**. Leave the badge on its clock face. You can use any saved 2.4 GHz network with Internet access. The phone and badge need no tailnet credential. A notice plays when the badge next polls while idle, usually within 45 seconds plus synthesis. It never opens the mic. A busy call, Settings, loss of Wi-Fi or configured quiet hours can delay playback.
+
+For a question such as “Flask asks. When should I check again?”, hold the face until the listening bars appear, release and say “Reply to Flask, tomorrow morning.” Wait for the complete readback and say **Confirm reply**. Say **Cancel reply** to discard it. The agent can collect the answer using the original event key. It is a message to the agent. Its existing tool approval policy still applies.
+
+For hands-free questions, tap **Auto mic OFF** on the right half of the speaker row to switch it on. The left side still tests the speaker. Only a fully played question with a prompt successful acknowledgement can start listening. Look for the listening bars. A tap while listening closes the mic. A tap during notification playback interrupts it and leaves the item pending. The automatic call has a 30-second limit. Auto mic resets to off at reboot. A delayed or failed acknowledgement requires manual start. Replies expire two minutes after the server records playback.
+
+For new work, say “Ask Envy to review the setup flow.” After the named readback say **Confirm send** or **Cancel**. Check **Agent status**. Only one handoff runs per workspace. New recipients require Wi-Fi Live. The existing one-turn route retains Wrath. Cancellation after pickup cannot stop work. A lost receipt leaves the outcome uncertain. Check the original session before submitting again.
+
+## Install the Observatory test agent
+
+Use a private Linux account with Python 3.11+, user systemd, an installed [Observatory](https://github.com/microsoft/amplifier-constellation-observatory) and a trusted [Instance](https://github.com/microsoft/amplifier-constellation-instance) binary. Keep the two installations on the same host. The test service binds loopback and pins its installation ID and TLS trust file. Its observer credential is read-only. Its attach credential has ACP scope. Both use Instance's default 30-day lifetime.
+
+On the existing pairing Mac, run from the source root. The [pairing environment](../docs/installation.md#reproduce-the-build) needs the existing private issuer. Choose one mode.
+
+**Isolated test on the 0.7.13 gateway** uses a fresh standalone test workspace. Never supply the physical badge's credential here.
+
+```sh
+umask 077
+.private/tools/bin/python scripts/pair.py observatory-test
+```
+
+**Shared profile after gateway upgrade** uses a short-lived profile grant. This grants read and write access to the owner's Eve preferences. Keep Observatory access limited to the intended owner. The credential cannot read audio, send handoffs or acknowledge badge messages. It never queues the agent's text for the speaker.
+
+```sh
+.private/tools/bin/python constellation/issue.py profile .private/badge.token .private/observatory-profile.token
+```
+
+Copy the `constellation/` source and only the selected grant to an owner-only directory on the server over a trusted connection. Keep the issuer, Vercel credentials and wearable token on their original hosts. Set the three paths below for this installation. Omit `--isolated` for the profile grant.
+
+```sh
+OBS="$HOME/.local/share/agent-observatory/srv01-pilot"
+BIN="$HOME/.local/share/agent-instance/wrath/bin/agent-instance"
+GRANT="$HOME/private/observatory-test.token"
+python3 constellation/install.py --observatory "$OBS" --install --binary "$BIN" --token "$GRANT" --isolated
+python3 constellation/install.py --observatory "$OBS" --verify
+```
+
+The installer creates a separate home at `~/.local/share/agent-instance/miss-minute-test`, refuses an existing home or duplicate label, starts a transient user service, then registers and checks **Miss Minute (test)**. After host restart run the same command with `--start` in place of `--verify`. An interrupted installation may leave a partial home. Inspect it before starting a replacement. Preserve the existing registration and state.
+
+In Observatory, open the test agent and ask it to remember a unique non-sensitive clock theme. Restart only `miss-minute-test-instance.service`, verify the connection, then ask for the theme in a fresh conversation. With the shared grant ask the paired badge as well. Model turns are metered. The installer and probe make no model calls.
+
+A session load replays completed messages from a private local SQLite file. A new Eve invocation receives up to eight complete recent exchanges, bounded to 4,000 UTF-8 bytes including the current question. Each question is limited to 3,000 bytes. Cancelling suppresses the response. A remote call may already have incurred costs or updated memory. A crash during dispatch leaves a pending row that blocks another submission in that session. Inspect the provider outcome before opening new work. History remains in that installation until the owner removes it. Sharing a profile does not copy conversation logs to the badge.
+
+## Enable agent-initiated speech
+
+Use the [gateway deployment process](../docs/installation.md#configure-services) for this branch. Retain the existing private Blob store, verifier, metering, provider and Eve bindings. Set `MINUTE_AGENTS` on the gateway to a comma-separated allowlist such as `Wrath,Flask`. An empty list disables this route. Set `MINUTE_QUIET` to a daily interval such as `20-08 Europe/Rome`. Omit it for no quiet period. The start hour is inclusive, the end exclusive. Invalid settings silence these offers. This setting covers unsolicited events, leaving ordinary profile replies and previously requested job results available.
+
+Issue a separate sender header for each authorized Instance. The default lifetime is seven days. The supported range is one through 30 days.
+
+```sh
+.private/tools/bin/python constellation/issue.py Flask .private/badge.token .private/flask-events.token
+```
+
+Store the complete header in Flask's Instance secret store as `minute-events-auth`. Add this one entry to the existing HTTP MCP connections, preserving existing tools.
+
+```json
+{
+  "name": "miss-minute",
+  "url": "https://miss-minute-agent.vercel.app/api/events",
+  "header_secrets": {"Authorization": "minute-events-auth"}
+}
+```
+
+The calling agent's backend must support HTTP MCP and the authorized session must carry `acp` and `tools:use`. See [Instance tool connections](https://github.com/microsoft/amplifier-constellation-instance/blob/main/docs/tool-connections.md). Do not grant general approvals. Limit the integration to selected, non-sensitive updates that the wearer is willing to hear in public. Use the existing assistant's briefing or monitor policy to decide when to publish. A pack installation alone does not publish events.
+
+An authorized monitor calls `minute_speak` once for a selected update. Persist a fresh UUID with that source event. An example tool call follows.
+
+```json
+{
+  "name": "minute_speak",
+  "arguments": {
+    "key": "4fd2a9ef-66c2-4715-8f72-9e6d9fc14522",
+    "kind": "question",
+    "text": "Would you like the morning briefing now?"
+  }
+}
+```
+
+Use `notice` for a one-way update. Use `minute_status` with only the same `key` to read queued, played, answered or expired state. Another sender cannot retrieve the answer. Keep the key bound to the originating conversation and treat replies as data. A successful status lookup is distinct from acting on the reply. Never automatically approve a tool or execute returned text.
+
+| Condition | Behavior |
+| --- | --- |
+| Same key and payload | Returns current state within the 24-hour retention window |
+| Reused key with different content or sender | Rejected |
+| No connectivity or interrupted playback | Remains queued until acknowledged or expired |
+| Unplayed event | Expires after one hour |
+| Active question | Blocks another unsolicited event for up to two minutes |
+| Queue limits | Eight unplayed offers and 96 records per rolling day per workspace |
+
+Only the newest firmware advertises event support. The event store prunes old entries on subsequent writes. Expiry is an access limit, not a deletion guarantee. Disable a sender in the allowlist before rotating a compromised credential. Re-enable only after previously issued grants expire.
+
+## Enable outbound private agents
+
+Keep the [Tailscale bridge](../docs/constellation.md#running-the-bridge) and its existing port, tag, peer identity and worker role. Install the updated worker before enabling additional destinations. Set `MINUTE_RECIPIENTS=Envy,Flask,Winry` or a subset on both the worker's user service and gateway. The signed job identifier and text digest must match an atomic claim. The worker takes the recipient only from the authenticated claim response. An old worker cannot claim additional destinations. The installed title for Winry is **Winry Rockbell**. Each agent has its own saved session per workspace.
+
+The existing worker expects a fixed server, account and installation layout. Review those bindings before adapting it to another deployment. The worker requests conversation only and denies interactive approvals. Existing server-side grants still apply. Keep higher-risk tools outside the connected agents' standing permissions.
+
+## Verification and rollback
+
+Run `sh qualification/verify-local.sh` with the [build prerequisites](../docs/installation.md#reproduce-the-build), then `sh scripts/build.sh`. The current-Wi-Fi exercise uses [the disposable isolated fixture](../qualification/staged/README.md#speaker-only-notification-recovery). Never flash a test image as a release. For a live deployment, verify a non-sensitive notice, an interrupted request, a confirmed response retrieved by the originating agent and another sender's denial on the same key.
+
+To stop the test, stop only `miss-minute-test-instance.service` using `systemctl --user stop`. Remove the exact test entry in Observatory and revoke its two scoped tokens in Instance. Disable event publishers and additional recipients before rolling the gateway and worker back. Restore the previous app through [app-only recovery](../docs/installation.md#device-and-rollback). Preserve session state, profile data, receipts and the cost ledger. Never use a factory erase to remove this integration.

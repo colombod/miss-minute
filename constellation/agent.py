@@ -1,0 +1,199 @@
+"""Miss Minute ACP v1 engine. One private installation per gateway principal."""
+import concurrent.futures
+import contextlib
+import http.client
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import sys
+import threading
+import time
+import uuid
+
+
+class Gateway:
+    def __init__(self, token):
+        self.profile_only = bool(re.fullmatch(r'mma1\.profile\.[a-f0-9]{32}\.\d{10}\.[\w-]{86}', token, re.ASCII))
+        if not self.profile_only and not re.fullmatch(r'mma1\.miss-minute\.[a-f0-9]{32}\.[\w-]{86}', token, re.ASCII):
+            raise ValueError('Expected an isolated Miss Minute gateway credential')
+        self.principal = token.split('.')[2]
+        self.token = token
+
+    def request(self, method, path, body=None, ack=None):
+        headers = {'Authorization': 'Bearer ' + self.token, 'Content-Type': 'application/json'}
+        if ack:
+            headers['X-Minute-Ack'] = ack
+        with contextlib.closing(http.client.HTTPSConnection('miss-minute-agent.vercel.app', timeout=55)) as conn:
+            conn.request(method, path, json.dumps(body) if body else None, headers)
+            res = conn.getresponse()
+            if res.status == 429:
+                raise RuntimeError('Gateway declined the spending reservation')
+            if res.status != (204 if ack else 200):
+                raise RuntimeError('Gateway HTTP ' + str(res.status))
+            if not ack:
+                return json.loads(res.read(262144))
+
+    def ask(self, key, text):
+        # The gateway signs Eve calls and reserves usage. A dedicated test
+        # workspace on 0.7.13 also queues the reply. Never use a wearer's token.
+        result = self.request('POST', '/api/inbox', {'key': key, 'user': text})
+        line = result.get('line')
+        if not isinstance(line, str) or not line.strip() or line == 'I could not verify the answer. Please ask again.':
+            raise RuntimeError('No verified Eve reply')
+        return line
+
+    def acknowledge(self, key):
+        if not self.profile_only:
+            self.request('POST', '/api/inbox', ack=key)
+
+
+class Agent:
+    def __init__(self, home, gateway, emit):
+        self.home, self.gateway, self.emit = home, gateway, emit
+        self.attached = set()
+        self.pending = {}
+        self.initialized = False
+        self.lock = threading.RLock()
+        self.pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+        self.db = sqlite3.connect(home / 'sessions.sqlite3', check_same_thread=False)
+        self.db.executescript("""
+            CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, owner TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS turns(
+                seq INTEGER PRIMARY KEY, session TEXT, key TEXT UNIQUE, question TEXT,
+                answer TEXT, state TEXT, started INTEGER);
+            CREATE UNIQUE INDEX IF NOT EXISTS one_active ON turns(session) WHERE state='sending';
+        """)
+
+    def send(self, ident, result):
+        self.emit(dict(jsonrpc='2.0', id=ident, result=result))
+
+    def error(self, ident, message, code=-32602):
+        self.emit(dict(jsonrpc='2.0', id=ident, error=dict(code=code, message=message)))
+
+    def chunk(self, sid, role, text):
+        update = dict(sessionUpdate=role + '_message_chunk', content=dict(type='text', text=text))
+        self.emit(dict(jsonrpc='2.0', method='session/update', params=dict(sessionId=sid, update=update)))
+
+    def history(self, sid):
+        return self.db.execute("SELECT question,answer FROM turns WHERE session=? AND state='done' ORDER BY seq", (sid,)).fetchall()
+
+    def handle(self, frame):
+        with self.lock:
+            ident = frame.get('id')
+            method, p = frame.get('method'), frame.get('params', {})
+            sid = p.get('sessionId') if isinstance(p, dict) else None
+            if 'id' not in frame:
+                if method == 'session/cancel' and isinstance(sid, str) and sid in self.pending:
+                    self.pending[sid].set()
+                return
+            if frame.get('jsonrpc') != '2.0' or not isinstance(p, dict):
+                return self.error(ident, 'Invalid request', -32600)
+            if method == 'initialize':
+                if self.initialized or p.get('protocolVersion') != 1:
+                    return self.error(ident, 'Expected one ACP v1 initialization')
+                self.initialized = True
+                return self.send(ident, dict(protocolVersion=1, agentCapabilities={'loadSession': True},
+                    agentInfo=dict(name='miss-minute-eve', title='Miss Minute', version='0.1.0')))
+            if not self.initialized:
+                return self.error(ident, 'Initialize first')
+            if method in ('session/new', 'session/load'):
+                if p.get('mcpServers', []) != [] or p.get('cwd') != str(self.home / 'workspace'):
+                    return self.error(ident, 'Use the installed workspace with no client tools')
+                owner = self.gateway.principal
+                if method == 'session/new':
+                    sid = str(uuid.uuid4())
+                    with self.db:
+                        self.db.execute('INSERT INTO sessions VALUES(?,?)', (sid, owner))
+                    self.attached.add(sid)
+                    return self.send(ident, dict(sessionId=sid))
+                if not isinstance(sid, str) or not self.db.execute('SELECT 1 FROM sessions WHERE id=? AND owner=?', (sid, owner)).fetchone():
+                    return self.error(ident, 'Unknown session')
+                self.attached.add(sid)
+                for question, answer in self.history(sid):
+                    self.chunk(sid, 'user', question)
+                    self.chunk(sid, 'agent', answer)
+                return self.send(ident, {})
+            if method != 'session/prompt':
+                return self.error(ident, 'Unsupported method', -32601)
+            blocks = p.get('prompt')
+            if not isinstance(sid, str) or sid not in self.attached or self.pending:
+                return self.error(ident, 'Attach a session and wait for pending work')
+            if not isinstance(blocks, list) or not all(isinstance(b, dict) and b.get('type') == 'text'
+                    and isinstance(b.get('text'), str) for b in blocks):
+                return self.error(ident, 'Only text is supported')
+            question = '\n'.join(b['text'] for b in blocks).strip()
+            if not question or len(question.encode()) > 3000:
+                return self.error(ident, 'Expected 1 to 3000 UTF-8 bytes')
+            key = str(uuid.uuid4())
+            try:
+                with self.db:
+                    self.db.execute("INSERT INTO turns(session,key,question,state,started) VALUES(?,?,?,'sending',?)",
+                                    (sid, key, question, int(time.time())))
+            except sqlite3.IntegrityError:
+                return self.error(ident, 'Previous turn unresolved. Inspect before continuing.', -32001)
+            # Every remote invocation starts a fresh Eve session. Supply only complete,
+            # same-session turns within the gateway's input bound.
+            message = question
+            for q, a in reversed(self.history(sid)[-8:]):
+                candidate = f'Previous user: {q}\nPrevious Miss Minute: {a}\n' + (
+                    'Current request: ' + question if message == question else message)
+                if len(candidate.encode()) > 4000:
+                    break
+                message = candidate
+            cancel = self.pending[sid] = threading.Event()
+            self.pool.submit(self.perform, ident, sid, key, message, cancel)
+
+    def perform(self, ident, sid, key, message, cancel):
+        try:
+            answer = self.gateway.ask(key, message)
+        except Exception:
+            answer = None
+        with self.lock:
+            cancelled = cancel.is_set()
+            state = 'cancelled' if cancelled else 'done' if answer else 'unknown'
+            with self.db:
+                self.db.execute('UPDATE turns SET state=?,answer=? WHERE key=?',
+                                (state, answer if state == 'done' else None, key))
+            del self.pending[sid]
+            if cancelled:
+                self.send(ident, dict(stopReason='cancelled'))
+            elif answer:
+                self.chunk(sid, 'agent', answer)
+                self.send(ident, dict(stopReason='end_turn'))
+            else:
+                self.error(ident, 'Eve outcome unverified. No automatic retry.', -32001)
+        if answer:
+            try:
+                self.gateway.acknowledge(key)
+            except Exception:
+                print('Gateway acknowledgement unverified', file=sys.stderr)
+
+    def close(self):
+        self.pool.shutdown()
+        self.db.close()
+
+
+def main():
+    os.umask(0o077)
+    home = Path(__file__).resolve().parents[1]
+    gateway = Gateway((home / 'secrets' / 'minute.token').read_text().strip())
+    agent = Agent(home, gateway, lambda frame: print(json.dumps(frame), flush=True))
+    try:
+        for line in sys.stdin.buffer:
+            try:
+                data = json.loads(line)
+                if not isinstance(data, dict):
+                    raise ValueError
+            except ValueError:
+                with agent.lock:
+                    agent.error(None, 'Invalid JSON-RPC frame', -32700)
+                continue
+            agent.handle(data)
+    finally:
+        agent.close()
+
+
+if __name__ == '__main__':
+    main()

@@ -497,7 +497,7 @@ struct Duplex {
     }
 };
 
-bool duplexCall(Gateway *g,unsigned fixture=0,int profile=-1){
+bool duplexCall(Gateway *g,unsigned fixture=0,int profile=-1,unsigned deadline=CallPolicy::limitMs){
     if((!g&&!fixture)||fixture>sizeof(Duplex::events))return false;
     if(g&&g->probe!=bool(fixture))return false;
     std::unique_ptr<Duplex> storage(new(std::nothrow) Duplex{});
@@ -524,7 +524,6 @@ bool duplexCall(Gateway *g,unsigned fixture=0,int profile=-1){
     unsigned seq=0;
     CallPolicy policy;
     bool recovering=false;
-    unsigned deadline=CallPolicy::limitMs;
 #ifdef MINUTE_GATE_D
     const unsigned trial=g?g->trialTicks:0;
     if(trial){

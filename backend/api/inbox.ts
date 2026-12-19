@@ -1,4 +1,6 @@
-import {workspace} from '../lib/access.ts'
+import {events,speech,enabled,quiet,heard} from '../lib/events.ts'
+import {blob} from '../lib/store.ts'
+import {profilePrincipal,workspace} from '../lib/access.ts'
 import {publicKey} from '../lib/paired.ts'
 import {next,outbox,update} from '../lib/outbox.ts'
 import {reserve} from '../lib/budget.ts'
@@ -14,7 +16,10 @@ const valid=(s:string)=>/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(s)
 export async function GET(req:Request){
   const id=workspace(req.headers.get('authorization'),publicKey)
   if(!id)return status(401)
-  const q=await outbox(id).load(),item=next(q)
+  const agents=enabled()
+  const incoming=agents.length&&req.headers.get('x-minute-events')==='1'&&!quiet(process.env.MINUTE_QUIET)?
+    speech(await events(id).load(),agents):undefined
+  const q=await outbox(id).load(),item=incoming??next(q)
   if(!item?.text){
     if(q.items.some(x=>Date.now()-x.at<90000))return status(202)
     const {job}=await mailbox(id).load()
@@ -31,7 +36,8 @@ export async function GET(req:Request){
     })
     await finish(rows,rows.length===1)
     return new Response(new Uint8Array(pcm),{headers:{...headers,'Content-Type':'application/octet-stream',
-      'Content-Length':String(pcm.byteLength),'X-Minute-Item':item.key}})
+      'Content-Length':String(pcm.byteLength),'X-Minute-Item':item.key,
+      ...(incoming?{'X-Minute-Event':incoming.question?'question':'notice'}:{})}})
   } catch {
     // No acknowledgement on failed audio. A later poll can deliver the item.
     await finish(rows,false).catch(()=>{})
@@ -39,11 +45,19 @@ export async function GET(req:Request){
   }
 }
 export async function POST(req:Request){
-  const id=workspace(req.headers.get('authorization'),publicKey)
-  if(!id)return status(401)
+  const auth=req.headers.get('authorization')
+  const profile=profilePrincipal(auth,publicKey)
+  const id=profile??workspace(auth,publicKey)
   const ack=req.headers.get('x-minute-ack')
+  if(!id||profile&&ack!==null)return status(401)
   if(ack!==null){
     if(!valid(ack))return status(400)
+    if(req.headers.get('x-minute-event')==='played'){
+      const store=events(id),q=await store.load()
+      if(!heard(q,ack,enabled()))return status(409)
+      await store.save(q)
+      return status(204)
+    }
     return status(await update(id,ack,'ack')?204:409)
   }
   if(req.headers.get('content-type')!=='application/json'||Number(req.headers.get('content-length'))>20000)return status(400)
@@ -51,7 +65,15 @@ export async function POST(req:Request){
   if(!valid(key)||typeof user!=='string'||!user.trim()||user.length>4000)return status(400)
   const settle=await reserve(id,'profile').catch(()=>null)
   if(!settle)return status(429)
-  if(!await update(id,key,'begin')){await settle([{model:'gpt-6-luna',usd:0}]);return status(409)}
+  if(profile){
+    // A profile request never creates an audio item. Claim before model work.
+    try{
+      const used=blob('minute/acp/'+id+'.json',()=>({keys:[] as string[]}))
+      const seen=await used.load()
+      if(seen.keys.includes(key))throw Error('duplicate')
+      await used.save({...seen,keys:[...seen.keys,key].slice(-256)})
+    }catch{await settle([{model:'gpt-6-luna',usd:0}]);return status(409)}
+  }else if(!await update(id,key,'begin')){await settle([{model:'gpt-6-luna',usd:0}]);return status(409)}
   const work=(async()=>{
     let line='I could not verify the answer. Please ask again.'
     try{
@@ -70,7 +92,7 @@ export async function POST(req:Request){
       }
       waitUntil(capture().catch(()=>console.warn('Profile cost held')))
     }catch{await settle([],false).catch(()=>{})}
-    await update(id,key,'finish',line)
+    if(!profile)await update(id,key,'finish',line)
     return line
   })()
   waitUntil(work.then(()=>{}))

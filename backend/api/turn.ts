@@ -14,7 +14,7 @@ async function run(request:Request){
   if(request.method==='GET'){
     if(new URL(request.url).searchParams.get('handoff')==='status'){
       const {job}=await mailbox(id).load()
-      return Response.json({agent:'Wrath',phase:job?.phase||'none',
+      return Response.json({agent:job?.recipient??'Wrath',phase:job?.phase||'none',
         draft:job?.phase==='draft'&&Date.now()-job.at<120000?job.message:undefined,
         reply:job?.phase==='done'&&Date.now()-job.at<86400000?job.reply:undefined},
         {headers:{'Cache-Control':'private, no-store'}})

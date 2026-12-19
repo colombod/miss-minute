@@ -1,3 +1,4 @@
+import {events,enabled,names} from '../lib/events.ts'
 import {update} from '../lib/outbox.ts'
 import {waitUntil} from '@vercel/functions'
 import {dispatch} from '../lib/dispatch.ts'
@@ -8,6 +9,8 @@ import {workerWorkspace,workerAction,type Mailbox} from '../lib/wrath.ts'
 export function mailbox(id:string):Mailbox{
   const path='minute/wrath/'+id+'.json'
   return {
+    recipients:names.filter(name=>name!=='Wrath'&&process.env.MINUTE_RECIPIENTS?.split(',').includes(name)),
+    events:enabled().length?events(id):undefined,
     privateRoute:!!process.env.TS_AUTHKEY,
     async load(){
       const r=await get(path,{access:'private',useCache:false,headers:{'Accept-Encoding':'identity'}})
@@ -18,7 +21,7 @@ export function mailbox(id:string):Mailbox{
     async save({job,version}){
       const saved=await put(path,JSON.stringify(job),{access:'private',addRandomSuffix:false,
         contentType:'application/json',...(version?{ifMatch:version}:{allowOverwrite:false})})
-      if(job?.phase==='done'&&job.reply)await update(id,job.id,'finish','Wrath replied. '+job.reply)
+      if(job?.phase==='done'&&job.reply)await update(id,job.id,'finish',(job.recipient??'Wrath')+' replied. '+job.reply)
       if(job?.phase==='queued'){
         waitUntil(dispatch(job).catch(async()=>{
           // A claim or cancellation wins the race against a late failure.

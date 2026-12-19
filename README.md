@@ -6,6 +6,12 @@ A voice assistant for the **Waveshare ESP32-S3-Touch-LCD-1.85B**. Hold the clock
 
 ![Clock face states](preview/expressions.png)
 
+## Constellation review build
+
+[Connect Miss Minute to Observatory](constellation/README.md) · [Review the test evidence](docs/constellation-results.md)
+
+This branch adds an Eve-backed Constellation Instance, named handoffs and spoken incoming questions. The 0.7.13 release instructions below describe the existing installation. Incoming events and automatic listening require separate opt-in.
+
 ## Try it on a paired badge
 
 1. Say “Count from one to fifty, one number per second.”

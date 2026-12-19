@@ -1,3 +1,4 @@
+#include "question.h"
 // HTTP runs on a separate task with a snapshot of the paired endpoint.
 // Only the voice task can touch the codec, change profiles or claim playback.
 #include "esp_http_client.h"
@@ -5,7 +6,8 @@ struct Inbox {
     char url[152],auth[180],item[40];
     int16_t *audio=nullptr;
     unsigned next=0;
-    bool ack=false,binary=false;
+    bool ack=false,binary=false,event=false,question=false;
+    QuestionWindow window;
     enum Phase {Idle,Fetching,Ready};
     std::atomic<Phase> phase{Idle};
     int result=0;
@@ -22,6 +24,10 @@ struct Inbox {
                 if(!strcasecmp(e->header_key,"X-Minute-Item")&&strlen(e->header_value)==36&&
                    strspn(e->header_value,"0123456789abcdef-")==36)
                     strcpy(self->item,e->header_value);
+                if(!self->ack&&!strcasecmp(e->header_key,"X-Minute-Event")){
+                    self->question=!strcmp(e->header_value,"question");
+                    self->event=self->question||!strcmp(e->header_value,"notice");
+                }
                 if(!strcasecmp(e->header_key,"Content-Type"))
                     self->binary=!strcasecmp(e->header_value,"application/octet-stream");
             }
@@ -37,7 +43,10 @@ struct Inbox {
         snprintf(state,sizeof(state),"%08x-%u-%u",boot,unsigned(usb_serial_jtag_is_connected()),unsigned(!strcmp(ssid,"Greed")));
         esp_http_client_set_header(c,"X-Minute-Bench",state);
 #endif
-        if(ack)esp_http_client_set_header(c,"X-Minute-Ack",item);
+        if(ack){
+            esp_http_client_set_header(c,"X-Minute-Ack",item);
+            if(event)esp_http_client_set_header(c,"X-Minute-Event","played");
+        }else esp_http_client_set_header(c,"X-Minute-Events","1");
         if(esp_http_client_open(c,0)!=ESP_OK)return finish(-1);
         auto length=esp_http_client_fetch_headers(c);
         int status=esp_http_client_get_status_code(c);
@@ -74,19 +83,29 @@ struct Inbox {
             if(result>0){
                 if(page!=Page::Voice||held||busy.exchange(true))return;
                 memcpy(pcm,audio,result*2);
+                const auto before=touches.load();
                 bool heard=play(result)&&!interrupt;
 #ifdef MINUTE_GATE_D
                 message("MMA1 DHEARD %u %u\n",unsigned(heard),result);
 #endif
                 show(Mood::Idle);
                 busy=false;
-                if(heard){ack=true;start();return;}
+                if(heard){
+                    window.arm(question,autoMic,now(),before);
+                    ack=true;start();return;
+                }
                 gatewayState="Eve reply paused";
                 next=now()+120000;
             }else{
                 ++polls;
                 gatewayState=result==-2?"Eve working":result<0?"Eve retry":"Eve connected";
                 next=now()+(result==-2?6000:result<0?30000:ack?1200:45000);
+            }
+            if(ack&&event){
+                const bool open=window.consume(result==0,autoMic,now(),touches.load());
+                // A stale event must not block other notifications forever.
+                if(result<0&&now()-window.played>=120000)ack=false;
+                if(open&&page==Page::Voice&&!held)trigger(Action::Answer);
             }
             if(result==0||result>0)ack=false;
             phase=Idle;
@@ -98,7 +117,7 @@ struct Inbox {
         if(!ack){
             snprintf(url,sizeof(url),"https://%s/api/inbox",net::host());
             snprintf(auth,sizeof(auth),"Bearer %s",net::token());
-            item[0]=0;binary=false;
+            item[0]=0;binary=event=question=false;
         }else if(strcmp(auth+7,net::token())){ack=false;return;}
         start();
     }

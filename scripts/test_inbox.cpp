@@ -26,6 +26,12 @@ using Client=esp_http_client_config_t*;
 const char id[]="12345678-1234-1234-1234-123456789abc";
 int status=200,reads=0,acks=0,played=0,remaining=0;
 bool complete=true,online=false;
+std::atomic<bool> autoMic{false};
+std::atomic<unsigned> touches{0};
+int opened=0,events=0;
+enum class Action { Answer };
+void trigger(Action){++opened;}
+const char *kind=nullptr;
 std::string pairing="synthetic";
 Client esp_http_client_init(Client c){
     assert(c->disable_auto_redirect&&c->crt_bundle_attach);
@@ -34,7 +40,11 @@ Client esp_http_client_init(Client c){
 }
 void esp_http_client_set_header(Client c,const char *name,const char *value){
     if(!strcmp(name,"Authorization"))assert("Bearer "+pairing==value);
-    else {
+    else if(!strcmp(name,"X-Minute-Events"))assert(c->method==HTTP_METHOD_GET&&!strcmp(value,"1"));
+    else if(!strcmp(name,"X-Minute-Event")){
+        assert(c->method==HTTP_METHOD_POST&&!strcmp(value,"played"));
+        ++events;
+    }else {
         assert(c->method==HTTP_METHOD_POST&&!strcmp(name,"X-Minute-Ack")&&!strcmp(value,id));
         ++acks;
     }
@@ -48,6 +58,10 @@ int esp_http_client_fetch_headers(Client c){
     if(status==200){
         esp_http_client_event_t event{HTTP_EVENT_ON_HEADER,"Content-Type","application/octet-stream",c->user_data};
         c->event_handler(&event);
+        if(kind){
+            event.header_key="X-Minute-Event";event.header_value=kind;
+            c->event_handler(&event);
+        }
         event.header_key="X-Minute-Item";event.header_value=id;
         c->event_handler(&event);
     }
@@ -126,5 +140,24 @@ int main(){
     clockMs+=1201;
     inbox.poll();inbox.poll();
     assert(reads==5&&played==2&&acks==2);
+    auto deliver=[](const char *type,bool optIn,bool tap,int response){
+        kind=type;autoMic=optIn;clockMs+=50000;
+        status=200;
+        inbox.poll();
+        status=response;
+        inbox.poll();
+        if(tap)++touches;
+        inbox.poll();
+    };
+    deliver("notice",true,false,204);
+    deliver("question",false,false,204);
+    deliver("question",true,true,204);
+    assert(events==3&&opened==0);
+    deliver("question",true,false,204);
+    assert(events==4&&opened==1);
+    deliver("question",true,false,502);
+    assert(events==5&&opened==1);
+    clockMs+=30001;status=204;inbox.poll();inbox.poll();
+    assert(events==6&&opened==1);
     puts("Inbox offline, truncated, stale, interrupted and ACK retry cases passed");
 }

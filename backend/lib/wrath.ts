@@ -1,11 +1,14 @@
+import {voiceAnswer,type ReplyDraft,type Agent,type events} from './events.ts'
 import {allow} from './guard.mjs'
 import {createHash, randomUUID, verify} from 'node:crypto'
 
 export type Job = {id:string, phase:'draft'|'queued'|'claimed'|'done'|'unknown'|'cancelled',
-  message:string, at:number, reply?:string, bound?:boolean}
+  message:string, at:number, reply?:string, bound?:boolean,recipient?:Agent}
 export type Snapshot = {job?:Job, version?:string}
 export interface Mailbox {
   privateRoute:boolean
+  recipients?:Agent[]
+  events?:ReturnType<typeof events>
   load():Promise<Snapshot>
   save(state:Snapshot):Promise<void>
 }
@@ -41,57 +44,73 @@ const fresh=(job:Job,ms:number)=>Date.now()-job.at<ms
 // previous conversation or agent reply can trigger a dispatch.
 export type LiveTurn = {
   source:'mic', heardId?:string, current:()=>boolean,
-  draft:(id:string,message:string)=>void
+  response?:ReplyDraft,clear?:()=>void,
+  draft:(id:string,message:string,response?:ReplyDraft)=>void
 }
 export async function route(transcript:string, box:Mailbox, live?:LiveTurn):Promise<string|undefined>{
   const text=transcript.trim().replace(/^(?:hey |hi )?miss minutes?[,!:. ]+/i,'').trim()
   const cmd=text.toLowerCase().replace(/[.,!?:;]+/g,' ').replace(/\s+/g,' ').trim()
-  const ask=/^(?:please\s+)?(?:ask|tell|message|send (?:a )?message to|hand off to|chiedi a|di[’']? a|manda un messaggio a)\s+(?:wrath|rath|my agent|the agent|il mio agente)\b[\s,:.\-–—]*(.+)$/is.exec(text)
+  if(live&&box.events){
+    const response=await voiceAnswer(text,box.events,live)
+    if(response||!live.current())return response
+  }
+  const recipients=box.recipients??[]
+  const menu=recipients.length?'Available agents are Wrath, '+recipients.join(', ')+'. Say Ask and the agent name.':help
+  const ask=/^(?:please\s+)?(?:ask|tell|message|send (?:a )?message to|hand off to|chiedi a|di[’']? a|manda un messaggio a)\s+(wrath|rath|my agent|the agent|il mio agente|flask|envy|winry)\b[\s,:.\-–—]*(.+)$/is.exec(text)
   const confirm=/^(?:confirm send|send it|confirm send to (?:w?rath|my agent)|conferma invio|invia il messaggio)$/.test(cmd)
   const cancel=/^(?:cancel|cancel (?:the )?(?:handoff|message|draft)|annulla|annulla il messaggio)$/.test(cmd)
-  const status=workInquiry(cmd)
+  const target=recipients.find(name=>name.toLowerCase()===ask?.[1].toLowerCase())
+  if(ask&&/^(flask|envy|winry)$/i.test(ask[1])&&(!target||!live))return menu
+  const destination=target??'Wrath'
+  const inquiry=recipients.find(name=>[name.toLowerCase()+' status','check '+name.toLowerCase()+' status'].includes(cmd))
+  const status=!target&&(inquiry!==undefined||workInquiry(cmd))
   if(!ask&&!confirm&&!cancel&&!status){
     if(/\b(?:hand ?off|agents?|delegate|w?rath)\b/i.test(cmd) &&
-       /^(?:who|which|how|what|can |chi |quali |come |hand ?off|ask |message |send |tell |w?rath$)/i.test(cmd))return help
+       /^(?:who|which|how|what|can |chi |quali |come |hand ?off|ask |message |send |tell |w?rath$)/i.test(cmd))return menu
     return
   }
   const {job,version}=await box.load()
   if(live && (!live.current()||live.source!=='mic'))return
   const update=async(next:Job)=>box.save({job:next,version})
+  const who=job?.recipient??'Wrath'
+  if(inquiry&&inquiry!==who)return 'The latest handoff was not to '+inquiry+'.'
+  if(status&&who!=='Wrath'&&/\bw?rai?th\b/i.test(cmd))return 'The latest handoff was not to Wrath.'
   const active=job?.phase==='queued'&&fresh(job,queueTime)
   if(ask&&!status){
-    if(active||job?.phase==='claimed')return 'Wrath already has a request in progress.'
+    if(active||job?.phase==='claimed')return who+' already has a request in progress.'
     // Normalize the spoken introduction once, before both readback and dispatch.
-    const message=ask[1].trim().replace(/^to (?=reply\b)/i,'')
+    const message=ask[2].trim().replace(/^to (?=reply\b)/i,'')
     if(!/[\p{L}\p{N}]/u.test(message))return help
-    if(message.length>220)return 'Please shorten the message for Wrath to 220 characters.'
+    if(message.length>220)return 'Please shorten the message for '+destination+' to 220 characters.'
     const id=randomUUID()
-    await update({id,phase:'draft',message,at:Date.now(),...(live?{bound:true}:{})})
-    live?.draft(id,message)
-    return 'Draft to Wrath. '+message+' Say Confirm send, or Cancel.'
+    await update({id,phase:'draft',message,...(target?{recipient:target}:{}),at:Date.now(),...(live?{bound:true}:{})})
+    live?.draft(id,'Draft to '+destination+'. '+message)
+    return 'Draft to '+destination+'. '+message+' Say Confirm send, or Cancel.'
   }
   if(confirm){
     if(active||job?.phase==='claimed')return 'That request is already in progress.'
     if(job?.phase!=='draft'||!fresh(job,draftTime))return 'There’s no pending message to send.'
-    if(!box.privateRoute)return 'The private link to Wrath is offline. Nothing was sent.'
+    if(live?.response||job.recipient&&(!recipients.includes(job.recipient)||cmd.startsWith('confirm send to ')))
+      return 'Recipient mismatch. Nothing was sent.'
+    if(!box.privateRoute)return 'The private link to '+who+' is offline. Nothing was sent.'
     if((live||job.bound)&&!allow(live?.source==='mic',confirm,!!live?.heardId,
         live?.heardId===job.id, fresh(job,draftTime),box.privateRoute))
       return 'Please dictate the draft again and wait for the full readback before confirming.'
     await update({...job,phase:'queued',at:Date.now()})
-    return 'Queued for Wrath. I’ll let you know when the reply arrives.'
+    return 'Queued for '+who+'. I’ll let you know when the reply arrives.'
   }
   if(cancel){
-    if(job?.phase==='claimed')return 'The worker already picked this up. I cannot stop Wrath from here.'
+    if(job?.phase==='claimed')return 'The worker already picked this up. I cannot stop '+who+' from here.'
     if(job?.phase!=='draft'&&!active)return 'There is no draft or queued message to cancel.'
     await update({...job,phase:'cancelled',message:'',at:Date.now()})
     return 'Cancelled before dispatch.'
   }
   if(!job)return 'I have no work on record for Wrath yet.'
   switch(job.phase){
-    case 'draft':return fresh(job,draftTime)?'The latest request is still a draft. Wrath hasn’t received it.':'I have no current update from Wrath. The last request never reached him.'
-    case 'queued':return active?'Wrath hasn’t picked up the request yet. I’m waiting for a reply.':'The message expired before pickup.'
-    case 'claimed':return fresh(job,120000)?'Wrath picked up the request. I’m waiting for the result.':'Delivery is uncertain. I will not resend automatically.'
-    case 'done':return fresh(job,86400000)?'Wrath last said, “'+job.reply+'”':'I have no current update. The last reply is more than a day old.'
+    case 'draft':return fresh(job,draftTime)?'The latest request is still a draft. '+who+' hasn’t received it.':'I have no current update from '+who+'. The last request expired.'
+    case 'queued':return active?who+' hasn’t picked up the request yet. I’m waiting for a reply.':'The message expired before pickup.'
+    case 'claimed':return fresh(job,120000)?who+' picked up the request. I’m waiting for the result.':'Delivery is uncertain. I will not resend automatically.'
+    case 'done':return fresh(job,86400000)?who+' last said, “'+job.reply+'”':'I have no current update. The last reply is more than a day old.'
     case 'unknown':return 'I could not verify the reply. I will not resend automatically.'
     case 'cancelled':return 'The message was cancelled.'
   }
@@ -104,8 +123,10 @@ export async function workerAction(input:unknown,box:Mailbox){
     if(job?.phase!=='queued'||!fresh(job,queueTime))return null
     if(!box.privateRoute||!('id' in input)||input.id!==job.id||
        !('digest' in input)||input.digest!==createHash('sha256').update(job.message).digest('hex'))return null
+    if(job.recipient&&(!box.recipients?.includes(job.recipient)||!('agents' in input)||
+      !Array.isArray(input.agents)||!input.agents.includes(job.recipient)))return null
     await box.save({job:{...job,phase:'claimed',at:Date.now()},version})
-    return {id:job.id}
+    return {id:job.id,...(job.recipient?{recipient:job.recipient}:{})}
   }
   if(input.op!=='finish'||!job||job.phase!=='claimed'||!('id' in input)||job.id!==input.id)
     throw Error('unmatched job')
