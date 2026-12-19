@@ -12,7 +12,7 @@ ESP32-S3-Touch-LCD-1.85B，引脚统一定义在 `include/bsp/esp32_s3_touch_lcd
 
 ## 怎么运行
 
-包含 `bsp/esp-bsp.h`，只初始化示例需要的外设；出厂工程整体启动使用 `bsp_init()`，可通过 `bsp_get_init_status()` 查看可选外设状态。
+包含 `bsp/esp-bsp.h`，只初始化 Miss Minute 需要的外设。
 
 ## 预期现象
 

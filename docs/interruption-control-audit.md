@@ -2,19 +2,6 @@
 
 16 December 2026. Source audit and deterministic host probes. No firmware or deployed service changes.
 
-## What other implementations do
-
-| Source | Relevant behavior | Applicability |
-|---|---|---|
-| [Waveshare factory TTS start](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.85B/blob/5a98b8da1948340c07032a408ac0d93c47ca558f/examples/factory/components/AIChats/XiaozhiApp.cpp#L1218-L1241), [mode arguments](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.85B/blob/5a98b8da1948340c07032a408ac0d93c47ca558f/examples/factory/components/AIChats/XiaozhiApp.cpp#L2057-L2076), [abort](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.85B/blob/5a98b8da1948340c07032a408ac0d93c47ca558f/examples/factory/components/AIChats/XiaozhiApp.cpp#L1082-L1109) | Enables the wake-word detector, disables ordinary voice processing during a reply, and can abort on wake word. | Board and codec reference. This path does not demonstrate arbitrary speech interruption. |
-| [Upstream Xiaozhi firmware](https://github.com/78/xiaozhi-esp32/blob/8b51b123bcbc4bd7877f5fcab326fb774bff4f78/main/application.cc#L1084-L1094) and [mode selection](https://github.com/78/xiaozhi-esp32/blob/8b51b123bcbc4bd7877f5fcab326fb774bff4f78/main/application.cc#L1306-L1308) | The realtime state keeps voice processing enabled during output when AEC is configured. | Continuous capture and speech processing during replies. |
-| [Independent Xiaozhi server](https://github.com/xinnan-tech/xiaozhi-esp32-server/blob/90242ce4876eb2eceecff0345defd0060ca5a1f9/main/xiaozhi-server/core/handle/receiveAudioHandle.py#L16-L34) | Runs VAD on incoming audio, can abort under client AEC and continues to send frames to recognition. | Recognition and interruption have distinct roles. This is a separate open-source server, not proof of the commercial backend. |
-| [LiveKit interruption recovery](https://docs.livekit.io/agents/logic/turns/tuning/) and [adaptive interruption handling](https://docs.livekit.io/agents/logic/turns/adaptive-interruption-handling/) | Handles rejected interruptions and can distinguish speech from intentional interruption. | Useful control pattern. Realtime model mode and ownership of turn detection matter. It does not repair loudspeaker echo. |
-| [Espressif VADNet](https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/vadnet/README.html) and [WebRTC demo](https://github.com/espressif/esp-webrtc-solution/tree/main/solutions/openai_demo) | Preserving speech onset matters when VAD lags. The demo uses a different board by default and OpenAI Realtime. | Preserve captured frames once. No timing guarantee transfers to this board. |
-| [OpenAI GPT-Live](https://developers.openai.com/api/docs/guides/live-conversations) and [evaluation harness](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) | Continuous media clock, application-managed playback and separate input/output events. | Keep the capture clock moving during a provisional hold. Distinguish sending silence from sending the user's speech. |
-
-Pinned Waveshare, upstream application and independent server files were compared byte-for-byte to the linked commits. No vendor firmware was run.
-
 ## Reproductions
 
 Run from the repository root with the existing backend dependencies and private synthesized fixtures.

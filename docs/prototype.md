@@ -88,8 +88,4 @@ The preview runs the same clock face drawing code as the badge. Settings and Deb
 
 The original 16 MiB image is private. Treat both copies like credentials. The backup script verifies USB identity, ROM MAC, security and capacity, compares two reads, checks file content and matches the chip digest. Its receipt is `verified.json`. A copy on the same disk protects against a failed flash only. A complete device restore has not been demonstrated.
 
-The installed partition table on this unit starts the factory app at **0x20000**. Both OTA selection sectors were blank. A second app lives at 0x6C0000 and assets at 0xAC0000. Do not use the example’s default full-flash command or erase the chip. Stop the relay before using flash tools.
-
-The installer requires a verified original backup directory, the exact candidate binary and its trusted SHA-256. With no flags it validates files offline. `--apply` writes only the candidate’s sectors, preserves the last partial sector, reads back every written byte and compares both surrounding ranges before reboot. An intent file without a verified receipt means stop and inspect before attempting anything else.
-
-To plan a reversal using the original backup and **the same installed candidate**, pass `--restore` to `scripts/install.py` with those three arguments. Review the printed range before any authorized restore with `--restore --apply`. The tool rejects an unexpected current app or partition map. Keep the candidate binary beside the private backup for this reason.
+For current installations, follow the [app-only upgrade and rollback procedure](installation.md#device-and-rollback). Keep the previous Miss Minute app, its trusted hash and the matching verified receipt together. Stop the relay before using flash tools.

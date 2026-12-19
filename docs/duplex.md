@@ -4,27 +4,27 @@ A person interrupts an ongoing count twice with ordinary speech. Both correction
 
 ## Baseline and evidence
 
-Use Waveshare's exact **1.85B** factory implementation at [5a98b8d](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.85B/tree/5a98b8da1948340c07032a408ac0d93c47ca558f/examples/factory/components). Git blob IDs verified for the [app](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.85B/blob/5a98b8da1948340c07032a408ac0d93c47ca558f/examples/factory/components/AIChats/XiaozhiApp.cpp#L1919-L1960), [processor](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.85B/blob/5a98b8da1948340c07032a408ac0d93c47ca558f/examples/factory/components/AIChats/XiaozhiAudioProcessor.cpp#L446-L466) and board driver. Compare the locally extended bsp_extra to [factory open_codecs](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.85B/blob/5a98b8da1948340c07032a408ac0d93c47ca558f/examples/factory/components/bsp_extra/src/bsp_board_extra.cpp#L43-L84).
+The [Miss Minute duplex loop](../firmware/main/duplex.inc) separates recording, playback and transport. This fixes a scheduling hazard in the older 0.6.8 design.
 
-| Boundary | Waveshare | 0.6.8 | Wi-Fi voice 0.7.x |
-|---|---|---|---|
-| ADC | Xiaozhi owner, 24 kHz, packed 4×16, slots 1/3 microphones and 0 speaker reference | Recorder stereo, no reference | Factory owner and slots only during calls |
-| Scheduling | Core 0 RX priority 8, TX 6, encoder 2, separate AFE worker | One unpinned priority 5 read/exchange/write loop | RX and TX as factory, DSP and packet coordinator core 1, TLS separate |
-| Echo | MMR front end, 16 kHz, ESP-SR | Server estimates echo after lossy transmission | ESP-SR 2.4.7 MR front end, 16 kHz, synchronized mic mix and hardware reference, FD low cost AEC and embedded VADNet. No WakeNet or new model partition |
-| Output | Stereo 32-bit, generation checked. Wake-word abort and VAD logging are separate | Stereo 16-bit. Cut flushes a queue but leaves provider eligible | Stereo 32-bit, 10 ms submission checks, independently retire stale provider and device queues |
+| Boundary | 0.6.8 | Wi-Fi voice 0.7.x |
+|---|---|---|
+| ADC | Stereo recorder without a reference | 24 kHz with four packed 16-bit channels. Slots 1 and 3 carry the microphones and slot 0 carries the speaker reference. |
+| Scheduling | One unpinned task reads, exchanges and writes audio | Dedicated receive and transmit tasks on core 0, DSP and packet coordinator on core 1, separate TLS task |
+| Echo | Server estimates echo after lossy transmission | ESP-SR 2.4.7 MR front end, 16 kHz, synchronized mic mix and hardware reference, low-cost full-duplex echo cancellation and embedded VADNet |
+| Output | Stereo 16-bit. A cut flushes a queue but leaves the provider eligible | Stereo 32-bit with 10 ms submission checks. Provider and device queues retire independently. |
 
 The recorder path and serial dependency are observed in source. A write taking 200 ms can hold up ten 20 ms reads. Whether it did in a specific conversation is unknown. A second failure is independent of CPU assignment. A delayed transcript plus quiet frames or a timeout reopens the prior provider stream. A late speech packet is then indistinguishable from a fresh answer.
 
 ## Why the live path combines the microphones
 
-The [vendor configuration](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.85B/blob/5a98b8da1948340c07032a408ac0d93c47ca558f/examples/factory/sdkconfig.defaults) also matters. Retain the 240 MHz CPU, 32 KiB instruction cache, 64 KiB data cache, 64-byte data lines, external instruction fetching and external TLS allocation. The task queues and TX stack use external RAM. RX keeps an internal stack. Check allocation before use. The project embeds the ESP-SR VADNet model at build time using the pinned component’s packer. The build table matches the backup. Only the installer’s verified app range may be written.
+For the [badge build](../firmware/README.md), retain the 240 MHz CPU, 32 KiB instruction cache, 64 KiB data cache, 64-byte data lines, external instruction fetching and external TLS allocation. The task queues and TX stack use external RAM. RX keeps an internal stack. Check allocation before use. The project embeds the ESP-SR VADNet model at build time using the pinned component’s packer. The build table matches the backup. Only the installer’s verified app range may be written.
 
 [Espressif’s benchmark](https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/benchmark/README.html) treats one mic plus reference and two mics plus reference separately. The following are observations on this badge with the same ten-second synthetic echo fixture. The input driver and output driver were simulated. Results cover concurrent scheduling and signal processing under the running UI, not codec performance.
 
 | Profile | RX blocks lost out of 1,000 | Longest measured feed and fetch iteration |
 | --- | ---: | ---: |
-| 0.7.1 factory MMR with smaller caches and shared core 1 processing | 413 | 100.9 ms |
-| 0.7.2 factory MMR with factory caches and split worker placement | 228 | 74.4 ms |
+| 0.7.1 MMR with smaller caches and shared core 1 processing | 413 | 100.9 ms |
+| 0.7.2 MMR with larger caches and split worker placement | 228 | 74.4 ms |
 | 0.7.2 MR with combined mics and FD echo mode | 0 | 26.8 ms |
 
 The backtrace during saturation entered the AEC FFT through afe_feed. Cache and worker placement changed together, so this comparison cannot attribute the improvement to either in isolation. MMR also used a different AEC mode. MR retains both physical microphones, trading away independent spatial processing. Separate capture queues handle bursts. An unbounded queue would increase delay when average processing misses real time. The failed MMR configuration was removed from the live path.
@@ -61,7 +61,7 @@ Vercel applies Silero only during rendered speech and its tail. It requires thre
 
 ## Reference implementation boundaries
 
-Match the vendor board configuration even when the network protocol differs. In particular, the four ADC channels occupy two physical I2S slots. The channel mask in open_codecs describes those slots. It does not choose which two microphones to mix. The ADC samples and reference must share the same clock before conversion. The [factory voice processor](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.85B/blob/5a98b8da1948340c07032a408ac0d93c47ca558f/examples/factory/components/AIChats/XiaozhiAudioProcessor.cpp#L446-L466) enables wake-word processing. Miss Minute uses touch to start a conversation. A local VAD transition is insufficient authority to end an answer or start a new one.
+Match the vendor board configuration even when the network protocol differs. In particular, the four ADC channels occupy two physical I2S slots. The channel mask in open_codecs describes those slots. It does not choose which two microphones to mix. The ADC samples and reference must share the same clock before conversion. Touch starts ordinary conversations. The review build can also open a bounded response window after an opted-in question. A local VAD transition is insufficient authority to end an answer or start a new one.
 
 Calibrate in layers. First replay echo only, impulses, room reflections, fan noise and single and double talk into the badge. Retain the cleaned samples and event bits. Next feed those exact results to the session tests with deliberately late speech from retired providers. Finally use the authenticated WebSocket check with the same input and an isolated artificial provider. This checks the badge transport and real gateway code without billing a model or creating an Eve turn. The injected reference remains synthetic even in this last step. A separate acoustic test would require a calibrated source and independent measurement of the speaker.
 

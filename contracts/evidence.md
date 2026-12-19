@@ -180,13 +180,13 @@ questions, correct count continuity and late job delivery.
 
 ### C13 · Integrated validation, 14 December 2026
 
-The 0.6.3 app verified against both factory backups and the 0.6.2 receipt.
+The 0.6.3 app verified against both original backups and the 0.6.2 receipt.
 It failed the extended Wi-Fi fixture after 22.063 s with 100 outstanding
 frames and one cut. The lab forbids automatic recovery. The 0.6.4 build
 groups three 244-byte blocks, uses 23040-byte TCP windows and caps outstanding
 audio at 240 frames. Each upgrade passed app readback and protected-region
 checks. The matching 0.6.4 receipt is upgrade-429a8a115fa0-verified.json
-under the private factory directory. Production gateway deployment
+under the private backup directory. Production gateway deployment
 dpl_8AzcVaE8ksN2WBtzY7T4xUkK9WpV supports ima3, ima1 and the PCM path.
 
 | Check | Observation | Scope |
@@ -353,7 +353,7 @@ task owns that counter. Firmware 0.6.8 gates the read on a diagnostic
 buffer, a valid gateway and absence of recovery. The 0.6.7 and 0.6.8
 app readbacks passed, including unchanged protected flash. Receipts
 upgrade-124a48ee291b-verified.json and upgrade-ea88f3b97ed1-verified.json
-are kept beside the two private factory copies.
+are kept beside the two private backup copies.
 
 A gateway fallback can recognize a number sequence when input recognition
 misses a counting request. A lone number or two numbers cannot enable the

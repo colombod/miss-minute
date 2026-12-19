@@ -15,7 +15,7 @@
 | One-turn audio | Passed on protected staging | A 1.964 s question produced a 96,000-byte reply, “Two plus two is four.” Realtime Mini and Whisper were metered separately. |
 | Standalone startup and pairing | Passed on the normal installed app | The badge joined its saved Wi-Fi and polled the inbox on two boots. A forced restart changed the boot ID. Both boots completed 100 silent authenticated exchanges, each with a stable boot ID and volume 100. USB provided power and test control. The badge used its own network connection. |
 | Spend limits and failure handling | Passed | Admission limits, duplicate settlement, conflicts, cached token splits, partial billing, disconnections, stale answers, exact exhaustion and negative ACKs have regression coverage. [The cumulative ledger](../qualification/results/resumed.json) reconciles to the production balance. |
-| Recovery | Passed | All three temporary app upgrades returned to the trusted previous image. Both factory reads matched, release readback matched and the protected ranges were unchanged. The production alias destinations were recorded before and after deployment. |
+| Recovery | Passed | All three temporary app upgrades returned to the trusted previous image. Both original backup reads matched, release readback matched and the protected ranges were unchanged. The production alias destinations were recorded before and after deployment. |
 
 ## Listen to the result
 
