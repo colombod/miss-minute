@@ -1,0 +1,419 @@
+{
+  "date": "2026-12-19",
+  "gatewayRevision": "e7022cf",
+  "deployment": "dpl_HPnndDLDsCYcyAiEmVdEQWQmqSCK",
+  "appSHA256": "fa2071101b0ba3b35b62deb0cd91f173f96ddd05f4668b523310701d26db266f",
+  "speakerSHA256": "167055b50b1999778c4eda7ae17e6f7e6cffed1e603ef4a7d30b3ca4cc196665",
+  "sameBootWithinCall": true,
+  "rollbackAccessAndAliasesVerified": true,
+  "capture": {
+    "frames": 4902,
+    "allZeroFrames": 0,
+    "longestZeroMs": 0,
+    "largestFrameIntervalMs": 43
+  },
+  "meta": [
+    "MMA1 FDSCOPE 4902 0 3",
+    "MMA1 FDLEVEL 22544 2989 512",
+    "MMA1 FDMEM 66031 5272152 15852",
+    "MMA1 FDAFE 3063 0 832",
+    "MMA1 FDCPU 0 0 1",
+    "MMA1 FDLOSS 0 0 0",
+    "MMA1 FDRUN 9804 1895 34039",
+    "MMA1 FDDUCK 0 0",
+    "MMA1 FDWINDOW 5 570",
+    "MMA1 LIVELOW 3 16220 36060",
+    "MMA1 LINK 0 4902 4899",
+    "MMA1 CLOCK 4902 98142 0",
+    "MMA1 GAPS 0 0 3",
+    "MMA1 METEREND 1"
+  ],
+  "frames": 4902,
+  "low": [
+    16220,
+    36060
+  ],
+  "cuts": [
+    16280,
+    36120,
+    42360
+  ],
+  "observations": [
+    {
+      "prompt": 1,
+      "triggerMs": 2900
+    },
+    {
+      "prompt": 2,
+      "triggerMs": 14940
+    },
+    {
+      "prompt": 4,
+      "triggerMs": 29920
+    },
+    {
+      "prompt": 5,
+      "triggerMs": 41820
+    },
+    {
+      "prompt": 6,
+      "triggerMs": 49220
+    }
+  ],
+  "anchors": [
+    {
+      "prompt": 2,
+      "tick": 747,
+      "ref": [
+        388,
+        533,
+        421,
+        377,
+        366,
+        304,
+        280,
+        331,
+        187,
+        286
+      ]
+    },
+    {
+      "prompt": 5,
+      "tick": 2091,
+      "ref": [
+        76,
+        270,
+        224,
+        179,
+        171,
+        171,
+        145,
+        120,
+        58,
+        119
+      ]
+    }
+  ],
+  "uplink": "physical mic only in five timed windows, silence elsewhere",
+  "comparison": [
+    {
+      "number": 1,
+      "startMs": 9715.58,
+      "correlation": 0.8352,
+      "otherPeak": 0.3491
+    },
+    {
+      "number": 2,
+      "startMs": 11175.5,
+      "correlation": 0.6775,
+      "otherPeak": 0.3884
+    },
+    {
+      "number": 3,
+      "startMs": 11735.58,
+      "correlation": 0.8126,
+      "otherPeak": 0.3691
+    },
+    {
+      "number": 4,
+      "startMs": 12495.5,
+      "correlation": 0.8429,
+      "otherPeak": 0.4235
+    },
+    {
+      "number": 5,
+      "startMs": 13515.58,
+      "correlation": 0.8279,
+      "otherPeak": 0.3554
+    },
+    {
+      "number": 6,
+      "startMs": 14475.58,
+      "correlation": 0.7832,
+      "otherPeak": 0.3793
+    },
+    {
+      "number": 7,
+      "startMs": 15555.5,
+      "correlation": 0.8002,
+      "otherPeak": 0.4044
+    },
+    {
+      "number": 8,
+      "startMs": 37395.33,
+      "correlation": 0.6544,
+      "otherPeak": 0.5435
+    },
+    {
+      "number": 9,
+      "startMs": 39235.58,
+      "correlation": 0.7201,
+      "otherPeak": 0.3868
+    },
+    {
+      "number": 10,
+      "startMs": 39815.5,
+      "correlation": 0.7982,
+      "otherPeak": 0.3651
+    },
+    {
+      "number": 11,
+      "startMs": 40595.5,
+      "correlation": 0.8448,
+      "otherPeak": 0.2859
+    },
+    {
+      "number": 12,
+      "startMs": 41715.58,
+      "correlation": 0.8426,
+      "otherPeak": 0.3456
+    },
+    {
+      "number": 13,
+      "startMs": 54855.5,
+      "correlation": 0.7655,
+      "otherPeak": 0.3798
+    },
+    {
+      "number": 14,
+      "startMs": 55855.5,
+      "correlation": 0.7906,
+      "otherPeak": 0.4515
+    },
+    {
+      "number": 15,
+      "startMs": 56875.5,
+      "correlation": 0.7862,
+      "otherPeak": 0.4139
+    },
+    {
+      "number": 16,
+      "startMs": 57895.5,
+      "correlation": 0.7518,
+      "otherPeak": 0.3411
+    },
+    {
+      "number": 17,
+      "startMs": 59015.5,
+      "correlation": 0.8147,
+      "otherPeak": 0.3107
+    },
+    {
+      "number": 18,
+      "startMs": 59875.5,
+      "correlation": 0.7798,
+      "otherPeak": 0.4482
+    },
+    {
+      "number": 19,
+      "startMs": 60915.5,
+      "correlation": 0.7707,
+      "otherPeak": 0.3654
+    },
+    {
+      "number": 20,
+      "startMs": 61795.58,
+      "correlation": 0.7807,
+      "otherPeak": 0.2967
+    },
+    {
+      "number": 21,
+      "startMs": 62795.5,
+      "correlation": 0.7773,
+      "otherPeak": 0.3125
+    },
+    {
+      "number": 22,
+      "startMs": 63915.5,
+      "correlation": 0.7833,
+      "otherPeak": 0.3565
+    },
+    {
+      "number": 23,
+      "startMs": 64995.58,
+      "correlation": 0.7818,
+      "otherPeak": 0.3316
+    },
+    {
+      "number": 24,
+      "startMs": 65995.5,
+      "correlation": 0.8242,
+      "otherPeak": 0.3437
+    },
+    {
+      "number": 25,
+      "startMs": 66955.58,
+      "correlation": 0.817,
+      "otherPeak": 0.3504
+    },
+    {
+      "number": 26,
+      "startMs": 67915.58,
+      "correlation": 0.8422,
+      "otherPeak": 0.3102
+    },
+    {
+      "number": 27,
+      "startMs": 68975.5,
+      "correlation": 0.8144,
+      "otherPeak": 0.3123
+    },
+    {
+      "number": 28,
+      "startMs": 69935.5,
+      "correlation": 0.8045,
+      "otherPeak": 0.3578
+    },
+    {
+      "number": 29,
+      "startMs": 70955.58,
+      "correlation": 0.8155,
+      "otherPeak": 0.3304
+    },
+    {
+      "number": 30,
+      "startMs": 71815.58,
+      "correlation": 0.8395,
+      "otherPeak": 0.3448
+    },
+    {
+      "number": 31,
+      "startMs": 72815.58,
+      "correlation": 0.8305,
+      "otherPeak": 0.3619
+    },
+    {
+      "number": 32,
+      "startMs": 73955.5,
+      "correlation": 0.7895,
+      "otherPeak": 0.3921
+    },
+    {
+      "number": 33,
+      "startMs": 74955.58,
+      "correlation": 0.8107,
+      "otherPeak": 0.3594
+    },
+    {
+      "number": 34,
+      "startMs": 75955.58,
+      "correlation": 0.8319,
+      "otherPeak": 0.3623
+    },
+    {
+      "number": 35,
+      "startMs": 76935.5,
+      "correlation": 0.8267,
+      "otherPeak": 0.4269
+    },
+    {
+      "number": 36,
+      "startMs": 77935.5,
+      "correlation": 0.843,
+      "otherPeak": 0.4549
+    },
+    {
+      "number": 37,
+      "startMs": 79015.5,
+      "correlation": 0.8329,
+      "otherPeak": 0.4769
+    },
+    {
+      "number": 38,
+      "startMs": 79955.5,
+      "correlation": 0.8268,
+      "otherPeak": 0.3742
+    },
+    {
+      "number": 39,
+      "startMs": 80915.5,
+      "correlation": 0.8043,
+      "otherPeak": 0.3539
+    },
+    {
+      "number": 40,
+      "startMs": 81835.58,
+      "correlation": 0.8401,
+      "otherPeak": 0.3924
+    },
+    {
+      "number": 41,
+      "startMs": 82915.58,
+      "correlation": 0.8336,
+      "otherPeak": 0.3734
+    },
+    {
+      "number": 42,
+      "startMs": 83935.5,
+      "correlation": 0.8122,
+      "otherPeak": 0.3381
+    },
+    {
+      "number": 43,
+      "startMs": 85035.58,
+      "correlation": 0.83,
+      "otherPeak": 0.4982
+    },
+    {
+      "number": 44,
+      "startMs": 85995.5,
+      "correlation": 0.8462,
+      "otherPeak": 0.4164
+    },
+    {
+      "number": 45,
+      "startMs": 86955.5,
+      "correlation": 0.8506,
+      "otherPeak": 0.4295
+    },
+    {
+      "number": 46,
+      "startMs": 88015.5,
+      "correlation": 0.8524,
+      "otherPeak": 0.4819
+    },
+    {
+      "number": 47,
+      "startMs": 88975.5,
+      "correlation": 0.8419,
+      "otherPeak": 0.513
+    },
+    {
+      "number": 48,
+      "startMs": 89955.5,
+      "correlation": 0.8327,
+      "otherPeak": 0.5113
+    },
+    {
+      "number": 49,
+      "startMs": 90955.5,
+      "correlation": 0.8114,
+      "otherPeak": 0.3216
+    },
+    {
+      "number": 50,
+      "startMs": 91855.5,
+      "correlation": 0.7998,
+      "otherPeak": 0.3339
+    }
+  ],
+  "reviewRegions": [
+    {
+      "startMs": 36000,
+      "endMs": 36080,
+      "candidates": []
+    },
+    {
+      "startMs": 46980,
+      "endMs": 47360,
+      "candidates": []
+    },
+    {
+      "startMs": 52520,
+      "endMs": 52660,
+      "candidates": []
+    }
+  ],
+  "result": "fail",
+  "review": "First question received silence. Seven was correct. Extra cut on the first attempt at eight."
+}

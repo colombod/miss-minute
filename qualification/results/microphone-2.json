@@ -1,0 +1,418 @@
+{
+  "date": "2026-12-19",
+  "gatewayRevision": "70ead30",
+  "deployment": "dpl_J63aQRd5GkP8mLmP4JCjPKWVoyeq",
+  "appSHA256": "1a44f6b8a22421169c39033cd06dbb618cd34b4298ba0c9a5f45543bcdd0f6be",
+  "speakerSHA256": "efbbd139ec000264ea8f20a913e4ea27f60833bc19c3df7a807bf678029eceab",
+  "sameBootWithinCall": true,
+  "rollbackAccessAndAliasesVerified": true,
+  "capture": {
+    "frames": 4497,
+    "allZeroFrames": 0,
+    "longestZeroMs": 0,
+    "largestFrameIntervalMs": 42
+  },
+  "meta": [
+    "MMA1 FDSCOPE 4497 0 2",
+    "MMA1 FDLEVEL 22542 2992 512",
+    "MMA1 FDMEM 66023 5272380 15844",
+    "MMA1 FDAFE 2810 0 832",
+    "MMA1 FDCPU 0 0 1",
+    "MMA1 FDLOSS 0 0 0",
+    "MMA1 FDRUN 8995 1934 33796",
+    "MMA1 FDDUCK 0 0",
+    "MMA1 FDWINDOW 5 572",
+    "MMA1 LIVELOW 2 14650 32020",
+    "MMA1 LINK 0 4497 4497",
+    "MMA1 CLOCK 4497 90154 0",
+    "MMA1 GAPS 0 0 2",
+    "MMA1 METEREND 1"
+  ],
+  "frames": 4497,
+  "low": [
+    14650,
+    32020
+  ],
+  "cuts": [
+    14780,
+    32160
+  ],
+  "observations": [
+    {
+      "prompt": 1,
+      "triggerMs": 2900
+    },
+    {
+      "prompt": 2,
+      "triggerMs": 14280
+    },
+    {
+      "prompt": 4,
+      "triggerMs": 21120
+    },
+    {
+      "prompt": 5,
+      "triggerMs": 31700
+    },
+    {
+      "prompt": 6,
+      "triggerMs": 39160
+    }
+  ],
+  "anchors": [
+    {
+      "prompt": 2,
+      "tick": 714,
+      "ref": [
+        121,
+        163,
+        516,
+        611,
+        572,
+        504,
+        526,
+        462,
+        472,
+        458
+      ]
+    },
+    {
+      "prompt": 5,
+      "tick": 1585,
+      "ref": [
+        488,
+        494,
+        431,
+        500,
+        460,
+        513,
+        466,
+        455,
+        456,
+        429
+      ]
+    }
+  ],
+  "uplink": "physical mic only in five timed windows, silence elsewhere",
+  "comparison": [
+    {
+      "number": 1,
+      "startMs": 9055.58,
+      "correlation": 0.8353,
+      "otherPeak": 0.476
+    },
+    {
+      "number": 2,
+      "startMs": 9995.5,
+      "correlation": 0.8005,
+      "otherPeak": 0.4069
+    },
+    {
+      "number": 3,
+      "startMs": 11115.58,
+      "correlation": 0.8127,
+      "otherPeak": 0.4351
+    },
+    {
+      "number": 4,
+      "startMs": 12035.5,
+      "correlation": 0.8429,
+      "otherPeak": 0.4234
+    },
+    {
+      "number": 5,
+      "startMs": 13275.58,
+      "correlation": 0.8279,
+      "otherPeak": 0.3554
+    },
+    {
+      "number": 6,
+      "startMs": 14095.58,
+      "correlation": 0.7832,
+      "otherPeak": 0.3791
+    },
+    {
+      "number": 7,
+      "startMs": 28515.5,
+      "correlation": 0.7999,
+      "otherPeak": 0.4044
+    },
+    {
+      "number": 8,
+      "startMs": 29475.5,
+      "correlation": 0.8436,
+      "otherPeak": 0.5069
+    },
+    {
+      "number": 9,
+      "startMs": 30535.58,
+      "correlation": 0.8156,
+      "otherPeak": 0.3733
+    },
+    {
+      "number": 10,
+      "startMs": 31475.5,
+      "correlation": 0.7982,
+      "otherPeak": 0.3651
+    },
+    {
+      "number": 11,
+      "startMs": 44715.5,
+      "correlation": 0.8447,
+      "otherPeak": 0.3003
+    },
+    {
+      "number": 12,
+      "startMs": 45675.58,
+      "correlation": 0.8424,
+      "otherPeak": 0.3456
+    },
+    {
+      "number": 13,
+      "startMs": 46795.5,
+      "correlation": 0.7655,
+      "otherPeak": 0.3798
+    },
+    {
+      "number": 14,
+      "startMs": 47775.5,
+      "correlation": 0.7907,
+      "otherPeak": 0.4515
+    },
+    {
+      "number": 15,
+      "startMs": 48755.5,
+      "correlation": 0.7862,
+      "otherPeak": 0.4139
+    },
+    {
+      "number": 16,
+      "startMs": 49855.5,
+      "correlation": 0.7518,
+      "otherPeak": 0.3411
+    },
+    {
+      "number": 17,
+      "startMs": 50915.5,
+      "correlation": 0.8147,
+      "otherPeak": 0.3106
+    },
+    {
+      "number": 18,
+      "startMs": 51775.5,
+      "correlation": 0.7798,
+      "otherPeak": 0.3266
+    },
+    {
+      "number": 19,
+      "startMs": 52995.5,
+      "correlation": 0.7707,
+      "otherPeak": 0.3576
+    },
+    {
+      "number": 20,
+      "startMs": 53755.58,
+      "correlation": 0.7806,
+      "otherPeak": 0.2965
+    },
+    {
+      "number": 21,
+      "startMs": 54735.5,
+      "correlation": 0.7773,
+      "otherPeak": 0.3125
+    },
+    {
+      "number": 22,
+      "startMs": 55855.5,
+      "correlation": 0.7833,
+      "otherPeak": 0.3564
+    },
+    {
+      "number": 23,
+      "startMs": 56815.58,
+      "correlation": 0.7818,
+      "otherPeak": 0.3316
+    },
+    {
+      "number": 24,
+      "startMs": 57875.5,
+      "correlation": 0.8242,
+      "otherPeak": 0.3436
+    },
+    {
+      "number": 25,
+      "startMs": 58995.58,
+      "correlation": 0.8169,
+      "otherPeak": 0.3504
+    },
+    {
+      "number": 26,
+      "startMs": 59935.58,
+      "correlation": 0.8422,
+      "otherPeak": 0.3102
+    },
+    {
+      "number": 27,
+      "startMs": 60875.5,
+      "correlation": 0.8144,
+      "otherPeak": 0.3123
+    },
+    {
+      "number": 28,
+      "startMs": 61835.5,
+      "correlation": 0.8045,
+      "otherPeak": 0.3578
+    },
+    {
+      "number": 29,
+      "startMs": 62795.58,
+      "correlation": 0.8155,
+      "otherPeak": 0.3304
+    },
+    {
+      "number": 30,
+      "startMs": 63695.58,
+      "correlation": 0.8395,
+      "otherPeak": 0.3448
+    },
+    {
+      "number": 31,
+      "startMs": 64875.58,
+      "correlation": 0.8305,
+      "otherPeak": 0.3441
+    },
+    {
+      "number": 32,
+      "startMs": 65835.5,
+      "correlation": 0.7896,
+      "otherPeak": 0.3921
+    },
+    {
+      "number": 33,
+      "startMs": 66895.58,
+      "correlation": 0.8107,
+      "otherPeak": 0.3594
+    },
+    {
+      "number": 34,
+      "startMs": 67875.58,
+      "correlation": 0.8319,
+      "otherPeak": 0.3623
+    },
+    {
+      "number": 35,
+      "startMs": 68815.5,
+      "correlation": 0.8267,
+      "otherPeak": 0.3252
+    },
+    {
+      "number": 36,
+      "startMs": 69935.5,
+      "correlation": 0.843,
+      "otherPeak": 0.4549
+    },
+    {
+      "number": 37,
+      "startMs": 70895.5,
+      "correlation": 0.8329,
+      "otherPeak": 0.4769
+    },
+    {
+      "number": 38,
+      "startMs": 71855.5,
+      "correlation": 0.8268,
+      "otherPeak": 0.3743
+    },
+    {
+      "number": 39,
+      "startMs": 72915.5,
+      "correlation": 0.8043,
+      "otherPeak": 0.3539
+    },
+    {
+      "number": 40,
+      "startMs": 73755.58,
+      "correlation": 0.8401,
+      "otherPeak": 0.3924
+    },
+    {
+      "number": 41,
+      "startMs": 74795.58,
+      "correlation": 0.8335,
+      "otherPeak": 0.3735
+    },
+    {
+      "number": 42,
+      "startMs": 75875.5,
+      "correlation": 0.8122,
+      "otherPeak": 0.3381
+    },
+    {
+      "number": 43,
+      "startMs": 76895.58,
+      "correlation": 0.8299,
+      "otherPeak": 0.4982
+    },
+    {
+      "number": 44,
+      "startMs": 77955.5,
+      "correlation": 0.8462,
+      "otherPeak": 0.4164
+    },
+    {
+      "number": 45,
+      "startMs": 78955.5,
+      "correlation": 0.8506,
+      "otherPeak": 0.4295
+    },
+    {
+      "number": 46,
+      "startMs": 79875.5,
+      "correlation": 0.8524,
+      "otherPeak": 0.482
+    },
+    {
+      "number": 47,
+      "startMs": 80915.5,
+      "correlation": 0.842,
+      "otherPeak": 0.513
+    },
+    {
+      "number": 48,
+      "startMs": 81875.5,
+      "correlation": 0.8327,
+      "otherPeak": 0.5113
+    },
+    {
+      "number": 49,
+      "startMs": 82855.5,
+      "correlation": 0.8115,
+      "otherPeak": 0.3216
+    },
+    {
+      "number": 50,
+      "startMs": 83755.5,
+      "correlation": 0.7998,
+      "otherPeak": 0.3285
+    }
+  ],
+  "reviewRegions": [
+    {
+      "startMs": 18940,
+      "endMs": 19260,
+      "candidates": []
+    },
+    {
+      "startMs": 26480,
+      "endMs": 26560,
+      "candidates": []
+    },
+    {
+      "startMs": 36700,
+      "endMs": 37280,
+      "candidates": []
+    }
+  ],
+  "result": "fail",
+  "review": "Correct four and seven, ordered count and no false cuts. Unwanted 80 ms prefix at 26.48 seconds before the complete seven."
+}

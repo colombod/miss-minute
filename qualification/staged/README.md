@@ -51,3 +51,14 @@ This isolates reboot and reconnection from the separate paid speech rendering ch
 The separate mic_fixture.py diagnostic uses the same stage and boot checks as the fixed-input test. In a separate fresh export, run `python3 -B qualification/staged/mic_fixture.py "$DISPOSABLE" "$DEPLOYMENT_LABEL"` from the original source tree and build the copy. Verify that the deployment label belongs to the protected gateway before installation. This fixture sends **real badge microphone audio** to the named gateway and OpenAI. It requires authorization for the physical audio test. The on-device classifier continues running during playback. USB reports only the microphone availability bit, diagnostic counters and speaker reference.
 
 The host first confirms that physical playback of the next computer-generated prompt has started, then sends its single trigger. The ordered triggers 1, 2, 4, 5 and 6 admit 131, 115, 110, 114 and 102 frames at most. Each window is bounded by both elapsed time and frame count, including 320 ms of front-end allowance. Outside these windows the gateway receives silence. Maximum acoustic transmission is 11.44 seconds. Room sounds concurrent with prompts can be included. A separate, identity-bound private launcher must perform preflight, serialize admission with gateway_trial.py, restore app and volumes, reconcile usage, revoke access and verify both aliases. A diagnostic pass cannot establish ordinary continuous upstream behavior or an untethered installation.
+
+## Audit the speaker recording
+
+Install the Python dependencies from scripts/requirements.txt. Set RECORD to the microphone JSON path from the release report. Run the following from the extracted source tree with the WAV in its parent directory and the corresponding record in results.
+
+```sh
+python3 -B qualification/staged/verify_reference.py \
+  "$RECORD" ../speaker-reference.wav
+```
+
+Choose the record named in the release report. The SHA-256 digest covers PCM without the WAV header. The verifier checks the recording length, continuity counters, prompts, cuts and 50 independently located numbers. It groups samples above the review floor and reports the regions outside the expected speech bank. Listen to the recording, including the quiet sections immediately before each resumed number. This method cannot determine arbitrary answer content or acoustic latency. For example, the second run produced all 50 expected numbers but an unwanted 80 ms prefix appeared between the first answer and the next complete number. That run failed review.
