@@ -52,6 +52,13 @@ def build(private,work):
         s=src.read_text()
         if name=='review.mjs':s=s[:s.index('export function collect')]
         if name=='live.mjs':s=isolate(s)
+        if name.endswith('.ts'):
+            # Ship executable ESM. Vercel can emit JS while preserving a
+            # literal .ts specifier in the importing .mjs entry point.
+            s=subprocess.run(['node','--input-type=module','-e',
+                "import {stripTypeScriptTypes} from 'node:module';import {readFileSync} from 'node:fs';process.stdout.write(stripTypeScriptTypes(readFileSync(0,'utf8')))"],
+                input=s,text=True,capture_output=True,check=True).stdout
+            name=name[:-3]+'.mjs'
         (out/name).write_text(s)
     for name,target in [('adapter.mjs',out),('expect.json',out),('voice.mjs',work/'bench/api'),
                          ('package.json',work/'bench'),('vercel.json',work/'bench')]:

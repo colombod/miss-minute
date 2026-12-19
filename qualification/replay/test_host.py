@@ -92,3 +92,47 @@ for failure in (False,True):
                 require(failure,'unexpected timeout')
         require(events==['lab80','return80'],'rollback order')
 print('SIMULATED normal, capture timeout, preflight failure and revocation failure cleanup passed')
+
+# Execute the generated entry point, including both real WAV encodes.
+# Substitute only external I/O and the separately exercised serial parser.
+import wave
+import call
+sys.path.insert(0, str(Path.cwd()/"scripts"))
+import gate_c
+from shutil import copyfile
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    for k in (2,5):
+        copyfile(package/f'ask{k}.pcm',root/f'ask{k}.pcm')
+    (root/'reserved').touch()
+    (root/'host.private').write_bytes(b'dummy')
+    (root/'auth.private').write_bytes(b'dummy')
+    events = []
+    def player(directory,paths):
+        require(directory==root and len(paths)==2,'prompt paths')
+        for k,path in zip((2,5),paths):
+            with wave.open(path,'rb') as f:
+                require((f.getnchannels(),f.getsampwidth(),f.getframerate())==(1,2,24000),'format')
+                require(f.readframes(f.getnframes())==(root/f'ask{k}.pcm').read_bytes(),'prompt data')
+        events.append('player')
+        return nullcontext(None)
+    wire=SimpleNamespace(write=lambda _:None,read=lambda _:b'MMA1 NET 1 1 1')
+    fake=SimpleNamespace(Player=player,open_badge=lambda:nullcontext(wire),ping=lambda _:1,volume=lambda _:80)
+    real_wav=gate_c.wav
+    def encode(path,data):
+        events.append(path.name)
+        return real_wav(path,data)
+    def probe(*args):
+        events.append('capture')
+        return [240,240]
+    with patch.dict(sys.modules,dict(anchor=fake,duplex_lab=fake,gate_a=fake)), \
+         patch.object(call,'b',root),patch.object(call,'stage',lambda *args:events.append('stage')), \
+         patch.object(call,'capture',probe),patch.object(gate_c,'wav',encode), \
+         patch.object(sys,'argv',['call.py','--once']):
+        call.main()
+        require(events==['2.wav','5.wav','player','stage','capture'],'prompt order')
+        events.clear()
+        sys.argv.pop()
+        call.main()
+        require(events==['2.wav','5.wav'],'pre-install encode')
+print('Pre-install and capture prompt WAV round-trip passed with simulated I/O')

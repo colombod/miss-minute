@@ -28,6 +28,14 @@ The gate comes from the requested two-question run and the [voice and setup inst
 
 **Decision notes.** The 300 ms value applies only to actual local attenuation. The 800 ms confirmation window is separate. Neither defines a product SLA. No threshold for agent duration, new agent routes or population reliability was agreed. The older [failed staging record](../contracts/evidence/staged-live.json) predates the repair. Keep its failure distinct from the December 19 result.
 
+## December 19 protected replay attempt
+
+**FAIL in the host harness before playback.** The first preview lacked the TypeScript authentication module at runtime. The JavaScript preview passed unpaired 401 and paired 101 after the access link propagated. The sealed meter installed and verified once. Preparing prompt 2 raised `NameError: Path` before the player, badge stage handshake or PONCE start. No start marker, no prompt, no measurement and no second physical attempt. Both local stop bounds and the self-stop count for this replay are **NOT TESTED**. The earlier live dialogue pass stands.
+
+**PASS for restoration.** Both app receipts matched their write intents and the protected prefix matched the original. The final device check confirmed the original release, boot data, settings, OTA and tail. Badge volume returned to 100 and Mac output to muted at 50%. Temporary access was revoked and both production aliases remained unchanged. No paid calls.
+
+**PASS offline after repair.** The generated entry point reproduced the missing import. Pre-install now encodes both prompts. The regression checks both WAV payloads against the sealed PCM, then exercises the capture entry point with simulated I/O. Six scoring tests, transport and cleanup simulations and eight negative controls passed. A new physical attempt requires separate authorization.
+
 ## Single remaining measurement
 
 1. **PASS offline only.** The [sealed host checks](replay/README.md) exercise one-shot success, stall, EOF, wrong boot, serial and playback errors, timeout restoration and independent cleanup. Require a separately authorized, protected replay endpoint with no provider credentials or fallback. Verify pinned binaries, badge identity and current rollback, both production aliases, initial settings and volumes. Require check-only 401 without pairing and 101 with pairing, plus the badge check handshake.

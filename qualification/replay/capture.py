@@ -1,5 +1,6 @@
 """Replacement for the five-prompt call.py, invoked by the sealed physical wrapper."""
 import json
+from pathlib import Path
 import sys
 import tempfile
 import time
@@ -11,18 +12,18 @@ from transport import capture, stage
 def main():
     verify()
     need(__debug__ and sys.argv[1:] in ([], ['--once']), 'arguments')
-    if not sys.argv[1:]:
-        return
-    need((b/'reserved').exists() and not (b/'started').exists(), 'one shot')
-    from anchor import Player
     sys.path.insert(0, 'scripts')
-    from duplex_lab import ping, open_badge
-    from gate_a import volume
     from gate_c import wav
     import numpy as np
     with tempfile.TemporaryDirectory() as tmp:
         paths = [str(wav(Path(tmp)/f'{k}.wav', np.fromfile(b/f'ask{k}.pcm','<i2'))[1])
                  for k in (2, 5)]
+        if not sys.argv[1:]:
+            return
+        need((b/'reserved').exists() and not (b/'started').exists(), 'one shot')
+        from anchor import Player
+        from duplex_lab import ping, open_badge
+        from gate_a import volume
         with Player(b, paths) as player, open_badge() as wire:
             boot = ping(wire)
             for _ in range(15):

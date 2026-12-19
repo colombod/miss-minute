@@ -1,7 +1,7 @@
 import {createServer} from 'node:http'
 import {WebSocketServer} from 'ws'
-import {workspace} from '../lib/access.ts'
-import {publicKey} from '../lib/paired.ts'
+import {workspace} from '../lib/access.mjs'
+import {publicKey} from '../lib/paired.mjs'
 import {BatchOrder} from '../lib/wire.mjs'
 import {replay} from '../lib/adapter.mjs'
 

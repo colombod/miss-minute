@@ -103,7 +103,7 @@ if __name__=='__main__':
         assemble(private,work)
         for script in ('test_transport.py','negative.py'):
             subprocess.run([sys.executable,'-B',script],cwd=work,check=True,timeout=60)
-        subprocess.run([sys.executable,'-B',b/'test_host.py',work],check=True,timeout=30)
+        subprocess.run([sys.executable,'-B',b/'test_host.py',work],cwd=private.parent,check=True,timeout=30)
         if sys.argv[1]=='--package':
             dest=private.parent/DEST
             require(not dest.exists(),'one package only')

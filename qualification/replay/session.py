@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import re
+import time
 import subprocess
 import sys
 
@@ -14,6 +15,9 @@ def supervise(run, root):
     try:
         run('alias.py')
         run('access.py','open')
+        # Allow the deployment-scoped share to propagate before its only exchange.
+        if run is execute:
+            time.sleep(20)
         run('resolve.py')
         run('check.mjs')
         run('verify_device.py','before')
