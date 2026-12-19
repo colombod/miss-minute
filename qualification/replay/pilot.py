@@ -53,6 +53,7 @@ def build(work):
     for p in work.iterdir():seal[str(Path(dest)/p.name)]=digest(p)
     (work/'seal.json').write_text(json.dumps(seal,sort_keys=True))
     subprocess.run([sys.executable,'-B',work/'call.py'],check=True)
+    subprocess.run([sys.executable,'-B',b/'test_pilot.py'],check=True,timeout=10)
     subprocess.run([sys.executable,'-B',b/'pilot_pty.py',work.resolve()],check=True,timeout=60)
 
 

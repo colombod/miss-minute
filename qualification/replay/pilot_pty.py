@@ -69,13 +69,5 @@ with tempfile.TemporaryDirectory() as tmp:
     need(data['firstDriveMs']==18880 and data['segments'][1] in (['4'],['four'])
          and data['segments'][2][0] in ('7','seven'),'archived answer or continuation')
     need(abs(data['questionEndMs']-(13902.375+len(question)/8))<200,'synthetic question alignment')
-# Inject one extra mute edge without changing the scripted successful trace.
-bad=call.Pilot()
-bad.low=False
-bad.edges=[1]
-frame=rows[0].copy()
-frame['low']=1
-try:bad.accept(1,frame.tobytes())
-except ValueError as exc:need(str(exc)=='extra mute','wrong rejection')
-else:raise AssertionError('spurious mute accepted')
-print('Pilot PTY and extra mute guard passed')
+    need(not data['reviewRequired'],'unexpected extra event')
+print('Pilot PTY passed')

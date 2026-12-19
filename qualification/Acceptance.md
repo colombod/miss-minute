@@ -2,7 +2,15 @@
 
 **Hold the quantified stop claim. The scripted dialogue passes for a supervised pilot.** The December 19 Wi-Fi dialogue passed on 95fd6fa with the one-shot test overlay. Two attributable local stops are still unverified. Keep the existing production routing and firmware. Do not repeat the paid dialogue to measure stops.
 
-## Supervised single-badge pilot · December 19 · FAIL, ended early
+## Latest supervised pilot · December 19 · FAIL after successful interruption
+
+One authorized conversation on 674c661, no retry. Original app, settings, protected ranges and badge volume 100 verified. Mac muted at 50%, access revoked and both production aliases unchanged. The listener interrupted successfully and heard nothing afterward. Answer delivery failed and continuation was not demonstrated. No valid user speech-end to answer timing was obtained.
+
+The relay logged an interruption at 15:38:28.921 UTC, replacement ready at 15:38:29.980, recognition at 15:38:31.295 and the first audio delta at 15:38:31.372. That 2.451 s interval begins at the relay decision and ends at incoming model audio, which can include silence. It cannot establish playback. The host rejected a second low edge at sample index 1429 after 29.485 s and sent stop. The later idle closure was downstream. A low edge alone cannot distinguish an unintended interruption from muting during a pause. The original host discarded its evidence before analysis.
+
+The [offline regression](replay/test_pilot.py) reproduced the premature abort. The updated host continues through 2,000 frames with an extra mute or cut, flags the run for review, suppresses ambiguous timing and still rejects transport loss. The archived dialogue PTY passed separately. This changes measurement only. The next product question is whether the replacement audio was voiced, delivered and selected by the badge before mute. Do not request another live trial just to test the host fix.
+
+## Earlier supervised single-badge pilot · December 19 · FAIL, ended early
 
 One paid session on 3c89f2c, no retry. Paired check passed and GPT Live reported ready. The host received 553 consecutive 20 ms samples (11.06 s) and rejected a 21-byte status 12.295 s after capture setup, before the planned 40 s stop. The relay counted 393 input frames and logged an idle timeout after 6.587 s of inactivity, then close 1006. No first recognition was logged. These counters measure different points in the pipeline.
 

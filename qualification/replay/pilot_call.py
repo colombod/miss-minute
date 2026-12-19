@@ -28,12 +28,12 @@ class Pilot:
     def accept(self,index,data):
         need(index==len(self.rows)+1 and index<=N+3 and len(data)==824,'framing')
         row=np.frombuffer(data,record)[0]
-        need(np.any(row['mic']) and row['cuts']<=1,'mic gap or extra cut')
+        need(np.any(row['mic']),'mic gap')
         if self.rows:
             need(0<int(row['ms'])-int(self.rows[-1]['ms'])<=60,'clock discontinuity')
         if row['low'] and not self.low:
             self.edges.append((index-1)*20)
-            need(len(self.edges)==1,'extra mute')
+
         self.low=bool(row['low'])
         self.rows.append(row)
         if index==1:
@@ -43,13 +43,19 @@ class Pilot:
 
     def end(self,meta):
         n=len(self.rows)
-        need(N<=n<=N+3 and meta['FDSCOPE']==[n,0,1] and meta['FDLOSS']==[0,0,0]
-             and meta['GAPS']==[0,0,1] and meta['LINK'][:2]==[0,n] and meta['FDAFE'][1]==0
-             and meta['CLOCK'][0]==n and meta['CLOCK'][1]<=45000 and meta['CLOCK'][2]==0
-             and int(self.rows[-1]['cuts'])==1,'incomplete dialogue')
+        cuts=int(self.rows[-1]['cuts'])
+        need(N<=n<=N+3 and meta['FDSCOPE'][:2]==[n,0] and meta['FDLOSS']==[0,0,0]
+             and meta['GAPS'][:2]==[0,0] and meta['LINK'][:2]==[0,n] and meta['FDAFE'][1]==0
+             and meta['CLOCK'][0]==n and meta['CLOCK'][1]<=45000 and meta['CLOCK'][2]==0,
+             'incomplete dialogue')
+        # A low edge may occur with no response in flight. Diagnose after
+        # capture, without using it as a stop command or assuming an answer.
         m=meta['LIVELOW']
-        need(m[0]==len(self.edges)==1 and abs(m[1]-self.edges[0])<=20,'mute attribution')
-        return m[1]
+        clean=(meta['GAPS'][2]==cuts==meta['FDSCOPE'][2]==m[0]==len(self.edges)==1
+               and abs(m[1]-self.edges[0])<=20)
+        self.diagnostics=dict(muteEdgesMs=self.edges,cuts=cuts,link=meta['LINK'],
+                              requests=meta['FDSCOPE'][2],tx=meta['LIVELOW'],reviewRequired=not clean)
+        return m[1] if m[0] else None
 
 
 def analyze(meter,mute):
@@ -81,7 +87,11 @@ def main():
         meter=Pilot()
         mute=capture(wire,None,boot,b/'started',limit=45,meter_factory=lambda:meter)
         need(checked_ping(wire)==boot,'boot changed')
-    report=analyze(meter,mute)
+    report=dict(meter.diagnostics)
+    if mute is not None:
+        report.update(analyze(meter,mute))
+    if meter.diagnostics['reviewRequired']:
+        report['estimatedSpeechEndToDriveMs']=None
     with (b/'pilot.json').open('x') as out:
         json.dump(report,out)
 
