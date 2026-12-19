@@ -42,3 +42,32 @@ def accepts (offers : List Nat) (seq age : Nat) :=
   0 < age ∧ age ≤ 254 ∧ age ≤ seq ∧ seq-age ∈ offers
 theorem cleared (seq age : Nat) : ¬ accepts [] seq age := by simp [accepts]
 end WifiScope
+
+namespace WifiScope
+
+-- TX selection can lead the hardware reference. Capture retains an established
+-- reply through pauses, while a different ID requires fresh reference energy.
+def driven (seen candidate energy : Nat) : Nat :=
+  if candidate = 0 then 0 else
+  if candidate = seen ∨ 480 * 3 < energy then candidate else 0
+
+theorem noEarlyOwnership (s id e : Nat) (fresh : id ≠ s) (quiet : e ≤ 480*3) :
+    driven s id e = 0 := by
+  simp [driven,fresh,Nat.not_lt.mpr quiet]
+
+theorem keepPauseOwner (s e : Nat) : driven s s e = s := by
+  unfold driven
+  split <;> simp_all
+
+theorem physicalStart (s id e : Nat) (drive : 480*3 < e) :
+    driven s id e = id := by
+  unfold driven
+  split <;> simp_all
+
+theorem transitionCannotInherit (s id e : Nat) (fresh : id ≠ s) (id0 : id ≠ 0)
+    (accepted : driven s id e = id) : 480*3 < e := by
+  by_cases h : 480*3 < e
+  · exact h
+  rw [noEarlyOwnership s id e fresh (Nat.le_of_not_lt h)] at accepted
+  exact False.elim (id0 accepted.symm)
+end WifiScope

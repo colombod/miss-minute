@@ -1,6 +1,23 @@
 #pragma once
 #include <cstdint>
 namespace fd {
+// TX can lead the DAC. Do not assign pre-drive microphone samples to an
+// incoming reply. Reuse the existing 480-sample reference quiet criterion.
+// Once driven, the normal pause tail owns the decision to release this ID.
+struct DrivenReply {
+    unsigned seen=0;
+    unsigned capture(unsigned id,const int16_t *interleaved){
+        if(!id||seen==id)return id;
+        unsigned energy=0;
+        for(unsigned j=1;j<960;j+=2){
+            const int sample=interleaved[j];
+            energy+=sample<0?-sample:sample;
+        }
+        if(energy<=480*3)return 0;
+        seen=id;
+        return id;
+    }
+};
 // Bit 5 negotiates scoped playback. Bit 6 marks the first emitted audio
 // block of a new reply. Never infer a new reply from a queue underrun.
 struct ReplyScope {

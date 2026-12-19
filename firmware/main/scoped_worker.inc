@@ -10,6 +10,7 @@ struct ScopedWorker {
     std::atomic<bool> running{false},closing{false};
     std::atomic<unsigned> playing{0},blocked{0},lastSent{0},lastReply{0};
     fd::ReplyScope replies;
+    fd::DrivenReply driven;
     unsigned processed=0,lost=0,requests=0;
 #if defined(MINUTE_GATE_D) || defined(MINUTE_SHADOW)
     std::atomic<unsigned> samples10{0};
@@ -97,7 +98,10 @@ struct ScopedWorker {
             auto *dst=partial.pcm+480*half+2*i;
             dst[0]=(int(x[1])+x[3])/2;dst[1]=x[0];
         }
-        if(half&&xQueueSend(q,&partial,0)!=pdTRUE)++lost;
+        if(half){
+            partial.id=driven.capture(partial.id,partial.pcm);
+            if(xQueueSend(q,&partial,0)!=pdTRUE)++lost;
+        }
         half=!half;
     }
     unsigned request(unsigned offered){
