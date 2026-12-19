@@ -36,12 +36,12 @@ def stage(wire, boot, host, header, ping):
     need(ping(wire) == boot, 'stage boot changed')
 
 
-def capture(wire, player, boot, marker, *, limit=60):
+def capture(wire, player, boot, marker, *, limit=60, meter_factory=Meter):
     need(re.fullmatch(rb'MMA1 READY [0-9a-f]{8} 1', boot) and 0 < limit <= 60, 'boot or deadline')
     token = boot.split()[2]
     wire.timeout = 8  # Initial TLS connection is inside the same 60 s budget.
     wire.write_timeout = .3
-    meter = Meter()
+    meter = meter_factory()
     deadline = meter.runner.start + limit
     cancelled = threading.Event()
     finished = threading.Event()

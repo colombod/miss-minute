@@ -35,3 +35,11 @@ On the original Mac, from the workspace containing the private checkpoint worktr
 The private host dry run also requires pyserial, the three prior diagnostic logs and the staged report. [check_pty.py](check_pty.py) opens only an OS-created pseudo-terminal and replaces the prompt player. Its 20 ms cadence covers the first 700 records, then accelerates the remaining synthetic frames. It verifies the exact VAD banner against earlier archived lines. Reset, sequence loss and control mute are injected negatives. Rejections report phase, elapsed time, sample count and line size without logging the rejected bytes.
 
 Run `.private/tools/bin/python -B .private/checkpoints/qualification/replay/check_timing.py` from the workspace for the separate staged evidence check. The clip-end calculation does not establish a speech endpoint. See the [decision criteria](../Acceptance.md).
+
+## Supervised pilot
+
+From the private workspace run `.private/tools/bin/python -B .private/checkpoints/qualification/replay/pilot.py --dry`. This uses the archived candidate, the local Whisper cache and a pseudo-terminal. The synthetic user track and archived output never go to a provider. The one-use package is already built. Preserve its seal, verify the bound badge and protected deployment, and never reuse a reservation.
+
+Only after separate consent, the operator runs `.private/tools/bin/python -B -u .private/mm-duy/pilot-once/session.py --authorized-pilot` from the workspace. Notify the participant as soon as “Microphone open” appears. The participant only speaks. The host requests stop at 2,000 frames (40 seconds) and enforces a 45-second capture deadline. The existing remote relay retains its independent 150-second safety timer and three-session ceiling including replacements. No automatic retries. No Mac audio output or system volume changes. The meter sets badge volume 80 in RAM. The local analyzer retains only counters, timing estimates and recognized speaker words in private pilot.json. The live provider receives the badge microphone stream.
+
+Check the protected link revocation, release readback, settings, original badge volume and aliases after exit. A successful process exit does not establish a correct conversation. Use the [listener criteria](../Acceptance.md).

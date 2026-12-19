@@ -2,6 +2,14 @@
 
 **Hold the quantified stop claim. The scripted dialogue passes for a supervised pilot.** The December 19 Wi-Fi dialogue passed on 95fd6fa with the one-shot test overlay. Two attributable local stops are still unverified. Keep the existing production routing and firmware. Do not repeat the paid dialogue to measure stops.
 
+## Supervised single-badge pilot · ready offline, live outcome NOT TESTED
+
+Use the already exercised 95fd6fa overlay on the protected GPT Live deployment with one real person. At the microphone-open cue, say “Count from one to ten, one number per second.” While she speaks after five, say “Stop. What is two plus two?” After “four,” say “Resume counting.” No touch or computer operation.
+
+Pass this scenario when the user can interrupt once, hears four, and hears the next number after the last audible one through ten without a spontaneous cutoff or repeated prompt. Compare the listener’s account to the speaker transcript, one mute and cut, and continuity counters. Review discrepancies. The [pilot](replay/pilot_call.py) reports estimated question-end to first answer drive separately using [offline word alignment](replay/pilot_words.py). Leave unclear timing unknown. Neither 300 ms nor a particular answer delay decides this pilot.
+
+The [generated entry point](replay/pilot.py) passed a PTY run using prior speaker audio, synthetic question and simulated counters. It recognized four and the continuation at seven after six, matched first drive at 18.88 s, and rejected an injected second mute. This is host validation only. A successful pilot establishes one supervised scenario and does not qualify unrestricted deployment.
+
 ## Evidence by requirement
 
 The gate comes from the requested two-question run and the [voice and setup instructions](../README.md). Status applies to the evidence named in each row. The test build disabled paid retries, external actions and persistence. It used the real badge and Wi-Fi with USB measurement and scripted sound.
