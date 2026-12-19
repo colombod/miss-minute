@@ -20,6 +20,13 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
   function abandon(){
     pending=null;replay=[];history.items=[];extra=0
   }
+  // Lab only. A provider delta may be digital silence. Match a completed
+  // write to a nonquiet offer from this exact replacement generation.
+  let probe
+  function nonquiet(frame){
+    for(let i=0;i<frame.length;i+=2)if(Math.abs(frame.readInt16LE(i))>65)return true
+    return false
+  }
   let sending=0
   let active,ready=false,ended=false,closing=false,attempt=0
   let buffering=true,waiting=0,queue=[],initial=[],nextInput=0,queued=0,playing=false,quiet=20,last=Date.now(),opened=last
@@ -112,6 +119,7 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
     setTimeout(()=>{try{ws.close()}catch{}},1800).unref()
   }
   function connect(){
+    probe=undefined
     let inputSeen=false,firstReply=true,awaitingFirst=false,earlyAudio=false
     opened=Date.now()
     const ws=active=create()
@@ -166,6 +174,7 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
           break
         case 'session.delegation.created':if(inputSeen)turns.delegate(event.delegation.id);break
         case 'session.input_transcript.delta':
+          const replacement=awaitingSpeech
           last=Date.now()
           if(!inputSeen&&/[\p{L}\p{N}]/u.test(event.delta)){
             inputSeen=true
@@ -198,6 +207,7 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
             if(pending||replay.length){flushOutput();gate?.reset()}
             abandon();render.reset();scope?.begin()
           }
+          if(lab&&scope&&replacement&&inputSeen)probe={owner:scope.current,offered:false}
           break
         case 'session.output_transcript.delta':
           if(!inputSeen||paused||count.stopped)break
@@ -428,6 +438,14 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
     const credited=render.pending.has(render.seq-(control>>>1))
     if(adaptive){
       if(scope&&credited&&(control>>>1))history.heard(render.seq-(control>>>1))
+      if(probe&&scope?.current===probe.owner&&credited&&(control>>>1)){
+        const seq=render.seq-(control>>>1)
+        const entry=history.items.find(x=>x.seq===seq&&x.generation===probe.owner)
+        if(entry&&nonquiet(entry.pcm)){
+          log('answer write confirmed '+(seq+1))
+          probe=undefined
+        }
+      }
       count.observe(render.seq,control)
       if(input[0]&1){
         count.interrupt()
@@ -453,6 +471,11 @@ export function liveConversation({count=new CountProgress(),adaptive=false,duple
         if(resent.receipt)count.rendered.set(render.seq,resent.receipt)
       }else count.offer(render.seq,packet[0],packet[1])
       if(scope)history.offered(render.seq,sending,packet,count.rendered.get(render.seq))
+      if(probe&&scope?.current!==probe.owner)probe=undefined
+      if(probe&&!probe.offered&&sending===probe.owner&&(packet[0]&1)&&nonquiet(packet[1])){
+        probe.offered=true
+        log('answer nonquiet offered '+(render.seq+1))
+      }
       render.offer(packet[0])
     }
     return packet

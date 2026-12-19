@@ -63,7 +63,56 @@ static int esp_transport_read(void*,char*,int,int){return -1;}
 static int esp_transport_ws_get_read_opcode(void*){return 2;}
 static int esp_transport_ws_get_read_payload_len(void*){return 732;}
 #include "../firmware/main/gateway.hpp"
-int main(){
+#include "../firmware/main/reply_scope.hpp"
+#include <cstdio>
+// Clocked by the JS relay. Simulate a single detector vote and successful
+// speaker writes, with actual gateway selection and reply ownership.
+static int handoff(){
+    Gateway g;
+    g.duplex=true;
+    assert(!g.open());
+    fd::ReplyScope replies;
+    unsigned blocked=0,ack=0;
+    int16_t mic[480]{1};
+    for(unsigned base=0;base<360;base+=3){
+        for(unsigned j=0;j<3;j++){
+            uint8_t packet[961]{};
+            auto &p=g.playout;
+            unsigned cuts=p.cuts;
+            g.evidence=8;
+            if(base+j==105){
+                assert(ack && replies.active==1);
+                blocked=replies.active;
+                g.speechAge=replies.request(blocked,ack,g.offered);
+                assert(g.speechAge);
+            }
+            p.previous=g.speechAge?0:ack;
+            assert(g.tick(false,mic,packet));
+            if(cuts!=p.cuts)replies.retire();
+            unsigned id=replies.tick(p.previous?packet[0]:0);
+            ack=id==blocked?0:p.previous;
+            int16_t first;
+            memcpy(&first,packet+1,2);
+            auto &s=g.slots[(base+j)%Gateway::capacity];
+            printf("%u %u %u %u %d %u\n",unsigned(s.audio[0]),unsigned(s.evidence),id,ack,int(first),p.cuts);
+        }
+        fflush(stdout);
+        uint8_t wire[732]{},len[2];
+        assert(fread(len,1,2,stdin)==2);
+        unsigned size=len[0]+256u*len[1];
+        assert(size<=732 && fread(wire,1,size,stdin)==size && Gateway::expand(wire,size));
+        for(unsigned j=0;j<3;j++){
+            auto &s=g.slots[(base+j)%Gateway::capacity];
+            ima::convert<false>(wire+j*ima::bytes,s.audio);
+            s.delay=60-j*20;
+        }
+        g.returned=base+3;
+    }
+    g.finished=true;
+    return 0;
+}
+int main(int argc,char **argv){
+    if(argc==2 && !strcmp(argv[1],"handoff"))return handoff();
     for(unsigned mask=0;mask<8;mask++){
         uint8_t expected[732]{},wire[732]{};
         int pos=0;

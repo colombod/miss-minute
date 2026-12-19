@@ -1,6 +1,6 @@
 # Miss Minute release gate mm-duy
 
-**Hold the quantified stop claim. The scripted dialogue passes for a supervised pilot.** The December 19 Wi-Fi dialogue passed on 95fd6fa with the one-shot test overlay. Two attributable local stops are still unverified. Keep the existing production routing and firmware. Do not repeat the paid dialogue to measure stops.
+**Hold release. The listener heard no answer after interrupting.** The December 19 Wi-Fi dialogue passed on 95fd6fa with the one-shot test overlay. Two attributable local stops are still unverified. Keep the existing production routing and firmware. Do not repeat the paid dialogue to measure stops.
 
 ## Latest supervised pilot · December 19 · FAIL after successful interruption
 
@@ -9,6 +9,8 @@ One authorized conversation on 674c661, no retry. Original app, settings, protec
 The relay logged an interruption at 15:38:28.921 UTC, replacement ready at 15:38:29.980, recognition at 15:38:31.295 and the first audio delta at 15:38:31.372. That 2.451 s interval begins at the relay decision and ends at incoming model audio, which can include silence. It cannot establish playback. The host rejected a second low edge at sample index 1429 after 29.485 s and sent stop. The later idle closure was downstream. A low edge alone cannot distinguish an unintended interruption from muting during a pause. The original host discarded its evidence before analysis.
 
 The [offline regression](replay/test_pilot.py) reproduced the premature abort. The updated host continues through 2,000 frames with an extra mute or cut, flags the run for review, suppresses ambiguous timing and still rejects transport loss. The archived dialogue PTY passed separately. This changes measurement only. The next product question is whether the replacement audio was voiced, delivered and selected by the badge before mute. Do not request another live trial just to test the host fix.
+
+The [closed-loop regression](../scripts/check_handoff.mjs) runs under `sh scripts/check_gateway.sh`. With a synthetic provider, injected vote and simulated speaker writes, the relay and C++ badge gateway passed all 12 nonquiet frames of a short replacement reply in order after the old reply was blocked. The silence-only control logged first audio but no nonquiet offer. With receipts suppressed, the offer appeared without a write confirmation. Lab logs now match the first confirmed nonquiet frame to its reply and one-based sequence without logging contents. A write proves neither audible sound nor correct words. The prior run lacks these records and remains unresolved. Judge recovery by hearing the answer and continuation, independent of any stop timing target.
 
 ## Earlier supervised single-badge pilot · December 19 · FAIL, ended early
 
