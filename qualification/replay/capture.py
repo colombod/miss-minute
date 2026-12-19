@@ -5,7 +5,7 @@ import sys
 import tempfile
 import time
 
-from launch import need, verify, b
+from launch import Meter, need, verify, b
 from transport import capture, stage, checked_ping
 
 
@@ -19,6 +19,13 @@ def main():
         paths = [str(wav(Path(tmp)/f'{k}.wav', np.fromfile(b/f'ask{k}.pcm','<i2'))[1])
                  for k in (2, 5)]
         if not sys.argv[1:]:
+            # Exercise the actual constructor before any write to flash. A seal
+            # alone cannot tell whether an input was left off the packing list.
+            from anchor import Player
+            meter = Meter()
+            need([len(x) for x in meter.runner.sources] == [900, 900], 'reference length')
+            with Player(b, paths):
+                print('References loaded, both prompts prepared', flush=True)
             return
         need((b/'reserved').exists() and not (b/'started').exists(), 'one shot')
         from anchor import Player

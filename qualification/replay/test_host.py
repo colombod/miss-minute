@@ -134,5 +134,25 @@ with tempfile.TemporaryDirectory() as tmp:
         events.clear()
         sys.argv.pop()
         call.main()
-        require(events==['2.wav','5.wav'],'pre-install encode')
+        require(events==['2.wav','5.wav','player'],'pre-install preparation')
+        import launch
+        for missing in ('65.pcm', '414.pcm'):
+            with tempfile.TemporaryDirectory() as partial:
+                directory = Path(partial)
+                other = '65.pcm' if missing == '414.pcm' else '414.pcm'
+                copyfile(package/other, directory/other)
+                with patch.object(launch,'b',directory):
+                    try:
+                        call.main()
+                    except FileNotFoundError as e:
+                        require(Path(e.filename).name==missing,'wrong missing dependency')
+                    else:
+                        raise AssertionError('missing reference accepted')
+        with patch.object(fake,'Player',side_effect=RuntimeError('player unavailable')):
+            try:
+                call.main()
+            except RuntimeError as e:
+                require(str(e)=='player unavailable','wrong player failure')
+            else:
+                raise AssertionError('missing player accepted')
 print('Pre-install and capture prompt WAV round-trip passed with simulated I/O')
