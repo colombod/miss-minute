@@ -49,4 +49,6 @@ An authorized publisher uses [HTTP MCP](../backend/lib/events.ts) to submit a no
 
 A notice ends there. A question can open a 30-second listening window only when Auto mic is enabled and acknowledgement succeeds promptly. The wearer can also start manually within two minutes of acknowledged playback. The gateway binds the answer to the current question and reads it back. **Confirm reply** makes the answer available to the original publisher using its event key. **Cancel reply** discards the draft.
 
+For Wi-Fi Live answers, the [gateway](../backend/lib/live.mjs) requests a separate, metered reading of the sender, answer and confirmation prompt. It checks the returned transcript against that line before sending audio. It also checks for non-silent audio and waits for playback receipts. An interrupted or incomplete readback cannot authorize a reply. This checks the provider transcript and the device’s playback progress. Only the wearer can judge what was audible in the room.
+
 The publisher’s existing approval rules still apply. The private worker is outside this path. [Results and known limitations](constellation-results.md) include a manual recovery after automatic listening failed.

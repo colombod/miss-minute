@@ -53,6 +53,25 @@ server.on('upgrade',(req,socket,head)=>{
     }
     let settle:Awaited<ReturnType<typeof reserve>>|undefined
     const charges:Parameters<Awaited<ReturnType<typeof reserve>>>[0]=[]
+    const narrate=(line:string)=>{
+      const work=(async()=>{
+        const finish=await reserve(id,'tts')
+        const rows:Parameters<typeof finish>[0]=[]
+        let result
+        try{
+          result=await reply(line,[],process.env.OPENAI_API_KEY||'',undefined,undefined,undefined,usage=>{
+            if(usage)rows.push(mini(usage))
+          })
+        }catch(error){
+          await finish(rows,false)
+          throw error
+        }
+        await finish(rows,rows.length===1)
+        return result
+      })()
+      waitUntil(work.then(()=>{},()=>{}))
+      return work
+    }
     const recover=async(question:string)=>{
       // Reserve a position before opening the socket. An incomplete usage
       // event or early downstream close keeps the entire existing Live hold.
@@ -114,7 +133,7 @@ server.on('upgrade',(req,socket,head)=>{
           if(ws.readyState!==1){await settle([{model:'gpt-live-1.1',usd:0}]);return}
           if(!duplex)echo=new Echo(adaptive,adaptive)
           const log=(event:string)=>console.info(event)
-          agent=useLive?liveConversation({recover,numerals:new Numerals(),onUsage:row=>charges.push(row),adaptive,duplex,scoped,lab,route:lab?async()=>undefined:route,id,authorization:lab?'':authorization,settle:(key:string)=>{update(id,key,'supersede').catch(()=>log('receipt unavailable'))},box:mailbox(id),send:lab?async()=>({}):send,log}):conversation(sdk,send,log,false,lead)
+          agent=useLive?liveConversation({narrate:scoped&&!lab?narrate:undefined,recover,numerals:new Numerals(),onUsage:row=>charges.push(row),adaptive,duplex,scoped,lab,route:lab?async()=>undefined:route,id,authorization:lab?'':authorization,settle:(key:string)=>{update(id,key,'supersede').catch(()=>log('receipt unavailable'))},box:mailbox(id),send:lab?async()=>({}):send,log}):conversation(sdk,send,log,false,lead)
         }
         const responses:Buffer[]=[]
         let terminal=false

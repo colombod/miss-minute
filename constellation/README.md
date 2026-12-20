@@ -14,6 +14,8 @@ For a question such as “Flask asks. When should I check again?”, hold the fa
 
 For hands-free questions, tap **Auto mic OFF** on the right half of the speaker row to switch it on. The left side still tests the speaker. Only a fully played question with a prompt successful acknowledgement can start listening. Look for the listening bars. A tap while listening closes the mic. A tap during notification playback interrupts it and leaves the item pending. The automatic call has a 30-second limit. Auto mic resets to off at reboot. A delayed or failed acknowledgement requires manual start. Replies expire two minutes after the server records playback.
 
+If the readback cuts off or the name or answer sounds wrong, say **Cancel reply**. Dictate again while the question is current. The [gateway checks the readback](../docs/architecture.md) and charges its speech synthesis against the workspace cap. If the question expires, ask the sender to issue a fresh question.
+
 For new work, say “Ask Envy to review the setup flow.” After the named readback say **Confirm send** or **Cancel**. Check **Agent status**. Only one handoff runs per workspace. New recipients require Wi-Fi Live. The existing one-turn route retains Wrath. Cancellation after pickup cannot stop work. A lost receipt leaves the outcome uncertain. Check the original session before submitting again.
 
 ## Install the Observatory test agent

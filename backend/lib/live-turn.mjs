@@ -81,7 +81,11 @@ export class LiveTurns {
     const mic={source:'mic',current,heardId:this.draft?.heard?this.draft.id:undefined,
       response:this.draft?.response,
       clear:()=>{if(current())this.draft=undefined},
-      draft:(id,message,response)=>{if(current())this.draft={id,message,response,words:'',heard:false}}}
+      draft:(id,message,response)=>{
+        if(!current())return
+        this.draft={id,message,response,words:'',heard:false}
+        if(response)t.replyDraft=this.draft
+      }}
     let line
     try{
       const follow=Date.now()-this.lastWork<60000&&/^(?:anything back yet|any word back|any updates|did (?:he|they) (?:reply|get back to us|finish)|what did (?:he|they) say)[.?!]*$/i.test(text)
@@ -112,6 +116,6 @@ export class LiveTurns {
     t.routed=true
     t.spoken=''
     t.lastOutput=undefined
-    this.report(t.delegation??null,line)
+    await this.report(t.delegation??null,line)
   }
 }
