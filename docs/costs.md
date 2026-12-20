@@ -1,9 +1,27 @@
 # Voice usage and metering
 
-Live conversation, transcription, profile requests and synthesized speech can incur provider charges. The [gateway](../backend/) checks the workspace allowance before admitting a request. A reservation can remain outstanding if a call ends before settlement. Review the existing ledger before repeating a call.
+The [gateway ledger](../backend/lib/budget.ts) applies a **$10 shared limit** across workspaces. Redeploying the gateway or changing the badge does not reset the ledger. A workspace can see its own itemized usage and the remaining shared allowance through the authenticated [usage endpoint](../backend/api/usage.ts). Keep the wearable credential private.
 
-## Reading the evidence
+## What a request reserves
 
-The [Constellation report](constellation-results.md) describes isolated trials. Their budgets and usage belong to those runs. A recorded estimate cannot establish the remaining provider balance. Compare the usage ledger with the provider invoice for actual spend.
+| Operation | Reservation |
+| --- | ---: |
+| Wi-Fi Live call | $0.60 |
+| Single voice turn | $0.50 |
+| Eve profile request | $1.00 |
+| Profile review | $0.10 |
+| Speech synthesis, including a separate answer readback | $0.05 |
 
-To verify existing evidence without a live call, follow the [offline checks](../QUALIFICATION.md#check-the-records-offline).
+Before starting work, the gateway checks the remaining allowance, ledger capacity and concurrent reservations. It saves the reservation first. A call may need additional budget for a separate readback. A failed audio fetch leaves the event pending. An unverified readback cannot authorize an answer.
+
+## Read the ledger
+
+The [meter](../backend/lib/meter.mjs) records live seconds and pauses for time-based calls. For token-based requests it records input, cached input and output, splitting text and audio or cache writes where applicable. The ledger groups estimates by model, feature, request session and deployment. Amounts in entry fields `charge` and `reserved` use integer millionths of a dollar. The summary uses dollars.
+
+- A pending reservation counts at its full value.
+- A settled request counts at its rounded-up estimate.
+- An incomplete usage report holds at least the reserved amount. Check provider records before retrying. Do not clear the ledger to recover headroom.
+
+The [trial summary](../qualification/results/constellation/budget.json) separates the disposable workspace from the shared balance. Recorded model estimates can include partial reports on held calls. Adding estimates to holds can double-count those calls. The shared balance is independent of the provider’s credit balance. Use the provider invoice for actual spend.
+
+[Constellation trials](constellation-results.md) · [Offline qualification](../QUALIFICATION.md#check-the-records-offline)

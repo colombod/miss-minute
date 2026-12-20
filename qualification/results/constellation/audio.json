@@ -46,5 +46,17 @@
     "samples": 51600,
     "pcm_sha256": "f964fc8b2b1f65c1ef39de3f0a4188cfb6b4d701defdd7aa06954de84b6a9301",
     "usb_read_utc": "2026-12-20T00:08:26.229+00:00"
+  },
+  {
+    "file": "hands-free-question.wav",
+    "samples": 151200,
+    "pcm_sha256": "06fb2f37a5fd664a8a5ef0c12be76529df5f99d80f70ea9117d0f294d640afd4",
+    "usb_read_utc": "2026-12-20T07:11:46.401+00:00"
+  },
+  {
+    "file": "hands-free-answer.wav",
+    "samples": 136320,
+    "pcm_sha256": "6779a83f61002fb29cc5e0839ffdff37c63aae837cbdf99c96e7643cdce75680",
+    "usb_read_utc": "2026-12-20T07:11:46.004+00:00"
   }
 ]

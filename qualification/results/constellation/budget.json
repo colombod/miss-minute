@@ -1,0 +1,53 @@
+{
+  "global_limit_usd": 10,
+  "global_remaining_usd": 6.9781,
+  "workspace": {
+    "live": {
+      "held": {
+        "count": 2,
+        "usd": 1.2
+      },
+      "pending": {
+        "count": 0,
+        "usd": 0.0
+      },
+      "settled": {
+        "count": 18,
+        "usd": 0.480844
+      }
+    },
+    "profile": {
+      "held": {
+        "count": 0,
+        "usd": 0.0
+      },
+      "pending": {
+        "count": 0,
+        "usd": 0.0
+      },
+      "settled": {
+        "count": 3,
+        "usd": 0.004677
+      }
+    },
+    "tts": {
+      "held": {
+        "count": 12,
+        "usd": 0.6
+      },
+      "pending": {
+        "count": 0,
+        "usd": 0.0
+      },
+      "settled": {
+        "count": 24,
+        "usd": 0.05767
+      }
+    }
+  },
+  "recorded_model_estimates_usd": {
+    "gpt-6-luna": 0.004674869999999999,
+    "gpt-realtime-2.1-mini": 0.057661199999999996,
+    "gpt-live-1.1": 0.5308333333333335
+  }
+}

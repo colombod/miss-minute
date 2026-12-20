@@ -3,7 +3,11 @@ from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
+import tempfile
 import wave
+import shutil
+import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1] / 'results' / 'constellation'
 RELEASE = '73f9ef0c224987506a337dbde831597834e4a5a320a639081e4c999f23ad6a77'
@@ -13,9 +17,39 @@ def read(name):
     return json.loads((ROOT / (name + '.json')).read_text())
 
 
+def check_fixture():
+    """Rebuild the staging-only source with the two recorded synthetic inputs."""
+    inputs = {
+        'answer': '222be13c3de1b8e2f96ab69a98881b2fc0ae957957bdc871aa9fc53075320be4',
+        'confirm': '6e4a0c91bd1d956f8bbccfbfb5a9db45e94fc0f9fcb3e06357f71f80a4cebb49',
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        target = folder / 'firmware/main'
+        target.mkdir(parents=True)
+        for file in ('main.cpp', 'network.cpp', 'network.hpp', 'gateway.hpp',
+                     'inbox.inc', 'duplex.inc', 'question.h'):
+            shutil.copyfile(ROOT.parents[2] / 'firmware/main' / file, target / file)
+        paths = []
+        for name, digest in inputs.items():
+            with wave.open(str(ROOT / f'input-{name}.wav')) as audio:
+                assert audio.getparams()[:3] == (1, 2, 24000)
+                data = audio.readframes(audio.getnframes())
+            assert hashlib.sha256(data).hexdigest() == digest
+            paths.append(folder / f'{name}.pcm')
+            paths[-1].write_bytes(data)
+        subprocess.run([sys.executable, '-B', Path(__file__).with_name('prepare.py'),
+                        folder, 'miss-minute-agent-000000000-wintermute-team.vercel.app',
+                        *paths], check=True)
+        driver = (target / 'duplex.inc').read_text()
+        assert 'MMA1 REPLAY' in driver and 'MMA1 WINDOW' not in driver
+        assert driver.index('memset(mono,0,sizeof(mono));', driver.index('// Overwrite every sample')) < driver.index('memcpy(mono,spoken[') < driver.index('g->frame(stop,mono,packet)')
+
+
 def verify():
     if not __debug__:
         raise RuntimeError('Assertions must be enabled')
+    check_fixture()
     agents = read('agents')
     turns = read('transactions')
     device = read('device')
@@ -73,6 +107,51 @@ def verify():
         assert len(samples) == item['samples'] * 2 and any(samples)
         assert hashlib.sha256(samples).hexdigest() == item['pcm_sha256']
         assert any(r['utc'] == item['usb_read_utc'] and r['event'].endswith(item['pcm_sha256']) for r in device)
+    hands = read('hands-free')
+    answer, = [e for e in answers if e['keyHash'] == hands['keyHash']]
+    assert hands['status'] == answer['result']
+    assert hands['status']['answer'].lower().rstrip('.') == 'orange'
+    assert hands['denied'] == {'Wrath': True, 'Flask': True}
+    assert hands['monitor'][-1]['result'] == hands['status']
+    states = [r['result']['state'] for r in hands['monitor']]
+    assert 'played' in states and states[-1] == 'answered'
+    prompt = hands['readback']['assistant'].lower()
+    assert 'reply to envy' in prompt and 'orange' in prompt and 'confirm reply' in prompt
+    assert json.loads(hands['repeat']['content'][0]['text']) == hands['status']
+    assert hands['input'] == 'scripted PCM on badge'
+    end = next(i for i, row in enumerate(rows)
+               if row.endswith(by_file['hands-free-answer.wav']['pcm_sha256']))
+    start = max(i for i in range(end) if rows[i] == 'MMA1 HEARD 1 1 1')
+    call = rows[start:end]
+    assert call[1] == 'MMA1 POLL 0 1 1'
+    assert call[2].startswith('MMA1 START ') and call[2].endswith(' 1')
+    assert call[3] == 'MMA1 CALL 1'
+    assert len([r for r in call if r.startswith('MMA1 START')]) == 1
+    assert not any(r.startswith(('BOOT ', 'MMA1 WINDOW')) for r in call)
+    replay = [i for i, row in enumerate(call) if row.startswith('MMA1 REPLAY ')]
+    first, second = replay
+    assert call[first].endswith(' 0') and call[second].endswith(' 1')
+    assert any(r.startswith('verified readback ') and prompt in r.lower()
+               for r in call[first + 1:second])
+    assert call[first + 1] == 'synthetic Answer this question, orange.'
+    assert call[second + 1] == 'synthetic Confirm reply.'
+    assert (stamps[start + second] - stamps[start + 3]).total_seconds() < 30
+    assert stamps[start + second].timestamp() < answer['timestamp_ms'] / 1000
+    question = by_file['hands-free-question.wav']
+    origin, = [e for e in events if e['keyHash'] == hands['keyHash'] and e['method'] == 'minute_speak']
+    assert origin['timestamp_ms'] / 1000 < stamps[start].timestamp()
+    assert stamps[end] < datetime.fromisoformat(question['usb_read_utc'])
+    last_played = datetime.fromisoformat(hands['monitor'][-2]['utc'])
+    answered = datetime.fromisoformat(hands['monitor'][-1]['utc'])
+    assert stamps[start + second] <= last_played < answered < stamps[end]
+    assert all(row['result'] == {'state': 'played'} for row in hands['monitor'][states.index('played'):-1])
+    assert 'MMA1 ENDED 1' in call
+    budget = read('budget')
+    assert 0 < budget['global_remaining_usd'] < budget['global_limit_usd'] == 10
+    committed = sum(row['usd'] for group in budget['workspace'].values() for row in group.values())
+    assert committed <= budget['global_limit_usd'] - budget['global_remaining_usd']
+    assert all(group['pending']['count'] == 0 for group in budget['workspace'].values())
+
     jobs = read('handoffs')
     assert {job['agent'] for job in jobs} == {'Wrath','Flask'}
     assert len({job['id'] for job in jobs}) == len(jobs)
@@ -81,17 +160,22 @@ def verify():
         assert job['verified_peer'] and snapshots[-1]['phase'] == 'done'
         assert hashlib.sha256(snapshots[-1]['reply'].encode()).hexdigest() == job['reply_sha256']
         queued = [r['utc'] for r in snapshots if r['phase'] == 'queued']
-        assert queued and queued[-1] < snapshots[-1]['utc']
+        # A later status recheck can legitimately follow physical playback.
+        assert [r['utc'] for r in snapshots] == sorted(r['utc'] for r in snapshots)
+        first_done = next(i for i, row in enumerate(snapshots) if row['phase'] == 'done')
+        assert queued and queued[-1] < snapshots[first_done]['utc']
+        assert all(r['phase'] == 'done' and r['reply'] == snapshots[-1]['reply']
+                   for r in snapshots[first_done:])
         if job['agent'] == 'Flask':
             assert queued[0] < by_file['offline-math.wav']['usb_read_utc'] < queued[-1]
-            assert snapshots[-1]['utc'] < by_file['flask-reply.wav']['usb_read_utc']
+            assert snapshots[first_done]['utc'] < by_file['flask-reply.wav']['usb_read_utc']
             boots = [r for r in device if r['event'].startswith('BOOT ')]
             before = max((r for r in boots if r['utc'] < queued[0]),key=lambda r:r['utc'])
             after = min((r for r in boots if r['utc'] > by_file['flask-reply.wav']['usb_read_utc']),key=lambda r:r['utc'])
             assert before['event'] == after['event']
 
     restorations = read('restoration')
-    assert len(restorations) >= 3
+    assert [r['trial'] for r in restorations] == list(range(1, 9))
     for trial in restorations:
         assert trial['preflight_bytes'] == 16 * 1024 * 1024
         assert trial['restored_app_sha256'] == RELEASE and trial['protected_ranges_match']

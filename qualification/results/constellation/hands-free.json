@@ -1,0 +1,123 @@
+{
+  "keyHash": "178a830fdacc2b3344daf5871a94607dd85128ed2770381f47b418ec258b3533",
+  "status": {
+    "state": "answered",
+    "answer": "Orange"
+  },
+  "denied": {
+    "Wrath": true,
+    "Flask": true
+  },
+  "readback": {
+    "user": "Answer this question, Orange",
+    "assistant": "Reply to Envy. Orange Say Confirm reply, or Cancel."
+  },
+  "repeat": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"state\":\"answered\",\"answer\":\"Orange\"}"
+      }
+    ]
+  },
+  "input": "scripted PCM on badge",
+  "monitor": [
+    {
+      "utc": "2026-12-20T07:10:54.910+00:00",
+      "result": {
+        "state": "queued"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:10:58.169+00:00",
+      "result": {
+        "state": "queued"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:01.188+00:00",
+      "result": {
+        "state": "queued"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:04.045+00:00",
+      "result": {
+        "state": "queued"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:06.972+00:00",
+      "result": {
+        "state": "queued"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:09.793+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:12.743+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:15.552+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:18.382+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:21.221+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:24.070+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:26.947+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:29.851+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:32.681+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:35.730+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-20T07:11:38.659+00:00",
+      "result": {
+        "state": "answered",
+        "answer": "Orange"
+      }
+    }
+  ]
+}

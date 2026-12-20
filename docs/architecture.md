@@ -51,4 +51,4 @@ A notice ends there. A question can open a 30-second listening window only when 
 
 For Wi-Fi Live answers, the [gateway](../backend/lib/live.mjs) requests a separate, metered reading of the sender, answer and confirmation prompt. It checks the returned transcript against that line before sending audio. It also checks for non-silent audio and waits for playback receipts. An interrupted or incomplete readback cannot authorize a reply. This checks the provider transcript and the device’s playback progress. Only the wearer can judge what was audible in the room.
 
-The publisher’s existing approval rules still apply. The private worker is outside this path. [Results and known limitations](constellation-results.md) include a manual recovery after automatic listening failed.
+The publisher’s existing approval rules still apply. The private worker is outside this path. [Results and known limitations](constellation-results.md) cover both a physical microphone recovery and a single automatic call with synthetic input.

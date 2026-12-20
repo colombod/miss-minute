@@ -144,5 +144,46 @@ static int16_t *proofEvent=nullptr;
     edit('main.cpp',main[a:b],'        continue;')
 
 
+def replay_inputs(folder, paths):
+    """Replace the gated microphone branch with bounded, scripted PCM on a test build."""
+    import struct
+
+    folder = folder.resolve() / 'firmware/main'
+    samples = []
+    for path in paths:
+        data = path.read_bytes()
+        if not data or len(data) % 2 or len(data) > 160 * 960:
+            raise ValueError('Expected at most 3.2 seconds of signed 16-bit mono 24 kHz PCM')
+        data = bytes(960 * 10) + data + bytes(960 * 180 - len(data))
+        samples.append('{' + ','.join(map(str, struct.unpack('<91200h', data))) + '}')
+    header = folder / 'proof_samples.inc'
+    with header.open('x') as out:
+        out.write('static const int16_t spoken[2][91200]={' + ','.join(samples) + '};\n')
+    p = folder / 'duplex.inc'
+    s = p.read_text()
+    a = s.index('            // Only these physical')
+    b = s.index('            if(g->repairError||!g->frame', a)
+    s = s[:a] + r'''            // Overwrite every sample before encoding, even outside replay.
+            memset(mono,0,sizeof(mono));
+            char ch=0;
+            if(usb_serial_jtag_read_bytes(&ch,1,0)==1){
+                if(ch=='!')break;
+                if((ch=='A'||ch=='C')&&!frames&&proofWindows<8&&now()-proofArmed<480000){
+                    frames=190;window=(ch=='C');++proofWindows;
+                    message("MMA1 REPLAY %u %u\n",proofWindows,window);
+                }
+            }
+            if(frames){
+                memcpy(mono,spoken[window]+(190-frames)*480,sizeof(mono));
+                --frames;
+            }
+''' + s[b:]
+    p.write_text('#include "proof_samples.inc"\n' + s)
+
+
 if __name__ == '__main__':
-    prepare(Path(sys.argv[1]),sys.argv[2])
+    if len(sys.argv) not in (3, 5):
+        raise SystemExit('prepare.py ARCHIVE PROTECTED_HOST [ANSWER.pcm CONFIRM.pcm]')
+    prepare(Path(sys.argv[1]), sys.argv[2])
+    if len(sys.argv) == 5:
+        replay_inputs(Path(sys.argv[1]), [Path(arg) for arg in sys.argv[3:]])

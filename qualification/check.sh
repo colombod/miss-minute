@@ -20,6 +20,7 @@ sh scripts/check_gateway.sh
 "${CXX:-c++}" -std=c++17 -Wall -Wextra -Werror constellation/test_question.cpp -o "$tmp/question"
 "$tmp/question"
 python3 -B -m unittest discover -s constellation
+python3 -B qualification/constellation/verify.py
 PYTHONPATH=scripts python3 -B -m unittest test_wrath
 git apply --check qualification/meter.patch
 python3 -B qualification/staged/check_fixture.py
