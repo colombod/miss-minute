@@ -12,6 +12,8 @@ A voice assistant for the [**Waveshare ESP32-S3-Touch-LCD-1.85B · SKU 34554**](
 
 ![Idle, listening, thinking, speaking and offline faces](preview/expressions.png)
 
+For Observatory, agent-initiated questions and spoken replies, see [Miss Minute Constellation](https://github.com/colombod/miss-minute-constellation) and its [system architecture](https://github.com/colombod/miss-minute-constellation/blob/main/docs/architecture.md). These features are developed separately from the standalone release.
+
 ## Try it on a paired badge
 
 1. Say “Count from one to fifty, one number per second.”
