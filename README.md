@@ -1,6 +1,6 @@
 # Miss Minute
 
-A voice assistant for the **Waveshare ESP32-S3-Touch-LCD-1.85B**. Hold the clock face, release and speak. You can interrupt a spoken answer, ask a new question and pick up where you left off. The paired badge connects over Wi-Fi and works with the Mac switched off.
+A voice assistant for the [**Waveshare ESP32-S3-Touch-LCD-1.85B · SKU 34554**](https://www.waveshare.com/esp32-s3-touch-lcd-1.85b.htm?sku=34554). Hold the clock face, release and speak. You can interrupt a spoken answer, ask a new question and pick up where you left off. The paired badge connects over Wi-Fi and works with the Mac switched off.
 
 [Release 0.7.13](https://github.com/colombod/miss-minute/releases/tag/v0.7.13) · [Install and configure](docs/installation.md) · [Test results](docs/delivery.md) · [Source and hardware guide](docs/firmware.md)
 

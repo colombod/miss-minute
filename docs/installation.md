@@ -1,5 +1,7 @@
 # Install, configure and operate Miss Minute
 
+Target board · [Waveshare ESP32-S3-Touch-LCD-1.85B, SKU 34554](https://www.waveshare.com/esp32-s3-touch-lcd-1.85b.htm?sku=34554)
+
 **0.7.13 is installed on the paired badge.** The two production services are live. For everyday use, go to [Start and use](#start-and-use). The archive contains the source and normal app image. Credentials, backups, diagnostic firmware and room recordings are excluded.
 
 ## Reproduce the build
