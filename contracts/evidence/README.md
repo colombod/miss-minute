@@ -1,6 +1,6 @@
 # Historical measurements
 
-These are development records. Some experiments failed, and their original outcomes are retained. The [0.7.13 acceptance report](../../docs/delivery.md) and [physical microphone record](../../qualification/results/microphone-3.json) describe the installed system.
+These are development records. Some experiments failed, and their original outcomes are retained. The [0.7.13 acceptance report](https://github.com/colombod/miss-minute/blob/ab9193da23dbb94b930c55b67dbe29ba6d77032a/docs/delivery.md) and [physical microphone record](../../qualification/results/microphone-3.json) describe the earlier scripted run.
 
 * [Speech and playback controls](voice-interruptions.html) compare several candidate detectors. Download the file and open it locally to explore its tables.
 * [Acoustic history](../AcousticHistory.html) shows the residual energy before and after speech began in seven difficult cases.

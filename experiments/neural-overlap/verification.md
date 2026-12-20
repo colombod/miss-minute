@@ -2,7 +2,7 @@
 
 Run commands from the repository root. Start with the [local report](../../contracts/evidence/voice-interruptions.html). Opening that file makes no network requests. It contains timing and counts, with no audio, transcripts or credentials.
 
-The [export notes](../../contracts/evidence/README.md) identify the archived source snapshots and the historical qualification outcome. See [the release report](../../docs/delivery.md) for production results.
+The [export notes](../../contracts/evidence/README.md) identify the archived source snapshots and the historical qualification outcome. See [the release report](https://github.com/colombod/miss-minute/blob/ab9193da23dbb94b930c55b67dbe29ba6d77032a/docs/delivery.md) for production results.
 
 ## Check the results without running a detector
 

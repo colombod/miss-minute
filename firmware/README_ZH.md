@@ -1,3 +1,5 @@
-# Miss Minute 固件
+# Miss Minute 语音徽章
 
-请参阅[安装指南](../docs/installation.md)。本设备应用分区的起始地址是 `0x20000`，与示例默认分区表不同。请勿使用默认的全量烧录命令。
+[主程序](main/main.cpp)负责表盘、触控、无线网络和播放。[音频循环](main/duplex.inc)在播放时继续采集声音，方便用户打断对话。
+
+参阅[硬件连接](../docs/firmware.md)、[语音处理](../docs/voice-interruption.md)和[构建指南](../docs/installation.md#reproduce-the-build)。

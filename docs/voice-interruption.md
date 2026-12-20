@@ -4,7 +4,7 @@ Suppose the badge is saying **six** and you ask “What is two plus two?” The 
 
 ![Two parallel audio paths and the decision after a local mute](voice-path.svg)
 
-This describes the normal Wi-Fi Live path in firmware 0.7.13. [System architecture](architecture.md) covers the other services. [Paced counting](paced-counting.md) explains the number vocabulary. [Audio experiments](../contracts/evidence/README.md) cover earlier versions.
+This describes Wi-Fi Live. The example recording below comes from 0.7.13. [System architecture](architecture.md) covers the other services. [Paced counting](paced-counting.md) explains the number vocabulary.
 
 ## Which parts do what?
 
@@ -17,7 +17,7 @@ This describes the normal Wi-Fi Live path in firmware 0.7.13. [System architectu
 | Vercel gateway | Authenticate the badge, check the budget, verify the interrupted reply and manage pending audio. | [Voice endpoint](../backend/api/voice.ts) · [Live loop](../backend/lib/live.mjs) |
 | OpenAI GPT Live 1.1 | Recognize the buffered question and speak the answer. An English paced count can use the gateway’s own number bank. | [Session handling](../backend/lib/live.mjs) · [Number reader](../backend/lib/numerals.mjs) |
 
-The paired badge needs Wi-Fi and the deployed services. A Mac is useful for building, installing and measuring. Only a delegated task needs the [Wrath worker](constellation.md). The [hardware guide](firmware.md) includes the rest of the board and its pin map.
+The paired badge needs Wi-Fi and the deployed services. A Mac is useful for building, installing and measuring. Only a delegated task needs the [private worker](constellation.md). The [hardware guide](firmware.md) includes the rest of the board and its pin map.
 
 ## 1. Separate the wearer's voice from playback
 
@@ -73,7 +73,7 @@ sequenceDiagram
 
 The gateway keeps up to 60 frames (1.2 seconds) of recent microphone audio so the start of the question can survive the mute. Only fresh audio after a valid vote can confirm the interruption. The [Silero speech gate](../backend/lib/vad.mjs) resamples the stream to 16 kHz and tests 512-sample windows. It checks for non-silent, non-tonal input and requires three consecutive high scores for a fresh onset.
 
-The [provisional decision](../backend/lib/provisional.mjs) allows 40 audio frames, or 800 ms, for confirmation. Speech or a detector failure selects a fresh upstream Live session. The badge stays connected to the gateway. The gateway ignores old output and waits for recognition before allowing the new answer through. If the provider recognizes a factual question but sends silence, [bounded recovery](live.md#silent-replacement-recovery) can request a short spoken answer from the recognized text. No additional microphone upload is needed for that request.
+The [provisional decision](../backend/lib/provisional.mjs) allows 40 audio frames, or 800 ms, for confirmation. Speech or a detector failure selects a fresh upstream Live session. The badge stays connected to the gateway. The gateway ignores old output and waits for recognition before allowing the new answer through. If the provider recognizes a factual question but sends silence, [bounded recovery](../backend/lib/live.mjs) can request a short spoken answer from the recognized text. No additional microphone upload is needed for that request.
 
 If the window expires quietly, the gateway keeps the original session. It replays the audio after the last credited frame, preserving pauses and the original word membership. A tap or a change of reply cancels an obsolete decision.
 
@@ -87,7 +87,7 @@ When the last complete word is six, the answer “four” belongs to a different
 
 The [final physical trial](../qualification/results/microphone-3.json) used computer-generated prompts played into the real badge microphones. Five timed windows admitted microphone audio to the provider. Local capture continued through all 4,450 frames. The speaker output contained 1–6, “four”, 7–12, “seven”, then 13–50. There were two mutes and no extra cuts. One network frame was outstanding at shutdown after playback ended.
 
-The chart uses the recorded speaker signal. Prompt markers show when the test triggered speech. They cannot establish exact acoustic onset or a sub-300 ms response time. The [release report](delivery.md) explains the separate startup checks on normal firmware.
+The chart uses the recorded speaker signal. Prompt markers show when the test triggered speech. They cannot establish exact acoustic onset or a sub-300 ms response time. The [wearer test](../qualification/Acceptance.md) records a separate conversation.
 
 ## Reproduce the recording checks
 

@@ -54,7 +54,7 @@ were unchanged. The production gateway was
 `314a5b372c344b2f75b8d76f875b13fffc5baa3619580384049b63c117b24f52`.
 
 All three DAC runs below used device 11101, boot `1cebc7c1` before and
-after. Each input contained 700 frames. See [the benchmark](../docs/live.md)
+after. Each input contained 700 frames. See [the benchmark](https://github.com/colombod/miss-minute/blob/ab9193da23dbb94b930c55b67dbe29ba6d77032a/docs/live.md)
 for how to reproduce. The run order was fixed count, adaptive count,
 adaptive interruption. The model generates different speech on each run
 and network conditions vary. This is a sample, not a latency guarantee.
@@ -163,7 +163,7 @@ ticks. These measurements do not measure acoustic latency on the badge.
 The original 0.6.2 Wi-Fi benchmark failed at 389 ticks, with 289 returns,
 six gaps, 111 missing playback ticks and zero cuts. The earlier gateway
 deployment dpl_79LKkvi8HkAvBJGCnC5gTXjKk92k completed before the research
-candidate. Firmware 0.6.2 remains installed. The [candidate](../docs/voice-loop.md)
+candidate. Firmware 0.6.2 remains installed. The [candidate](https://github.com/colombod/miss-minute/blob/ab9193da23dbb94b930c55b67dbe29ba6d77032a/docs/voice-loop.md)
 adds device recovery, playback receipts and a common calibration profile
 locally. No production or device acceptance is implied.
 
@@ -387,7 +387,7 @@ bounded retry and job custody separately. No live assignment was made.
 
 ## 15 December 2026 · C14 duplex investigation
 
-See the [hardware comparison and design](../docs/duplex.md). Lean 4.36.0 checked Duplex, Loop and Minute with warnings treated as errors. Generated admission vectors matched the checked-in fixtures. Replayed callbacks reproduced the old provider becoming eligible again. The corrected path retires it before shutdown. A two-interruption test verifies the correction samples arrive once in order and the next question uses the replacement stream. A duplicate receipt cannot extend the echo tail.
+See the [hardware comparison and design](https://github.com/colombod/miss-minute/blob/ab9193da23dbb94b930c55b67dbe29ba6d77032a/docs/duplex.md). Lean 4.36.0 checked Duplex, Loop and Minute with warnings treated as errors. Generated admission vectors matched the checked-in fixtures. Replayed callbacks reproduced the old provider becoming eligible again. The corrected path retires it before shutdown. A two-interruption test verifies the correction samples arrive once in order and the next question uses the replacement stream. A duplicate receipt cannot extend the echo tail.
 
 Firmware 0.7.3 on one boot ran 11 ten-second synthetic inputs. Across 11,000 ten-millisecond capture blocks, all arrived, with zero TX queue overflow, receipt loss or AFE underrun. Peak measured feed and fetch time per block ranged from 27.4 to 27.8 ms across runs. Queueing absorbed these peaks in this sample. The local session replay on those traces cut 12 of 12 times, 260–460 ms after clip insertion, with zero cuts on the five negative controls. Inputs reused a small set of synthetic clips, with variations in gain, echo delay, room response and noise.
 
@@ -471,21 +471,21 @@ Production deployment `dpl_6exxipyiSGMvyxLS3wdbbQMzrdJ4` reached READY on the pu
 
 ### Gate A · 0.7.8
 
-[Qualification report and evidence](../docs/gate-a.md) for the three consecutive full-duplex hardware trials on 15 December 2026.
+[Qualification report and evidence](https://github.com/colombod/miss-minute/blob/ab9193da23dbb94b930c55b67dbe29ba6d77032a/docs/gate-a.md) for the three consecutive full-duplex hardware trials on 15 December 2026.
 
 The regular 0.7.8 app matched flash readback and all protected ranges were unchanged. Boot 9456d8e4 returned MMA1 NET 1 1 1 on the third poll and retained volume 80 and the same boot ID. This confirms configuration, Wi-Fi and clock readiness, and gateway selection. No provider session was opened. The two binaries, source snapshot, hashes and measurements are frozen locally in `.private/frozen-gate-a-0.7.8/`.
 
 ### Gate B · 0.7.9
 
-[Local qualification and evidence](../docs/gate-b.md) dated 15 December 2026. All 20 external fixture interruptions reached low speaker reference within 300 ms, with 20 cancellation receipts and no rebound. The measured noise control and fresh three-boot Gate A regression passed. The report retains the earlier unexplained volume-80 failure. Both offline replays verified against the frozen lab binary. The regular image passed byte-for-byte flash readback with protected ranges unchanged. Boot 8e246282 returned MMA1 NET 1 1 1 on poll 13 with volume 80 and stable identity. No paid conversation was opened.
+[Local qualification and evidence](https://github.com/colombod/miss-minute/blob/ab9193da23dbb94b930c55b67dbe29ba6d77032a/docs/gate-b.md) dated 15 December 2026. All 20 external fixture interruptions reached low speaker reference within 300 ms, with 20 cancellation receipts and no rebound. The measured noise control and fresh three-boot Gate A regression passed. The report retains the earlier unexplained volume-80 failure. Both offline replays verified against the frozen lab binary. The regular image passed byte-for-byte flash readback with protected ranges unchanged. Boot 8e246282 returned MMA1 NET 1 1 1 on poll 13 with volume 80 and stable identity. No paid conversation was opened.
 
 ### Gate C · 0.7.10
 
-[Local qualification and evidence](../docs/gate-c.md) dated 15 December 2026. Two consecutive seven-prompt conversations resumed after 7 and 14, completed 50, and accepted the last follow-up. No disturbance in the 60-clip challenge lowered gain or cancelled playback. Fresh A and B records and both C sessions passed replay against one instrumented binary. An earlier two-block input loss remains a rejected record. Verified restoration of the regular app on boot 27e94f5c. No paid inference or deployment.
+[Local qualification and evidence](https://github.com/colombod/miss-minute/blob/ab9193da23dbb94b930c55b67dbe29ba6d77032a/docs/gate-c.md) dated 15 December 2026. Two consecutive seven-prompt conversations resumed after 7 and 14, completed 50, and accepted the last follow-up. No disturbance in the 60-clip challenge lowered gain or cancelled playback. Fresh A and B records and both C sessions passed replay against one instrumented binary. An earlier two-block input loss remains a rejected record. Verified restoration of the regular app on boot 27e94f5c. No paid inference or deployment.
 
 ## Gate D · 15 December 2026
 
-[Wireless acceptance record](../docs/gate-d.md) and [candidate trial index](evidence/gate-d-0.7.11/candidate/runs.json). The diagnostic deployment is separate from the live service. The archived Vercel source and firmware must match the test records. The verifier checks the simulated provider wiring, aggregate acoustic and transport criteria, delivery sequence and an authenticated Wi-Fi battery boot without USB on either network. It runs the A/B/C Lean predicates and the [D model](GateD.lean) against the selected evidence. The replay passed after the user removed the Mobile hotspot requirement. Mobile hotspot remains unverified.
+[Wireless acceptance record](https://github.com/colombod/miss-minute/blob/ab9193da23dbb94b930c55b67dbe29ba6d77032a/docs/gate-d.md) and [candidate trial index](evidence/gate-d-0.7.11/candidate/runs.json). The diagnostic deployment is separate from the live service. The archived Vercel source and firmware must match the test records. The verifier checks the simulated provider wiring, aggregate acoustic and transport criteria, delivery sequence and an authenticated Wi-Fi battery boot without USB on either network. It runs the A/B/C Lean predicates and the [D model](GateD.lean) against the selected evidence. The replay passed after the user removed the Mobile hotspot requirement. Mobile hotspot remains unverified.
 
 ```sh
 export LEAN=.private/lean-4.36.0-darwin_aarch64/bin/lean

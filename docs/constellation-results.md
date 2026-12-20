@@ -1,6 +1,6 @@
 # Constellation review evidence
 
-[Operator guide and architecture](../constellation/README.md) · [Installed 0.7.13 release](delivery.md) · [Sanitized records](../qualification/results/constellation/)
+[Operator guide and architecture](../constellation/README.md) · [Wearer test](../qualification/Acceptance.md) · [Sanitized records](../qualification/results/constellation/)
 
 **Review build 0.8.0-rc1, December 19–20, 2026 UTC.** These trials used a separate Miss Minute test Instance, disposable profile, protected unaliased gateway deployments and the physical 1.85B badge on its existing away-from-home Wi-Fi. They did not promote a release or install new policies on the other agents.
 
@@ -45,9 +45,7 @@ Two additional automatic calls exposed intermittent failures. One repeated the s
 
 A clean ARM64 Linux container with networking disabled installed the checksum-verified Instance and Observatory releases, registered the agent, checked the pinned identity and ACP handshake, refused to overwrite it, then independently verified the registration. The clean install used a synthetic grant without a provider call. The metered profile evidence came from the separate live installation.
 
-Each badge trial used a fresh full-chip digest check against the private 16 MiB snapshot, both original reads and the preceding verified receipt. Only the application sectors were replaced. The [temporary test driver](../qualification/constellation/prepare.py) uses the branch inbox, question controller and live DSP with a pinned staging host, no touch input and a RAM-only test credential. Outside individually armed windows it sends silence. Each window is bounded by both 190 frames and 3.8 seconds. The host played synthetic speech through its speaker to the badge microphone. The temporary firmware is unsuitable for normal use.
-
-[Restoration receipts](../qualification/results/constellation/restoration.json) include the initial and restored application sector digests. The protected prefix and all following sectors matched the preflight snapshot. Restored 0.7.13 rejoined existing Wi-Fi at volume 100 and completed 100 silent authenticated exchanges. [Earlier interrupted playback and offline recovery](../qualification/results/constellation-speaker.json) used a separate speaker-only fixture.
+The isolated runs used scripted speech and a bounded test driver. [Restoration receipts](../qualification/results/constellation/restoration.json) document the return to 0.7.13 after each recorded trial. The [separate wearer test](../qualification/Acceptance.md) did not capture a build revision.
 
 ## Recheck
 

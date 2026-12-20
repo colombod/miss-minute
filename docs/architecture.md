@@ -1,55 +1,52 @@
-# Where the conversation lives
+# How Miss Minute connects to Constellation
 
-![Wi-Fi Live architecture showing the badge, Vercel, OpenAI and the separate Wrath session](architecture.svg)
+[Start here](../README.md#how-constellation-fits) · [Operator guide](../constellation/README.md) · [Evidence](constellation-results.md)
 
-[Editable vector diagram](architecture.svg) · [PNG](architecture.png) · [Voice detection and interruption](voice-interruption.md) · [Agent framework comparison](agent-options.md)
+A conversation can begin at the badge, in Observatory, or with another agent. The gateway owns the badge connection and meters use. The private worker is involved only when a confirmed request needs to reach a named agent.
 
-In Wi-Fi Live mode the badge only needs internet access and its paired Vercel address and token. It handles touch, animation, microphones and speaker playback. The Mac can be off. If the home server goes offline, ordinary voice chat can continue.
+## A voice turn on the badge
 
-[Full-duplex audio design](duplex.md) covers the hardware reference, core assignments, playback acknowledgements and tests. The badge performs echo cancellation. A confirmed interruption keeps the badge connected to Vercel while Vercel replaces the upstream voice session. Exact model state does not transfer.
+The [badge](../firmware/main/main.cpp) handles touch, sound and the display. During Wi-Fi Live it sends microphone audio to the [gateway](../backend/) over a paired connection. The gateway streams model audio back. The badge can mute the current reply locally while the gateway checks for speech. If the interruption is confirmed, the gateway replaces the upstream voice session and discards stale output.
 
-## December 19 delivery changes
+The gateway tracks [playback receipts](../backend/lib/count-progress.mjs) to decide where to continue a count. A queued word may never reach the speaker. If the checkpoint is uncertain, the badge can ask which number you heard last. See [the audio path](voice-interruption.md).
 
-The diagram shows the main Wi-Fi route. On the 0.7.13 gateway, signed workspace verification precedes admission. [Budget control](costs.md) reserves in private Blob before opening the first provider socket, prices each connection independently and retains uncertain usage. A profile lookup uses a second admission at the configured production inbox endpoint. Staged lab calls disable external actions and profile delegation. The fixed-input fixture supplies computer speech directly. The separate acoustic diagnostic transmits the live badge microphone only during five prompt windows and sends silence between them. Both evaluate interruptions locally. Normal firmware sends microphone-derived frames.
+## One profile, separate conversations
 
-For [paced counts](paced-counting.md), an English command selects a server-side vocabulary. A confirmed cut discards the old audio and starts a fresh Live socket with buffered input. Speaker receipts determine the last completed word. The capture worker uses the speaker reference to distinguish the start of physical output from an earlier TX selection. A fresh reply ID cannot own a silent pre-roll frame. Subsequent pauses retain their owner.
+Observatory is the operator interface. It attaches to a Miss Minute **Instance** using the Agent Client Protocol (ACP). The [Python agent](../constellation/agent.py) uses a scoped grant to reach the gateway. The gateway signs requests to [Eve](../eve/README.md), which maintains profile memory for the paired identity.
 
-For a recognized interruption with no audible reply, the [recovery path](live.md#silent-replacement-recovery) can make a short, text-only request to Realtime Mini. The request starts after one second of silence following handoff drain and turn sealing. Only the current turn can play the result. A new turn invalidates a late answer. The microphone stays available. After four seconds without usable speech and once any recovery finishes, the badge can ask for a repeat. A repeat notice fails answer acceptance.
+For example, save a non-sensitive preference in Observatory, then ask for it in a fresh badge conversation. Pairing lets the two clients recall that preference. Each ACP conversation retains its own session ID. Clearing a voice transcript leaves profile memory and agent jobs intact.
 
-One-turn voice streams through Realtime Mini with separate Whisper transcription. [Spoken notifications](../backend/api/inbox.ts) send text to Realtime Mini and retain the queued item until the badge acknowledges playback. Earlier binary synthesis omitted token counts. The optional [USB bridge](live.md) uses the same metered voice socket with fixed buffering. The gateway rejects client-secret creation. The normal Wi-Fi badge requires no Mac.
+## A request from the wearer
 
-For an inbox acknowledgement, POST the key returned by GET in `X-Minute-Ack`. The gateway returns 204 when the earliest ready item closes or a retained closed key is replayed. A malformed key returns 400. A valid unknown or out-of-order key returns 409 and leaves the queue intact. The gateway retains the last 128 closed keys. A rejected acknowledgement never starts a profile request. An interrupted or incomplete playback leaves the reply pending.
+```mermaid
+sequenceDiagram
+    participant B as Badge
+    participant G as Gateway
+    participant W as Private worker
+    participant A as Named agent
+    B->>G: Ask Envy to review the setup
+    G-->>B: Read back recipient and draft
+    B->>G: Confirm send
+    G->>G: Queue one job for this workspace
+    G->>W: Deliver confirmed envelope
+    W->>G: Claim job using ID and text digest
+    G-->>W: Claim accepted
+    W->>A: Send text to bound ACP session
+    A-->>W: Return reply
+    W->>G: Finish claimed job
+    B->>G: Poll while idle
+    G-->>B: Play reply
+    B->>G: Acknowledge playback
+```
 
-## What survives a reconnect
+The [mailbox](../backend/lib/wrath.ts) separates a draft, a queued request, a claim and a finished reply. Only enabled recipients can receive work. The direct route uses Tailscale. The optional [SSH forwarder](../constellation/README.md#use-an-existing-tailscale-ssh-connection) collects confirmed jobs on a trusted host and delivers them to the same worker. The badge needs neither a tailnet identity nor an SSH key.
 
-| Location | State | Lifetime |
-| --- | --- | --- |
-| ESP32-S3 | Wi-Fi profiles, Vercel URL and signed workspace token | Saved in flash. Audio buffers are temporary. |
-| Gateway private Blob | Global reservation, per-request usage and per-workspace totals | Persistent across gateway restarts and deployments sharing the store |
-| Firmware inbox | Current audio and pending acknowledgement | RAM only. Unacknowledged items remain eligible on the gateway until expiry |
-| Vercel voice function | Speech confirmation, audio queues, interruption handling and the signed eve client | Current connection |
-| OpenAI GPT-Live 1.1 | Active model conversation | New session on reconnect, tap or confirmed fd1 interruption |
-| Vercel eve and GPT-6 Luna | A fresh agent session per delegated lookup, with a principal-scoped profile in its own private Blob store | Explicitly saved preferences can survive reconnects and deployments |
-| Gateway private Blob | Up to eight recent text pairs per workspace | A short excerpt of the newest four pairs can be restored for up to 24 hours of inactivity. Expiry limits replay and does not guarantee deletion. |
-| Private Vercel Blob | Separate Wrath mailbox with one current job per workspace | Draft for 2 minutes, queued for up to 10 minutes, completed reply available for 24 hours |
-| Constellation on `amplifier-srv-01` | Wrath conversation and its saved ACP session ID for that workspace | Resumes independently of voice history |
+If the worker is down, a request can stay queued while the badge answers ordinary questions. Check **Agent status** before sending again. After pickup, cancellation cannot undo the agent’s work. A lost receipt requires checking the original session.
 
-The [firmware](../firmware/main/gateway.hpp) exchanges 20 ms frames through [the authenticated voice socket](../backend/api/voice.ts). The [session controller](../backend/lib/live.mjs) restores text from [the workspace store](../backend/api/turn.ts). It requests a save after a reply finishes and the playback queue is estimated to have drained. A tap or detected speech can cut off playback before that point. A failed save can also leave the newest exchange missing on reconnect.
+## A question from an agent
 
-The [eve service](../eve/README.md) receives a short-lived signed workspace identity and the transcribed request when the voice agent delegates. It has no Wrath, Tailscale or badge credential. Its [profile instructions](../eve/agent/instructions.md) are versioned separately from [the voice adapter](../backend/lib/live.mjs). A tap starts a clean voice connection. The [turn controller](../backend/lib/live-turn.mjs) discards stale results without claiming a previously requested write was undone.
+An authorized publisher uses [HTTP MCP](../backend/lib/events.ts) to submit a notice or question. The badge polls while idle, plays the item and acknowledges completed playback. Interrupting playback leaves the item pending. Quiet hours, Settings, an active call or a lost connection can delay delivery.
 
-## What Wrath receives
+A notice ends there. A question can open a 30-second listening window only when Auto mic is enabled and acknowledgement succeeds promptly. The wearer can also start manually within two minutes of acknowledged playback. The gateway binds the answer to the current question and reads it back. **Confirm reply** makes the answer available to the original publisher using its event key. **Cancel reply** discards the draft.
 
-The [command parser](../backend/lib/wrath.ts) acts on the current spoken transcript. For example, “Ask Wrath to suggest a name” creates a draft. “Confirm send” queues the message. The [Vercel tunnel](../backend/api/tunnel.go) opens an ephemeral Tailscale connection to the home worker and sends the approved text, job ID and timestamp. Include any background Wrath needs in that message. Wrath receives neither microphone audio nor the full voice conversation.
-
-The [home worker](../scripts/wrath.py) claims the job over authenticated HTTPS at [`/api/wrath`](../backend/api/wrath.ts), opens or resumes Wrath via the Agent Client Protocol (ACP), then posts the result back to that endpoint. Say “Agent status” to hear it. The worker requests a short conversational answer and declines interactive tool approvals. Interrupting the voice cannot stop a job already claimed by Wrath.
-
-See [live voice](live.md) for the optional USB development path and [handoff setup](constellation.md) for installation and verification.
-
-## Release and recovery boundaries
-
-The gateway and Eve are separate deployments. Each production alias can move back to its previous immutable deployment without rebuilding. Keep their existing private stores and paired identity material. A rollback must preserve the metering ledger, user preferences and unacknowledged jobs.
-
-For an upgrade, capture both projects' domain assignments and verify the source trees behind the unaliased stages. Exercise the signed check-only socket and the physical conversation before promotion. Use a disposable principal to save a random synthetic preference through the protected gateway. Promote Eve, verify its health and anonymous rejection, then promote the gateway. Check paired and unpaired requests, read back the same preference in a new session without supplying its value, and compare the usage ledger. Only then install the verified app image. A failed service check calls for restoring the original aliases. Reverse an app upgrade with the verified previous image and installation receipt. Inspect an incomplete write before taking another action.
-
-A normal startup check uses the paired Wi-Fi connection and the badge's own polling loop. A serial console can observe status and trigger a silent connectivity check. It does not forward voice, supply network credentials or implement the cloud service.
+The publisher’s existing approval rules still apply. The private worker is outside this path. [Results and known limitations](constellation-results.md) include a manual recovery after automatic listening failed.

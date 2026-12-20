@@ -135,7 +135,7 @@ latency. Discard all retained frames at exit even if the host disappears.
 
 ### C14 · Full-duplex Wi-Fi admission
 
-The [decision record](../docs/duplex.md) extends C13 on negotiated fd1 links.
+The [decision record](https://github.com/colombod/miss-minute/blob/ab9193da23dbb94b930c55b67dbe29ba6d77032a/docs/duplex.md) extends C13 on negotiated fd1 links.
 A single authenticated connection carries the call. A confirmed acoustic
 interruption invalidates the upstream source and stops the local output at
 the received fence. The source may keep emitting old audio indefinitely.

@@ -1,5 +1,5 @@
-# Miss Minute badge firmware
+# Miss Minute badge
 
-Run `scripts/build.sh` from the project root for the ESP-IDF 5.5.4 build. The original Waveshare board components are distributed under the included license. The application and face are in `main/`. See [the installation guide](../docs/installation.md) for pairing, upgrades and rollback.
+The [application](main/main.cpp) handles the clock face, touch, Wi-Fi and playback. The [audio loop](main/duplex.inc) keeps the microphone active while speaking. See the [board map](../docs/firmware.md), [voice path](../docs/voice-interruption.md) and [build guide](../docs/installation.md#reproduce-the-build).
 
-**Do not run the generic IDF flash command on this badge.** Its installed app partition starts at `0x20000`. The build’s example partition layout differs. Only the app image is used.
+The board support components retain their upstream licenses.

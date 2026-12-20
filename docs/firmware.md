@@ -1,6 +1,6 @@
 # Miss Minute firmware and wiring
 
-[Miss Minute](../README.md) · [How speech interrupts playback](voice-interruption.md) · [Power and wake](power.md)
+[Miss Minute](../README.md) · [How speech interrupts playback](voice-interruption.md)
 
 Use the **1.85B** board support package (BSP) for this badge. The similarly named 1.85, 1.85C, AMOLED and rotary knob boards have different wiring. The [Waveshare overview][board] and the [pinned BSP header][header] identify the connections below.
 
@@ -33,15 +33,6 @@ Miss Minute renders its [clock face](../firmware/main/) with LVGL. Update widget
 - A 360 × 360 RGB565 frame costs 259,200 bytes. Two 16-row buffers cost 23,040 bytes together. Check the largest DMA-capable free block under audio and Wi-Fi load. Free PSRAM alone does not establish that DMA buffers fit.
 - Keep controls within the circle. A centered 240 × 240 square fits with margin. Test taps at 12, 3, 6 and 9 o’clock after rotation and confirm that the first tap after waking behaves as designed.
 
-## Before writing flash
-
-1. Recheck [the badge serial and current port](../README.md#identify-the-badge). Stop if they do not agree. Check for an existing port owner with `lsof`. Select the verified port explicitly.
-2. Record the current image version, flash size, partition layout and security state using an explicitly targeted inspection. A bootloader probe can reset the badge. Keep it separate from passive USB discovery.
-3. Before replacing firmware, preserve the complete original flash privately, including bootloader, partitions, settings, artwork and models. For a confirmed 16 MiB chip expect 16,777,216 bytes. Compare two independent reads by size and SHA-256. Stop on mismatch or restricted reads. Check restore compatibility with security settings. A matching pair alone does not prove a restore will boot.
-4. Keep credentials, backups and identifiers out of published artifacts. Back up the card separately. The ESP flash image excludes the card and gauge. Review every destination offset against the original partition map, especially `assets` and NVS.
-5. Use the [app-only upgrade and rollback procedure](installation.md#device-and-rollback). The verified application starts at `0x20000` on this layout. Check display, touch, volume, Wi-Fi, pairing and audio after reboot.
-
-If USB does not appear, check the cable and port owner. To enter ROM download mode deliberately, hold BOOT during power-on. Release BOOT and restart normally after servicing the badge.
 
 [board]: https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.85B
 [header]: https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.85B/blob/5a98b8da1948340c07032a408ac0d93c47ca558f/examples/esp-idf/01_lvgl_demo/components/esp32_s3_touch_lcd_1_85B/include/bsp/esp32_s3_touch_lcd_1_85B.h

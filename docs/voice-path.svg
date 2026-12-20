@@ -20,7 +20,7 @@
 <rect width="1440" height="924" fill="#f7f7f2"/>
 <circle cx="60" cy="45" r="15" fill="#ff892b"/><path d="M60 36V45L67 49" stroke="#1b303a" stroke-width="3" stroke-linecap="round" fill="none"/>
 <text x="88" y="51" class="label">MISS MINUTE</text>
-<text x="1394" y="51" text-anchor="end" class="label">WI-FI LIVE   /   FIRMWARE 0.7.13</text>
+<text x="1394" y="51" text-anchor="end" class="label">WI-FI LIVE   /   AUDIO PATH</text>
 <text x="44" y="114" class="title">How the badge knows when to stop speaking</text>
 <text x="46" y="167" class="label teal">01  /  ON THE BADGE</text>
 <path d="M275 161H1394" stroke="#c5d5d0" stroke-width="2"/>

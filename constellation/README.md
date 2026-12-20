@@ -2,27 +2,9 @@
 
 **Review build 0.8.0-rc1.** The wearable talks to Vercel over ordinary Wi-Fi. An installed Constellation Instance exposes Miss Minute in Observatory. Both can use the same Eve profile when the owner explicitly pairs them. Private agent work goes through the home worker. The badge can still talk to Eve while that worker is offline.
 
-[What was tested](../docs/constellation-results.md) · [Existing 0.7.13 behavior](../docs/constellation.md) · [Firmware and recovery](../docs/installation.md)
+[What was tested](../docs/constellation-results.md) · [Private worker](../docs/constellation.md) · [Build and setup](../docs/installation.md)
 
-```mermaid
-flowchart LR
-  subgraph Cloud[Vercel]
-    G[Metered voice gateway]
-    E[Eve profile]
-    Q[Event queue]
-    G <-->|Signed request and stream| E
-    G <--> Q
-  end
-  B((Badge)) <-->|Wi-Fi and TLS| G
-  subgraph Home[Private server]
-    O[Observatory] -->|Inspect and ACP| I[Miss Minute Instance]
-    I --> A[Python ACP engine]
-    W[Private worker] -->|Bound ACP sessions| P[Approved agents]
-  end
-  A -->|Profile grant| G
-  G -->|Confirmed jobs via Tailscale| W
-  P -->|Authorized HTTP MCP| Q
-```
+[See how a request moves through the system](../docs/architecture.md)
 
 ## Wearing the badge
 
@@ -119,7 +101,7 @@ Use `notice` for a one-way update. Use `minute_status` with only the same `key` 
 | Active question | Blocks another unsolicited event for up to two minutes |
 | Queue limits | Eight unplayed offers and 96 records per rolling day per workspace |
 
-Only the newest firmware advertises event support. The event store prunes old entries on subsequent writes. Expiry is an access limit, not a deletion guarantee. Disable a sender in the allowlist before rotating a compromised credential. Re-enable only after previously issued grants expire.
+Incoming speech requires a badge that advertises event support. The event store prunes old entries on subsequent writes. Expiry is an access limit, not a deletion guarantee. Disable a sender in the allowlist before rotating a compromised credential. Re-enable only after previously issued grants expire.
 
 ## Enable outbound private agents
 
@@ -140,6 +122,6 @@ The sender pins the Tailscale identity and SSH host key, passes the envelope onl
 
 ## Verification and rollback
 
-Run `sh qualification/verify-local.sh` with the [build prerequisites](../docs/installation.md#reproduce-the-build), then `sh scripts/build.sh`. The current-Wi-Fi exercise uses [the disposable isolated fixture](../qualification/staged/README.md#speaker-only-notification-recovery). Never flash a test image as a release. For a live deployment, verify a non-sensitive notice, an interrupted request, a confirmed response retrieved by the originating agent and another sender's denial on the same key.
+Run `sh qualification/verify-local.sh` with the [build prerequisites](../docs/installation.md#reproduce-the-build), then `sh scripts/build.sh`. For a live deployment, verify a non-sensitive notice, an interrupted request, a confirmed response retrieved by the originating agent and another sender's denial on the same key.
 
-To stop the test, stop only `miss-minute-test-instance.service` using `systemctl --user stop`. Remove the exact test entry in Observatory and revoke its two scoped tokens in Instance. Disable event publishers and additional recipients before rolling the gateway and worker back. Restore the previous app through [app-only recovery](../docs/installation.md#device-and-rollback). Preserve session state, profile data, receipts and the cost ledger. Keep the device partitions intact.
+To stop the test, stop only `miss-minute-test-instance.service` using `systemctl --user stop`. Remove the exact test entry in Observatory and revoke its two scoped tokens in Instance. Disable event publishers and additional recipients before rolling the gateway and worker back. Preserve session state, profile data, receipts and the cost ledger.

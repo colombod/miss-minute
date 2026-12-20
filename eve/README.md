@@ -1,10 +1,10 @@
 # Miss Minute profile agent
 
-This is the production eve service for the voice gateway. The development experiment lives separately in [the voice lab](../experiments/voice-agent/README.md). Never deploy the lab or its simulated task register.
+The [gateway](../backend/) uses Eve for profile memory. A paired [Constellation Instance](../constellation/README.md) can access the same profile through its scoped gateway grant. The badge and the Instance keep separate conversations.
 
 The Vercel project `miss-minute-eve` is separate from `miss-minute-agent`. Deploy this directory as its own project with Node 26 and `npm run build`. Link a **private** Blob store. The agent uses eve file memory scoped by principal. Set `OPENAI_API_KEY` and a dedicated random `MINUTE_EVE_SIGNING_KEY` as production secrets. The gateway needs the same signing key. Neither the badge token, badge private key nor Tailscale key belongs in this project. The [gateway client](../backend/lib/eve.mjs) pins the production hostname and signs a new request for each operation.
 
-The route accepts session creation and read-only event streams for a specific server-issued session. A signed create grant cannot read a stream. Stream grants include the session ID in the HMAC and expire after 75 seconds. A new request creates a fresh session with the same principal. An eve profile is separate from the gateway's recent transcript and from Wrath's session. File memory is model-maintained. Only request durable storage of non-sensitive facts. Clearing chat history does not remove a profile or job.
+The route accepts session creation and read-only event streams for a specific server-issued session. A signed create grant cannot read a stream. Stream grants include the session ID in the HMAC and expire after 75 seconds. A new request creates a fresh session with the same principal. An eve profile is separate from the gateway's recent transcript and from the recipient agent’s session. File memory is model-maintained. Only request durable storage of non-sensitive facts. Clearing chat history does not remove a profile or job.
 
 ## Reproduce the checks
 

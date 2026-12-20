@@ -59,4 +59,4 @@ MINUTE_LAB_REGISTER=vercel npm run dev
 
 Run `npm run test:bridge` and then `npm run replay` from the second terminal. The test expects an empty register. The [adapter](mailbox.ts) only performs a GET against the fixed Miss Minute URL and forwards the validated agent and phase. A missing credential or failed read raises an error. It never substitutes the simulated task on a Vercel read failure.
 
-See [Live WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets), [client delegation](https://developers.openai.com/api/docs/guides/live-delegation) and the [architecture proposal](../../docs/agent-options.md).
+See [Live WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets), [client delegation](https://developers.openai.com/api/docs/guides/live-delegation) and the [architecture proposal](https://github.com/colombod/miss-minute/blob/ab9193da23dbb94b930c55b67dbe29ba6d77032a/docs/agent-options.md).
