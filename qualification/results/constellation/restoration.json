@@ -1,0 +1,44 @@
+[
+  {
+    "trial": 1,
+    "fixture_sha256": "57d9f43424f72c78c05395b390337372e93a7d231f0c92ec216fd0bc492b6127",
+    "gateway_manifest_sha256": "0bf21d4f02e4507fb86079c5239874e2fbf89a62bbc1ff509fd1cf030db7a2ec",
+    "app_offset": 131072,
+    "verified_bytes": 2203648,
+    "initial_sector_sha256": "3afb736ae24f0e5e4ad0add1ab10cfca0f32a84bbbf18cf2e59401b160f09c34",
+    "restored_sector_sha256": "3afb736ae24f0e5e4ad0add1ab10cfca0f32a84bbbf18cf2e59401b160f09c34",
+    "restored_app_sha256": "73f9ef0c224987506a337dbde831597834e4a5a320a639081e4c999f23ad6a77",
+    "preflight_bytes": 16777216,
+    "protected_ranges_match": true,
+    "volume": 100,
+    "silent_authenticated_exchanges": 100
+  },
+  {
+    "trial": 2,
+    "fixture_sha256": "40c431fe06a994f85fccd1f08c1d461036a4b5c35c2cb11730417a5a6924ac1e",
+    "gateway_manifest_sha256": "842d8451d4c54cd4e1f23c8f138d7fc2992441b69a73a8398f92d7b265b3e687",
+    "app_offset": 131072,
+    "verified_bytes": 2203648,
+    "initial_sector_sha256": "3afb736ae24f0e5e4ad0add1ab10cfca0f32a84bbbf18cf2e59401b160f09c34",
+    "restored_sector_sha256": "3afb736ae24f0e5e4ad0add1ab10cfca0f32a84bbbf18cf2e59401b160f09c34",
+    "restored_app_sha256": "73f9ef0c224987506a337dbde831597834e4a5a320a639081e4c999f23ad6a77",
+    "preflight_bytes": 16777216,
+    "protected_ranges_match": true,
+    "volume": 100,
+    "silent_authenticated_exchanges": 100
+  },
+  {
+    "trial": 3,
+    "fixture_sha256": "72b6bea9baff0763952ac76039bcd7a0f52e68ff632baed30504d78a7713bfd4",
+    "gateway_manifest_sha256": "5ee1791bb26f4b37a2bd25bd0328e7e5f5b810aac86f675b616fb6abee1d3368",
+    "app_offset": 131072,
+    "verified_bytes": 2203648,
+    "initial_sector_sha256": "3afb736ae24f0e5e4ad0add1ab10cfca0f32a84bbbf18cf2e59401b160f09c34",
+    "restored_sector_sha256": "3afb736ae24f0e5e4ad0add1ab10cfca0f32a84bbbf18cf2e59401b160f09c34",
+    "restored_app_sha256": "73f9ef0c224987506a337dbde831597834e4a5a320a639081e4c999f23ad6a77",
+    "preflight_bytes": 16777216,
+    "protected_ranges_match": true,
+    "volume": 100,
+    "silent_authenticated_exchanges": 100
+  }
+]

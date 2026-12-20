@@ -1,0 +1,53 @@
+[
+  {
+    "agent": "Wrath",
+    "id": "a78d9e7f-bddb-4702-b991-59f738f35bcb",
+    "verified_peer": true,
+    "message_sha256": "c6927cef7addd1c9c5cc2aa6e8c312035418f25057e5048c919e4d56fe5e8f22",
+    "reply_sha256": "2787b4bfea4613adffb8862eccef3a77627ab04ca41a9d0766a8444fb8834c81",
+    "observations": [
+      {
+        "agent": "Wrath",
+        "phase": "draft",
+        "draft": "reply with teal meadow.",
+        "utc": "2026-12-20T00:00:57.746+00:00"
+      },
+      {
+        "agent": "Wrath",
+        "phase": "queued",
+        "utc": "2026-12-20T00:01:03.777+00:00"
+      },
+      {
+        "agent": "Wrath",
+        "phase": "done",
+        "reply": "teal meadow",
+        "utc": "2026-12-20T00:01:24.857+00:00"
+      }
+    ]
+  },
+  {
+    "agent": "Flask",
+    "id": "a48238d3-0cd1-47f9-8a98-c33142475df6",
+    "verified_peer": true,
+    "message_sha256": "919d0b2ae4d89225749c049f1da69de1f9ed93a6fdd4a4a2fecd2a7cea573f82",
+    "reply_sha256": "23b14f7b1380baad095bb6fa93ba47ed0db7eba1fe92279a4fc0c0f09c7846df",
+    "observations": [
+      {
+        "agent": "Flask",
+        "phase": "queued",
+        "utc": "2026-12-20T00:05:33.781+00:00"
+      },
+      {
+        "agent": "Flask",
+        "phase": "queued",
+        "utc": "2026-12-20T00:06:07.565+00:00"
+      },
+      {
+        "agent": "Flask",
+        "phase": "done",
+        "reply": "purple kite",
+        "utc": "2026-12-20T00:06:24.374+00:00"
+      }
+    ]
+  }
+]

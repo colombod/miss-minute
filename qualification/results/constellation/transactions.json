@@ -1,0 +1,109 @@
+{
+  "profile": {
+    "user": "What is my saved clock theme",
+    "assistant": "Your saved clock theme is silver maple."
+  },
+  "clock_profile_recheck": "Your saved clock theme is silver maple.",
+  "reply": [
+    {
+      "user": "Answer this question, Emerald Green",
+      "assistant": "Reply to Envy: Emerald Green. Say Confirm reply, or Cancel."
+    },
+    {
+      "user": "Confirm reply",
+      "assistant": ". Reply ready for Envy to collect."
+    }
+  ],
+  "repeat": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"state\":\"answered\",\"answer\":\"Emerald Green\"}"
+      }
+    ]
+  },
+  "monitor": [
+    {
+      "utc": "2026-12-19T23:54:57.398+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-19T23:54:59.898+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-19T23:55:02.440+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-19T23:55:42.155+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-19T23:55:46.566+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-19T23:55:49.477+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-19T23:55:52.329+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-19T23:55:57.027+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-19T23:55:59.977+00:00",
+      "result": {
+        "state": "played"
+      }
+    },
+    {
+      "utc": "2026-12-19T23:56:02.925+00:00",
+      "result": {
+        "state": "answered",
+        "answer": "Emerald Green"
+      }
+    }
+  ],
+  "quiet": {
+    "muted": [
+      204,
+      "queued"
+    ],
+    "enabled": [
+      200,
+      208800,
+      "b618db47f372b1b2538fa69510dc56fb66e0b2d8c8d20fc437def2da3a2544df"
+    ],
+    "after_ack": "played",
+    "keyHash": "fc28fe60724131fb06216687a4bef373b365a4d2b2895c19ae874afabe8bfd1c"
+  },
+  "additional_question_state": [
+    {
+      "state": "played"
+    },
+    {
+      "state": "played"
+    }
+  ]
+}

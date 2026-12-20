@@ -1,0 +1,50 @@
+[
+  {
+    "file": "theme.wav",
+    "samples": 81600,
+    "pcm_sha256": "d1b3c1f790749f44ab16add3c79e831b03674318510f0bb79077f73de1809b04",
+    "usb_read_utc": "2026-12-19T23:47:03.332+00:00"
+  },
+  {
+    "file": "notice.wav",
+    "samples": 91200,
+    "pcm_sha256": "5396ecdb58bca9b73eff37df26bd4a91132c65a07ac09b82cc825dfedfaa9bcf",
+    "usb_read_utc": "2026-12-19T23:54:08.585+00:00"
+  },
+  {
+    "file": "question.wav",
+    "samples": 165600,
+    "pcm_sha256": "956d529f8647747d2a2c887b7a69e449e2fd2d5570f5469dcddbbdfa0e3e2bdc",
+    "usb_read_utc": "2026-12-19T23:55:15.476+00:00"
+  },
+  {
+    "file": "reply.wav",
+    "samples": 172320,
+    "pcm_sha256": "b5183562ad74abd4a5f0eba32c63f8498b87bafa9facaefb30b1fc29dd8072ea",
+    "usb_read_utc": "2026-12-19T23:56:06.789+00:00"
+  },
+  {
+    "file": "wrath.wav",
+    "samples": 55200,
+    "pcm_sha256": "d12908086eabb6d13ebe55b935ced38380c26c172a254d130e08b177e28d37a4",
+    "usb_read_utc": "2026-12-20T00:04:49.238+00:00"
+  },
+  {
+    "file": "flask-draft.wav",
+    "samples": 224640,
+    "pcm_sha256": "c36aeb41112f922943bf62cf9cdda74566610b108f462cc2062f0a65a1ce06f4",
+    "usb_read_utc": "2026-12-20T00:05:31.746+00:00"
+  },
+  {
+    "file": "offline-math.wav",
+    "samples": 19200,
+    "pcm_sha256": "6097538896d57b88b6fec131ff5736ee53f925371146c59fcbf9d1da4c843a99",
+    "usb_read_utc": "2026-12-20T00:06:02.184+00:00"
+  },
+  {
+    "file": "flask-reply.wav",
+    "samples": 51600,
+    "pcm_sha256": "f964fc8b2b1f65c1ef39de3f0a4188cfb6b4d701defdd7aa06954de84b6a9301",
+    "usb_read_utc": "2026-12-20T00:08:26.229+00:00"
+  }
+]

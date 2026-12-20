@@ -1,0 +1,193 @@
+{
+  "registered_test": {
+    "save": {
+      "session_sha256": "6f19ee59e18241a1f739a3a7519e4475a3c6a924d3a300d04e65ca91e5de5fd1",
+      "status": "idle",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Remember that my preferred clock theme is silver maple. Confirm the saved preference in one sentence.",
+          "timestamp_ms": 1797723526086,
+          "delivery": "completed"
+        },
+        {
+          "role": "assistant",
+          "text": "Saved: your preferred clock theme is silver maple.",
+          "timestamp_ms": 1797723533678,
+          "delivery": null
+        }
+      ]
+    },
+    "reload": {
+      "session_sha256": "6f19ee59e18241a1f739a3a7519e4475a3c6a924d3a300d04e65ca91e5de5fd1",
+      "status": "needs_review",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Remember that my preferred clock theme is silver maple. Confirm the saved preference in one sentence.",
+          "timestamp_ms": 1797723526086,
+          "delivery": "completed"
+        },
+        {
+          "role": "assistant",
+          "text": "Saved: your preferred clock theme is silver maple.",
+          "timestamp_ms": 1797723533678,
+          "delivery": null
+        },
+        {
+          "role": "user",
+          "text": "Which clock theme did I save?",
+          "timestamp_ms": 1797723555857,
+          "delivery": "unknown"
+        }
+      ]
+    },
+    "resumed_read": {
+      "session_sha256": "6f19ee59e18241a1f739a3a7519e4475a3c6a924d3a300d04e65ca91e5de5fd1",
+      "status": "idle",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Remember that my preferred clock theme is silver maple. Confirm the saved preference in one sentence.",
+          "timestamp_ms": 1797723526086,
+          "delivery": "completed"
+        },
+        {
+          "role": "assistant",
+          "text": "Saved: your preferred clock theme is silver maple.",
+          "timestamp_ms": 1797723533678,
+          "delivery": null
+        },
+        {
+          "role": "user",
+          "text": "Which clock theme did I save?",
+          "timestamp_ms": 1797723555857,
+          "delivery": "unknown"
+        },
+        {
+          "role": "user",
+          "text": "What is my saved clock theme?",
+          "timestamp_ms": 1797723714250,
+          "delivery": "completed"
+        },
+        {
+          "role": "assistant",
+          "text": "Your saved clock theme is silver maple.",
+          "timestamp_ms": 1797723717860,
+          "delivery": null
+        }
+      ]
+    }
+  },
+  "speaker": [
+    {
+      "agent": "Envy",
+      "kind": "notice",
+      "method": "minute_speak",
+      "timestamp_ms": 1797723482970,
+      "sessionHash": "894e8d5a1d0bf5977aec2e07c09fa51ad7c697cbd92db18d86ea723fd38709ac",
+      "result": {
+        "state": "queued"
+      },
+      "agentText": "{\"state\":\"queued\"}",
+      "keyHash": "032ec111c24502012367d9362803d50fce54f9b678279e012d87407ee95ecd28"
+    },
+    {
+      "agent": "Envy",
+      "kind": "notice",
+      "method": "minute_speak",
+      "timestamp_ms": 1797724310149,
+      "sessionHash": "894e8d5a1d0bf5977aec2e07c09fa51ad7c697cbd92db18d86ea723fd38709ac",
+      "result": {
+        "state": "queued"
+      },
+      "agentText": "{\"state\":\"queued\"}",
+      "keyHash": "f6d561b5ca47f1afa476674437fb42808f21e1461ace446a225309d604a6bb4e"
+    },
+    {
+      "agent": "Envy",
+      "kind": "question",
+      "method": "minute_speak",
+      "timestamp_ms": 1797723853398,
+      "sessionHash": "894e8d5a1d0bf5977aec2e07c09fa51ad7c697cbd92db18d86ea723fd38709ac",
+      "result": {
+        "state": "queued"
+      },
+      "agentText": "{\"state\":\"queued\"}",
+      "keyHash": "1ebfaa6aff0157c5649091b764ddee894b3165f6fe3bff6bc2b3021c438b3c09"
+    },
+    {
+      "agent": "Envy",
+      "kind": "question",
+      "method": "minute_speak",
+      "timestamp_ms": 1797724465274,
+      "sessionHash": "894e8d5a1d0bf5977aec2e07c09fa51ad7c697cbd92db18d86ea723fd38709ac",
+      "result": {
+        "state": "queued"
+      },
+      "agentText": "{\"state\":\"queued\"}",
+      "keyHash": "82349566216c1493a052e6a34a6dffc752adfef7e025b7d1f6eafcdfe341b179"
+    },
+    {
+      "agent": "Envy",
+      "kind": "question",
+      "method": "minute_speak",
+      "timestamp_ms": 1797724600434,
+      "sessionHash": "894e8d5a1d0bf5977aec2e07c09fa51ad7c697cbd92db18d86ea723fd38709ac",
+      "result": {
+        "state": "queued"
+      },
+      "agentText": "{\"state\":\"queued\"}",
+      "keyHash": "bec222a1d4be715d79c3d397b88d252bb7f6d3fd738af97efbc6de7f2f459e3e"
+    },
+    {
+      "agent": "Envy",
+      "kind": "question",
+      "method": "minute_speak",
+      "timestamp_ms": 1797725327142,
+      "sessionHash": "894e8d5a1d0bf5977aec2e07c09fa51ad7c697cbd92db18d86ea723fd38709ac",
+      "result": {
+        "state": "queued"
+      },
+      "agentText": "{\"state\":\"queued\"}",
+      "keyHash": "f45a4c5d43e930a008cf6a6453c6694775a48af2cdb465bdbb31b304888f4907"
+    },
+    {
+      "agent": "Envy",
+      "kind": "question",
+      "method": "minute_status",
+      "timestamp_ms": 1797724015249,
+      "sessionHash": "894e8d5a1d0bf5977aec2e07c09fa51ad7c697cbd92db18d86ea723fd38709ac",
+      "result": {
+        "state": "expired"
+      },
+      "agentText": "{\"state\":\"expired\"}",
+      "keyHash": "1ebfaa6aff0157c5649091b764ddee894b3165f6fe3bff6bc2b3021c438b3c09"
+    },
+    {
+      "agent": "Envy",
+      "kind": "question",
+      "method": "minute_status",
+      "timestamp_ms": 1797724576595,
+      "sessionHash": "894e8d5a1d0bf5977aec2e07c09fa51ad7c697cbd92db18d86ea723fd38709ac",
+      "result": {
+        "state": "answered",
+        "answer": "Emerald Green"
+      },
+      "agentText": "{\"state\":\"answered\",\"answer\":\"Emerald Green\"}",
+      "keyHash": "82349566216c1493a052e6a34a6dffc752adfef7e025b7d1f6eafcdfe341b179"
+    }
+  ],
+  "replay": {
+    "registered": {
+      "replayed_chunks": 2,
+      "session_sha256": "9a6ca206c569ad1bb841f53d3010e65a2e605b173178dfb32a2c5eb544d40e84",
+      "foreign_session": "Unknown session"
+    },
+    "profile": {
+      "replayed_chunks": 4,
+      "session_sha256": "6f19ee59e18241a1f739a3a7519e4475a3c6a924d3a300d04e65ca91e5de5fd1",
+      "foreign_session": "Unknown session"
+    }
+  }
+}
