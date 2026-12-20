@@ -17,7 +17,7 @@ test('spoken answers require exact narration, current scope and full rendering',
   process.env.MINUTE_AGENTS='Envy'
   let clock=original()
   Date.now=()=>clock
-  for(const mode of ['suffix','sender','altered','joined','silent','rejected','cut','early','missing','complete']){
+  for(const mode of ['suffix','sender','altered','joined','silent','rejected','cut','early','missing','unpaired','quotedChange','inner','double','typographic','complete']){
     let state={items:[{agent:'Envy',kind:'question',at:clock,heard:clock,key:'one'}]}
     const events={load:async()=>structuredClone(state),save:async s=>{state=s}}
     let resolve,requested
@@ -59,7 +59,12 @@ test('spoken answers require exact narration, current scope and full rendering',
       step(20,1)
       emit('started')
     }
-    const transcript=mode==='suffix'?'Say Confirm reply, or Cancel.':
+    const transcript=mode==='double'?JSON.stringify(requested):
+      mode==='typographic'?'“'+requested+'”':
+      mode==='unpaired'?'"'+requested:
+      mode==='inner'?requested.replace('green','"green"'):
+      mode==='quotedChange'?JSON.stringify(requested.replace('green','blue')):
+      mode==='suffix'?'Say Confirm reply, or Cancel.':
       mode==='sender'?requested.replace('Envy','Wrath'):
       mode==='joined'?requested.replace('Confirm reply','Confirmreply'):
       mode==='altered'?requested.replace('green','red'):requested
@@ -74,13 +79,14 @@ test('spoken answers require exact narration, current scope and full rendering',
     await flush()
     if(mode!=='rejected'&&mode!=='cut')emit('output_audio.delta',stray)
     for(let i=0;i<(mode==='early'?58:145);i++)step()
-    if(['suffix','sender','altered','joined','silent','rejected','cut'].includes(mode))assert.equal(frames,0,mode)
-    assert.equal(repeats,['suffix','sender','altered','joined','silent','rejected'].includes(mode)?1:0,mode)
-    if(mode==='complete')assert.ok(frames>=16)
+    if(['suffix','sender','altered','joined','silent','rejected','cut','unpaired','quotedChange','inner'].includes(mode))assert.equal(frames,0,mode)
+    assert.equal(repeats,['suffix','sender','altered','joined','silent','rejected','unpaired','quotedChange','inner'].includes(mode)?1:0,mode)
+    const accepted=['complete','double','typographic'].includes(mode)
+    if(accepted)assert.ok(frames>=16)
     emit('input_transcript.delta','Confirm reply.')
     step(1800)
     await flush()
-    assert.equal(state.items[0].answer,mode==='complete'?'green.':undefined,mode)
+    assert.equal(state.items[0].answer,accepted?'green.':undefined,mode)
     await live.close()
   }
 })
