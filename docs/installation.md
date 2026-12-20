@@ -29,7 +29,7 @@ The build script resolves two local driver paths from the lock template. The nor
 
 ## Device and rollback
 
-Use the Waveshare ESP32-S3-Touch-LCD-1.85B with 16 MiB flash. Match its USB serial, chip MAC and port before setting the private device binding in [setup](prototype.md). Stop any relay and close the serial monitor. On an untouched factory device, `.private/tools/bin/python scripts/backup.py` performs two full reads and checks the chip digest. For an existing installation use the original verified factory backup, previous app and latest matching installation receipt. Retain a protected copy on separate storage. A snapshot of a running candidate cannot substitute for that factory baseline.
+Use the Waveshare ESP32-S3-Touch-LCD-1.85B with 16 MiB flash. Match its USB serial, chip MAC and port before setting the private device binding in [setup](prototype.md). Stop any relay and close the serial monitor. Before the first Miss Minute installation, `.private/tools/bin/python scripts/backup.py` performs two full reads and checks the chip digest. For an existing installation use the original verified device backup, previous app and latest matching installation receipt. Retain a protected copy on separate storage. A snapshot of a running candidate cannot substitute for that original backup.
 
 Example offline upgrade check for this installation, with paths supplied locally. Use a fresh private receipt directory populated with the two verified backup files, verified.json and the prior receipt.
 
@@ -38,9 +38,9 @@ Example offline upgrade check for this installation, with paths supplied locally
   --previous "$PREVIOUS_APP" --receipt "$PREVIOUS_RECEIPT"
 ```
 
-The receipt argument is relative to the backup directory. Omit both upgrade options only for a verified factory baseline. Review the sector range. After qualification and authorization, adding `--apply` writes only app sectors, checks readback and verifies surrounding regions. Never erase the chip or use the build's default full partition map. An intent without a matching verified receipt requires inspection before further writes.
+The receipt argument is relative to the backup directory. Omit both upgrade options only for a verified first installation against the original backup. Review the sector range. After qualification and authorization, adding `--apply` writes only app sectors, checks readback and verifies surrounding regions. Never erase the chip or use the build's default full partition map. An intent without a matching verified receipt requires inspection before further writes.
 
-To return to the previous app, reverse the two images, use the previous app's trusted hash and point to the newly installed image's verified receipt in a fresh copy of the same backup. Run the offline command first. The separate `--restore` operation restores factory sectors. Verify Wi-Fi, volume, pairing, check-only traffic and protected regions after recovery. Restore the prior verified Vercel deployment if a promoted release needs reversal. Keep the spending ledger and profile data intact.
+To return to the previous app, reverse the two images, use the previous app's trusted hash and point to the newly installed image's verified receipt in a fresh copy of the same backup. Run the offline command first. Verify Wi-Fi, volume, pairing, check-only traffic and protected regions after recovery. Restore the prior verified Vercel deployment if a promoted release needs reversal. Keep the spending ledger and profile data intact.
 
 ## Start and use
 

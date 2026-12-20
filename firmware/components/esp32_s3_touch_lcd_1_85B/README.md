@@ -12,7 +12,7 @@ ESP32-S3-Touch-LCD-1.85B. Pins are defined in `include/bsp/esp32_s3_touch_lcd_1_
 
 ## Run
 
-Include `bsp/esp-bsp.h` and initialize only the peripherals required by the example. Use `bsp_init()` for complete factory startup and `bsp_get_init_status()` for optional peripheral results.
+Include `bsp/esp-bsp.h` and initialize only the peripherals used by Miss Minute.
 
 ## Expected behavior
 
