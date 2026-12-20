@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import time
 
 ROOT=Path(__file__).resolve().parents[1]/'.private'
@@ -135,16 +136,58 @@ class Bridge(socketserver.StreamRequestHandler):
             return
         try:self.wfile.write(b'OK')
         except OSError:pass # claim is authoritative even when the acknowledgment was lost
-        answer=''
-        try:
-            answer=dispatch(job['message'],job['recipient'])
-        except Exception as exc:
-            print('Unverified delivery',type(exc).__name__,flush=True)
-        try:
-            done=api(dict(op='finish',id=job['id'],reply=answer))
-            print('Wrath delivery verified',bool(done and done.get('ok') and answer),flush=True)
-        except Exception as exc:
-            print('Unknown outcome',type(exc).__name__,flush=True)
+        finish(job)
+
+def finish(job):
+    answer=''
+    try:
+        answer=dispatch(job['message'],job['recipient'])
+    except Exception as exc:
+        print('Unverified delivery',type(exc).__name__,flush=True)
+    try:
+        done=api(dict(op='finish',id=job['id'],reply=answer))
+        verified=bool(done and done.get('ok') and answer)
+        print(job['recipient'],'delivery verified',verified,flush=True)
+        return verified
+    except Exception as exc:
+        print('Unknown outcome',type(exc).__name__,flush=True)
+        return False
+
+# Alternate operator-selected transport. A confirmed job crosses the existing
+# private SSH channel on stdin. The mailbox never supplies connection details.
+SERVER='amplifier-srv-01'
+PEER_SHA256='c8d856b85ea79bb59e357d6bea92bdafeff74469ba6466ad9435e23991db2020'
+def peer_address(status):
+    hosts=[p for p in status['Peer'].values() if p.get('HostName')==SERVER and
+           hashlib.sha256(p['ID'].encode()).hexdigest()==PEER_SHA256 and p.get('Online')]
+    if len(hosts)!=1:raise RuntimeError('Expected the pinned Tailscale peer online')
+    peer=hosts[0]
+    name=peer['DNSName'].rstrip('.')
+    ips=[ipaddress.ip_address(a) for a in peer['TailscaleIPs']]
+    v4=[str(ip) for ip in ips if ip in ipaddress.ip_network('100.64.0.0/10')]
+    if len(v4)!=1 or not re.fullmatch(r'amplifier-srv-01\.[a-z0-9-]+\.ts\.net',name):
+        raise RuntimeError('Unexpected Tailscale address')
+    return v4[0],name
+
+def forward_once():
+    job=api(dict(op='next'))
+    if job is None:return
+    status=json.loads(subprocess.check_output(['tailscale','status','--json'],timeout=8))
+    ip,name=peer_address(status)
+    body=json.dumps(job,ensure_ascii=False,separators=(',',':')).encode()+b'\n'
+    if len(body)>2048:raise ValueError('Oversized job')
+    # No shell interpolation of the message, no port forwarding or new keys.
+    subprocess.run(['ssh','-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes',
+        '-o','ConnectTimeout=8','-o','ClearAllForwardings=yes','-o','ForwardAgent=no',
+        '-o','ControlPath=none','-o','HostName='+ip,'-o','HostKeyAlias='+name,SERVER,
+        'cd "$HOME/.local/share/miss-minute-agent" && exec python3 -B scripts/wrath.py --receive-once'],
+        input=body,timeout=125,check=True)
+
+def receive_once():
+    data=sys.stdin.buffer.readline(2049)
+    if not data.endswith(b'\n') or len(data)>2048:raise ValueError('Invalid envelope')
+    job=receive(data)
+    if not finish(job):raise RuntimeError('Unverified delivery. Check status before continuing.')
 
 def serve():
     ip=subprocess.check_output(['tailscale','ip','-4'],text=True,timeout=5).strip()
@@ -160,5 +203,10 @@ if __name__=='__main__':
     modes=parser.add_mutually_exclusive_group(required=True)
     modes.add_argument('--issue',action='store_true',help='Create a separate worker credential for this badge')
     modes.add_argument('--tailnet',action='store_true')
-    if parser.parse_args().issue:issue()
+    modes.add_argument('--forward-once',action='store_true',help='Forward one confirmed job over pinned Tailscale SSH')
+    modes.add_argument('--receive-once',action='store_true',help='Claim and process one forwarded envelope from stdin')
+    args=parser.parse_args()
+    if args.issue:issue()
+    elif args.forward_once:forward_once()
+    elif args.receive_once:receive_once()
     else:serve()

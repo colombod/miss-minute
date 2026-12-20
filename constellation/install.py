@@ -50,18 +50,31 @@ def credential(scope):
     return path
 
 
-def start():
-    run('systemd-run', '--user', '--unit=' + UNIT, '-p', 'Restart=on-failure', '-p', 'UMask=0077',
-        HOME / 'bin/agent-instance', '--home', HOME, 'serve')
+def start(standalone=False):
+    command = [HOME / 'bin/agent-instance', '--home', HOME, 'serve']
+    if standalone:
+        # An isolated host or a disposable container may not run user systemd.
+        with (HOME / 'startup.log').open('ab') as log:
+            child = subprocess.Popen(command, start_new_session=True, stdin=subprocess.DEVNULL,
+                                     stdout=log, stderr=subprocess.STDOUT)
+    else:
+        run('systemd-run', '--user', '--unit=' + UNIT, '-p', 'Restart=on-failure', '-p', 'UMask=0077',
+            *command)
     for _ in range(40):
-        try:
-            return json.loads(instance('status'))
-        except subprocess.CalledProcessError:
-            time.sleep(.25)
+        if standalone and child.poll() is not None:
+            raise RuntimeError('Test instance exited during startup. Inspect startup.log')
+        check = subprocess.run([HOME / 'bin/agent-instance', '--home', HOME, 'status'],
+                               capture_output=True, text=True, timeout=5)
+        if check.returncode == 0:
+            status = json.loads(check.stdout)
+            if status.get('instance_id') != read('config.json')['config']['instance_id']:
+                raise RuntimeError('Unexpected running installation')
+            return status
+        time.sleep(.25)
     raise RuntimeError('Test instance unavailable')
 
 
-def install(root, binary, token, isolated):
+def install(root, binary, token, isolated, standalone=False):
     if HOME.exists() or any(x['label'] == LABEL for x in json.loads(
             observatory(root, 'api', 'GET', 'endpoints'))['endpoints']):
         raise RuntimeError('Existing test installation or registration. Use --verify.')
@@ -76,7 +89,7 @@ def install(root, binary, token, isolated):
     shutil.copyfile(Path(__file__).with_name('agent.py'), HOME / 'bin/agent.py')
     with (HOME / 'secrets/minute.token').open('x') as out:
         out.write(gateway.token)
-    start()
+    start(standalone)
     state = read('config.json')
     config = state['config']
     workspace = str(HOME / 'workspace')
@@ -124,6 +137,7 @@ if __name__ == '__main__':
     parser.add_argument('--binary', type=Path)
     parser.add_argument('--token', type=Path)
     parser.add_argument('--isolated', action='store_true')
+    parser.add_argument('--standalone', action='store_true', help='Launch inside a disposable container without systemd')
     action = parser.add_mutually_exclusive_group(required=True)
     for option in ('install', 'verify', 'start'):
         action.add_argument('--' + option, action='store_true')
@@ -132,9 +146,9 @@ if __name__ == '__main__':
     if args.install:
         if not args.binary or not args.token:
             parser.error('Installation requires both --binary and --token')
-        install(root, args.binary.resolve(), args.token, args.isolated)
+        install(root, args.binary.resolve(), args.token, args.isolated, args.standalone)
     if args.start:
         if read('config.json')['config']['name'] != LABEL:
             raise RuntimeError('Unexpected installed identity')
-        start()
+        start(args.standalone)
     verify(root)

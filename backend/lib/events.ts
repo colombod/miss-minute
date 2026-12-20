@@ -59,7 +59,7 @@ export function speech(q:State,agents:readonly Agent[],now=Date.now()){
   if(!e)return
   const question=e.kind==='question'
   return {key:e.key,question,text:question?
-    e.agent+' asks. '+e.text+' Say Reply to '+e.agent+', then your answer.':
+    e.agent+' asks. '+e.text+' Say Answer this question, then your answer.':
     'Message from '+e.agent+'. '+e.text}
 }
 export function heard(q:State,key:string,agents:readonly Agent[],now=Date.now()){
@@ -82,19 +82,22 @@ type Mic={source:'mic',current:()=>boolean,heardId?:string,
   draft:(id:string,message:string,response?:ReplyDraft)=>void,response?:ReplyDraft,clear?:()=>void}
 export async function voiceAnswer(text:string,store:ReturnType<typeof events>,live:Mic,agents=enabled()){
   const offer=/^reply to (\w+)\b[\s,:.-]+(.+)$/is.exec(text)
+  // The only implicit recipient is the question the badge acknowledged.
+  // Never guess an agent from a partial name or a speech-recognition alias.
+  const currentQuestion=/^answer this question[\s,:.\-–—]+(.+)$/is.exec(text)
   const confirm=/^confirm reply[.!]?$/i.test(text)
   const discard=/^cancel(?: reply)?[.!]?$/i.test(text)
   if(live.response&&discard){live.clear?.();return 'Reply discarded.'}
-  if(!offer&&!confirm)return
+  if(!offer&&!currentQuestion&&!confirm)return
   if(live.source!=='mic'||!live.current())return
   const q=await store.load()
   if(!live.current())return
   const e=active(q)
   if(!e||!agents.includes(e.agent))return 'No active question. Nothing sent.'
-  if(offer){
+  if(offer||currentQuestion){
     live.clear?.()
-    const value=offer[2].trim()
-    if(offer[1].toLowerCase()!==e.agent.toLowerCase())return 'That agent has no active question.'
+    const value=(offer?.[2]??currentQuestion?.[1]??'').trim()
+    if(offer&&offer[1].toLowerCase()!==e.agent.toLowerCase())return 'That agent has no active question.'
     if(!value||value.length>220)return 'Please keep the reply within 220 characters.'
     const line='Reply to '+e.agent+'. '+value
     live.draft(e.key,line,{agent:e.agent,key:e.key,text:value})

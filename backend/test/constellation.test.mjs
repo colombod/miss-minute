@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {generateKeyPairSync,sign,randomUUID,createHash} from 'node:crypto'
 import {endpoint} from '../api/events.ts'
-import {eventAction,heard,speech,quiet,active,sender,answer} from '../lib/events.ts'
+import {eventAction,heard,speech,quiet,active,sender,answer,voiceAnswer} from '../lib/events.ts'
 import {route,workerAction} from '../lib/wrath.ts'
 import {LiveTurns} from '../lib/live-turn.mjs'
 
@@ -67,6 +67,12 @@ test('MCP publish through offline queue, badge playback, bounded readback and st
       turns.tick(4000,true)
     }
   }
+  await say('Reply to NV, tomorrow')
+  await say('Confirm reply')
+  assert.equal(active(state).answer,undefined)
+  await say('Answer this question, tomorrow',false)
+  await say('Confirm reply')
+  assert.equal(active(state).answer,undefined)
   await say('Reply to Wrath, tomorrow')
   await say('Confirm reply')
   assert.equal(active(state).answer,undefined)
@@ -134,4 +140,66 @@ test('a shared Eve profile grant cannot claim the wearable or an agent identity'
   assert.equal(profilePrincipal(header(),publicKey),null)
   assert.equal(workspace(auth,publicKey),null)
   assert.equal(sender(auth,publicKey,agents),undefined)
+})
+
+test('answer this question binds only to the played event and reads back the exact sender',async()=>{
+  const q={items:[]},first=question(),second=question()
+  const store={load:async()=>structuredClone(q),save:async next=>Object.assign(q,next)}
+  const mic={source:'mic',current:()=>true,draft(id,line,response){
+    this.response=response
+    this.line=line
+  },clear(){this.response=undefined}}
+  const say=text=>voiceAnswer(text,store,mic,agents)
+  eventAction(q,'Envy',first)
+  eventAction(q,'Wrath',second)
+  assert.match(await say('Answer this question, green'),/No active/)
+  assert.equal(mic.response,undefined)
+  assert.ok(heard(q,first.key,agents))
+  assert.match(await say('Answer this question. Green.'),/^Reply to Envy\. Green\. Say Confirm reply/)
+  assert.equal(mic.response.key,first.key)
+  assert.match(await say('Confirm reply'),/full readback/)
+  mic.heardId=first.key
+  q.items[0].heard=Date.now()-121000
+  assert.ok(heard(q,second.key,agents))
+  assert.match(await say('Confirm reply'),/full readback/)
+  assert.equal(q.items.some(e=>e.answer),false)
+  assert.match(await say('Answer this question, blue'),/^Reply to Wrath/)
+  mic.heardId=second.key
+  assert.match(await say('Confirm reply'),/ready for Wrath/)
+  assert.equal(q.items[1].answer,'blue')
+  assert.equal(q.items[0].answer,undefined)
+})
+
+test('SSH forwarding reveals only live queued envelopes, with a separate single claim',async()=>{
+  const job={id:randomUUID(),at:Date.now(),message:'reply with blue',recipient:'Flask',phase:'draft'}
+  let snapshot={job}
+  const box={privateRoute:true,recipients:['Flask'],load:async()=>snapshot,save:async s=>{snapshot=s}}
+  const poll=()=>workerAction({op:'next'},box)
+  for(const phase of ['draft','queued','claimed','cancelled','done','unknown']){
+    job.phase=phase
+    assert.equal(await poll(),null)
+    box.forwardSSH=true
+    if(phase!=='queued')assert.equal(await poll(),null)
+    box.forwardSSH=false
+  }
+  job.phase='queued'
+  box.forwardSSH=true
+  box.privateRoute=false
+  assert.equal(await poll(),null)
+  box.privateRoute=true
+  box.recipients=[]
+  assert.equal(await poll(),null)
+  box.recipients=['Flask']
+  job.at=Date.now()-600001
+  assert.equal(await poll(),null)
+  job.at=Date.now()
+  const envelope=await poll()
+  assert.deepEqual(Object.keys(envelope).sort(),['at','id','message'])
+  assert.equal(envelope.id,job.id)
+  assert.equal(envelope.message,job.message)
+  const claim={op:'claim',id:job.id,agents:['Flask'],digest:createHash('sha256').update(job.message).digest('hex')}
+  assert.equal(await workerAction({...claim,digest:'wrong'},box),null)
+  assert.deepEqual(await workerAction(claim,box),{id:job.id,recipient:'Flask'})
+  assert.equal(await poll(),null)
+  assert.equal(await workerAction(claim,box),null)
 })

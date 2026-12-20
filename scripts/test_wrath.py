@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 import wrath
 
 def exchange(title='Wrath', stop='end_turn'):
@@ -40,5 +41,29 @@ class Tests(unittest.TestCase):
     def test_unverified_terminal(self):
         with TemporaryDirectory() as root, self.assertRaises(RuntimeError):
             wrath.run_agent(exchange(stop='cancelled'),'hello',Path(root)/'session')
+
+    def test_pinned_peer(self):
+        peer=dict(HostName=wrath.SERVER,ID='unit',DNSName='amplifier-srv-01.test.ts.net.',
+                  TailscaleIPs=['100.83.2.1','fd7a:115c:a1e0::1'],Online=True)
+        status={'Peer':{'p':peer}}
+        with self.assertRaises(RuntimeError):wrath.peer_address(status)
+        with patch.object(wrath,'PEER_SHA256',wrath.hashlib.sha256(b'unit').hexdigest()):
+            self.assertEqual(wrath.peer_address(status),('100.83.2.1','amplifier-srv-01.test.ts.net'))
+            for change in (dict(Online=False),dict(TailscaleIPs=['192.168.1.1']),dict(DNSName='untrusted')):
+                with self.assertRaises(RuntimeError):wrath.peer_address({'Peer':{'p':dict(peer,**change)}})
+
+    def test_private_envelope_is_stdin_only(self):
+        job=dict(id='proof',message='arbitrary user text',at=1000)
+        with patch.object(wrath,'api',return_value=None),patch.object(wrath.subprocess,'run') as run:
+            wrath.forward_once()
+            run.assert_not_called()
+        with patch.object(wrath,'api',return_value=job),patch.object(wrath.subprocess,'check_output',return_value='{}'), \
+                patch.object(wrath,'peer_address',return_value=('100.83.2.1','test.ts.net')), \
+                patch.object(wrath.subprocess,'run') as run:
+            wrath.forward_once()
+            args=run.call_args.args[0]
+            self.assertIn('StrictHostKeyChecking=yes',args)
+            self.assertNotIn(job['message'],' '.join(args))
+            self.assertEqual(json.loads(run.call_args.kwargs['input']),job)
 
 if __name__=='__main__':unittest.main()

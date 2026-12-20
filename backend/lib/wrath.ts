@@ -7,6 +7,7 @@ export type Job = {id:string, phase:'draft'|'queued'|'claimed'|'done'|'unknown'|
 export type Snapshot = {job?:Job, version?:string}
 export interface Mailbox {
   privateRoute:boolean
+  forwardSSH?:boolean
   recipients?:Agent[]
   events?:ReturnType<typeof events>
   load():Promise<Snapshot>
@@ -119,6 +120,13 @@ export async function route(transcript:string, box:Mailbox, live?:LiveTurn):Prom
 export async function workerAction(input:unknown,box:Mailbox){
   if(!input||typeof input!=='object'||!('op' in input))throw Error('invalid operation')
   const {job,version}=await box.load()
+  // A forwarder can only retrieve an explicitly confirmed, live envelope.
+  // Its read grants no dispatch right. The destination must still claim it.
+  if(input.op==='next'){
+    if(!box.forwardSSH||!box.privateRoute||job?.phase!=='queued'||!fresh(job,queueTime))return null
+    if(job.recipient&&!box.recipients?.includes(job.recipient))return null
+    return {id:job.id,message:job.message,at:Math.floor(Date.now()/1000)}
+  }
   if(input.op==='claim'){
     if(job?.phase!=='queued'||!fresh(job,queueTime))return null
     if(!box.privateRoute||!('id' in input)||input.id!==job.id||

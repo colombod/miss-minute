@@ -28,7 +28,7 @@ flowchart LR
 
 Swipe to Settings and select **Wi-Fi Live**. Leave the badge on its clock face. You can use any saved 2.4 GHz network with Internet access. The phone and badge need no tailnet credential. A notice plays when the badge next polls while idle, usually within 45 seconds plus synthesis. It never opens the mic. A busy call, Settings, loss of Wi-Fi or configured quiet hours can delay playback.
 
-For a question such as “Flask asks. When should I check again?”, hold the face until the listening bars appear, release and say “Reply to Flask, tomorrow morning.” Wait for the complete readback and say **Confirm reply**. Say **Cancel reply** to discard it. The agent can collect the answer using the original event key. It is a message to the agent. Its existing tool approval policy still applies.
+For a question such as “Flask asks. When should I check again?”, hold the face until the listening bars appear, release and say “Answer this question, tomorrow morning.” You can also say “Reply to Flask, tomorrow morning.” Only the current acknowledged question can receive an answer. Wait for the complete readback, verify the agent name and answer, then say **Confirm reply**. Say **Cancel reply** to discard it. The agent can collect the answer using the original event key. It is a message to the agent. Its existing tool approval policy still applies.
 
 For hands-free questions, tap **Auto mic OFF** on the right half of the speaker row to switch it on. The left side still tests the speaker. Only a fully played question with a prompt successful acknowledgement can start listening. Look for the listening bars. A tap while listening closes the mic. A tap during notification playback interrupts it and leaves the item pending. The automatic call has a 30-second limit. Auto mic resets to off at reboot. A delayed or failed acknowledgement requires manual start. Replies expire two minutes after the server records playback.
 
@@ -65,7 +65,11 @@ python3 constellation/install.py --observatory "$OBS" --verify
 
 The installer creates a separate home at `~/.local/share/agent-instance/miss-minute-test`, refuses an existing home or duplicate label, starts a transient user service, then registers and checks **Miss Minute (test)**. After host restart run the same command with `--start` in place of `--verify`. An interrupted installation may leave a partial home. Inspect it before starting a replacement. Preserve the existing registration and state.
 
+For a clean, offline installation check on ARM64 Docker, run `sh qualification/constellation/reproduce.sh` from the repository root. It downloads the two pinned Linux archives with the GitHub CLI and verifies their checksums. Set `MINUTE_DIST` to an existing archive directory for offline reuse. Docker needs the Python 3.13 slim Trixie image. The test starts both real services in a disposable network-isolated container, uses `--standalone` in place of systemd and supplies a test-only grant. It checks registration, identity, ACP and duplicate installation refusal. It never prompts a model.
+
 In Observatory, open the test agent and ask it to remember a unique non-sensitive clock theme. Restart only `miss-minute-test-instance.service`, verify the connection, then ask for the theme in a fresh conversation. With the shared grant ask the paired badge as well. Model turns are metered. The installer and probe make no model calls.
+
+If an open conversation reports **needs review** after a connection loss, inspect the uncertain input and its receipt first. Reconcile any action at the destination before resuming the session. Acknowledging an unknown outcome does not prove delivery. The [live results](../docs/constellation-results.md) record an example during a test Instance restart.
 
 A session load replays completed messages from a private local SQLite file. A new Eve invocation receives up to eight complete recent exchanges, bounded to 4,000 UTF-8 bytes including the current question. Each question is limited to 3,000 bytes. Cancelling suppresses the response. A remote call may already have incurred costs or updated memory. A crash during dispatch leaves a pending row that blocks another submission in that session. Inspect the provider outcome before opening new work. History remains in that installation until the owner removes it. Sharing a profile does not copy conversation logs to the badge.
 
@@ -122,6 +126,17 @@ Only the newest firmware advertises event support. The event store prunes old en
 Keep the [Tailscale bridge](../docs/constellation.md#running-the-bridge) and its existing port, tag, peer identity and worker role. Install the updated worker before enabling additional destinations. Set `MINUTE_RECIPIENTS=Envy,Flask,Winry` or a subset on both the worker's user service and gateway. The signed job identifier and text digest must match an atomic claim. The worker takes the recipient only from the authenticated claim response. An old worker cannot claim additional destinations. The installed title for Winry is **Winry Rockbell**. Each agent has its own saved session per workspace.
 
 The existing worker expects a fixed server, account and installation layout. Review those bindings before adapting it to another deployment. The worker requests conversation only and denies interactive approvals. Existing server-side grants still apply. Keep higher-risk tools outside the connected agents' standing permissions.
+
+### Use an existing Tailscale SSH connection
+
+The default `push` mode sends a confirmed job through the tagged gateway to the private listener. If that path is unavailable, an operator can configure an isolated deployment with `MINUTE_HANDOFF_TRANSPORT=ssh`. This is a separate choice for future jobs. There is no automatic failover or replay of an uncertain delivery.
+
+1. Keep the existing worker credential on the pairing host and its matching copy in the private worker directory on the server. Install the same version of [wrath.py](../scripts/wrath.py) on both hosts. Enable the same recipients on the gateway and in the remote worker's login environment. The default is Wrath.
+2. On the pairing host verify the pinned `amplifier-srv-01` Tailscale peer and its existing SSH host key. The forwarder expects the host's MagicDNS name in known_hosts. It refuses to enroll a new key. The server account needs access to its Constellation installations.
+3. Run `python3 -B scripts/wrath.py --forward-once` after confirming a handoff, or schedule that command on the trusted pairing host. It checks the signed worker mailbox once. An empty poll exits without connecting to SSH. Polling incurs gateway and storage requests. The pairing host must be available for delivery in this mode.
+4. Ask **Agent status**. Only a queued message less than ten minutes old can be picked up. While the forwarder is offline the wearer may cancel an unclaimed message. After a successful claim only a terminal answer produces a reply. Investigate uncertain outcomes before issuing new work.
+
+The sender pins the Tailscale identity and SSH host key, passes the envelope only on standard input and disables agent and port forwarding. The receiving worker independently claims the job against the gateway using the ID, text digest and enabled recipients. A repeated envelope cannot restart a claimed job. Ordinary voice and the incoming notification path do not use this forwarder.
 
 ## Verification and rollback
 

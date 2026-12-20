@@ -1,6 +1,6 @@
-# Voice handoff to Wrath
+# Voice handoff to Wrath in 0.7.13
 
-Wrath is the only recipient. The badge connects to the public Vercel deployment. A confirmed task goes through an ephemeral Tailscale connection from Vercel to `amplifier-srv-01`. The worker runs there alongside the existing Constellation instance. Normal voice turns have no dependency on that server.
+Release 0.7.13 routes handoffs to Wrath. For the review build, see [additional agents, incoming voice and Tailscale SSH](../constellation/README.md). The badge connects to the public Vercel deployment. A confirmed task goes through an ephemeral Tailscale connection from Vercel to `amplifier-srv-01`. The worker runs there alongside the existing Constellation instance. Normal voice turns have no dependency on that server.
 
 | Say this in a separate turn | Result |
 | --- | --- |
