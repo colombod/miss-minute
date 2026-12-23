@@ -46,6 +46,8 @@ To return to the previous app, reverse the two images, use the previous app's tr
 
 ## Start and use
 
+With 0.7.14-rc1, tap the sleeping screen once and wait for the face before holding to talk. Leave **Wi-Fi Live** selected for [periodic inbox delivery](power.md).
+
 On the paired badge, power up and wait for Wi-Fi. Swipe to **Phone setup** only if provisioning is needed. Scan the Wi-Fi QR, tap once, scan the setup QR, choose a 2.4 GHz network and keep the existing assistant pairing. **Debug → Test Vercel** runs a silent check. Use **Settings** to choose Live or one-turn mode.
 
 Hold the face until the listening bars appear, release and speak. In Live mode speak over the answer to interrupt or tap to cut it. Tap while listening to close the microphone. Try the conversation below. Keep speaking normally while the device is counting. Wait for each answer before asking it to resume. Use “Remember that I prefer brief answers” for a non-sensitive preference. Ask what was saved in a fresh session. Unacknowledged responses remain queued for later playback. The badge polls while idle.

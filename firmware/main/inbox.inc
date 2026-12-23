@@ -73,6 +73,7 @@ struct Inbox {
             }
             if(result>0){
                 if(page!=Page::Voice||held||busy.exchange(true))return;
+                wakeDisplay();
                 memcpy(pcm,audio,result*2);
                 bool heard=play(result)&&!interrupt;
 #ifdef MINUTE_GATE_D

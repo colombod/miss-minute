@@ -4,6 +4,8 @@ A voice assistant for the [**Waveshare ESP32-S3-Touch-LCD-1.85B · SKU 34554**](
 
 [Release 0.7.13](https://github.com/colombod/miss-minute/releases/tag/v0.7.13) · [Install and configure](docs/installation.md) · [Test results](docs/delivery.md) · [Source and hardware guide](docs/firmware.md)
 
+In the 0.7.14-rc1 source build, the badge sleeps after five idle minutes. Tap to wake it. Wi-Fi Live keeps [checking the inbox while idle](docs/power.md).
+
 <p align="center">
   <img src="preview/screen.png" width="300" alt="Miss Minute listening, with a Wi-Fi indicator and cream audio bars">
   <br>
