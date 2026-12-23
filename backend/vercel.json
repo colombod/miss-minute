@@ -3,9 +3,6 @@
     "api/turn.ts": {
       "maxDuration": 60
     },
-    "api/tunnel.go": {
-      "maxDuration": 50
-    },
     "api/voice.ts": {
       "maxDuration": 200,
       "includeFiles": "{lib/numerals.pcm,node_modules/{@ricky0123/vad-node/dist/silero_vad.onnx,onnxruntime-node/bin/napi-v6/linux/x64/**}}",

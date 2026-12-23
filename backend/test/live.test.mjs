@@ -1,4 +1,3 @@
-import {route} from '../lib/wrath.ts'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {LiveTurns} from '../lib/live-turn.mjs'
@@ -6,13 +5,12 @@ import {liveConversation} from '../lib/live.mjs'
 import {EventEmitter} from 'node:events'
 const flush=()=>new Promise(resolve=>setImmediate(resolve))
 function setup(){
-  let data={},resolve
+  let resolve
   const replies=[]
-  const box={privateRoute:true,load:async()=>data,save:async s=>{data=s}}
-  const t=new LiveTurns({route,box,consult:async()=>new Promise(r=>{resolve=r}),
+  const t=new LiveTurns({consult:async()=>new Promise(r=>{resolve=r}),
     log:()=>{},report:(_,line)=>replies.push(line),remember:async()=>{}})
   const say=async words=>{t.input(words,0);t.tick(1900,true);await flush()}
-  return {t,say,replies,box,answer:()=>resolve('old answer')}
+  return {t,say,replies,answer:()=>resolve('old answer')}
 }
 test('superseded eve replies never reach the voice session',async()=>{
   for(const stop of ['barge','tap','close']){
@@ -26,18 +24,6 @@ test('superseded eve replies never reach the voice session',async()=>{
     assert.equal(replies.length,0)
   }
 })
-test('draft needs full readback before microphone confirmation',async()=>{
-  for(const mode of ['missing','partial','buffered','cut','full']){
-    const {t,say,replies,box}=setup()
-    await say('Ask Wrath to check trains')
-    if(mode!=='missing')t.output(mode==='partial'?'Confirm send':replies[0],1400)
-    t.tick(3100,mode!=='buffered')
-    if(mode==='cut')t.cut()
-    assert.equal((await box.load()).job.phase,'draft')
-    await say('Confirm send.')
-    assert.equal((await box.load()).job.phase,mode==='full'?'queued':'draft',mode)
-  }
-})
 test('tap discards queued audio and late bytes from previous upstream',async()=>{
   const sockets=[]
   const create=()=>{
@@ -46,7 +32,7 @@ test('tap discards queued audio and late bytes from previous upstream',async()=>
     sockets.push(s)
     return s
   }
-  const live=liveConversation({create,send:async()=>({}),box:{},id:'test',log:()=>{}})
+  const live=liveConversation({create,send:async()=>({}),id:'test',log:()=>{}})
   const input=Buffer.alloc(961)
   const pcm={type:'session.output_audio.delta',delta:Buffer.alloc(3840,60).toString('base64')}
   sockets[0].emit('event',{type:'session.started'})
@@ -82,7 +68,7 @@ test('sustained clean speech cuts before transcription, delayed text and short n
   Object.assign(s,{socket:new EventEmitter(),send:()=>{},close:()=>{}})
   let onset=false
   const gate={reset(){},push:pcm=>({pcm,onset,speaking:onset})}
-  const live=liveConversation({adaptive:true,gate,lab:true,create:()=>s,send:async()=>({}),box:{},id:'test',log:()=>{}})
+  const live=liveConversation({adaptive:true,gate,lab:true,create:()=>s,send:async()=>({}),id:'test',log:()=>{}})
   const emit=(type,delta)=>s.emit('event',{type:'session.'+type,delta})
   const tick=()=>live.step(Buffer.alloc(961))[0]
   emit('started')
@@ -116,7 +102,7 @@ test('a provider disconnect leaves the badge open for a second request without r
     sockets.push(s)
     return s
   }
-  const live=liveConversation({adaptive:true,create,send:async()=>({}),box:{},id:'test',log:()=>{}})
+  const live=liveConversation({adaptive:true,create,send:async()=>({}),id:'test',log:()=>{}})
   const emit=(s,type,delta)=>s.emit('event',{type:'session.'+type,delta})
   const tick=()=>live.step(Buffer.alloc(961))[0]
   const pcm=Buffer.alloc(960*10,60).toString('base64')
@@ -150,25 +136,11 @@ test('live speaker limits overload and keeps quiet frames at normal gain',()=>{
   for(let i=0;i<20;i++)limiter.apply(Buffer.alloc(960))
   assert.equal(limiter.gain,1)
 })
-test('a progress question and natural follow-up are read-only even with a pending draft',async()=>{
-  const {say,replies,box}=setup()
-  await say('Ask Wrath to check trains')
-  const original=structuredClone(await box.load())
-  await say('What is Wraith working on?')
-  await say('Any updates?')
-  assert.equal(replies.length,3)
-  for(const answer of replies.slice(1)){
-    assert.match(answer,/still a draft/)
-    assert.doesNotMatch(answer,/confirm send|check trains/i)
-  }
-  assert.deepEqual(await box.load(),original)
-})
-
 test('quiet first words survive startup and listening resumes without VAD approval',async()=>{
   const messages=[],s=new EventEmitter()
   Object.assign(s,{socket:new EventEmitter(),send:x=>messages.push(x),close:()=>{}})
   const gate={failed:true,reset(){},push(){throw Error('unavailable')}}
-  const live=liveConversation({adaptive:true,gate,lab:true,create:()=>s,send:async()=>({}),box:{},id:'test',log:()=>{}})
+  const live=liveConversation({adaptive:true,gate,lab:true,create:()=>s,send:async()=>({}),id:'test',log:()=>{}})
   const emit=(type,delta)=>s.emit('event',{type:'session.'+type,delta})
   const quiet=Buffer.alloc(961)
   quiet.writeInt16LE(7,1)
@@ -187,25 +159,4 @@ test('quiet first words survive startup and listening resumes without VAD approv
   }
   assert.equal(last(),77)
   await live.close()
-})
-
-test('accepted work survives speech cuts, closed sockets and a new read-only inquiry',async()=>{
-  for(const phase of ['queued','claimed']){
-    const job=Object.freeze({id:'lab-only',phase,at:Date.now(),message:'lab'})
-    let writes=0
-    const box={privateRoute:true,load:async()=>({job}),save:async()=>{writes++}}
-    const replies=[]
-    for(const text of ['What is Wrath working on?', 'Any news from Wrath?','Wrath status']){
-      const t=new LiveTurns({route,box,log:()=>{},report:(_,line)=>replies.push(line),remember:async()=>{}})
-      t.input(text,10)
-      t.tick(2000,true)
-      await flush()
-      t.cut()
-      t.close()
-    }
-    assert.equal(writes,0)
-    assert.ok(replies.length>=2)
-    assert.match(replies.at(-1),phase==='claimed'?/picked up the request/:/hasn’t picked up/)
-    assert.equal((await box.load()).job,job)
-  }
 })

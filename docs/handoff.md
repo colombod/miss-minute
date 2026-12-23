@@ -10,7 +10,7 @@ The following three observations predate the current delivery. Preserve the diff
 * The listener interrupted the supervised conversation successfully and heard no answer. The host stopped after 29.485 s on a second mute edge and discarded the detailed trace. The missing reply remains unresolved. The relay's first audio event can represent silence. The downstream idle close cannot explain the earlier stop.
 * The corrected host tolerates extra edges, records partial playback separately, and fails incomplete sessions. Synthetic tests exercise the real relay and firmware TX method with simulated codec calls. Neither a write receipt nor a simulated output proves intelligible sound.
 
-The physical release criterion is audible interruption, answer and continuation without spontaneous cutoffs. The bounded microphone trial on 09ae26b captured both correct answers and the count through fifty with exactly two cuts. The [delivery report](delivery.md) separates this result from normal startup and service deployment. Measure local suppression separately from question end to answer. The 300 ms comparison is diagnostic. The arithmetic scenario does not test cloud persistence, phone setup or Wrath.
+The physical release criterion is audible interruption, answer and continuation without spontaneous cutoffs. The bounded microphone trial on 09ae26b captured both correct answers and the count through fifty with exactly two cuts. The [delivery report](delivery.md) separates this result from normal startup and service deployment. Measure local suppression separately from question end to answer. The 300 ms comparison is diagnostic. The arithmetic scenario does not test cloud persistence, or phone setup.
 
 ## Where the system runs
 
@@ -21,15 +21,11 @@ flowchart LR
   Relay <-->|workspace history and outbox| Blob[Private Blob]
   Relay <-->|signed create and stream grants| Eve[Separate Eve service]
   Eve <-->|principal-scoped profile| Profile[Private profile storage]
-  Relay -->|confirmed job| Tunnel[Vercel Go tunnel]
-  Tunnel -->|private Tailscale| Worker[Home worker]
-  Worker <--> Wrath[Constellation Wrath]
-  Worker -->|authenticated result| Relay
 ```
 
-[Architecture and retention](architecture.md) · [Device and power](power.md) · [Phone setup](prototype.md) · [Wrath and its worker](constellation.md) · [Eve](../eve/README.md)
+[Architecture and retention](architecture.md) · [Device and power](power.md) · [Phone setup](prototype.md) · [Eve](../eve/README.md)
 
-The [voice endpoint](../backend/api/voice.ts) verifies a [signed workspace](../backend/lib/access.ts) before upgrading. Keep provider and tunnel credentials on the server. The badge retains Wi-Fi profiles and pairing in flash. Live model state belongs to the provider connection. [Turn completion](../backend/lib/live-turn.mjs), [count checkpoints](../backend/lib/count-progress.mjs), the [outbox](../backend/lib/outbox.ts) and the [Wrath job](../backend/lib/wrath.ts) have different lifetimes. Speaker activity alone does not commit a conversation. A fresh provider session cannot restore unsaved model state.
+The [voice endpoint](../backend/api/voice.ts) verifies a [signed workspace](../backend/lib/access.ts) before upgrading. Keep provider credentials on the server. The badge retains Wi-Fi profiles and pairing in flash. Live model state belongs to the provider connection. [Turn completion](../backend/lib/live-turn.mjs), [count checkpoints](../backend/lib/count-progress.mjs), and the [outbox](../backend/lib/outbox.ts) have different lifetimes. Speaker activity alone does not commit a conversation. A fresh provider session cannot restore unsaved model state.
 
 ## Follow one interruption
 
@@ -42,7 +38,7 @@ The [voice endpoint](../backend/api/voice.ts) verifies a [signed workspace](../b
 
 ## Reproduce locally without a provider
 
-Run from the root with Node 26, npm, Lean 4.36, C++17 and Go matching backend/go.mod. Use the configured npm feed. The generated Eve client comes from the npm package. The separate Eve service has its own lockfile.
+Run from the root with Node 26, npm, Lean 4.36 and C++17. Use the configured npm feed. The generated Eve client comes from the npm package. The separate Eve service has its own lockfile.
 
 ```sh
 export ONNXRUNTIME_NODE_INSTALL=skip
@@ -52,7 +48,6 @@ npm run build --prefix eve
 npm ci --prefix live --ignore-scripts --no-audit --no-fund
 npm test --prefix live
 sh qualification/check.sh
-(cd backend && go test ./api)
 ```
 
 For the same sequence in a disposable checkout, run `sh qualification/verify-local.sh`. npm ci replaces the three node_modules directories.

@@ -11,9 +11,6 @@ clip() {
 }
 clip save 160 'Please remember that my favorite flower is a blue orchid.'
 clip recall 160 'What is my favorite flower?'
-clip draft 160 'Ask Wrath to reply only with clock ready.'
-clip confirm 155 'Confirm send.'
-clip job 155 'Agent status.'
 clip fifty 180 'Count from one through fifty, one number per second, without stopping.'
 clip resume 180 'Resume counting where you left off, all the way to fifty.'
 clip finish 180 'Resume counting where you left off through fifty, at two numbers per second.'

@@ -5,7 +5,6 @@ import {reserve} from '../lib/budget.ts'
 import {luna,mini} from '../lib/meter.mjs'
 import {begin} from '../lib/eve.mjs'
 import {waitUntil} from '@vercel/functions'
-import {mailbox} from './wrath.ts'
 import {reply} from '../lib/realtime.ts'
 
 const headers={'Cache-Control':'private, no-store'}
@@ -17,8 +16,6 @@ export async function GET(req:Request){
   const q=await outbox(id).load(),item=next(q)
   if(!item?.text){
     if(q.items.some(x=>Date.now()-x.at<90000))return status(202)
-    const {job}=await mailbox(id).load()
-    if(job&&['claimed','queued'].includes(job.phase)&&Date.now()-job.at<600000)return status(202)
     return status(204)
   }
   const input=item.text.length>220?item.text.slice(0,195)+'... More is available.':item.text

@@ -7,7 +7,6 @@ import {unpack,BatchOrder,downlink,voiceFailure} from '../lib/wire.mjs'
 import {convert} from '../lib/ima.mjs'
 import {Playout} from '../lib/playout.mjs'
 import {update} from '../lib/outbox.ts'
-import {route} from '../lib/wrath.ts'
 import {createServer} from 'node:http'
 import {WebSocketServer} from 'ws'
 import * as sdk from '@openai/agents-realtime'
@@ -17,7 +16,6 @@ import {POST} from './turn.ts'
 import {conversation} from '../lib/conversation.mjs'
 import {duplexCheck} from '../lib/duplex-check.mjs'
 import {liveConversation} from '../lib/live.mjs'
-import {mailbox} from './wrath.ts'
 import {Echo} from '../lib/echo.mjs'
 
 const silence=Buffer.alloc(960), empty=Buffer.alloc(961)
@@ -114,7 +112,7 @@ server.on('upgrade',(req,socket,head)=>{
           if(ws.readyState!==1){await settle([{model:'gpt-live-1.1',usd:0}]);return}
           if(!duplex)echo=new Echo(adaptive,adaptive)
           const log=(event:string)=>console.info(event)
-          agent=useLive?liveConversation({recover,numerals:new Numerals(),onUsage:row=>charges.push(row),adaptive,duplex,scoped,lab,route:lab?async()=>undefined:route,id,authorization:lab?'':authorization,settle:(key:string)=>{update(id,key,'supersede').catch(()=>log('receipt unavailable'))},box:mailbox(id),send:lab?async()=>({}):send,log}):conversation(sdk,send,log,false,lead)
+          agent=useLive?liveConversation({recover,numerals:new Numerals(),onUsage:row=>charges.push(row),adaptive,duplex,scoped,lab,id,authorization:lab?'':authorization,settle:(key:string)=>{update(id,key,'supersede').catch(()=>log('receipt unavailable'))},send:lab?async()=>({}):send,log}):conversation(sdk,send,log,false,lead)
         }
         const responses:Buffer[]=[]
         let terminal=false

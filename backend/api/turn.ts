@@ -1,6 +1,5 @@
 import {meteredTurn} from '../lib/metered-turn.ts'
-import {mailbox} from './wrath.ts'
-import {route} from '../lib/wrath.ts'
+import {standaloneReply} from '../lib/standalone.mjs'
 import {session} from '../lib/store.ts'
 import {collect,respond,command,style} from '../lib/review.mjs'
 import {publicKey} from '../lib/paired.ts'
@@ -12,13 +11,7 @@ async function run(request:Request){
   if(!id)return new Response(null,{status:401,headers:{'Cache-Control':'no-store'}})
   const store=session('minute/work/'+id+'.json')
   if(request.method==='GET'){
-    if(new URL(request.url).searchParams.get('handoff')==='status'){
-      const {job}=await mailbox(id).load()
-      return Response.json({agent:'Wrath',phase:job?.phase||'none',
-        draft:job?.phase==='draft'&&Date.now()-job.at<120000?job.message:undefined,
-        reply:job?.phase==='done'&&Date.now()-job.at<86400000?job.reply:undefined},
-        {headers:{'Cache-Control':'private, no-store'}})
-    }
+    if(new URL(request.url).searchParams.has('handoff'))return new Response(null,{status:404,headers:{'Cache-Control':'no-store'}})
     const state=await store.load()
     return Response.json({assistant:'miss-minute', turns:Date.now()-state.updated>86400000?0:state.turns.length},
       {headers:{'Cache-Control':'no-store'}})
@@ -43,7 +36,6 @@ async function run(request:Request){
         await store.save(state)
         return json(result)
       }
-      if(data.op==='route')return json({line:await route(data.user,mailbox(id))})
       if(data.op==='remember'&&typeof data.assistant==='string'&&data.assistant.length<=6000){
         const state=await store.load()
         const history=Date.now()-state.updated<86400000?state.turns:[]
@@ -56,7 +48,7 @@ async function run(request:Request){
     }catch{return json({},502)}
   }
   return handler(store,publicKey,process.env.OPENAI_API_KEY||'',
-    meteredTurn(id,text=>route(text,mailbox(id))))(request)
+    meteredTurn(id,async text=>standaloneReply(text)))(request)
 }
 export const GET=run
 export const POST=run

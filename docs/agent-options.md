@@ -4,7 +4,7 @@
 
 Keep the Wi-Fi badge and Vercel gateway. Prototype a durable Miss Minute agent with **Vercel eve**. Test **GPT-Live 1.1** against the existing Realtime mini voice on the same hardware. The most useful first tool is a read-only answer to “What are we waiting for?” It tests personal context, real job state, interruptions and reconnects without sending anything.
 
-[Current architecture](architecture.md) · [Interactive cost calculator](voice-costs.html) · [Existing handoff protocol](constellation.md)
+[Current architecture](architecture.md) · [Interactive cost calculator](voice-costs.html) · [Product boundaries](constellation.md)
 
 ## What should change for the person wearing it
 
@@ -101,7 +101,7 @@ An illustrative job after a correction could look like this.
 }
 ```
 
-Use a unique job and revision for each dispatch. Show a draft as awaiting the user, a queued job as awaiting pickup, and a claimed job as awaiting a reply. A missing acknowledgment means delivery is uncertain. Check the existing job before retrying. Never infer progress from elapsed time. The [current mailbox](../backend/lib/wrath.ts) holds one job, clears the request on completion and treats old claims as uncertain. Keep a short approved summary alongside the result in the new design. The [worker](../scripts/wrath.py) currently limits its ACP subprocess to 85 seconds. True long-running work requires durable worker job IDs, status checks and a resume or cancel mechanism.
+Use a unique job and revision for each dispatch. Show a draft as awaiting the user, a queued job as awaiting pickup, and a claimed job as awaiting a reply. A missing acknowledgment means delivery is uncertain. Check the existing job before retrying. Never infer progress from elapsed time. The historical 0.7.13 mailbox held one job, clears the request on completion and treats old claims as uncertain. Keep a short approved summary alongside the result in the new design. The historical worker limited its ACP subprocess to 85 seconds. True long-running work requires durable worker job IDs, status checks and a resume or cancel mechanism.
 
 ## Monthly budget
 

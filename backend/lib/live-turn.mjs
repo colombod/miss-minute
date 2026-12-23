@@ -1,3 +1,4 @@
+import {standaloneReply} from './standalone.mjs'
 import {policy} from './voice-policy.mjs'
 import {command} from './review.mjs'
 import {audible} from './guard.mjs'
@@ -9,15 +10,15 @@ const personal=/\b(remember|recall|forget|profile|preference|favorite|favourite|
 export class LiveTurns {
   generation=0
   open=true
-  constructor({route,box,consult,review,settle,report,remember,log}) {
-    Object.assign(this,{route,box,consult,review,settle,report,remember,log})
+  constructor({consult,review,settle,report,remember,log}) {
+    Object.assign(this,{consult,review,settle,report,remember,log})
   }
   cut(disconnected=false){
     this.reviewed=undefined
     if(!disconnected&&this.turn?.key)this.settle?.(this.turn.key)
     this.generation++
     this.abort?.abort()
-    this.draft=this.turn=this.delegation=undefined
+    this.turn=this.delegation=undefined
   }
   close(){this.open=false;this.cut(true)}
   input(delta,at=Date.now()){
@@ -28,7 +29,6 @@ export class LiveTurns {
       if(this.turn.key)this.settle?.(this.turn.key)
       this.generation++
       this.abort?.abort()
-      if(this.draft&&!this.draft.heard)this.draft=undefined
       this.turn=undefined
     }
     const turn=this.turn??={text:'',spoken:'',at,delegation:this.delegation}
@@ -46,7 +46,6 @@ export class LiveTurns {
     if(!t)return
     t.spoken=(t.spoken+delta).slice(-6000)
     t.lastOutput=at
-    if(this.draft&&!this.draft.heard)this.draft.words+=delta
   }
   tick(at,drained){
     const t=this.turn
@@ -57,11 +56,6 @@ export class LiveTurns {
       this.fulfill(t).catch(()=>this.log('turn failed')).finally(()=>{t.pending=false})
     }
     if(t.sealed&&!t.pending&&drained&&t.lastOutput&&at-t.lastOutput>policy.quietMs){
-      if(this.draft&&!this.draft.heard){
-        const words=normalize(this.draft.words)
-        this.draft.heard=words.includes(normalize(this.draft.message)) &&
-          /confirmsend|confermainvio/.test(words)
-      }
       if(!t.saved&&t.spoken.trim()){
         t.saved=true
         if(t.review&&normalize(t.spoken).includes(normalize(t.phrase)))this.reviewed=t.review
@@ -75,24 +69,16 @@ export class LiveTurns {
     const current=()=>audible(this.open,generation,this.generation)
     const text=t.text.trim()
     if(!text)return
-    const mic={source:'mic',current,heardId:this.draft?.heard?this.draft.id:undefined,
-      draft:(id,message)=>{if(current())this.draft={id,message,words:'',heard:false}}}
-    let line
+    let line=standaloneReply(text)
     try{
-      const follow=Date.now()-this.lastWork<60000&&/^(?:anything back yet|any word back|any updates|did (?:he|they) (?:reply|get back to us|finish)|what did (?:he|they) say)[.?!]*$/i.test(text)
-      line=await this.route(follow?'Agent status':text,this.box,mic)
-      if(!current())return
-      if(line){
-        this.lastWork=Date.now()
-        this.log('handoff result')
-      }else if(this.review&&command(text)){
+      if(!line&&this.review&&command(text)){
         const result=await this.review(text,this.reviewed)
         if(!current())return
         this.reviewed=undefined
         t.review=result.review
         t.phrase=result.phrase
         line=result.line
-      }else if(t.delegation||personal.test(text)){
+      }else if(!line&&(t.delegation||personal.test(text))){
         this.abort=new AbortController()
         const signal=AbortSignal.any([this.abort.signal,AbortSignal.timeout(24000)])
         t.key=crypto.randomUUID()

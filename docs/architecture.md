@@ -1,10 +1,17 @@
 # Where the conversation lives
 
-![Wi-Fi Live architecture showing the badge, Vercel, OpenAI and the separate Wrath session](architecture.svg)
+```mermaid
+flowchart LR
+  Badge[Wi-Fi badge] <-->|Audio| Gateway[Standalone Vercel gateway]
+  Gateway <-->|Live voice| Voice[OpenAI]
+  Gateway <-->|Recent turns, inbox and budget| Session[Private gateway store]
+  Gateway <-->|Signed profile requests| Eve[Standalone Eve]
+  Eve <-->|Saved preferences| Profile[Private profile store]
+```
 
-[Editable vector diagram](architecture.svg) · [PNG](architecture.png) · [Voice detection and interruption](voice-interruption.md) · [Agent framework comparison](agent-options.md)
+[Voice detection and interruption](voice-interruption.md) · [Profile memory](../eve/README.md)
 
-In Wi-Fi Live mode the badge only needs internet access and its paired Vercel address and token. It handles touch, animation, microphones and speaker playback. The Mac can be off. If the home server goes offline, ordinary voice chat can continue.
+In Wi-Fi Live mode the badge only needs internet access and its paired Vercel address and token. It handles touch, animation, microphones and speaker playback. The Mac can be off. No private server participates in any standalone request.
 
 [Full-duplex audio design](duplex.md) covers the hardware reference, core assignments, playback acknowledgements and tests. The badge performs echo cancellation. A confirmed interruption keeps the badge connected to Vercel while Vercel replaces the upstream voice session. Exact model state does not transfer.
 
@@ -31,24 +38,18 @@ For an inbox acknowledgement, POST the key returned by GET in `X-Minute-Ack`. Th
 | OpenAI GPT-Live 1.1 | Active model conversation | New session on reconnect, tap or confirmed fd1 interruption |
 | Vercel eve and GPT-6 Luna | A fresh agent session per delegated lookup, with a principal-scoped profile in its own private Blob store | Explicitly saved preferences can survive reconnects and deployments |
 | Gateway private Blob | Up to eight recent text pairs per workspace | A short excerpt of the newest four pairs can be restored for up to 24 hours of inactivity. Expiry limits replay and does not guarantee deletion. |
-| Private Vercel Blob | Separate Wrath mailbox with one current job per workspace | Draft for 2 minutes, queued for up to 10 minutes, completed reply available for 24 hours |
-| Constellation on `amplifier-srv-01` | Wrath conversation and its saved ACP session ID for that workspace | Resumes independently of voice history |
 
 The [firmware](../firmware/main/gateway.hpp) exchanges 20 ms frames through [the authenticated voice socket](../backend/api/voice.ts). The [session controller](../backend/lib/live.mjs) restores text from [the workspace store](../backend/api/turn.ts). It requests a save after a reply finishes and the playback queue is estimated to have drained. A tap or detected speech can cut off playback before that point. A failed save can also leave the newest exchange missing on reconnect.
 
-The [eve service](../eve/README.md) receives a short-lived signed workspace identity and the transcribed request when the voice agent delegates. It has no Wrath, Tailscale or badge credential. Its [profile instructions](../eve/agent/instructions.md) are versioned separately from [the voice adapter](../backend/lib/live.mjs). A tap starts a clean voice connection. The [turn controller](../backend/lib/live-turn.mjs) discards stale results without claiming a previously requested write was undone.
+The [eve service](../eve/README.md) receives a short-lived signed workspace identity and the transcribed request when the voice agent delegates. It has no badge or private network credential. Its [profile instructions](../eve/agent/instructions.md) are versioned separately from [the voice adapter](../backend/lib/live.mjs). A tap starts a clean voice connection. The [turn controller](../backend/lib/live-turn.mjs) discards stale results without claiming a previously requested write was undone.
 
-## What Wrath receives
+## Standalone capabilities
 
-The [command parser](../backend/lib/wrath.ts) acts on the current spoken transcript. For example, “Ask Wrath to suggest a name” creates a draft. “Confirm send” queues the message. The [Vercel tunnel](../backend/api/tunnel.go) opens an ephemeral Tailscale connection to the home worker and sends the approved text, job ID and timestamp. Include any background Wrath needs in that message. Wrath receives neither microphone audio nor the full voice conversation.
-
-The [home worker](../scripts/wrath.py) claims the job over authenticated HTTPS at [`/api/wrath`](../backend/api/wrath.ts), opens or resumes Wrath via the Agent Client Protocol (ACP), then posts the result back to that endpoint. Say “Agent status” to hear it. The worker requests a short conversational answer and declines interactive tool approvals. Interrupting the voice cannot stop a job already claimed by Wrath.
-
-See [live voice](live.md) for the optional USB development path and [handoff setup](constellation.md) for installation and verification.
+The [standalone response](../backend/lib/standalone.mjs) explains that agent messaging is unavailable. No worker mailbox, tunnel, directory or agent credentials are part of this gateway. A [USB development path](live.md) can still relay voice to this same cloud service.
 
 ## Release and recovery boundaries
 
-The gateway and Eve are separate deployments. Each production alias can move back to its previous immutable deployment without rebuilding. Keep their existing private stores and paired identity material. A rollback must preserve the metering ledger, user preferences and unacknowledged jobs.
+The gateway and Eve are separate deployments. Each production alias can move back to its previous immutable deployment without rebuilding. Keep their existing private stores and paired identity material. A rollback must preserve the metering ledger, user preferences and unacknowledged replies.
 
 For an upgrade, capture both projects' domain assignments and verify the source trees behind the unaliased stages. Exercise the signed check-only socket and the physical conversation before promotion. Use a disposable principal to save a random synthetic preference through the protected gateway. Promote Eve, verify its health and anonymous rejection, then promote the gateway. Check paired and unpaired requests, read back the same preference in a new session without supplying its value, and compare the usage ledger. Only then install the verified app image. A failed service check calls for restoring the original aliases. Reverse an app upgrade with the verified previous image and installation receipt. Inspect an incomplete write before taking another action.
 

@@ -34,7 +34,6 @@ Try “Remember the codeword blueberry.” After the reply ask “What was my co
 
 ## Send a message
 
-See [Wrath voice handoff](constellation.md) for the readback, confirmation and status commands. Tap to stop local playback. Cancelling a queued message requires a separate voice turn.
 
 ## Pairing and local tools
 
@@ -60,7 +59,7 @@ Start the per-turn USB relay with `./scripts/start.sh --batch`. Stop it before r
 
 ## Backend
 
-Deploy only `backend/` to Vercel with Node 24, the Go runtime in `go.mod`, a private Blob store and a sensitive production OPENAI_API_KEY. See [Wrath](constellation.md) for private Tailscale configuration. Live Wi-Fi uses `wss://miss-minute-agent.vercel.app/api/voice` with the signed badge token in the Authorization header. The stable route is `https://miss-minute-agent.vercel.app/api/turn`. Pass the assistant token as a Bearer credential. GET returns only the profile and active turn count, POST accepts 0.25–12 seconds of PCM as application/octet-stream and returns up to 24 seconds of PCM, and DELETE resets only that workspace.
+Deploy the [standalone services](installation.md#configure-services). Live Wi-Fi uses `wss://miss-minute-agent.vercel.app/api/voice` with the signed badge token in the Authorization header. The stable route is `https://miss-minute-agent.vercel.app/api/turn`. Pass the assistant token as a Bearer credential. GET returns only the profile and active turn count, POST accepts 0.25–12 seconds of PCM as application/octet-stream and returns up to 24 seconds of PCM, and DELETE resets only that workspace.
 
 Each signed token binds a single workspace. The server verifies it before deriving a storage path. Batch mode creates a new OpenAI Realtime session per turn, replays up to eight recent text pairs and saves completed text exchanges with conditional writes. The app ignores history after 24 hours of inactivity and overwrites it on the next successful turn. This is not a timed deletion guarantee. No raw microphone audio is saved by the app. Vercel and OpenAI process audio and have their own retention policies.
 
@@ -69,11 +68,10 @@ Each signed token binds a single workspace. The server verifies it before derivi
 Run `./scripts/build.sh` with Docker. It uses ESP-IDF 5.5.4 and resolves two local driver paths from the lock template. Set MINUTE_IDF_IMAGE to select a compatible local Docker image. The generated default partition table differs from the original badge layout. Use only the application binary and the targeted process below.
 
 ```sh
-(cd backend && node_modules/.bin/tsc --noEmit && npm test && go test ./api)
+(cd backend && node_modules/.bin/tsc --noEmit && npm test)
 (cd live && npm test)
 .private/tools/bin/python scripts/test_prototype.py
 .private/tools/bin/python scripts/test_install.py
-.private/tools/bin/python scripts/test_wrath.py
 c++ -std=c++17 -Wall -Wextra -Werror scripts/test_profiles.cpp -o .private/test_profiles
 .private/test_profiles
 c++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined scripts/test_face.cpp firmware/main/face.cpp -o .private/test_face

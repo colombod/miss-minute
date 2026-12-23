@@ -12,7 +12,7 @@ A voice assistant for the [**Waveshare ESP32-S3-Touch-LCD-1.85B · SKU 34554**](
 
 ![Idle, listening, thinking, speaking and offline faces](preview/expressions.png)
 
-For Observatory, agent-initiated questions and spoken replies, see [Miss Minute Constellation](https://github.com/colombod/miss-minute-constellation) and its [system architecture](https://github.com/colombod/miss-minute-constellation/blob/main/docs/architecture.md). These features are developed separately from the standalone release.
+Standalone runs entirely through its own cloud gateway and Eve profile. To contact other agents, use [Miss Minute Constellation](https://github.com/colombod/miss-minute-constellation). The products use separate pairings, stores and spending limits.
 
 ## Try it on a paired badge
 
@@ -30,14 +30,21 @@ The badge compares the microphones with an electrical copy of its own speaker ou
 
 ## How the parts fit together
 
-![Badge, gateway, OpenAI, profile storage and optional Wrath worker](docs/architecture.svg)
+```mermaid
+flowchart LR
+  Badge[Wi-Fi badge] <-->|Audio| Gateway[Standalone Vercel gateway]
+  Gateway <-->|Live voice| Voice[OpenAI]
+  Gateway <-->|Recent turns, inbox and budget| Session[Private gateway store]
+  Gateway <-->|Signed profile requests| Eve[Standalone Eve]
+  Eve <-->|Saved preferences| Profile[Private profile store]
+```
 
 | Explore | Where to start |
 | --- | --- |
 | Badge, display, touch, audio codecs and power | [Hardware and pins](docs/firmware.md) · [Board drivers](firmware/components/) · [Power and restart](docs/power.md) |
 | Wi-Fi, speaker output and microphone processing | [Firmware](firmware/main/) · [Full-duplex design](docs/duplex.md) · [Voice and interruption guide](docs/voice-interruption.md) |
 | Authentication, voice sessions and metering | [Gateway](backend/) · [Service architecture](docs/architecture.md) · [Usage and budget](docs/costs.md) |
-| Saved preferences and delegated work | [Eve](eve/) · [Wrath and its worker](docs/constellation.md) · [Service boundaries](docs/handoff.md) |
+| Saved preferences and recent conversations | [Eve](eve/) · [Service boundaries](docs/architecture.md) |
 | Validation and earlier experiments | [Release evidence](qualification/results/) · [Lean contracts](contracts/) · [Interactive reports](contracts/evidence/README.md) · [Development history](qualification/Acceptance.md) |
 
 ## Controls and setup
@@ -48,7 +55,7 @@ The small dark Wi-Fi icon at the top means the badge has an IP address. A slash 
 
 Hold the face until the cream bars appear below the mouth, then release and speak. Interrupt by talking over a reply or tapping while the badge is speaking. Tap while listening to close the microphone. Tap the top row of Settings to switch between live and one-turn modes.
 
-**Try a handoff.** Say “Ask my agent to reply with clock ready.” Check the readback, then say “Confirm send.” Ask “Agent status” for the answer. Only Wrath is connected. Say “Who can I hand off to?” to hear the commands. The [home worker](docs/constellation.md) must be running for delivery.
+**Try remembering a preference.** Say “Remember that I prefer brief answers.” Start another session and ask “How do I like my answers?”
 
 Normal Live mode sends microphone-derived frames to the paired gateway while the session is active. The five timed microphone windows described in the [physical test](docs/delivery.md) belong to the diagnostic build. Model use incurs charges. [Inspect usage](docs/costs.md) before running paid tests.
 
